@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.1](https://github.com/atc-net/atc/compare/Atc.XUnit@v4.0.0...Atc.XUnit@v4.0.1) (2026-11-28)
+
+
+### Bug fixes
+
+* **atc-xunit:** recognize more call shapes in the AST compliance scan ([87e7aff](https://github.com/atc-net/atc/commit/87e7aff916b003e3af704a548e4cb0ed13ac46d6))
+
 ## [4.0.0](https://github.com/atc-net/atc/compare/Atc.XUnit@v3.0.186...Atc.XUnit@v4.0.0) (2026-10-19)
 
 
