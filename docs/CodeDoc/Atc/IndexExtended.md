@@ -5370,6 +5370,26 @@
      - GetSymbol(PrefixType prefixType)
      - GetSymbolForMeter(PrefixType prefixType)
 
+## [Atc.Units.Length](Atc.Units.Length.md)
+
+- [LengthFormatter](Atc.Units.Length.md#lengthformatter)
+  -  Static Methods
+     - Format(double millimeters, LengthUnitType unit, int decimals, IFormatProvider provider = null)
+     - FormatFeetAndInches(double millimeters, int inchDecimals = 0, IFormatProvider provider = null)
+- [LengthUnitType](Atc.Units.Length.md#lengthunittype)
+- [LengthUnitTypeHelper](Atc.Units.Length.md#lengthunittypehelper)
+  -  Static Methods
+     - Convert(double value, LengthUnitType fromUnit, LengthUnitType toUnit)
+     - FromMillimeters(double millimeters, LengthUnitType unit)
+     - GetMeasurementSystem(LengthUnitType unit)
+     - GetSymbol(LengthUnitType unit)
+     - ToMillimeters(double value, LengthUnitType unit)
+- [MeasurementSystemType](Atc.Units.Length.md#measurementsystemtype)
+- [MeasurementSystemTypeHelper](Atc.Units.Length.md#measurementsystemtypehelper)
+  -  Static Methods
+     - FromCulture(CultureInfo culture)
+     - FromRegion(RegionInfo region)
+
 ## [System](System.md)
 
 - [AppDomainExtensions](System.md#appdomainextensions)
