@@ -5,6 +5,10 @@ internal static class DecompilerHelper
 {
     private static readonly ConcurrentDictionary<string, Lazy<CSharpDecompiler>> Cache = new(StringComparer.OrdinalIgnoreCase);
 
+    // A cached CSharpDecompiler is shared by every caller, but it is not thread-safe
+    // ("Reentrancy in PatternStatementTransform.Run"), so decompilation is serialized.
+    private static readonly Lock DecompileLock = new();
+
     internal static CSharpDecompiler GetDecompiler(Assembly assembly)
     {
         var assemblyFileName = assembly.Location;
@@ -40,7 +44,12 @@ internal static class DecompilerHelper
             }
 
             var fullTypeName = new FullTypeName(testType.FullName);
-            var syntaxTree = decompiler.DecompileType(fullTypeName);
+            SyntaxTree syntaxTree;
+            lock (DecompileLock)
+            {
+                syntaxTree = decompiler.DecompileType(fullTypeName);
+            }
+
             var astNodes = syntaxTree
                 .Descendants
                 .OfType<MethodDeclaration>()

@@ -359,7 +359,11 @@ internal static class ParametersNamingMatchHelper
             return true;
         }
 
-        return false;
+        // Accept 'new T(...)' for a parameter of type T, which also covers value types such as structs
+        var createdTypeName = (astNode as ObjectCreateExpression)?.Type.ToString();
+        return createdTypeName is not null &&
+               (string.Equals(createdTypeName, parameter.ParameterType.Name, StringComparison.Ordinal) ||
+                createdTypeName.EndsWith("." + parameter.ParameterType.Name, StringComparison.Ordinal));
     }
 
     private static bool ParameterCheckForDirectionExpression(
