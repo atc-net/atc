@@ -1,8 +1,8 @@
 namespace Atc.CodeAnalysis.CSharp.SyntaxFactories;
 
-/// <summary>
+/// <content>
 /// SyntaxTokenFactory - for keyword methods.
-/// </summary>
+/// </content>
 [SuppressMessage("Design", "MA0048:File name must match type name", Justification = "OK. Partial class.")]
 public static partial class SyntaxTokenFactory
 {
