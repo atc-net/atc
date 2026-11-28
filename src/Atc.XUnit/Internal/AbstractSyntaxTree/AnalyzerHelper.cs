@@ -119,15 +119,13 @@ internal static class AnalyzerHelper
         // ReSharper disable once LoopCanBeConvertedToQuery
         foreach (var tuple in testMethodsWithDeclaration)
         {
-            var astNodeForTestMethod = DecompilerMethodHelper.GetAstNodeForMethod(method, tuple.Item2);
-            if (astNodeForTestMethod is null)
+            // A test method may call several overloads with the same name, so every call is checked.
+            foreach (var astNodeForTestMethod in DecompilerMethodHelper.GetAstNodesForMethod(method, tuple.Item2))
             {
-                continue;
-            }
-
-            if (IsMethodUsedByTestMethod(method, tuple.Item1, astNodeForTestMethod, testMethodsWithDeclaration))
-            {
-                return true;
+                if (IsMethodUsedByTestMethod(method, tuple.Item1, astNodeForTestMethod, testMethodsWithDeclaration))
+                {
+                    return true;
+                }
             }
         }
 

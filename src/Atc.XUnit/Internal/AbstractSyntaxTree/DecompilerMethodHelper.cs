@@ -153,21 +153,17 @@ internal static class DecompilerMethodHelper
         return tuples;
     }
 
-    internal static Tuple<AstNode, List<AstNode>>? GetAstNodeForMethod(
+    internal static IEnumerable<Tuple<AstNode, List<AstNode>>> GetAstNodesForMethod(
         MethodInfo method,
         MethodDeclaration declaration)
-    {
-        var astNodeForMethodWithParameters = GetAstNodeForMethodWithParameters(declaration.Body, method.Name);
-        if (astNodeForMethodWithParameters is null)
-        {
-            return null;
-        }
-
-        var astNodeForMethodParameters = GetAstNodesForMethodParameters(astNodeForMethodWithParameters);
-        return new Tuple<AstNode, List<AstNode>>(
-            astNodeForMethodWithParameters,
-            astNodeForMethodParameters);
-    }
+        => (declaration.Body?.Descendants ?? [])
+            .Where(x => x.IsType(typeof(Identifier)) &&
+                        string.Equals(x.ToString(), method.Name, StringComparison.Ordinal))
+            .Select(x => x.Parent?.Parent)
+            .OfType<AstNode>()
+            .Where(x => x.IsType(typeof(InvocationExpression)))
+            .Distinct()
+            .Select(x => new Tuple<AstNode, List<AstNode>>(x, GetAstNodesForMethodParameters(x)));
 
     internal static AstNode? GetAstNodeForMethod(
         AstNode? astNode,
@@ -236,13 +232,19 @@ internal static class DecompilerMethodHelper
             }
         }
 
-        // Original logic: Extract simple parameters from descendants, avoiding nested invocations
+        // Original logic: Extract simple parameters from descendants, avoiding nested invocations.
+        // Nodes inside the call target are skipped: the decompiler turns a single-use local into an inline
+        // receiver such as 'new Point(x, y).Rotate(degrees)', and 'x' and 'y' are not arguments of 'Rotate'.
+        var invocationTarget = astNode.IsType(typeof(InvocationExpression))
+            ? astNode.FirstChild
+            : null;
         var potentialParams = astNode.DescendantsAndSelf
             .Where(x => (x.IsType(typeof(IdentifierExpression)) ||
                          x.IsType(typeof(PrimitiveExpression)) ||
                          x.IsType(typeof(NullReferenceExpression)) ||
                          (x.IsType(typeof(MemberReferenceExpression)) && x != astNode.FirstChild)) &&
-                        (x.Parent is not null && !x.Parent.ToString().StartsWith(x + ".", StringComparison.Ordinal)))
+                        (x.Parent is not null && !x.Parent.ToString().StartsWith(x + ".", StringComparison.Ordinal)) &&
+                        (invocationTarget is null || !x.Ancestors.Contains(invocationTarget)))
             .ToList();
 
         // If we didn't find simple parameters, check if the arguments are invocation expressions
