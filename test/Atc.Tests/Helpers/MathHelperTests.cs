@@ -137,6 +137,15 @@ public class MathHelperTests
 
     [Theory]
     [InlineData(260.96, 260.96)]
+    [InlineData(0, 0)]
+    [InlineData(0, 360)]
+    [InlineData(0, -360)]
+    [InlineData(5, 725)]
+    [InlineData(355, -5)]
+    [InlineData(355, -725)]
+    [InlineData(280, 1e9)]
+    [InlineData(80, -1e9)]
+    [InlineData(0, -1e-20)]
     public void EnsureDegreesAreBetween0And360(
         double expected,
         double input)
@@ -146,6 +155,32 @@ public class MathHelperTests
 
         // Assert
         Assert.Equal(expected, actual);
+        Assert.False(double.IsNegative(actual));
+    }
+
+    [Fact]
+    public void EnsureDegreesAreBetween0And360_NegativeZero_ReturnsPositiveZero()
+    {
+        // Act
+        var actual = MathHelper.EnsureDegreesAreBetween0And360(-0.0);
+
+        // Assert
+        Assert.Equal(0, actual);
+        Assert.False(double.IsNegative(actual));
+    }
+
+    [Theory]
+    [InlineData(double.NaN)]
+    [InlineData(double.PositiveInfinity)]
+    [InlineData(double.NegativeInfinity)]
+    public void EnsureDegreesAreBetween0And360_NonFinite_ReturnsNaN(
+        double input)
+    {
+        // Act
+        var actual = MathHelper.EnsureDegreesAreBetween0And360(input);
+
+        // Assert
+        Assert.True(double.IsNaN(actual));
     }
 
     [Fact]
@@ -163,6 +198,20 @@ public class MathHelperTests
     }
 
     [Fact]
+    public void EnsureDegreesAreBetween0And360_Point2D_LargeAndNonFinite()
+    {
+        // Arrange
+        var point = new Point2D(1e9, double.PositiveInfinity);
+
+        // Act
+        var actual = MathHelper.EnsureDegreesAreBetween0And360(point);
+
+        // Assert
+        Assert.Equal(280, actual.X);
+        Assert.True(double.IsNaN(actual.Y));
+    }
+
+    [Fact]
     public void EnsureDegreesAreBetween0And360_Point3D()
     {
         // Arrange
@@ -175,6 +224,21 @@ public class MathHelperTests
         Assert.Equal(1.1, actual.X);
         Assert.Equal(2.2, actual.Y);
         Assert.Equal(3.3, actual.Z);
+    }
+
+    [Fact]
+    public void EnsureDegreesAreBetween0And360_Point3D_LargeAndNonFinite()
+    {
+        // Arrange
+        var point = new Point3D(-1e9, 725, double.NegativeInfinity);
+
+        // Act
+        var actual = MathHelper.EnsureDegreesAreBetween0And360(point);
+
+        // Assert
+        Assert.Equal(80, actual.X);
+        Assert.Equal(5, actual.Y);
+        Assert.True(double.IsNaN(actual.Z));
     }
 
     [Theory]

@@ -93,66 +93,50 @@ public static class MathHelper
         => 180 / System.Math.PI * radians;
 
     /// <summary>
-    /// Returns the specified angle in the same angle between 0 and 360.
+    /// Returns the specified angle as the same angle with a value in the range [0, 360).
     /// </summary>
     /// <param name="degrees">An angle, measured in degrees.</param>
+    /// <returns>
+    /// The equivalent angle in the range [0, 360), computed in constant time for any finite value;
+    /// <see cref="double.NaN"/> if <paramref name="degrees"/> is <see cref="double.NaN"/> or infinite.
+    /// </returns>
     public static double EnsureDegreesAreBetween0And360(double degrees)
     {
-        if (degrees >= 360)
+        var result = degrees % 360;
+        if (result < 0)
         {
-            degrees = EnsureDegreesAreBetween0And360(degrees - 360);
+            result += 360;
         }
 
-        if (degrees < 0)
+        // A tiny negative remainder plus 360 can round up to 360, and -0.0 should be returned as 0.
+        if (result >= 360 || result.Equals(0))
         {
-            degrees = EnsureDegreesAreBetween0And360(degrees + 360);
+            return 0;
         }
 
-        return degrees;
+        return result;
     }
 
     /// <summary>
-    /// Returns the 2 specified angles as the same 2 angles with values between 0 and 360.
+    /// Returns the 2 specified angles as the same 2 angles with values in the range [0, 360).
     /// </summary>
-    /// <param name="degrees">3 angles, measured in degrees.</param>
+    /// <param name="degrees">2 angles, measured in degrees.</param>
+    /// <returns>The angles in the range [0, 360); an axis that is <see cref="double.NaN"/> or infinite becomes <see cref="double.NaN"/>.</returns>
     public static Point2D EnsureDegreesAreBetween0And360(Point2D degrees)
-    {
-        if (degrees.X < 0 || degrees.X >= 360)
-        {
-            degrees = new Point2D(EnsureDegreesAreBetween0And360(degrees.X), degrees.Y);
-        }
-
-        if (degrees.Y < 0 || degrees.Y >= 360)
-        {
-            degrees = new Point2D(degrees.X, EnsureDegreesAreBetween0And360(degrees.Y));
-        }
-
-        return degrees;
-    }
+        => new(
+            EnsureDegreesAreBetween0And360(degrees.X),
+            EnsureDegreesAreBetween0And360(degrees.Y));
 
     /// <summary>
-    /// Returns the 3 specified angles as the same 3 angles with values between 0 and 360.
+    /// Returns the 3 specified angles as the same 3 angles with values in the range [0, 360).
     /// </summary>
     /// <param name="degrees">3 angles, measured in degrees.</param>
+    /// <returns>The angles in the range [0, 360); an axis that is <see cref="double.NaN"/> or infinite becomes <see cref="double.NaN"/>.</returns>
     public static Point3D EnsureDegreesAreBetween0And360(Point3D degrees)
-    {
-        if (degrees.X < 0 || degrees.X >= 360)
-        {
-            degrees = new Point3D(EnsureDegreesAreBetween0And360(degrees.X), degrees.Y, degrees.Z);
-        }
-
-        if (degrees.Y < 0 || degrees.Y >= 360)
-        {
-            degrees = new Point3D(degrees.X, EnsureDegreesAreBetween0And360(degrees.Y), degrees.Z);
-        }
-
-        if (degrees.Z < 0 || degrees.Z >= 360)
-        {
-            degrees = new Point3D(degrees.X, degrees.Y, EnsureDegreesAreBetween0And360(degrees.Z));
-        }
-
-        return degrees;
-    }
+        => new(
+            EnsureDegreesAreBetween0And360(degrees.X),
+            EnsureDegreesAreBetween0And360(degrees.Y),
+            EnsureDegreesAreBetween0And360(degrees.Z));
 
     /// <summary>
     /// Returns the sine of the specified angle.

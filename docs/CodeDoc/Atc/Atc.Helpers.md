@@ -2379,26 +2379,32 @@ The MathHelper module contains procedures used to preform math operations.
 >```csharp
 >double EnsureDegreesAreBetween0And360(double degrees)
 >```
-><b>Summary:</b> Returns the specified angle in the same angle between 0 and 360.
+><b>Summary:</b> Returns the specified angle as the same angle with a value in the range [0, 360).
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees`&nbsp;&nbsp;-&nbsp;&nbsp;An angle, measured in degrees.<br />
+>
+><b>Returns:</b> The equivalent angle in the range [0, 360), computed in constant time for any finite value; `System.Double.NaN` if `degrees` is `System.Double.NaN` or infinite.
 #### EnsureDegreesAreBetween0And360
 >```csharp
 >Point2D EnsureDegreesAreBetween0And360(Point2D degrees)
 >```
-><b>Summary:</b> Returns the specified angle in the same angle between 0 and 360.
+><b>Summary:</b> Returns the specified angle as the same angle with a value in the range [0, 360).
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees`&nbsp;&nbsp;-&nbsp;&nbsp;An angle, measured in degrees.<br />
+>
+><b>Returns:</b> The equivalent angle in the range [0, 360), computed in constant time for any finite value; `System.Double.NaN` if `degrees` is `System.Double.NaN` or infinite.
 #### EnsureDegreesAreBetween0And360
 >```csharp
 >Point3D EnsureDegreesAreBetween0And360(Point3D degrees)
 >```
-><b>Summary:</b> Returns the specified angle in the same angle between 0 and 360.
+><b>Summary:</b> Returns the specified angle as the same angle with a value in the range [0, 360).
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees`&nbsp;&nbsp;-&nbsp;&nbsp;An angle, measured in degrees.<br />
+>
+><b>Returns:</b> The equivalent angle in the range [0, 360), computed in constant time for any finite value; `System.Double.NaN` if `degrees` is `System.Double.NaN` or infinite.
 #### FahrenheitToCelsius
 >```csharp
 >double FahrenheitToCelsius(double fahrenheit)
