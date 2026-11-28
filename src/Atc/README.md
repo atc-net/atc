@@ -64,9 +64,11 @@ Organized by category:
 
 ### Math & Geometry (Math/)
 
-- `MathEx`: Extended math operations
+- `MathEx`: Extended math operations, including `TrySolveLinearSystem` for 2 x 2 systems
 - GeoSpatial calculations and coordinates
 - Cartesian and geographic coordinate systems
+- 2-D geometry for plans and drawings: `Point2D`/`Point3D` vector maths (operators, `Length`, `Normalize`, `Dot`, `Cross`, `Rotate`, `IsNear`, `SnapToGrid`), `LineSegment2D`, `Arc2D`, `BoundingBox2D`/`BoundingBox3D`, `Transform2D`, `IntersectionHelper`, arc helpers on `CircleHelper`, plus `SlopeHelper`, `ClothoidHelper`, `CubicBezier2D` and `HelixHelper`
+- Angle helpers on `MathHelper`: `NormalizeDegrees`, `DegreesDifference`, `AreDegreesEqual`, `Atan2Degrees`, `IsEquals` with a tolerance and `SnapToGrid`
 
 ### Helpers
 
@@ -295,6 +297,55 @@ if (result.IsSuccessful)
 {
     Parse(result.StandardOutput); // warnings are in result.StandardError
 }
+```
+
+## Geometry examples
+
+New angle and geometry helpers use the mathematical convention: 0 degrees points along +x and angles increase counter-clockwise. (`CartesianHelper.ComputeCoordinateFromPolar` is older and uses a clock-face convention; see its documentation.)
+
+### Working with headings
+
+```csharp
+var heading = MathHelper.NormalizeDegrees(-30);                  // 330
+var turn = MathHelper.DegreesDifference(350, 10);                // 20 (shortest signed turn)
+var same = MathHelper.AreDegreesEqual(359.9, 0.1, tolerance: 0.5); // true
+var toTarget = CartesianHelper.HeadingDegrees(from, to);         // [0, 360)
+var ahead = CartesianHelper.PointFromHeading(start, heading, 120);
+```
+
+### Vector maths on `Point2D`
+
+```csharp
+var direction = (end - start).Normalize();
+var midpoint = start.Lerp(end, 0.5);
+var rotated = corner.RotateAround(pivot, 90);
+var snapped = position.SnapToGrid(5);
+var close = a.IsNear(b, tolerance: 0.5);
+```
+
+### Following an arc, then placing the result
+
+```csharp
+// A 30 degree left curve with radius 360, starting at the origin heading along +x
+var arc = Arc2D.FromStartHeading(new Point2D(0, 0), headingDegrees: 0, radius: 360, sweepDegrees: 30, turnLeft: true);
+var end = arc.EndPoint;               // (180, 48.23)
+var endHeading = arc.EndHeadingDegrees; // 30
+var polyline = CircleHelper.ArcPoints(new Point2D(0, 0), 0, 360, 30, turnLeft: true, maxStepDegrees: 5);
+
+// Rotate a shape by 90 degrees and move it to (1000, 500)
+var placement = Transform2D.FromRotationAndTranslation(90, new Point2D(1000, 500));
+var placed = placement.Apply(end);
+var placedHeading = placement.ApplyToHeading(endHeading);
+var backToLocal = placement.Invert().Apply(placed);
+```
+
+### Hit-testing and selection
+
+```csharp
+var distance = segment.DistanceTo(mouse);           // also Arc2D.DistanceTo / ClosestPoint
+var crossings = IntersectionHelper.Intersect(segment, arc, tolerance: 0.5);
+var touched = IntersectionHelper.Intersects(arc, selectionBox);
+var extent = BoundingBox2D.Of(points).Union(arc.Bounds).Inflate(10);
 ```
 
 ## `NugetFeedClient` examples

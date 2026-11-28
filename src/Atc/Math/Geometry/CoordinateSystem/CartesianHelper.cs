@@ -6,10 +6,16 @@ namespace Atc.Math.Geometry.CoordinateSystem;
 public static class CartesianHelper
 {
     /// <summary>
-    /// Computes the coordinate from polar.
+    /// Computes the coordinate from polar coordinates using a clock-face convention: the angle is shifted by -90 degrees,
+    /// so 0 degrees gives (0, -radius), which is "up" on a screen where y points down, and the angle increases clockwise on such a screen.
     /// </summary>
-    /// <param name="angle">The angle.</param>
+    /// <param name="angle">The angle, in degrees, in the clock-face convention described above.</param>
     /// <param name="radius">The radius.</param>
+    /// <returns>The point at <paramref name="radius"/> from the origin.</returns>
+    /// <remarks>
+    /// For the mathematical convention (0 degrees along +x, increasing counter-clockwise), use
+    /// <see cref="DirectionFromDegrees(double)"/> or <see cref="PointFromHeading(Point2D, double, double)"/>.
+    /// </remarks>
     public static Point2D ComputeCoordinateFromPolar(
         double angle,
         double radius)
@@ -111,4 +117,53 @@ public static class CartesianHelper
         // Get the square root of the parts
         return System.Math.Sqrt(underRadical);
     }
+
+    /// <summary>
+    /// Returns the heading from one point to another in degrees, using the mathematical convention
+    /// (0 degrees along +x, increasing counter-clockwise).
+    /// </summary>
+    /// <param name="from">The start point.</param>
+    /// <param name="to">The point to look at.</param>
+    /// <returns>The heading in the range [0, 360); 0 when the points are equal.</returns>
+    public static double HeadingDegrees(
+        Point2D from,
+        Point2D to)
+        => MathHelper.Atan2Degrees(to.Y - from.Y, to.X - from.X);
+
+    /// <summary>
+    /// Returns the unit vector for a heading, using the mathematical convention
+    /// (0 degrees along +x, increasing counter-clockwise): (cos, sin).
+    /// </summary>
+    /// <param name="degrees">The heading, in degrees.</param>
+    /// <returns>A vector of length 1 pointing along the heading.</returns>
+    public static Point2D DirectionFromDegrees(double degrees)
+    {
+        var radians = MathHelper.DegreesToRadians(degrees);
+        return new Point2D(System.Math.Cos(radians), System.Math.Sin(radians));
+    }
+
+    /// <summary>
+    /// Returns the point reached by moving a distance from a start point along a heading
+    /// (mathematical convention: 0 degrees along +x, increasing counter-clockwise).
+    /// </summary>
+    /// <param name="start">The start point.</param>
+    /// <param name="headingDegrees">The heading to move along, in degrees.</param>
+    /// <param name="distance">The distance to move; a negative distance moves backwards.</param>
+    /// <returns>The end point.</returns>
+    public static Point2D PointFromHeading(
+        Point2D start,
+        double headingDegrees,
+        double distance)
+        => start + (DirectionFromDegrees(headingDegrees) * distance);
+
+    /// <summary>
+    /// Mirrors a heading across an axis direction, for example to get the left-hand version of a right-hand shape.
+    /// </summary>
+    /// <param name="headingDegrees">The heading to mirror, in degrees.</param>
+    /// <param name="axisDegrees">The direction of the mirror axis, in degrees (0 mirrors across the x axis, 90 across the y axis).</param>
+    /// <returns>The mirrored heading in the range [0, 360).</returns>
+    public static double MirrorHeading(
+        double headingDegrees,
+        double axisDegrees)
+        => MathHelper.EnsureDegreesAreBetween0And360((2 * axisDegrees) - headingDegrees);
 }
