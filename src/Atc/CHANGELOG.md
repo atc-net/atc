@@ -1,5 +1,19 @@
 # Changelog
 
+## [4.2.0](https://github.com/atc-net/atc/compare/Atc@v4.1.0...Atc@v4.2.0) (2026-11-28)
+
+
+### New features
+
+* **atc:** add geometry helpers for 2D and 3D plans ([1886cda](https://github.com/atc-net/atc/commit/1886cda0cf25427e4a7348c0a3f4e72d60bdff76))
+* **atc:** add length units and a length formatter ([782f4e3](https://github.com/atc-net/atc/commit/782f4e369386a0fecea06ff7fc311963e5a33174))
+
+
+### Bug fixes
+
+* **atc:** normalize angles in EnsureDegreesAreBetween0And360 without recursion ([28bb011](https://github.com/atc-net/atc/commit/28bb011a1ca8bca1a38576385649d439673c7c3a))
+* **atc:** resolve findings from the updated analyzers ([3dff324](https://github.com/atc-net/atc/commit/3dff324c64882bd9e8a7dc3f421526a847889f8e))
+
 ## [4.1.0](https://github.com/atc-net/atc/compare/Atc@v4.0.0...Atc@v4.1.0) (2026-11-09)
 
 

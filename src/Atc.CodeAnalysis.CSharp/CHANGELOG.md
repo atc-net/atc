@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.1](https://github.com/atc-net/atc/compare/Atc.CodeAnalysis.CSharp@v4.1.0...Atc.CodeAnalysis.CSharp@v4.1.1) (2026-11-28)
+
+
+### Bug fixes
+
+* **atc-codeanalysis-csharp:** use content docs on SyntaxTokenFactory partials (SA1653) ([ecc9056](https://github.com/atc-net/atc/commit/ecc905626e37ccb3b644a01d775a93c5ae58b5e0))
+
 ## [4.1.0](https://github.com/atc-net/atc/compare/Atc.CodeAnalysis.CSharp@v4.0.0...Atc.CodeAnalysis.CSharp@v4.1.0) (2026-11-09)
 
 
