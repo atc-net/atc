@@ -54,13 +54,7 @@ public static class OpenApiSchemaExtensions
             throw new ArgumentNullException(nameof(schema));
         }
 
-        if (schema.IsTypeArray())
-        {
-            return true;
-        }
-
-        return schema.OneOf.Count > 0 &&
-               schema.OneOf.Any(x => x.HasAnyPropertiesFormatTypeFromSystemCollectionGenericNamespace(componentSchemas));
+        return HasDataTypeFromSystemCollectionGenericNamespaceCore(schema, componentSchemas, CreateVisitedSet());
     }
 
     /// <summary>
@@ -258,13 +252,7 @@ public static class OpenApiSchemaExtensions
             throw new ArgumentNullException(nameof(schema));
         }
 
-        return schema.IsFormatTypeUuid() ||
-               schema.IsFormatTypeDate() ||
-               schema.IsFormatTypeDateTime() ||
-               schema.IsFormatTypeTime() ||
-               schema.IsFormatTypeTimestamp() ||
-               schema.IsFormatTypeUri() ||
-               (schema.IsTypeArray() && HasFormatTypeFromSystemNamespace(schema.Items));
+        return HasFormatTypeFromSystemNamespaceCore(schema, CreateVisitedSet());
     }
 
     /// <summary>
@@ -357,39 +345,12 @@ public static class OpenApiSchemaExtensions
             throw new ArgumentNullException(nameof(modelName));
         }
 
-        var name = schema.GetModelName();
-        if (!string.IsNullOrEmpty(name) &&
-            modelName.Equals(name, StringComparison.OrdinalIgnoreCase))
+        if (schema is null)
         {
-            return true;
+            throw new ArgumentNullException(nameof(schema));
         }
 
-        if (!schema.HasAnyProperties())
-        {
-            return false;
-        }
-
-        foreach (var schemaProperty in schema.Properties)
-        {
-            if (name == schemaProperty.Value.GetModelName())
-            {
-                continue;
-            }
-
-            if (schemaProperty.Value.HasModelNameOrAnyPropertiesWithModelName(modelName))
-            {
-                return true;
-            }
-
-            if (schemaProperty.Value.OneOf is not null &&
-                schemaProperty.Value.OneOf.Count > 0 &&
-                schemaProperty.Value.OneOf.Any(x => x.HasModelNameOrAnyPropertiesWithModelName(modelName)))
-            {
-                return true;
-            }
-        }
-
-        return false;
+        return HasModelNameOrAnyPropertiesWithModelNameCore(schema, modelName, CreateVisitedSet());
     }
 
     /// <summary>
@@ -609,30 +570,12 @@ public static class OpenApiSchemaExtensions
             throw new ArgumentNullException(nameof(componentSchemas));
         }
 
-        if (!schema.HasAnyProperties())
+        if (schema is null)
         {
-            return false;
+            throw new ArgumentNullException(nameof(schema));
         }
 
-        foreach (var schemaProperty in schema.Properties)
-        {
-            if (schema.GetModelName() == schemaProperty.Value.GetModelName())
-            {
-                continue;
-            }
-
-            if (schemaProperty.Value.HasFormatTypeFromSystemNamespace())
-            {
-                return true;
-            }
-
-            if (HasAnyPropertiesFormatTypeFromSystemNamespaceHelper(schemaProperty, componentSchemas))
-            {
-                return true;
-            }
-        }
-
-        return false;
+        return HasAnyPropertiesFormatTypeFromSystemNamespaceCore(schema, componentSchemas, CreateVisitedSet());
     }
 
     /// <summary>
@@ -652,35 +595,12 @@ public static class OpenApiSchemaExtensions
             throw new ArgumentNullException(nameof(componentSchemas));
         }
 
-        if (!schema.HasAnyProperties())
+        if (schema is null)
         {
-            return false;
+            throw new ArgumentNullException(nameof(schema));
         }
 
-        foreach (var schemaProperty in schema.Properties)
-        {
-            if (schemaProperty.Value.IsTypeArray())
-            {
-                return true;
-            }
-
-            if (schema.GetModelName() == schemaProperty.Value.GetModelName())
-            {
-                continue;
-            }
-
-            if (schemaProperty.Value.HasDataTypeFromSystemCollectionGenericNamespace(componentSchemas))
-            {
-                return true;
-            }
-
-            if (HasAnyPropertiesFormatTypeFromSystemCollectionGenericNamespaceHelper(schemaProperty, componentSchemas))
-            {
-                return true;
-            }
-        }
-
-        return false;
+        return HasAnyPropertiesFormatTypeFromSystemCollectionGenericNamespaceCore(schema, componentSchemas, CreateVisitedSet());
     }
 
     /// <summary>
@@ -1519,41 +1439,184 @@ public static class OpenApiSchemaExtensions
         return string.Empty;
     }
 
-    private static bool HasAnyPropertiesFormatTypeFromSystemNamespaceHelper(
-        KeyValuePair<string, OpenApiSchema> schema,
-        IDictionary<string, OpenApiSchema> componentSchemas)
+    // The schema graph of a parsed document can contain cycles (A -> B -> A, or an array whose items are the array itself).
+    // Every recursive check below is an "is there any ..." search, so a schema that is already being searched can be skipped:
+    // if it contains a match, its first visit finds it.
+    private static HashSet<OpenApiSchema> CreateVisitedSet()
+        => new(ReferenceEqualityComparer.Instance);
+
+    private static bool HasDataTypeFromSystemCollectionGenericNamespaceCore(
+        OpenApiSchema schema,
+        IDictionary<string, OpenApiSchema> componentSchemas,
+        HashSet<OpenApiSchema> visited)
     {
-        if (schema.Value is null)
+        if (schema.IsTypeArray())
         {
-            return false;
+            return true;
         }
 
-        var modelName = schema.Value.GetModelName();
-        if (string.IsNullOrEmpty(modelName))
-        {
-            return false;
-        }
-
-        return componentSchemas.TryGetValue(modelName!, out var componentSchemaValue) &&
-               componentSchemaValue.HasAnyPropertiesFormatTypeFromSystemNamespace(componentSchemas);
+        return schema.OneOf.Count > 0 &&
+               schema.OneOf.Any(x => HasAnyPropertiesFormatTypeFromSystemCollectionGenericNamespaceCore(x, componentSchemas, visited));
     }
 
-    private static bool HasAnyPropertiesFormatTypeFromSystemCollectionGenericNamespaceHelper(
-        KeyValuePair<string, OpenApiSchema> schema,
+    private static bool HasFormatTypeFromSystemNamespaceCore(
+        OpenApiSchema schema,
+        HashSet<OpenApiSchema> visited)
+    {
+        if (schema is null)
+        {
+            throw new ArgumentNullException(nameof(schema));
+        }
+
+        if (!visited.Add(schema))
+        {
+            return false;
+        }
+
+        return schema.IsFormatTypeUuid() ||
+               schema.IsFormatTypeDate() ||
+               schema.IsFormatTypeDateTime() ||
+               schema.IsFormatTypeTime() ||
+               schema.IsFormatTypeTimestamp() ||
+               schema.IsFormatTypeUri() ||
+               (schema.IsTypeArray() && HasFormatTypeFromSystemNamespaceCore(schema.Items, visited));
+    }
+
+    private static bool HasModelNameOrAnyPropertiesWithModelNameCore(
+        OpenApiSchema schema,
+        string modelName,
+        HashSet<OpenApiSchema> visited)
+    {
+        if (!visited.Add(schema))
+        {
+            return false;
+        }
+
+        var name = schema.GetModelName();
+        if (!string.IsNullOrEmpty(name) &&
+            modelName.Equals(name, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        if (!schema.HasAnyProperties())
+        {
+            return false;
+        }
+
+        foreach (var schemaProperty in schema.Properties)
+        {
+            if (name == schemaProperty.Value.GetModelName())
+            {
+                continue;
+            }
+
+            if (HasModelNameOrAnyPropertiesWithModelNameCore(schemaProperty.Value, modelName, visited))
+            {
+                return true;
+            }
+
+            if (schemaProperty.Value.OneOf is not null &&
+                schemaProperty.Value.OneOf.Count > 0 &&
+                schemaProperty.Value.OneOf.Any(x => HasModelNameOrAnyPropertiesWithModelNameCore(x, modelName, visited)))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool HasAnyPropertiesFormatTypeFromSystemNamespaceCore(
+        OpenApiSchema schema,
+        IDictionary<string, OpenApiSchema> componentSchemas,
+        HashSet<OpenApiSchema> visited)
+    {
+        if (!visited.Add(schema) ||
+            !schema.HasAnyProperties())
+        {
+            return false;
+        }
+
+        foreach (var schemaProperty in schema.Properties)
+        {
+            if (schema.GetModelName() == schemaProperty.Value.GetModelName())
+            {
+                continue;
+            }
+
+            if (schemaProperty.Value.HasFormatTypeFromSystemNamespace())
+            {
+                return true;
+            }
+
+            var componentSchema = GetComponentSchemaForProperty(schemaProperty.Value, componentSchemas);
+            if (componentSchema is not null &&
+                HasAnyPropertiesFormatTypeFromSystemNamespaceCore(componentSchema, componentSchemas, visited))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool HasAnyPropertiesFormatTypeFromSystemCollectionGenericNamespaceCore(
+        OpenApiSchema schema,
+        IDictionary<string, OpenApiSchema> componentSchemas,
+        HashSet<OpenApiSchema> visited)
+    {
+        if (!visited.Add(schema) ||
+            !schema.HasAnyProperties())
+        {
+            return false;
+        }
+
+        foreach (var schemaProperty in schema.Properties)
+        {
+            if (schemaProperty.Value.IsTypeArray())
+            {
+                return true;
+            }
+
+            if (schema.GetModelName() == schemaProperty.Value.GetModelName())
+            {
+                continue;
+            }
+
+            if (HasDataTypeFromSystemCollectionGenericNamespaceCore(schemaProperty.Value, componentSchemas, visited))
+            {
+                return true;
+            }
+
+            var componentSchema = GetComponentSchemaForProperty(schemaProperty.Value, componentSchemas);
+            if (componentSchema is not null &&
+                HasAnyPropertiesFormatTypeFromSystemCollectionGenericNamespaceCore(componentSchema, componentSchemas, visited))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static OpenApiSchema? GetComponentSchemaForProperty(
+        OpenApiSchema? propertySchema,
         IDictionary<string, OpenApiSchema> componentSchemas)
     {
-        if (schema.Value is null)
+        if (propertySchema is null)
         {
-            return false;
+            return null;
         }
 
-        var modelName = schema.Value.GetModelName();
+        var modelName = propertySchema.GetModelName();
         if (string.IsNullOrEmpty(modelName))
         {
-            return false;
+            return null;
         }
 
-        return componentSchemas.TryGetValue(modelName!, out var componentSchemaValue) &&
-               componentSchemaValue.HasAnyPropertiesFormatTypeFromSystemCollectionGenericNamespace(componentSchemas);
+        return componentSchemas.TryGetValue(modelName!, out var componentSchema)
+            ? componentSchema
+            : null;
     }
 }
