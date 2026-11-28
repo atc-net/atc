@@ -37,6 +37,7 @@ global using Atc.Tests.XUnitTestData;
 global using Atc.Tests.XUnitTestTypes;
 global using Atc.Units.DigitalInformation;
 global using Atc.Units.InternationalSystemOfUnits;
+global using Atc.Units.Length;
 global using Atc.XUnit;
 global using Microsoft.Extensions.Logging;
 global using Xunit.Sdk;

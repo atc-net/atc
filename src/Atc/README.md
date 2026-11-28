@@ -68,6 +68,7 @@ Organized by category:
 - GeoSpatial calculations and coordinates
 - Cartesian and geographic coordinate systems
 - 2-D geometry for plans and drawings: `Point2D`/`Point3D` vector maths (operators, `Length`, `Normalize`, `Dot`, `Cross`, `Rotate`, `IsNear`, `SnapToGrid`), `LineSegment2D`, `Arc2D`, `BoundingBox2D`/`BoundingBox3D`, `Transform2D`, `IntersectionHelper`, arc helpers on `CircleHelper`, plus `SlopeHelper`, `ClothoidHelper`, `CubicBezier2D` and `HelixHelper`
+- Length units: `LengthUnitType` (metric and imperial), `MeasurementSystemType`, exact conversions in `LengthUnitTypeHelper`, and a culture-aware `LengthFormatter`
 - Angle helpers on `MathHelper`: `NormalizeDegrees`, `DegreesDifference`, `AreDegreesEqual`, `Atan2Degrees`, `IsEquals` with a tolerance and `SnapToGrid`
 
 ### Helpers
@@ -346,6 +347,21 @@ var distance = segment.DistanceTo(mouse);           // also Arc2D.DistanceTo / C
 var crossings = IntersectionHelper.Intersect(segment, arc, tolerance: 0.5);
 var touched = IntersectionHelper.Intersects(arc, selectionBox);
 var extent = BoundingBox2D.Of(points).Union(arc.Bounds).Inflate(10);
+```
+
+## Length unit examples
+
+Store lengths in millimeters and pick the unit when you show them:
+
+```csharp
+var text = LengthFormatter.Format(188.3, LengthUnitType.Millimeter, decimals: 1);   // "188,3 mm" (da-DK)
+var meters = LengthFormatter.Format(3000, LengthUnitType.Meter, 2, CultureInfo.InvariantCulture); // "3.00 m"
+var inches = LengthFormatter.Format(188.3, LengthUnitType.Inch, 2, CultureInfo.InvariantCulture); // "7.41 in"
+var room = LengthFormatter.FormatFeetAndInches(3000);                               // "9 ft 10 in"
+
+var mm = LengthUnitTypeHelper.ToMillimeters(12, LengthUnitType.Inch);               // 304.8
+var feet = LengthUnitTypeHelper.Convert(36, LengthUnitType.Inch, LengthUnitType.Foot); // 3
+var system = MeasurementSystemTypeHelper.FromCulture(new CultureInfo("en-US"));    // Imperial
 ```
 
 ## `NugetFeedClient` examples
