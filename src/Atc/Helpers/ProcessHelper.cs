@@ -919,8 +919,8 @@ public static class ProcessHelper
 
             return await Task
                 .FromResult((
-                    isSuccessful: false,
-                    output: resultOutput))
+                    IsSuccessful: false,
+                    Output: resultOutput))
                 .ConfigureAwait(false);
         }
     }
@@ -1084,8 +1084,8 @@ public static class ProcessHelper
 
             return await Task
                 .FromResult((
-                    isSuccessful: false,
-                    output: resultOutput))
+                    IsSuccessful: false,
+                    Output: resultOutput))
                 .ConfigureAwait(false);
         }
     }

@@ -9,6 +9,7 @@ namespace Atc.Helpers;
 /// </summary>
 [SuppressMessage("Design", "CA1002:Do not expose generic lists", Justification = "OK.")]
 [SuppressMessage("", "MA0158:System.Threading.Lock", Justification = "OK.")]
+[SuppressMessage("SonarAnalyzer.CSharp", "S9422:Use System.Threading.Lock", Justification = "System.Threading.Lock is not available for netstandard2.0, which this library also targets.")]
 [SuppressMessage("StyleCop.CSharp.DocumentationRules", "SA1615:Element return value should be documented", Justification = "OK.")]
 public static class CultureHelper
 {
