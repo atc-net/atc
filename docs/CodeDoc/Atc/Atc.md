@@ -1081,6 +1081,62 @@ Represents an x- and y-coordinate point in 2-D space.
 >public struct Point2D : IEquatable<Point2D>
 >```
 
+### Static Methods
+
+#### Add
+>```csharp
+>Point2D Add(Point2D left, Point2D right)
+>```
+><b>Summary:</b> Adds two points component by component; the named alternative to the `+` operator.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`left`&nbsp;&nbsp;-&nbsp;&nbsp;The first point.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`right`&nbsp;&nbsp;-&nbsp;&nbsp;The second point.<br />
+>
+><b>Returns:</b> The component-wise sum.
+#### Divide
+>```csharp
+>Point2D Divide(Point2D value, double divisor)
+>```
+><b>Summary:</b> Divides both components by a divisor; the named alternative to the `/` operator.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The point to divide.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`divisor`&nbsp;&nbsp;-&nbsp;&nbsp;The divisor.<br />
+>
+><b>Returns:</b> The divided point.
+#### Multiply
+>```csharp
+>Point2D Multiply(Point2D value, double factor)
+>```
+><b>Summary:</b> Scales both components by a factor; the named alternative to the `*` operator.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The point to scale.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`factor`&nbsp;&nbsp;-&nbsp;&nbsp;The scale factor.<br />
+>
+><b>Returns:</b> The scaled point.
+#### Negate
+>```csharp
+>Point2D Negate(Point2D value)
+>```
+><b>Summary:</b> Negates both components; the named alternative to the unary `-` operator.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The point to negate.<br />
+>
+><b>Returns:</b> The negated point.
+#### Subtract
+>```csharp
+>Point2D Subtract(Point2D left, Point2D right)
+>```
+><b>Summary:</b> Subtracts one point from another component by component; the named alternative to the binary `-` operator.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`left`&nbsp;&nbsp;-&nbsp;&nbsp;The point to subtract from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`right`&nbsp;&nbsp;-&nbsp;&nbsp;The point to subtract.<br />
+>
+><b>Returns:</b> The component-wise difference.
 ### Properties
 
 #### IsDefault
@@ -1088,6 +1144,16 @@ Represents an x- and y-coordinate point in 2-D space.
 >IsDefault
 >```
 ><b>Summary:</b> Gets a value indicating whether this instance represents the default (origin) position at coordinates (0, 0).
+#### Length
+>```csharp
+>Length
+>```
+><b>Summary:</b> Gets the length of the vector from the origin to this point.
+#### LengthSquared
+>```csharp
+>LengthSquared
+>```
+><b>Summary:</b> Gets the squared length of the vector from the origin to this point. Cheaper than `Atc.Point2D.Length` when only comparing lengths.
 #### X
 >```csharp
 >X
@@ -1098,10 +1164,40 @@ Represents an x- and y-coordinate point in 2-D space.
 >```
 ### Methods
 
+#### Cross
+>```csharp
+>double Cross(Point2D other)
+>```
+><b>Summary:</b> Returns the 2D cross product (the z value of the 3D cross product) of this vector and another vector.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The other vector.<br />
+>
+><b>Returns:</b> X1 * Y2 - Y1 * X2: positive when `other` lies counter-clockwise from this vector, negative when clockwise, and zero when they are parallel.
 #### Deconstruct
 >```csharp
 >void Deconstruct(out double X, out double Y)
 >```
+#### DistanceTo
+>```csharp
+>double DistanceTo(Point2D other)
+>```
+><b>Summary:</b> Returns the distance between this point and another point.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The other point.<br />
+>
+><b>Returns:</b> The Euclidean distance.
+#### Dot
+>```csharp
+>double Dot(Point2D other)
+>```
+><b>Summary:</b> Returns the dot product of this vector and another vector.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The other vector.<br />
+>
+><b>Returns:</b> X1 * X2 + Y1 * Y2; zero when the vectors are perpendicular.
 #### Equals
 >```csharp
 >bool Equals(object obj)
@@ -1114,6 +1210,77 @@ Represents an x- and y-coordinate point in 2-D space.
 >```csharp
 >int GetHashCode()
 >```
+#### IsNear
+>```csharp
+>bool IsNear(Point2D other, double tolerance)
+>```
+><b>Summary:</b> Determines whether this point lies within a distance of another point.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The other point.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`tolerance`&nbsp;&nbsp;-&nbsp;&nbsp;The largest allowed distance between the points.<br />
+>
+><b>Returns:</b> <see langword="true" /> if the distance is at most `tolerance`; otherwise, <see langword="false" />.
+#### Lerp
+>```csharp
+>Point2D Lerp(Point2D other, double amount)
+>```
+><b>Summary:</b> Returns the point at a fraction of the way from this point to another point (linear interpolation).
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The point to move towards.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`amount`&nbsp;&nbsp;-&nbsp;&nbsp;The fraction: 0 returns this point, 1 returns ; values outside [0, 1] extrapolate.<br />
+>
+><b>Returns:</b> The interpolated point.
+#### MirrorAcross
+>```csharp
+>Point2D MirrorAcross(Point2D linePoint, double lineDegrees)
+>```
+><b>Summary:</b> Mirrors this point across a line.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`linePoint`&nbsp;&nbsp;-&nbsp;&nbsp;A point on the mirror line.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`lineDegrees`&nbsp;&nbsp;-&nbsp;&nbsp;The direction of the mirror line, in degrees (0 = along +x, counter-clockwise).<br />
+>
+><b>Returns:</b> The mirrored point.
+#### Normalize
+>```csharp
+>Point2D Normalize()
+>```
+><b>Summary:</b> Returns the vector with the same direction and a length of 1.
+>
+><b>Returns:</b> The unit vector, or the zero vector (0, 0) when this vector has no length.
+#### Rotate
+>```csharp
+>Point2D Rotate(double degrees)
+>```
+><b>Summary:</b> Rotates this point about the origin. Positive angles turn counter-clockwise (mathematical convention).
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees`&nbsp;&nbsp;-&nbsp;&nbsp;The rotation angle, in degrees.<br />
+>
+><b>Returns:</b> The rotated point.
+#### RotateAround
+>```csharp
+>Point2D RotateAround(Point2D pivot, double degrees)
+>```
+><b>Summary:</b> Rotates this point about a pivot point. Positive angles turn counter-clockwise (mathematical convention).
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pivot`&nbsp;&nbsp;-&nbsp;&nbsp;The point to rotate about.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees`&nbsp;&nbsp;-&nbsp;&nbsp;The rotation angle, in degrees.<br />
+>
+><b>Returns:</b> The rotated point.
+#### SnapToGrid
+>```csharp
+>Point2D SnapToGrid(double step)
+>```
+><b>Summary:</b> Rounds both coordinates to the nearest multiple of `step`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`step`&nbsp;&nbsp;-&nbsp;&nbsp;The grid size; must be greater than 0.<br />
+>
+><b>Returns:</b> The nearest grid point.
 #### ToString
 >```csharp
 >string ToString()
@@ -1135,6 +1302,62 @@ Represents an x-, y-, and z-coordinate point in 3-D space.
 >public struct Point3D : IEquatable<Point3D>
 >```
 
+### Static Methods
+
+#### Add
+>```csharp
+>Point3D Add(Point3D left, Point3D right)
+>```
+><b>Summary:</b> Adds two points component by component; the named alternative to the `+` operator.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`left`&nbsp;&nbsp;-&nbsp;&nbsp;The first point.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`right`&nbsp;&nbsp;-&nbsp;&nbsp;The second point.<br />
+>
+><b>Returns:</b> The component-wise sum.
+#### Divide
+>```csharp
+>Point3D Divide(Point3D value, double divisor)
+>```
+><b>Summary:</b> Divides all components by a divisor; the named alternative to the `/` operator.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The point to divide.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`divisor`&nbsp;&nbsp;-&nbsp;&nbsp;The divisor.<br />
+>
+><b>Returns:</b> The divided point.
+#### Multiply
+>```csharp
+>Point3D Multiply(Point3D value, double factor)
+>```
+><b>Summary:</b> Scales all components by a factor; the named alternative to the `*` operator.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The point to scale.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`factor`&nbsp;&nbsp;-&nbsp;&nbsp;The scale factor.<br />
+>
+><b>Returns:</b> The scaled point.
+#### Negate
+>```csharp
+>Point3D Negate(Point3D value)
+>```
+><b>Summary:</b> Negates all components; the named alternative to the unary `-` operator.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The point to negate.<br />
+>
+><b>Returns:</b> The negated point.
+#### Subtract
+>```csharp
+>Point3D Subtract(Point3D left, Point3D right)
+>```
+><b>Summary:</b> Subtracts one point from another component by component; the named alternative to the binary `-` operator.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`left`&nbsp;&nbsp;-&nbsp;&nbsp;The point to subtract from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`right`&nbsp;&nbsp;-&nbsp;&nbsp;The point to subtract.<br />
+>
+><b>Returns:</b> The component-wise difference.
 ### Properties
 
 #### IsDefault
@@ -1142,6 +1365,16 @@ Represents an x-, y-, and z-coordinate point in 3-D space.
 >IsDefault
 >```
 ><b>Summary:</b> Gets a value indicating whether this instance represents the default (origin) position at coordinates (0, 0, 0).
+#### Length
+>```csharp
+>Length
+>```
+><b>Summary:</b> Gets the length of the vector from the origin to this point.
+#### LengthSquared
+>```csharp
+>LengthSquared
+>```
+><b>Summary:</b> Gets the squared length of the vector from the origin to this point. Cheaper than `Atc.Point3D.Length` when only comparing lengths.
 #### X
 >```csharp
 >X
@@ -1156,10 +1389,40 @@ Represents an x-, y-, and z-coordinate point in 3-D space.
 >```
 ### Methods
 
+#### Cross
+>```csharp
+>Point3D Cross(Point3D other)
+>```
+><b>Summary:</b> Returns the cross product of this vector and another vector (right-handed).
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The other vector.<br />
+>
+><b>Returns:</b> A vector perpendicular to both, for example (1, 0, 0) x (0, 1, 0) = (0, 0, 1).
 #### Deconstruct
 >```csharp
 >void Deconstruct(out double X, out double Y, out double Z)
 >```
+#### DistanceTo
+>```csharp
+>double DistanceTo(Point3D other)
+>```
+><b>Summary:</b> Returns the distance between this point and another point.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The other point.<br />
+>
+><b>Returns:</b> The Euclidean distance.
+#### Dot
+>```csharp
+>double Dot(Point3D other)
+>```
+><b>Summary:</b> Returns the dot product of this vector and another vector.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The other vector.<br />
+>
+><b>Returns:</b> X1 * X2 + Y1 * Y2 + Z1 * Z2; zero when the vectors are perpendicular.
 #### Equals
 >```csharp
 >bool Equals(object obj)
@@ -1172,6 +1435,73 @@ Represents an x-, y-, and z-coordinate point in 3-D space.
 >```csharp
 >int GetHashCode()
 >```
+#### IsNear
+>```csharp
+>bool IsNear(Point3D other, double tolerance)
+>```
+><b>Summary:</b> Determines whether this point lies within a distance of another point.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The other point.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`tolerance`&nbsp;&nbsp;-&nbsp;&nbsp;The largest allowed distance between the points.<br />
+>
+><b>Returns:</b> <see langword="true" /> if the distance is at most `tolerance`; otherwise, <see langword="false" />.
+#### Lerp
+>```csharp
+>Point3D Lerp(Point3D other, double amount)
+>```
+><b>Summary:</b> Returns the point at a fraction of the way from this point to another point (linear interpolation).
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The point to move towards.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`amount`&nbsp;&nbsp;-&nbsp;&nbsp;The fraction: 0 returns this point, 1 returns ; values outside [0, 1] extrapolate.<br />
+>
+><b>Returns:</b> The interpolated point.
+#### Normalize
+>```csharp
+>Point3D Normalize()
+>```
+><b>Summary:</b> Returns the vector with the same direction and a length of 1.
+>
+><b>Returns:</b> The unit vector, or the zero vector (0, 0, 0) when this vector has no length.
+#### RotateAboutAxis
+>```csharp
+>Point3D RotateAboutAxis(Point3D axis, double degrees)
+>```
+><b>Summary:</b> Rotates this point about an axis through the origin (Rodrigues' rotation formula). Positive angles turn counter-clockwise when seen from the tip of the axis looking towards the origin.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`axis`&nbsp;&nbsp;-&nbsp;&nbsp;The direction of the rotation axis; it does not need to be normalized.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees`&nbsp;&nbsp;-&nbsp;&nbsp;The rotation angle, in degrees.<br />
+>
+><b>Returns:</b> The rotated point.
+#### RotateAboutZ
+>```csharp
+>Point3D RotateAboutZ(double degrees)
+>```
+><b>Summary:</b> Rotates this point about the z axis, keeping `Atc.Point3D.Z`. Positive angles turn counter-clockwise when seen from +z.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees`&nbsp;&nbsp;-&nbsp;&nbsp;The rotation angle, in degrees.<br />
+>
+><b>Returns:</b> The rotated point.
+#### SnapToGrid
+>```csharp
+>Point3D SnapToGrid(double step)
+>```
+><b>Summary:</b> Rounds all coordinates to the nearest multiple of `step`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`step`&nbsp;&nbsp;-&nbsp;&nbsp;The grid size; must be greater than 0.<br />
+>
+><b>Returns:</b> The nearest grid point.
+#### ToPoint2D
+>```csharp
+>Point2D ToPoint2D()
+>```
+><b>Summary:</b> Returns the projection of this point onto the xy plane (drops `Atc.Point3D.Z`).
+>
+><b>Returns:</b> A `Atc.Point2D` with the same X and Y.
 #### ToString
 >```csharp
 >string ToString()

@@ -270,4 +270,29 @@ public class MathExTests
         var result = actual(5);
         Assert.True(result >= 0);
     }
+
+    [Fact]
+    public void TrySolveLinearSystem()
+    {
+        // Arrange: 2x + y = 5, x - y = 1  =>  x = 2, y = 1
+        // Act
+        var solved = MathEx.TrySolveLinearSystem(2, 1, 1, -1, 5, 1, out var x, out var y);
+
+        // Assert
+        Assert.True(solved);
+        Assert.Equal(2, x, 12);
+        Assert.Equal(1, y, 12);
+    }
+
+    [Fact]
+    public void TrySolveLinearSystem_NoUniqueSolution_ReturnsFalse()
+    {
+        // Act: x + y = 1, 2x + 2y = 3 (parallel lines)
+        var solved = MathEx.TrySolveLinearSystem(1, 1, 2, 2, 1, 3, out var x, out var y);
+
+        // Assert
+        Assert.False(solved);
+        Assert.Equal(0, x);
+        Assert.Equal(0, y);
+    }
 }

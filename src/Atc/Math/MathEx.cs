@@ -297,4 +297,46 @@ public static class MathEx
             // ReSharper disable once StyleCop.SA1407
             return n0 + ((n1 - n0) * Periodic(cellFunction, period)(x));
         };
+
+    /// <summary>
+    /// Solves the 2 x 2 linear system a11 * x + a12 * y = b1, a21 * x + a22 * y = b2 (Cramer's rule),
+    /// for example to find where two lines given by a point and a direction meet.
+    /// </summary>
+    /// <param name="a11">The x coefficient of the first equation.</param>
+    /// <param name="a12">The y coefficient of the first equation.</param>
+    /// <param name="a21">The x coefficient of the second equation.</param>
+    /// <param name="a22">The y coefficient of the second equation.</param>
+    /// <param name="b1">The right-hand side of the first equation.</param>
+    /// <param name="b2">The right-hand side of the second equation.</param>
+    /// <param name="x">When this method returns <see langword="true"/>, the solution for x; otherwise, 0.</param>
+    /// <param name="y">When this method returns <see langword="true"/>, the solution for y; otherwise, 0.</param>
+    /// <returns>
+    /// <see langword="true"/> if the system has exactly one solution; <see langword="false"/> if it has none or infinitely many
+    /// (the determinant is zero, relative to the size of the coefficients).
+    /// </returns>
+    public static bool TrySolveLinearSystem(
+        double a11,
+        double a12,
+        double a21,
+        double a22,
+        double b1,
+        double b2,
+        out double x,
+        out double y)
+    {
+        var determinant = (a11 * a22) - (a12 * a21);
+        var scale = System.Math.Max(
+            System.Math.Max(System.Math.Abs(a11), System.Math.Abs(a12)),
+            System.Math.Max(System.Math.Abs(a21), System.Math.Abs(a22)));
+        if (!(System.Math.Abs(determinant) > 1e-12 * scale * scale))
+        {
+            x = 0;
+            y = 0;
+            return false;
+        }
+
+        x = ((b1 * a22) - (a12 * b2)) / determinant;
+        y = ((a11 * b2) - (b1 * a21)) / determinant;
+        return true;
+    }
 }

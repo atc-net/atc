@@ -112,4 +112,78 @@ public class CartesianHelperTests
         // Assert
         Assert.Equal(expected, actual);
     }
+
+    [Theory]
+    [InlineData(0, 0, 0, 5, 0)]
+    [InlineData(90, 1, 1, 1, 4)]
+    [InlineData(135, 0, 0, -1, 1)]
+    [InlineData(270, 0, 0, 0, -2)]
+    [InlineData(0, 3, 3, 3, 3)]
+    public void HeadingDegrees(
+        double expected,
+        double fromX,
+        double fromY,
+        double toX,
+        double toY)
+    {
+        // Arrange
+        var from = new Point2D(fromX, fromY);
+        var to = new Point2D(toX, toY);
+
+        // Act
+        var actual = CartesianHelper.HeadingDegrees(from, to);
+
+        // Assert
+        Assert.Equal(expected, actual, 9);
+    }
+
+    [Theory]
+    [InlineData(1, 0, 0)]
+    [InlineData(0, 1, 90)]
+    [InlineData(-1, 0, 180)]
+    [InlineData(0, -1, -90)]
+    [InlineData(0.5, 0.8660254037844386, 60)]
+    public void DirectionFromDegrees(
+        double expectedX,
+        double expectedY,
+        double degrees)
+    {
+        // Act
+        var actual = CartesianHelper.DirectionFromDegrees(degrees);
+
+        // Assert
+        Assert.Equal(expectedX, actual.X, 12);
+        Assert.Equal(expectedY, actual.Y, 12);
+    }
+
+    [Fact]
+    public void PointFromHeading()
+    {
+        // Arrange
+        var start = new Point2D(10, 10);
+
+        // Act
+        var actual = CartesianHelper.PointFromHeading(start, 90, 5);
+
+        // Assert
+        Assert.Equal(10, actual.X, 12);
+        Assert.Equal(15, actual.Y, 12);
+    }
+
+    [Theory]
+    [InlineData(330, 30, 0)]
+    [InlineData(150, 30, 90)]
+    [InlineData(60, 30, 45)]
+    [InlineData(180, 0, 90)]
+    public void MirrorHeading(
+        double expected,
+        double headingDegrees,
+        double axisDegrees)
+    {
+        // Act
+        var actual = CartesianHelper.MirrorHeading(headingDegrees, axisDegrees);
+
+        // Assert
+        Assert.Equal(expected, actual, 9);
+    }
 }

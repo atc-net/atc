@@ -316,6 +316,26 @@ public static class MathHelper
         => value1.IsEqual(value2);
 
     /// <summary>
+    /// Determines whether two values are equal within the specified tolerance.
+    /// </summary>
+    /// <param name="value1">The first value.</param>
+    /// <param name="value2">The second value.</param>
+    /// <param name="tolerance">The largest allowed absolute difference.</param>
+    /// <returns>
+    /// <see langword="true"/> if the values differ by at most <paramref name="tolerance"/>; otherwise, <see langword="false"/>
+    /// (also when either value is <see cref="double.NaN"/>).
+    /// </returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="tolerance"/> is negative or <see cref="double.NaN"/>.</exception>
+    public static bool IsEquals(
+        double value1,
+        double value2,
+        double tolerance)
+    {
+        EnsureTolerance(tolerance, nameof(tolerance));
+        return System.Math.Abs(value1 - value2) <= tolerance;
+    }
+
+    /// <summary>
     /// Truncates to maximum precision.
     /// </summary>
     /// <param name="value">The value.</param>
@@ -338,5 +358,109 @@ public static class MathHelper
 
         var decimals = sa[1].Substring(0, System.Math.Min(decimalPrecision, sa[1].Length));
         return double.Parse($"{sa[0]}.{decimals}", GlobalizationConstants.EnglishCultureInfo);
+    }
+
+    /// <summary>
+    /// Returns the specified angle as the same angle in the range [0, 360), and snaps a result that lies
+    /// within <paramref name="snapTolerance"/> below 360 to 0.
+    /// </summary>
+    /// <param name="degrees">An angle, measured in degrees.</param>
+    /// <param name="snapTolerance">
+    /// How close to 360 (in degrees) a result may be and still be returned as 0, for example 1e-9 to turn
+    /// 359.9999999999 into 0. Use 0 to disable snapping.
+    /// </param>
+    /// <returns>
+    /// The equivalent angle in the range [0, 360); <see cref="double.NaN"/> if <paramref name="degrees"/> is
+    /// <see cref="double.NaN"/> or infinite.
+    /// </returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="snapTolerance"/> is negative or <see cref="double.NaN"/>.</exception>
+    public static double NormalizeDegrees(
+        double degrees,
+        double snapTolerance = 0)
+    {
+        EnsureTolerance(snapTolerance, nameof(snapTolerance));
+
+        var result = EnsureDegreesAreBetween0And360(degrees);
+        return 360 - result <= snapTolerance
+            ? 0
+            : result;
+    }
+
+    /// <summary>
+    /// Returns the signed turn from one heading to another, taking the shortest way round.
+    /// </summary>
+    /// <param name="fromDegrees">The heading to turn from, in degrees.</param>
+    /// <param name="toDegrees">The heading to turn to, in degrees.</param>
+    /// <returns>
+    /// The difference in the range (-180, 180]: positive for a counter-clockwise turn, negative for a clockwise turn.
+    /// <see cref="double.NaN"/> if either heading is <see cref="double.NaN"/> or infinite.
+    /// </returns>
+    public static double DegreesDifference(
+        double fromDegrees,
+        double toDegrees)
+    {
+        var difference = EnsureDegreesAreBetween0And360(toDegrees - fromDegrees);
+        return difference > 180
+            ? difference - 360
+            : difference;
+    }
+
+    /// <summary>
+    /// Determines whether two headings point the same way within a tolerance, taking the wrap at 0/360 into account
+    /// (359.9 and 0.1 are 0.2 degrees apart).
+    /// </summary>
+    /// <param name="degrees1">The first heading, in degrees.</param>
+    /// <param name="degrees2">The second heading, in degrees.</param>
+    /// <param name="tolerance">The largest allowed difference, in degrees.</param>
+    /// <returns><see langword="true"/> if the headings differ by at most <paramref name="tolerance"/>; otherwise, <see langword="false"/>.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="tolerance"/> is negative or <see cref="double.NaN"/>.</exception>
+    public static bool AreDegreesEqual(
+        double degrees1,
+        double degrees2,
+        double tolerance)
+    {
+        EnsureTolerance(tolerance, nameof(tolerance));
+        return System.Math.Abs(DegreesDifference(degrees1, degrees2)) <= tolerance;
+    }
+
+    /// <summary>
+    /// Returns the angle of the vector (<paramref name="x"/>, <paramref name="y"/>) in degrees, using the
+    /// mathematical convention: 0 degrees along +x, increasing counter-clockwise.
+    /// </summary>
+    /// <param name="y">The y component of the vector.</param>
+    /// <param name="x">The x component of the vector.</param>
+    /// <returns>The angle in the range [0, 360); 0 for the zero vector.</returns>
+    public static double Atan2Degrees(
+        double y,
+        double x)
+        => EnsureDegreesAreBetween0And360(RadiansToDegrees(System.Math.Atan2(y, x)));
+
+    /// <summary>
+    /// Rounds a value to the nearest multiple of <paramref name="step"/> (midpoints round away from zero).
+    /// </summary>
+    /// <param name="value">The value to snap.</param>
+    /// <param name="step">The grid size; must be greater than 0.</param>
+    /// <returns>The nearest multiple of <paramref name="step"/>.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="step"/> is not a positive, finite number.</exception>
+    public static double SnapToGrid(
+        double value,
+        double step)
+    {
+        if (!(step > 0) || double.IsInfinity(step))
+        {
+            throw new ArgumentOutOfRangeException(nameof(step), step, "The step must be a positive, finite number.");
+        }
+
+        return System.Math.Round(value / step, MidpointRounding.AwayFromZero) * step;
+    }
+
+    private static void EnsureTolerance(
+        double tolerance,
+        string paramName)
+    {
+        if (!(tolerance >= 0))
+        {
+            throw new ArgumentOutOfRangeException(paramName, tolerance, "The tolerance must be zero or positive.");
+        }
     }
 }

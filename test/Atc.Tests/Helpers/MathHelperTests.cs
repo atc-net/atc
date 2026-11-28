@@ -490,4 +490,148 @@ public class MathHelperTests
         // Assert
         Assert.Equal(expected, actual);
     }
+
+    [Theory]
+    [InlineData(5, 725, 0)]
+    [InlineData(355, -5, 0)]
+    [InlineData(0, 360, 0)]
+    [InlineData(359.9999999999, 359.9999999999, 0)]
+    [InlineData(0, 359.9999999999, 1e-9)]
+    [InlineData(0, -1e-12, 1e-9)]
+    [InlineData(280, 1e9, 1e-9)]
+    public void NormalizeDegrees(
+        double expected,
+        double degrees,
+        double snapTolerance)
+    {
+        // Act
+        var actual = MathHelper.NormalizeDegrees(degrees, snapTolerance);
+
+        // Assert
+        Assert.Equal(expected, actual, 9);
+    }
+
+    [Fact]
+    public void NormalizeDegrees_NaN_ReturnsNaN()
+        => Assert.True(double.IsNaN(MathHelper.NormalizeDegrees(double.PositiveInfinity, 1e-9)));
+
+    [Fact]
+    public void NormalizeDegrees_NegativeTolerance_Throws()
+        => Assert.Throws<ArgumentOutOfRangeException>(() => MathHelper.NormalizeDegrees(10, -1));
+
+    [Theory]
+    [InlineData(-20, 10, 350)]
+    [InlineData(20, 350, 10)]
+    [InlineData(180, 0, 180)]
+    [InlineData(180, 180, 0)]
+    [InlineData(180, 0, -180)]
+    [InlineData(0, 90, 90)]
+    [InlineData(0, 90, 450)]
+    [InlineData(-90, 0, 270)]
+    [InlineData(45, -10, 35)]
+    public void DegreesDifference(
+        double expected,
+        double fromDegrees,
+        double toDegrees)
+    {
+        // Act
+        var actual = MathHelper.DegreesDifference(fromDegrees, toDegrees);
+
+        // Assert
+        Assert.Equal(expected, actual, 9);
+    }
+
+    [Fact]
+    public void DegreesDifference_NonFinite_ReturnsNaN()
+        => Assert.True(double.IsNaN(MathHelper.DegreesDifference(double.NaN, 10)));
+
+    [Theory]
+    [InlineData(true, 359.9, 0.1, 0.5)]
+    [InlineData(true, 0, 360, 1e-9)]
+    [InlineData(true, -90, 270, 1e-9)]
+    [InlineData(false, 10, 11, 0.5)]
+    [InlineData(false, 0, 180, 1)]
+    public void AreDegreesEqual(
+        bool expected,
+        double degrees1,
+        double degrees2,
+        double tolerance)
+    {
+        // Act
+        var actual = MathHelper.AreDegreesEqual(degrees1, degrees2, tolerance);
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
+
+    [Fact]
+    public void AreDegreesEqual_NegativeTolerance_Throws()
+        => Assert.Throws<ArgumentOutOfRangeException>(() => MathHelper.AreDegreesEqual(1, 2, -0.1));
+
+    [Theory]
+    [InlineData(0, 0, 1)]
+    [InlineData(90, 1, 0)]
+    [InlineData(180, 0, -1)]
+    [InlineData(270, -1, 0)]
+    [InlineData(45, 1, 1)]
+    [InlineData(225, -1, -1)]
+    [InlineData(0, 0, 0)]
+    public void Atan2Degrees(
+        double expected,
+        double y,
+        double x)
+    {
+        // Act
+        var actual = MathHelper.Atan2Degrees(y, x);
+
+        // Assert
+        Assert.Equal(expected, actual, 9);
+    }
+
+    [Theory]
+    [InlineData(true, 1, 1.0004, 0.0005)]
+    [InlineData(true, 1, 1, 0)]
+    [InlineData(false, 1, 1.001, 0.0005)]
+    [InlineData(false, double.NaN, double.NaN, 1)]
+    public void IsEquals_WithTolerance(
+        bool expected,
+        double value1,
+        double value2,
+        double tolerance)
+    {
+        // Act
+        var actual = MathHelper.IsEquals(value1, value2, tolerance);
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
+
+    [Fact]
+    public void IsEquals_NegativeTolerance_Throws()
+        => Assert.Throws<ArgumentOutOfRangeException>(() => MathHelper.IsEquals(1, 1, -1));
+
+    [Theory]
+    [InlineData(10, 12.4, 5)]
+    [InlineData(15, 12.5, 5)]
+    [InlineData(-15, -12.5, 5)]
+    [InlineData(0, 0.2, 0.5)]
+    [InlineData(1.5, 1.6, 0.5)]
+    public void SnapToGrid(
+        double expected,
+        double value,
+        double step)
+    {
+        // Act
+        var actual = MathHelper.SnapToGrid(value, step);
+
+        // Assert
+        Assert.Equal(expected, actual, 9);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(double.NaN)]
+    public void SnapToGrid_InvalidStep_Throws(double step)
+        => Assert.Throws<ArgumentOutOfRangeException>(() => MathHelper.SnapToGrid(1, step));
 }

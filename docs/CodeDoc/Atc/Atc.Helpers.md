@@ -2335,6 +2335,18 @@ The MathHelper module contains procedures used to preform math operations.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;A number representing a cosine, where -1 ≤d≤ 1.<br />
+#### AreDegreesEqual
+>```csharp
+>bool AreDegreesEqual(double degrees1, double degrees2, double tolerance)
+>```
+><b>Summary:</b> Determines whether two headings point the same way within a tolerance, taking the wrap at 0/360 into account (359.9 and 0.1 are 0.2 degrees apart).
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees1`&nbsp;&nbsp;-&nbsp;&nbsp;The first heading, in degrees.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees2`&nbsp;&nbsp;-&nbsp;&nbsp;The second heading, in degrees.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`tolerance`&nbsp;&nbsp;-&nbsp;&nbsp;The largest allowed difference, in degrees.<br />
+>
+><b>Returns:</b> <see langword="true" /> if the headings differ by at most `tolerance`; otherwise, <see langword="false" />.
 #### Asin
 >```csharp
 >double Asin(double value)
@@ -2351,6 +2363,17 @@ The MathHelper module contains procedures used to preform math operations.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;A number representing a tangent.<br />
+#### Atan2Degrees
+>```csharp
+>double Atan2Degrees(double y, double x)
+>```
+><b>Summary:</b> Returns the angle of the vector (`x`, `y`) in degrees, using the mathematical convention: 0 degrees along +x, increasing counter-clockwise.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`y`&nbsp;&nbsp;-&nbsp;&nbsp;The y component of the vector.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`x`&nbsp;&nbsp;-&nbsp;&nbsp;The x component of the vector.<br />
+>
+><b>Returns:</b> The angle in the range [0, 360); 0 for the zero vector.
 #### CelsiusToFahrenheit
 >```csharp
 >double CelsiusToFahrenheit(double celsius)
@@ -2367,6 +2390,17 @@ The MathHelper module contains procedures used to preform math operations.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees`&nbsp;&nbsp;-&nbsp;&nbsp;An angle, measured in degrees.<br />
+#### DegreesDifference
+>```csharp
+>double DegreesDifference(double fromDegrees, double toDegrees)
+>```
+><b>Summary:</b> Returns the signed turn from one heading to another, taking the shortest way round.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fromDegrees`&nbsp;&nbsp;-&nbsp;&nbsp;The heading to turn from, in degrees.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`toDegrees`&nbsp;&nbsp;-&nbsp;&nbsp;The heading to turn to, in degrees.<br />
+>
+><b>Returns:</b> The difference in the range (-180, 180]: positive for a counter-clockwise turn, negative for a clockwise turn. `System.Double.NaN` if either heading is `System.Double.NaN` or infinite.
 #### DegreesToRadians
 >```csharp
 >double DegreesToRadians(double degrees)
@@ -2426,6 +2460,17 @@ The MathHelper module contains procedures used to preform math operations.
 #### IsEquals
 >```csharp
 >bool IsEquals(double value1, double value2)
+>```
+><b>Summary:</b> Determines whether the specified value1 is equals.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value1`&nbsp;&nbsp;-&nbsp;&nbsp;The value1.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value2`&nbsp;&nbsp;-&nbsp;&nbsp;The value2.<br />
+>
+><b>Returns:</b> <see langword="true" /> if the specified value1 is equals; otherwise, <see langword="false" />.
+#### IsEquals
+>```csharp
+>bool IsEquals(double value1, double value2, double tolerance)
 >```
 ><b>Summary:</b> Determines whether the specified value1 is equals.
 >
@@ -2498,6 +2543,20 @@ The MathHelper module contains procedures used to preform math operations.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`values`&nbsp;&nbsp;-&nbsp;&nbsp;The values.<br />
+#### NormalizeDegrees
+>```csharp
+>double NormalizeDegrees(double degrees, double snapTolerance = 0)
+>```
+><b>Summary:</b> Returns the specified angle as the same angle in the range [0, 360), and snaps a result that lies within `snapTolerance` below 360 to 0.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees`&nbsp;&nbsp;-&nbsp;&nbsp;An angle, measured in degrees.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`snapTolerance`&nbsp;&nbsp;-&nbsp;&nbsp;
+            How close to 360 (in degrees) a result may be and still be returned as 0, for example 1e-9 to turn
+            359.9999999999 into 0. Use 0 to disable snapping.
+            <br />
+>
+><b>Returns:</b> The equivalent angle in the range [0, 360); `System.Double.NaN` if `degrees` is `System.Double.NaN` or infinite.
 #### Percentage
 >```csharp
 >double Percentage(double totalValue, double value, int digits = 2, bool limit0To100 = False)
@@ -2562,6 +2621,17 @@ The MathHelper module contains procedures used to preform math operations.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees`&nbsp;&nbsp;-&nbsp;&nbsp;An angle, measured in degrees.<br />
+#### SnapToGrid
+>```csharp
+>double SnapToGrid(double value, double step)
+>```
+><b>Summary:</b> Rounds a value to the nearest multiple of `step` (midpoints round away from zero).
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value to snap.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`step`&nbsp;&nbsp;-&nbsp;&nbsp;The grid size; must be greater than 0.<br />
+>
+><b>Returns:</b> The nearest multiple of `step`.
 #### Tan
 >```csharp
 >double Tan(double degrees)

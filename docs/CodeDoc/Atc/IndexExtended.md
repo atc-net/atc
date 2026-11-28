@@ -98,28 +98,64 @@
      - Compare(string x, string y)
 - [OnOffType](Atc.md#onofftype)
 - [Point2D](Atc.md#point2d)
+  -  Static Methods
+     - Add(Point2D left, Point2D right)
+     - Divide(Point2D value, double divisor)
+     - Multiply(Point2D value, double factor)
+     - Negate(Point2D value)
+     - Subtract(Point2D left, Point2D right)
   -  Properties
      - IsDefault
+     - Length
+     - LengthSquared
      - X
      - Y
   -  Methods
+     - Cross(Point2D other)
      - Deconstruct(out double X, out double Y)
+     - DistanceTo(Point2D other)
+     - Dot(Point2D other)
      - Equals(Point2D other)
      - Equals(object obj)
      - GetHashCode()
+     - IsNear(Point2D other, double tolerance)
+     - Lerp(Point2D other, double amount)
+     - MirrorAcross(Point2D linePoint, double lineDegrees)
+     - Normalize()
+     - Rotate(double degrees)
+     - RotateAround(Point2D pivot, double degrees)
+     - SnapToGrid(double step)
      - ToString()
      - ToStringShort()
 - [Point3D](Atc.md#point3d)
+  -  Static Methods
+     - Add(Point3D left, Point3D right)
+     - Divide(Point3D value, double divisor)
+     - Multiply(Point3D value, double factor)
+     - Negate(Point3D value)
+     - Subtract(Point3D left, Point3D right)
   -  Properties
      - IsDefault
+     - Length
+     - LengthSquared
      - X
      - Y
      - Z
   -  Methods
+     - Cross(Point3D other)
      - Deconstruct(out double X, out double Y, out double Z)
+     - DistanceTo(Point3D other)
+     - Dot(Point3D other)
      - Equals(Point3D other)
      - Equals(object obj)
      - GetHashCode()
+     - IsNear(Point3D other, double tolerance)
+     - Lerp(Point3D other, double amount)
+     - Normalize()
+     - RotateAboutAxis(Point3D axis, double degrees)
+     - RotateAboutZ(double degrees)
+     - SnapToGrid(double step)
+     - ToPoint2D()
      - ToString()
      - ToStringShort()
 - [SearchTermType](Atc.md#searchtermtype)
@@ -4678,10 +4714,13 @@
 - [MathHelper](Atc.Helpers.md#mathhelper)
   -  Static Methods
      - Acos(double value)
+     - AreDegreesEqual(double degrees1, double degrees2, double tolerance)
      - Asin(double value)
      - Atan(double value)
+     - Atan2Degrees(double y, double x)
      - CelsiusToFahrenheit(double celsius)
      - Cos(double degrees)
+     - DegreesDifference(double fromDegrees, double toDegrees)
      - DegreesToRadians(double degrees)
      - EnsureDegreesAreBetween0And360(Point2D degrees)
      - EnsureDegreesAreBetween0And360(Point3D degrees)
@@ -4689,6 +4728,7 @@
      - FahrenheitToCelsius(double fahrenheit)
      - IsEqualToZero(double value)
      - IsEquals(double value1, double value2)
+     - IsEquals(double value1, double value2, double tolerance)
      - Max(List&lt;double&gt; values)
      - Max(List&lt;int&gt; values)
      - Max(double[] values)
@@ -4697,10 +4737,12 @@
      - Min(List&lt;int&gt; values)
      - Min(double[] values)
      - Min(int[] values)
+     - NormalizeDegrees(double degrees, double snapTolerance = 0)
      - Percentage(double totalValue, double value, int digits = 2, bool limit0To100 = False)
      - PercentageAsInteger(double totalValue, double value)
      - RadiansToDegrees(double radians)
      - Sin(double degrees)
+     - SnapToGrid(double value, double step)
      - Tan(double degrees)
      - TruncateToMaxPrecision(double value, int decimalPrecision)
 - [NetworkInformationHelper](Atc.Helpers.md#networkinformationhelper)
@@ -4882,6 +4924,7 @@
      - Rect(int x, int width = 1, int height = 1)
      - SawTooth(int x, int period)
      - Step(int x)
+     - TrySolveLinearSystem(double a11, double a12, double a21, double a22, double b1, double b2, out double x, out double y)
 
 ## [Atc.Math.GeoSpatial](Atc.Math.GeoSpatial.md)
 
@@ -4912,12 +4955,201 @@
 
 ## [Atc.Math.Geometry](Atc.Math.Geometry.md)
 
-- [CircleHelper](Atc.Math.Geometry.md#circlehelper)
+- [Arc2D](Atc.Math.Geometry.md#arc2d)
   -  Static Methods
+     - FromStartHeading(Point2D start, double headingDegrees, double radius, double sweepDegrees, bool turnLeft)
+  -  Properties
+     - Bounds
+     - Center
+     - EndHeadingDegrees
+     - EndPoint
+     - Length
+     - Radius
+     - StartDegrees
+     - StartHeadingDegrees
+     - StartPoint
+     - SweepDegrees
+  -  Methods
+     - ClosestPoint(Point2D point)
+     - ContainsAngle(double degrees)
+     - Deconstruct(out Point2D Center, out double Radius, out double StartDegrees, out double SweepDegrees)
+     - DistanceTo(Point2D point)
+     - Equals(Arc2D other)
+     - Equals(object obj)
+     - GetHashCode()
+     - PointAt(double fraction)
+     - Reverse()
+     - ToString()
+- [BoundingBox2D](Atc.Math.Geometry.md#boundingbox2d)
+  -  Static Properties
+     - Empty
+  -  Static Methods
+     - Of(IEnumerable&lt;Point2D&gt; points)
+     - Of(Point2D[] points)
+  -  Properties
+     - Center
+     - Height
+     - IsEmpty
+     - Max
+     - MaxX
+     - MaxY
+     - Min
+     - MinX
+     - MinY
+     - Width
+  -  Methods
+     - Contains(BoundingBox2D other)
+     - Contains(Point2D point)
+     - Deconstruct(out double MinX, out double MinY, out double MaxX, out double MaxY)
+     - Equals(BoundingBox2D other)
+     - Equals(object obj)
+     - GetHashCode()
+     - Include(Point2D point)
+     - Inflate(double amount)
+     - Intersects(BoundingBox2D other)
+     - ToString()
+     - Union(BoundingBox2D other)
+- [BoundingBox3D](Atc.Math.Geometry.md#boundingbox3d)
+  -  Static Properties
+     - Empty
+  -  Static Methods
+     - Of(IEnumerable&lt;Point3D&gt; points)
+     - Of(Point3D[] points)
+  -  Properties
+     - Center
+     - Depth
+     - Height
+     - IsEmpty
+     - Max
+     - MaxX
+     - MaxY
+     - MaxZ
+     - Min
+     - MinX
+     - MinY
+     - MinZ
+     - Width
+  -  Methods
+     - Contains(Point3D point)
+     - Deconstruct(out double MinX, out double MinY, out double MinZ, out double MaxX, out double MaxY, out double MaxZ)
+     - Equals(BoundingBox3D other)
+     - Equals(object obj)
+     - GetHashCode()
+     - Include(Point3D point)
+     - Inflate(double amount)
+     - Intersects(BoundingBox3D other)
+     - ToString()
+     - Union(BoundingBox3D other)
+- [CircleHelper](Atc.Math.Geometry.md#circlehelper)
+  -  Static Fields
+     - int MaxArcPointSteps
+  -  Static Methods
+     - ArcCenter(Point2D start, double headingDegrees, double radius, bool turnLeft)
+     - ArcEndHeading(double headingDegrees, double sweepDegrees, bool turnLeft)
      - ArcLength(double radius, double angle)
+     - ArcPoint(Point2D start, double headingDegrees, double radius, double sweepDegrees, bool turnLeft)
+     - ArcPoints(Point2D start, double headingDegrees, double radius, double sweepDegrees, bool turnLeft, double maxStepDegrees)
      - Area(double radius)
      - ChordLength(double radius, double angle)
      - Circumference(double radius)
+     - RadiusFromChordAndSagitta(double chordLength, double sagitta)
+     - Sagitta(double radius, double sweepDegrees)
+     - TryGetCircleFromThreePoints(Point2D point1, Point2D point2, Point2D point3, out Point2D center, out double radius)
+- [ClothoidHelper](Atc.Math.Geometry.md#clothoidhelper)
+  -  Static Methods
+     - HeadingAt(double headingDegrees, double length, double endRadius, double distance, bool turnLeft)
+     - PointAt(Point2D start, double headingDegrees, double length, double endRadius, double distance, bool turnLeft)
+- [CubicBezier2D](Atc.Math.Geometry.md#cubicbezier2d)
+  -  Properties
+     - Bounds
+     - P0
+     - P1
+     - P2
+     - P3
+  -  Methods
+     - Deconstruct(out Point2D P0, out Point2D P1, out Point2D P2, out Point2D P3)
+     - Equals(CubicBezier2D other)
+     - Equals(object obj)
+     - GetHashCode()
+     - HeadingAt(double t)
+     - Length(int segments = 16)
+     - PointAt(double t)
+     - Split(double t)
+     - TangentAt(double t)
+     - ToString()
+- [HelixHelper](Atc.Math.Geometry.md#helixhelper)
+  -  Static Methods
+     - GradientPercent(double radius, double risePerTurn)
+     - LengthPerTurn(double radius, double risePerTurn)
+     - PointAt(Point3D center, double radius, double risePerTurn, double startDegrees, double distance, bool counterClockwise)
+- [IntersectionHelper](Atc.Math.Geometry.md#intersectionhelper)
+  -  Static Fields
+     - double DefaultTolerance
+  -  Static Methods
+     - Intersect(Arc2D first, Arc2D second, double tolerance = 1E-09)
+     - Intersect(LineSegment2D first, LineSegment2D second, double tolerance = 1E-09)
+     - Intersect(LineSegment2D segment, Arc2D arc, double tolerance = 1E-09)
+     - Intersects(Arc2D arc, BoundingBox2D box)
+     - Intersects(LineSegment2D segment, BoundingBox2D box)
+- [LineSegment2D](Atc.Math.Geometry.md#linesegment2d)
+  -  Properties
+     - Bounds
+     - Direction
+     - End
+     - HeadingDegrees
+     - Length
+     - Midpoint
+     - Start
+  -  Methods
+     - ClosestPoint(Point2D point)
+     - Deconstruct(out Point2D Start, out Point2D End)
+     - DistanceTo(Point2D point)
+     - Equals(LineSegment2D other)
+     - Equals(object obj)
+     - GetHashCode()
+     - Reverse()
+     - ToString()
+- [SlopeHelper](Atc.Math.Geometry.md#slopehelper)
+  -  Static Methods
+     - DegreesToPercent(double degrees)
+     - HeightAtDistance(double startHeight, double gradientPercent, double distance)
+     - PercentToDegrees(double percent)
+     - PercentToRiseOverRun(double percent)
+     - RiseOverRunToPercent(double rise, double run)
+     - RunForRise(double rise, double gradientPercent)
+- [Transform2D](Atc.Math.Geometry.md#transform2d)
+  -  Static Properties
+     - Identity
+  -  Static Methods
+     - FromRotationAndTranslation(double rotationDegrees, Point2D translation)
+     - Mirror(Point2D linePoint, double axisDegrees)
+     - Mirror(double axisDegrees)
+     - Rotation(double degrees)
+     - Rotation(double degrees, Point2D pivot)
+     - Scale(double scaleX, double scaleY)
+     - Translation(Point2D offset)
+     - Translation(double offsetX, double offsetY)
+  -  Properties
+     - Determinant
+     - IsMirrored
+     - M11
+     - M12
+     - M21
+     - M22
+     - OffsetX
+     - OffsetY
+  -  Methods
+     - Apply(Point2D point)
+     - ApplyToHeading(double headingDegrees)
+     - ApplyToVector(Point2D vector)
+     - Deconstruct(out double M11, out double M12, out double M21, out double M22, out double OffsetX, out double OffsetY)
+     - Equals(Transform2D other)
+     - Equals(object obj)
+     - GetHashCode()
+     - Invert()
+     - Then(Transform2D next)
+     - ToString()
+     - TryInvert(out Transform2D inverse)
 - [TriangleHelper](Atc.Math.Geometry.md#trianglehelper)
   -  Static Methods
      - IsSumOfTheAnglesATriangle(double angleA, double angleB, double angleC)
@@ -4929,11 +5161,15 @@
 - [CartesianHelper](Atc.Math.Geometry.CoordinateSystem.md#cartesianhelper)
   -  Static Methods
      - ComputeCoordinateFromPolar(double angle, double radius)
+     - DirectionFromDegrees(double degrees)
      - DistanceBetweenTwoPoints(CartesianCoordinate coordinateA, CartesianCoordinate coordinateB)
      - DistanceBetweenTwoPoints(Point2D pointA, Point2D pointB)
      - DistanceBetweenTwoPoints(Point3D pointA, Point3D pointB)
      - DistanceBetweenTwoPoints(double x1, double y1, double x2, double y2)
      - DistanceBetweenTwoPoints(double x1, double y1, double z1, double x2, double y2, double z2)
+     - HeadingDegrees(Point2D from, Point2D to)
+     - MirrorHeading(double headingDegrees, double axisDegrees)
+     - PointFromHeading(Point2D start, double headingDegrees, double distance)
 
 ## [Atc.Math.Trigonometry](Atc.Math.Trigonometry.md)
 
