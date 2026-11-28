@@ -255,7 +255,7 @@ public sealed class UriAttribute : ValidationAttribute
     /// and rejects them. Genuine hostnames always contain at least one letter.
     /// </remarks>
     private static bool IsHostValid(Uri uri)
-        => uri.HostNameType is UriHostNameType.IPv4 or UriHostNameType.IPv6 ||
+        => (uri.HostNameType is UriHostNameType.IPv4 or UriHostNameType.IPv6) ||
            uri.Host.Length == 0 ||
-           uri.Host.Any(c => c is not ('.' or >= '0' and <= '9'));
+           uri.Host.Any(c => c is not ('.' or (>= '0' and <= '9')));
 }

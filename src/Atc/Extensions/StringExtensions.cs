@@ -357,10 +357,10 @@ public static class StringExtensions
         {
             foreach (var pair in replacements)
             {
-                var s = (pair.Key.StartsWith("{{", StringComparison.Ordinal) &&
-                         pair.Key.EndsWith("}}", StringComparison.Ordinal)
-                    ? placeholders.Find(x => string.Equals(x, pair.Key, comparison))
-                    : placeholders.Find(x => string.Equals(x, "{{" + pair.Key + "}}", comparison)))!;
+                var isPlaceholder = pair.Key.StartsWith("{{", StringComparison.Ordinal) &&
+                                    pair.Key.EndsWith("}}", StringComparison.Ordinal);
+                var placeholder = isPlaceholder ? pair.Key : "{{" + pair.Key + "}}";
+                var s = placeholders.Find(x => string.Equals(x, placeholder, comparison))!;
 
                 if (!string.IsNullOrEmpty(s))
                 {
@@ -372,10 +372,10 @@ public static class StringExtensions
         {
             foreach (var pair in replacements)
             {
-                var s = (pair.Key.StartsWith('{') &&
-                         pair.Key.EndsWith('}')
-                    ? placeholders.Find(x => string.Equals(x, pair.Key, comparison))
-                    : placeholders.Find(x => string.Equals(x, '{' + pair.Key + '}', comparison)))!;
+                var isPlaceholder = pair.Key.StartsWith('{') &&
+                                    pair.Key.EndsWith('}');
+                var placeholder = isPlaceholder ? pair.Key : '{' + pair.Key + '}';
+                var s = placeholders.Find(x => string.Equals(x, placeholder, comparison))!;
 
                 if (!string.IsNullOrEmpty(s))
                 {

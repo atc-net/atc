@@ -4,6 +4,7 @@ namespace Atc.Helpers;
 /// RegionInfoHelper.
 /// </summary>
 [SuppressMessage("", "MA0158:System.Threading.Lock", Justification = "OK.")]
+[SuppressMessage("SonarAnalyzer.CSharp", "S9422:Use System.Threading.Lock", Justification = "System.Threading.Lock is not available for netstandard2.0, which this library also targets.")]
 public static class RegionInfoHelper
 {
     private static readonly object Lock = new();
