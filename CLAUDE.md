@@ -80,6 +80,9 @@ The codebase heavily uses extension methods organized by type:
 - Extensions are in `Extensions/` folders within each project
 - Named by pattern: `{Type}Extensions.cs` (e.g., StringExtensions.cs, EnumExtensions.cs)
 - Further organized in subfolders by category (e.g., Extensions/BaseTypes/, Extensions/Reflection/)
+- Written as C# 14 extension blocks (`extension(string value) { ... }`), one block per receiver, in the `{Type}Extensions` class for that receiver type. The class carries the `CA1034` suppression (a false positive on extension blocks). Polyfills for `netstandard2.0` (`Compatibility/`, `Polyfills/`) stay classic `this` methods
+- Never move an existing extension method to another class: that breaks static calls and compiled callers. Moving one is a deliberate breaking change
+- In a block, null-check the receiver with `ArgumentNullException.ThrowIfNull(receiver)` rather than `throw new ArgumentNullException(nameof(receiver))`, which CA2208 flags as a false positive. Atc.CodeAnalysis.CSharp has no `ThrowIfNull` on `netstandard2.0`, so it keeps `if`/`throw` and suppresses CA2208 on the class
 
 ### Project Dependencies
 ```

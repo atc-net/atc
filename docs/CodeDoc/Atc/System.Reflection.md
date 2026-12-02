@@ -23,7 +23,7 @@ Extensions for the `System.Reflection.Assembly` class.
 ><b>Summary:</b> Gets a beautified name of the assembly by replacing dots with spaces.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to beautify.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to query.<br />
 >
 ><b>Returns:</b> The beautified assembly name with dots replaced by spaces.
 #### GetExportedTypeByName
@@ -33,7 +33,7 @@ Extensions for the `System.Reflection.Assembly` class.
 ><b>Summary:</b> Gets an exported type from the assembly by its type name.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to search.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to query.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`typeName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the type to find.<br />
 >
 ><b>Returns:</b> The type if found; otherwise, null.
@@ -54,7 +54,7 @@ Extensions for the `System.Reflection.Assembly` class.
 ><b>Summary:</b> Gets all resource managers from the assembly.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to search for resource managers.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to query.<br />
 >
 ><b>Returns:</b> An array of resource managers sorted by base name.
 #### GetTypesInheritingFromType
@@ -64,7 +64,7 @@ Extensions for the `System.Reflection.Assembly` class.
 ><b>Summary:</b> Gets all types in the assembly that inherit from a specific type.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to search.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to query.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`type`&nbsp;&nbsp;-&nbsp;&nbsp;The base type to search for inherited types.<br />
 >
 ><b>Returns:</b> An array of types that inherit from the specified type.
@@ -75,7 +75,7 @@ Extensions for the `System.Reflection.Assembly` class.
 ><b>Summary:</b> Diagnostics a assembly to find out, is this complied a debug assembly.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to query.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if assembly is a debug compilation, <see langword="false" /> if the assembly is a release compilation.
 
@@ -179,7 +179,7 @@ Extensions for the `System.Reflection.MemberInfo` class.
 ><b>Summary:</b> Gets the underlying type of the member (event, field, method return, or property type).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`member`&nbsp;&nbsp;-&nbsp;&nbsp;The member whose underlying type to retrieve.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`member`&nbsp;&nbsp;-&nbsp;&nbsp;The member to check.<br />
 >
 ><b>Returns:</b> The underlying type of the member.
 #### HasCompilerGeneratedAttribute
@@ -189,7 +189,7 @@ Extensions for the `System.Reflection.MemberInfo` class.
 ><b>Summary:</b> Determines whether the member has the CompilerGenerated attribute.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`memberInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The member information to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`memberInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The member information.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the member has the CompilerGenerated attribute; otherwise, <see langword="false" />.
 #### HasExcludeFromCodeCoverageAttribute

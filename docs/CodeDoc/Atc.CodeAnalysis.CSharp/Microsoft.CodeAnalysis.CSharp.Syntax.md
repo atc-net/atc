@@ -102,7 +102,7 @@ Extension methods for `Microsoft.CodeAnalysis.CSharp.Syntax.EnumDeclarationSynta
 ><b>Summary:</b> Determines whether the enum declaration has an attribute of the specified type.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumDeclaration`&nbsp;&nbsp;-&nbsp;&nbsp;The enum declaration to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumDeclaration`&nbsp;&nbsp;-&nbsp;&nbsp;The enum declaration to modify.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeType`&nbsp;&nbsp;-&nbsp;&nbsp;The type of attribute to search for.<br />
 >
 ><b>Returns:</b> `true` if the enum has an attribute of the specified type; otherwise, `false`.
@@ -273,7 +273,7 @@ Extension methods for `Microsoft.CodeAnalysis.SyntaxNode`.
 ><b>Summary:</b> Determines whether the node is a <see langword="partial" /> class declaration with at least one attribute. This is a fast, syntax-only check meant for the `predicate` of `Microsoft.CodeAnalysis.SyntaxValueProvider.CreateSyntaxProvider``1(System.Func{Microsoft.CodeAnalysis.SyntaxNode,System.Threading.CancellationToken,System.Boolean},System.Func{Microsoft.CodeAnalysis.GeneratorSyntaxContext,System.Threading.CancellationToken,``0})` in an incremental source generator.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`syntaxNode`&nbsp;&nbsp;-&nbsp;&nbsp;The syntax node to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`syntaxNode`&nbsp;&nbsp;-&nbsp;&nbsp;The syntax node to search.<br />
 >
 ><b>Returns:</b> <see langword="true" /> when the node is a partial class with attributes; otherwise <see langword="false" />.
 #### IsPartialClassWithAttribute
@@ -283,7 +283,7 @@ Extension methods for `Microsoft.CodeAnalysis.SyntaxNode`.
 ><b>Summary:</b> Determines whether the node is a <see langword="partial" /> class declaration with a given attribute. This is a fast, syntax-only check meant for the `predicate` of `Microsoft.CodeAnalysis.SyntaxValueProvider.CreateSyntaxProvider``1(System.Func{Microsoft.CodeAnalysis.SyntaxNode,System.Threading.CancellationToken,System.Boolean},System.Func{Microsoft.CodeAnalysis.GeneratorSyntaxContext,System.Threading.CancellationToken,``0})` in an incremental source generator.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`syntaxNode`&nbsp;&nbsp;-&nbsp;&nbsp;The syntax node to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`syntaxNode`&nbsp;&nbsp;-&nbsp;&nbsp;The syntax node to search.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeName`&nbsp;&nbsp;-&nbsp;&nbsp;The attribute name, with or without the Attribute suffix, for example Generate or GenerateAttribute.<br />
 >
 ><b>Returns:</b> <see langword="true" /> when the node is a partial class with the attribute; otherwise <see langword="false" />.

@@ -33,7 +33,7 @@ Extensions for the `System.AppDomain` class.
 ><b>Summary:</b> Gets assembly information for all non-dynamic assemblies in the application domain.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`appDomain`&nbsp;&nbsp;-&nbsp;&nbsp;The application domain to query.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`appDomain`&nbsp;&nbsp;-&nbsp;&nbsp;The application domain to search.<br />
 >
 ><b>Returns:</b> An array of `Atc.Data.Models.AssemblyInformation` objects sorted by full name.
 #### GetAssemblyInformationsByStartsWith
@@ -43,7 +43,7 @@ Extensions for the `System.AppDomain` class.
 ><b>Summary:</b> Gets assembly information for assemblies whose full name starts with the specified value.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`appDomain`&nbsp;&nbsp;-&nbsp;&nbsp;The application domain to query.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`appDomain`&nbsp;&nbsp;-&nbsp;&nbsp;The application domain to search.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The prefix to match against assembly full names.<br />
 >
 ><b>Returns:</b> An array of `Atc.Data.Models.AssemblyInformation` for matching assemblies sorted by name.
@@ -54,7 +54,7 @@ Extensions for the `System.AppDomain` class.
 ><b>Summary:</b> Gets assembly information for system assemblies in the application domain.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`appDomain`&nbsp;&nbsp;-&nbsp;&nbsp;The application domain to query.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`appDomain`&nbsp;&nbsp;-&nbsp;&nbsp;The application domain to search.<br />
 >
 ><b>Returns:</b> An array of `Atc.Data.Models.AssemblyInformation` for system assemblies.
 #### GetCustomAssemblies
@@ -64,7 +64,7 @@ Extensions for the `System.AppDomain` class.
 ><b>Summary:</b> Gets the custom assemblies - excluding System, Microsoft etc.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`appDomain`&nbsp;&nbsp;-&nbsp;&nbsp;The application domain.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`appDomain`&nbsp;&nbsp;-&nbsp;&nbsp;The application domain to search.<br />
 >
 ><b>Returns:</b> The array of `System.Reflection.Assembly`.
 #### GetExportedPropertyTypeByName
@@ -97,7 +97,7 @@ Extensions for the `System.AppDomain` class.
 ><b>Summary:</b> Attempts to load the specified assembly file if it is not already loaded in the application domain.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`appDomain`&nbsp;&nbsp;-&nbsp;&nbsp;The application domain to check and load into.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`appDomain`&nbsp;&nbsp;-&nbsp;&nbsp;The application domain to search.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dllFileName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the assembly file (DLL) to load.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the assembly was already loaded or successfully loaded; otherwise, <see langword="false" />.
@@ -187,7 +187,7 @@ Extensions for the `System.Array` class.
 ><b>Summary:</b> Converts the array to a sorted array, optionally removing duplicates.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`array`&nbsp;&nbsp;-&nbsp;&nbsp;The source array.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`array`&nbsp;&nbsp;-&nbsp;&nbsp;The array to process.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sortDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The sort direction (None, Ascending, or Descending).<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`removeDuplicates`&nbsp;&nbsp;-&nbsp;&nbsp;If set to , removes duplicate elements.<br />
 >
@@ -199,7 +199,7 @@ Extensions for the `System.Array` class.
 ><b>Summary:</b> Converts the array to a list of strings, optionally sorting and removing duplicates.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`array`&nbsp;&nbsp;-&nbsp;&nbsp;The source array.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`array`&nbsp;&nbsp;-&nbsp;&nbsp;The array to process.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sortDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The sort direction (None, Ascending, or Descending).<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`removeDuplicates`&nbsp;&nbsp;-&nbsp;&nbsp;If set to , removes duplicate elements.<br />
 >
@@ -279,22 +279,22 @@ Extensions for the `System.Boolean` class.
 ><b>Returns:</b> <see langword="true" /> if both nullable booleans are equal; otherwise, <see langword="false" />.
 #### ToInt
 >```csharp
->int ToInt(this bool source)
->```
-><b>Summary:</b> Converts the boolean to an integer.
->
-><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The boolean source.<br />
->
-><b>Returns:</b> 1 if the source is true; otherwise, 0.
-#### ToInt
->```csharp
 >int ToInt(this bool? source)
 >```
 ><b>Summary:</b> Converts the nullable boolean to an integer.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The nullable boolean source.<br />
+>
+><b>Returns:</b> 1 if the source is true; otherwise, 0.
+#### ToInt
+>```csharp
+>int ToInt(this bool source)
+>```
+><b>Summary:</b> Converts the boolean to an integer.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The boolean source.<br />
 >
 ><b>Returns:</b> 1 if the source is true; otherwise, 0.
 #### ToYesNoString
@@ -309,16 +309,6 @@ Extensions for the `System.Boolean` class.
 ><b>Returns:</b> "Yes" if the source is true; otherwise, "No".
 #### ToYesNoType
 >```csharp
->YesNoType ToYesNoType(this bool source)
->```
-><b>Summary:</b> Converts the boolean to a `Atc.YesNoType`.
->
-><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The boolean source.<br />
->
-><b>Returns:</b> `Atc.YesNoType.Yes` if the source is true; otherwise, `Atc.YesNoType.No`.
-#### ToYesNoType
->```csharp
 >YesNoType ToYesNoType(this bool? source)
 >```
 ><b>Summary:</b> Converts the nullable boolean to a `Atc.YesNoType`.
@@ -327,6 +317,16 @@ Extensions for the `System.Boolean` class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The nullable boolean source.<br />
 >
 ><b>Returns:</b> `Atc.YesNoType.Yes` if the source is true; `Atc.YesNoType.No` if the source is false; `Atc.YesNoType.None` if the source is null.
+#### ToYesNoType
+>```csharp
+>YesNoType ToYesNoType(this bool source)
+>```
+><b>Summary:</b> Converts the boolean to a `Atc.YesNoType`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The boolean source.<br />
+>
+><b>Returns:</b> `Atc.YesNoType.Yes` if the source is true; otherwise, `Atc.YesNoType.No`.
 
 <br />
 
@@ -404,7 +404,7 @@ Extensions for the byte class.
 ><b>Summary:</b> Converts a byte array to its hexadecimal string representation. Examples: <code>{ 0x1A, 0x2B, 0x3C }.ToHex() // Gives: "1A2B3C"</code><code>{ 0x1A, 0x2B, 0x3C }.ToHex("-") // Gives: "1A-2B-3C"</code><code>{ 0x1A, 0x2B, 0x3C }.ToHex("-", true) // Gives: "0x1A-0x2B-0x3C"</code><code>{ 0x1A, 0x2B, 0x3C }.ToHex(", ", true) // Gives: "0x1A, 0x2B, 0x3C"</code>
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The byte array to be converted.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The source byte array.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`separator`&nbsp;&nbsp;-&nbsp;&nbsp;An optional character used to separate the hexadecimal values. If not provided, there will be no separator between values.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`showHexSign`&nbsp;&nbsp;-&nbsp;&nbsp;A flag indicating whether to prepend each hexadecimal value with '0x'. Defaults to false.<br />
 >
@@ -435,7 +435,7 @@ Extensions for the byte class.
 ><b>Summary:</b> Converts a byte array to its hexadecimal string representation with a '0x' prefix for each byte and separated with ', '. Examples: <code>{ 0x1A, 0x2B, 0x3C }.ToHexWithPrefix() // Gives: "0x1A, 0x2B, 0x3C"</code>
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The byte array to be converted.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The source byte array.<br />
 >
 ><b>Returns:</b> A string representation of the byte array in hexadecimal format, prefixed with '0x' for each byte and separated with ', '.
 >
@@ -661,7 +661,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Returns a new `System.DateTime` set to the very end of the same day (23:59:59.9999999). The `System.DateTime.Kind` of the result matches the input.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >
 ><b>Returns:</b> The last representable tick of `dateTime`'s date.
 #### EndOfMonth
@@ -671,7 +671,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Returns a new `System.DateTime` set to the last tick of the last day of the same month.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >
 ><b>Returns:</b> The last representable tick of the last day of the month containing `dateTime`.
 #### GetPrettyTimeDiff
@@ -700,7 +700,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Gets the week number from a given date.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;The date.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> The week number from the given date.
 #### GetWeekNumberUi
@@ -710,7 +710,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Gets the week number from a given date using the current UI culture's calendar. Use this variant when rendering the week number for display in a user interface.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;The date.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> The week number from the given date.
 #### IsBetween
@@ -732,7 +732,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Determines whether the specified date falls on a Saturday or Sunday.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date to test.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the day of the week is `System.DayOfWeek.Saturday` or `System.DayOfWeek.Sunday`; otherwise, <see langword="false" />.
 #### StartOfDay
@@ -742,7 +742,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Returns a new `System.DateTime` set to the very start of the same day (00:00:00.000). The `System.DateTime.Kind` of the result matches the input.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >
 ><b>Returns:</b> Midnight at the start of `dateTime`'s date.
 #### StartOfMonth
@@ -752,7 +752,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Returns a new `System.DateTime` set to the first day of the same month at midnight (00:00:00.000).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >
 ><b>Returns:</b> The first day of the month containing `dateTime`.
 #### ToIso8601Date
@@ -783,7 +783,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Converts a DateTime to a string using the long date pattern of the provided DateTimeFormatInfo.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTime to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeFormatInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeFormatInfo specifying the format to use.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the long date pattern of the provided DateTimeFormatInfo.
@@ -794,7 +794,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Converts a DateTime to a string using the long date pattern of the current UI culture. Use this variant when rendering output for display in a user interface.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTime to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the long date pattern of the current UI culture.
 #### ToLongDateStringUsingSpecificCulture
@@ -804,7 +804,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Converts a DateTime to a string using the long date pattern of a specific culture.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTime to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture whose date format to use.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the long date pattern of the specified culture.
@@ -815,7 +815,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Converts a DateTime to a string using the long time pattern of the provided DateTimeFormatInfo.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTime to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeFormatInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeFormatInfo specifying the format to use.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the long time pattern of the provided DateTimeFormatInfo.
@@ -826,7 +826,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Converts a DateTime to a string using the long time pattern of the current UI culture. Use this variant when rendering output for display in a user interface.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTime to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the long time pattern of the current UI culture.
 #### ToLongTimeStringUsingSpecificCulture
@@ -836,7 +836,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Converts a DateTime to a string using the long time pattern of a specific culture.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTime to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture whose time format to use.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the long time pattern of the specified culture.
@@ -847,7 +847,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Converts a DateTime to a string using the short date pattern of the provided DateTimeFormatInfo.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTime to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeFormatInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeFormatInfo specifying the format to use.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the short date pattern of the provided DateTimeFormatInfo.
@@ -858,7 +858,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Converts a DateTime to a string using the short date pattern of the current UI culture. Use this variant when rendering output for display in a user interface.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTime to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the short date pattern of the current UI culture.
 #### ToShortDateStringUsingSpecificCulture
@@ -868,7 +868,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Converts a DateTime to a string using the short date pattern of a specific culture.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTime to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture whose date format to use.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the short date pattern of the specified culture.
@@ -879,7 +879,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Converts a DateTime to a string using the short time pattern of the provided DateTimeFormatInfo.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTime to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeFormatInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeFormatInfo specifying the format to use.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the short time pattern of the provided DateTimeFormatInfo.
@@ -890,7 +890,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Converts a DateTime to a string using the short time pattern of the current UI culture. Use this variant when rendering output for display in a user interface.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTime to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the short time pattern of the current UI culture.
 #### ToShortTimeStringUsingSpecificCulture
@@ -900,7 +900,7 @@ Extensions for the `System.DateTime` class.
 ><b>Summary:</b> Converts a DateTime to a string using the short time pattern of a specific culture.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTime to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture whose time format to use.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the short time pattern of the specified culture.
@@ -935,7 +935,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Returns a new `System.DateTimeOffset` set to the very end of the same day (23:59:59.9999999), preserving the original `System.DateTimeOffset.Offset`.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The date-time value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> The last representable tick of the date, with the same UTC offset.
 #### EndOfMonth
@@ -945,7 +945,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Returns a new `System.DateTimeOffset` set to the last tick of the last day of the same month, preserving the original `System.DateTimeOffset.Offset`.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The date-time value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> The last representable tick of the month, with the same UTC offset.
 #### GetPrettyTimeDiff
@@ -1006,7 +1006,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Determines whether the date falls on a Saturday or Sunday.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The date to test.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the day of week is `System.DayOfWeek.Saturday` or `System.DayOfWeek.Sunday`; otherwise, <see langword="false" />.
 #### ResetToStartOfCurrentHour
@@ -1016,7 +1016,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Resets to start of current hour.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The date time offset.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> The dateTimeOffset with the seconds and milliseconds as 0.
 #### SetHourAndMinutes
@@ -1026,7 +1026,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Sets the hour and minutes.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The date time offset.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`hour`&nbsp;&nbsp;-&nbsp;&nbsp;The hour.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`minutes`&nbsp;&nbsp;-&nbsp;&nbsp;The minutes.<br />
 >
@@ -1038,7 +1038,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Returns a new `System.DateTimeOffset` set to the very start of the same day (00:00:00.000), preserving the original `System.DateTimeOffset.Offset`.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The date-time value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> Midnight at the start of the date, with the same UTC offset.
 #### StartOfMonth
@@ -1048,7 +1048,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Returns a new `System.DateTimeOffset` set to the first day of the same month at midnight, preserving the original `System.DateTimeOffset.Offset`.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The date-time value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> The first day of the month, with the same UTC offset.
 #### ToIso8601Date
@@ -1058,7 +1058,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> To the iso8601 date.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The date time offset.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 #### ToIso8601UtcDate
 >```csharp
 >string ToIso8601UtcDate(this DateTimeOffset dateTimeOffset)
@@ -1066,7 +1066,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> To the iso8601 UTC date.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The date time offset.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 #### ToLongDateString
 >```csharp
 >string ToLongDateString(this DateTimeOffset dateTimeOffset, DateTimeFormatInfo dateTimeFormatInfo)
@@ -1074,7 +1074,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Converts a DateTime to a string using the long date pattern of the provided DateTimeFormatInfo.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeOffset to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeFormatInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeFormatInfo specifying the format to use.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the long date pattern of the provided DateTimeFormatInfo.
@@ -1085,7 +1085,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Converts a DateTimeOffset to a string using the long date pattern of the current UI culture. Use this variant when rendering output for display in a user interface.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeOffset to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> A string representation of the DateTimeOffset using the long date pattern of the current UI culture.
 #### ToLongTimeString
@@ -1095,7 +1095,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Converts a DateTime to a string using the long time pattern of the provided DateTimeFormatInfo.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeOffset to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeFormatInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeFormatInfo specifying the format to use.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the long time pattern of the provided DateTimeFormatInfo.
@@ -1106,7 +1106,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Converts a DateTimeOffset to a string using the long time pattern of the current UI culture. Use this variant when rendering output for display in a user interface.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeOffset to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> A string representation of the DateTimeOffset using the long time pattern of the current UI culture.
 #### ToShortDateString
@@ -1116,7 +1116,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Converts a DateTime to a string using the short date pattern of the provided DateTimeFormatInfo.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeOffset to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeFormatInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeFormatInfo specifying the format to use.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the short date pattern of the provided DateTimeFormatInfo.
@@ -1127,7 +1127,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Converts a DateTimeOffset to a string using the short date pattern of the current UI culture. Use this variant when rendering output for display in a user interface.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeOffset to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> A string representation of the DateTimeOffset using the short date pattern of the current UI culture.
 #### ToShortDateStringUsingSpecificCulture
@@ -1137,7 +1137,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Converts a `System.DateTimeOffset` to a string using the short date pattern of the specified culture.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeOffset to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture whose short date pattern is used.<br />
 >
 ><b>Returns:</b> A string representation of the date using the short date pattern of `cultureInfo`.
@@ -1148,7 +1148,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Converts a DateTime to a string using the short time pattern of the provided DateTimeFormatInfo.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeOffset to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeFormatInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeFormatInfo specifying the format to use.<br />
 >
 ><b>Returns:</b> A string representation of the DateTime using the short time pattern of the provided DateTimeFormatInfo.
@@ -1159,7 +1159,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Converts a DateTimeOffset to a string using the short time pattern of the current UI culture. Use this variant when rendering output for display in a user interface.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The DateTimeOffset to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> A string representation of the DateTimeOffset using the short time pattern of the current UI culture.
 #### ToUnixTime
@@ -1169,7 +1169,7 @@ Extensions for the `System.DateTimeOffset` class.
 ><b>Summary:</b> Converts the DateTimeOffset to a unix time - seconds starting from 1-1-1970.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;The date time offset.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> The long value from a DateTimeOffset.
 >
@@ -1249,6 +1249,18 @@ Extensions for the `System.Decimal` class.
 ><b>Returns:</b> <see langword="true" /> if the two values are equals, <see langword="false" /> otherwise.
 #### IsEqual
 >```csharp
+>bool IsEqual(this decimal a, decimal b, int decimalPrecision)
+>```
+><b>Summary:</b> Compares two decimal values for equality with a specified precision.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`b`&nbsp;&nbsp;-&nbsp;&nbsp;The second decimal value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal places to consider for comparison.<br />
+>
+><b>Returns:</b> <see langword="true" /> if the values are equal up to the specified precision; otherwise, <see langword="false" />.
+#### IsEqual
+>```csharp
 >bool IsEqual(this decimal? a, decimal? b)
 >```
 ><b>Summary:</b> Compare two values. Return <see langword="true" /> if they are equals.
@@ -1260,24 +1272,12 @@ Extensions for the `System.Decimal` class.
 ><b>Returns:</b> <see langword="true" /> if the two values are equals, <see langword="false" /> otherwise.
 #### IsEqual
 >```csharp
->bool IsEqual(this decimal a, decimal b, int decimalPrecision)
->```
-><b>Summary:</b> Compares two decimal values for equality with a specified precision.
->
-><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first decimal value.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`b`&nbsp;&nbsp;-&nbsp;&nbsp;The second decimal value.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal places to consider for comparison.<br />
->
-><b>Returns:</b> <see langword="true" /> if the values are equal up to the specified precision; otherwise, <see langword="false" />.
-#### IsEqual
->```csharp
 >bool IsEqual(this decimal? a, decimal? b, int decimalPrecision)
 >```
 ><b>Summary:</b> Compares two nullable decimal values for equality with a specified precision.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first nullable decimal value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first value.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`b`&nbsp;&nbsp;-&nbsp;&nbsp;The second nullable decimal value.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal places to consider for comparison.<br />
 >
@@ -1371,7 +1371,7 @@ Extensions for the `System.Double` class.
 ><b>Summary:</b> Counts the number of decimal places in the double value, up to a maximum of 15 (the limit of meaningful precision for a 64-bit floating-point number).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The double value to analyze.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value to check.<br />
 >
 ><b>Returns:</b> The number of decimal places, capped at 15.
 #### CurrencyRounding
@@ -1381,7 +1381,7 @@ Extensions for the `System.Double` class.
 ><b>Summary:</b> Rounds a double value using the currency decimal digits of the current culture.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The double value to round.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value to check.<br />
 >
 ><b>Returns:</b> The rounded double value.
 #### CurrencyRounding
@@ -1391,7 +1391,7 @@ Extensions for the `System.Double` class.
 ><b>Summary:</b> Rounds a double value to a specified number of decimal digits using midpoint rounding away from zero.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The double value to round.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value to check.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`digits`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal digits to round to (negative values are treated as 0).<br />
 >
 ><b>Returns:</b> The rounded double value.
@@ -1402,7 +1402,7 @@ Extensions for the `System.Double` class.
 ><b>Summary:</b> Rounds a double value using currency rounding rules and returns it as an integer.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The double value to round.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value to check.<br />
 >
 ><b>Returns:</b> The rounded value as an integer.
 #### CurrencyRoundingUi
@@ -1412,7 +1412,7 @@ Extensions for the `System.Double` class.
 ><b>Summary:</b> Rounds a double value using the currency decimal digits of the current UI culture. Use this variant when rounding for display in a user interface.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The double value to round.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value to check.<br />
 >
 ><b>Returns:</b> The rounded double value.
 #### GreaterThanOrClose
@@ -1439,6 +1439,18 @@ Extensions for the `System.Double` class.
 ><b>Returns:</b> <see langword="true" /> if the absolute difference between `a` and `b` is at most `System.DoubleExtensions.DoubleEpsilon`; otherwise, <see langword="false" />.
 #### IsEqual
 >```csharp
+>bool IsEqual(this double a, double b, int decimalPrecision)
+>```
+><b>Summary:</b> Compares two double values for equality with a specified precision.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`b`&nbsp;&nbsp;-&nbsp;&nbsp;The second double value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal places to consider for comparison.<br />
+>
+><b>Returns:</b> <see langword="true" /> if the values are equal up to the specified precision; otherwise, <see langword="false" />.
+#### IsEqual
+>```csharp
 >bool IsEqual(this double? a, double? b)
 >```
 ><b>Summary:</b> Compare two values. Return <see langword="true" /> if they are equals.
@@ -1450,24 +1462,12 @@ Extensions for the `System.Double` class.
 ><b>Returns:</b> <see langword="true" /> if the two values are equals, <see langword="false" /> otherwise.
 #### IsEqual
 >```csharp
->bool IsEqual(this double a, double b, int decimalPrecision)
->```
-><b>Summary:</b> Compares two double values for equality with a specified precision.
->
-><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first double value.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`b`&nbsp;&nbsp;-&nbsp;&nbsp;The second double value.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal places to consider for comparison.<br />
->
-><b>Returns:</b> <see langword="true" /> if the values are equal up to the specified precision; otherwise, <see langword="false" />.
-#### IsEqual
->```csharp
 >bool IsEqual(this double? a, double? b, int decimalPrecision)
 >```
 ><b>Summary:</b> Compares two nullable double values for equality with a specified precision.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first nullable double value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first value.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`b`&nbsp;&nbsp;-&nbsp;&nbsp;The second nullable double value.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal places to consider for comparison.<br />
 >
@@ -1489,7 +1489,7 @@ Extensions for the `System.Double` class.
 ><b>Summary:</b> Rounds a double value to a specified number of decimal places.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The double value to round.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value to check.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`numberOfDecimals`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal places to round to.<br />
 >
 ><b>Returns:</b> The rounded double value.
@@ -1500,7 +1500,7 @@ Extensions for the `System.Double` class.
 ><b>Summary:</b> Rounds a double value to 10 decimal places.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The double value to round.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value to check.<br />
 >
 ><b>Returns:</b> The value rounded to 10 decimal places.
 #### RoundOff2
@@ -1510,7 +1510,7 @@ Extensions for the `System.Double` class.
 ><b>Summary:</b> Rounds a double value to 2 decimal places.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The double value to round.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value to check.<br />
 >
 ><b>Returns:</b> The value rounded to 2 decimal places.
 #### RoundOffPercent
@@ -1662,7 +1662,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a CardinalDirectionType to an ArrowDirectionType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cardinalDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The CardinalDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cardinalDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The CardinalDirectionType to find the opposite for.<br />
 >
 ><b>Returns:</b> ArrowDirectionType corresponding to the given CardinalDirectionType: - West is converted to ArrowDirectionType.Left - North is converted to ArrowDirectionType.Up - East is converted to ArrowDirectionType.Right - South is converted to ArrowDirectionType.Down - If no match, then default is ArrowDirectionType.None.
 #### ToArrowDirectionType
@@ -1672,7 +1672,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a LeftTopRightBottomType to an ArrowDirectionType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftTopRightBottomType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftTopRightBottomType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftTopRightBottomType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftTopRightBottomType to find the opposite for.<br />
 >
 ><b>Returns:</b> ArrowDirectionType corresponding to the given LeftTopRightBottomType: - Left is converted to ArrowDirectionType.Left - Top is converted to ArrowDirectionType.Up - Right is converted to ArrowDirectionType.Right - Bottom is converted to ArrowDirectionType.Down - If no match, then default is ArrowDirectionType.None
 #### ToArrowDirectionType
@@ -1682,7 +1682,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a LeftUpRightDownType to an ArrowDirectionType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftUpRightDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftUpRightDownType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftUpRightDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftUpRightDownType to find the opposite for.<br />
 >
 ><b>Returns:</b> ArrowDirectionType corresponding to the given LeftUpRightDownType: - Left is converted to ArrowDirectionType.Left - Up is converted to ArrowDirectionType.Up - Right is converted to ArrowDirectionType.Right - Down is converted to ArrowDirectionType.Down - If no match, then default is ArrowDirectionType.None
 #### ToCardinalDirectionType
@@ -1692,7 +1692,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a ArrowDirectionType to an CardinalDirectionType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to find the opposite for.<br />
 >
 ><b>Returns:</b> CardinalDirectionType corresponding to the given ArrowDirectionType: - Left is converted to CardinalDirectionType.West - Up is converted to CardinalDirectionType.North - Right is converted to CardinalDirectionType.East - Down is converted to CardinalDirectionType.South - If no match, then default is CardinalDirectionType.None
 #### ToCardinalDirectionType
@@ -1702,7 +1702,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a LeftTopRightBottomType to an CardinalDirectionType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftTopRightBottomType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftTopRightBottomType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftTopRightBottomType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftTopRightBottomType to find the opposite for.<br />
 >
 ><b>Returns:</b> CardinalDirectionType corresponding to the given LeftTopRightBottomType: - Left is converted to CardinalDirectionType.West - Top is converted to CardinalDirectionType.North - Right is converted to CardinalDirectionType.East - Bottom is converted to CardinalDirectionType.South - If no match, then default is CardinalDirectionType.None
 #### ToCardinalDirectionType
@@ -1712,7 +1712,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a LeftUpRightDownType to an CardinalDirectionType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftUpRightDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftUpRightDownType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftUpRightDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftUpRightDownType to find the opposite for.<br />
 >
 ><b>Returns:</b> CardinalDirectionType corresponding to the given LeftUpRightDownType: - Left is converted to CardinalDirectionType.West - Top is converted to CardinalDirectionType.North - Right is converted to CardinalDirectionType.East - Bottom is converted to CardinalDirectionType.South - If no match, then default is CardinalDirectionType.None
 #### ToLeftTopRightBottomType
@@ -1722,7 +1722,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a ArrowDirectionType to an LeftTopRightBottomType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to find the opposite for.<br />
 >
 ><b>Returns:</b> LeftTopRightBottomType corresponding to the given ArrowDirectionType: - Left is converted to LeftTopRightBottomType.Left - Up is converted to LeftTopRightBottomType.Top - Right is converted to LeftTopRightBottomType.Right - Down is converted to LeftTopRightBottomType.Bottom - If no match, then default is LeftTopRightBottomType.None
 #### ToLeftTopRightBottomType
@@ -1732,7 +1732,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a CardinalDirectionType to an LeftTopRightBottomType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cardinalDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The CardinalDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cardinalDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The CardinalDirectionType to find the opposite for.<br />
 >
 ><b>Returns:</b> LeftTopRightBottomType corresponding to the given CardinalDirectionType: - West is converted to LeftTopRightBottomType.Left - Up is converted to LeftTopRightBottomType.Top - Right is converted to LeftTopRightBottomType.Right - Down is converted to LeftTopRightBottomType.Bottom - If no match, then default is LeftTopRightBottomType.None
 #### ToLeftTopRightBottomType
@@ -1742,7 +1742,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a LeftRightType to an LeftTopRightBottomType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftRightType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftRightType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftRightType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftRightType to find the opposite for.<br />
 >
 ><b>Returns:</b> LeftTopRightBottomType corresponding to the given LeftRightType: - Left is converted to LeftTopRightBottomType.Left - Right is converted to LeftTopRightBottomType.Right - If no match, then default is LeftTopRightBottomType.None
 #### ToLeftTopRightBottomType
@@ -1752,7 +1752,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a LeftUpRightDownType to an LeftTopRightBottomType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftUpRightDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftUpRightDownType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftUpRightDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftUpRightDownType to find the opposite for.<br />
 >
 ><b>Returns:</b> LeftTopRightBottomType corresponding to the given LeftUpRightDownType: - Left is converted to LeftTopRightBottomType.Left - Up is converted to LeftTopRightBottomType.Top - Right is converted to LeftTopRightBottomType.Right - Down is converted to LeftTopRightBottomType.Bottom - If no match, then default is LeftTopRightBottomType.None
 #### ToLeftTopRightBottomType
@@ -1762,7 +1762,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a UpDownType to an LeftTopRightBottomType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`upDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The UpDownType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`upDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The UpDownType to find the opposite for.<br />
 >
 ><b>Returns:</b> LeftTopRightBottomType corresponding to the given UpDownType: - Up is converted to LeftTopRightBottomType.Top - Down is converted to LeftTopRightBottomType.Bottom - If no match, then default is LeftTopRightBottomType.None
 #### ToLeftUpRightDownType
@@ -1772,7 +1772,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a ArrowDirectionType to an LeftUpRightDownType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to find the opposite for.<br />
 >
 ><b>Returns:</b> LeftUpRightDownType corresponding to the given ArrowDirectionType: - Left is converted to LeftUpRightDownType.Left - Up is converted to LeftUpRightDownType.Up - Right is converted to LeftUpRightDownType.Right - Down is converted to LeftUpRightDownType.Down - If no match, then default is LeftUpRightDownType.None
 #### ToLeftUpRightDownType
@@ -1782,7 +1782,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a CardinalDirectionType to an LeftUpRightDownType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cardinalDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The CardinalDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cardinalDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The CardinalDirectionType to find the opposite for.<br />
 >
 ><b>Returns:</b> LeftUpRightDownType corresponding to the given CardinalDirectionType: - Left is converted to LeftUpRightDownType.Left - Up is converted to LeftUpRightDownType.Up - Right is converted to LeftUpRightDownType.Right - Down is converted to LeftUpRightDownType.Down - If no match, then default is LeftUpRightDownType.None
 #### ToLeftUpRightDownType
@@ -1792,7 +1792,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a LeftRightType to an LeftUpRightDownType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftRightType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftRightType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftRightType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftRightType to find the opposite for.<br />
 >
 ><b>Returns:</b> LeftUpRightDownType corresponding to the given LeftRightType: - Left is converted to LeftUpRightDownType.Left - Right is converted to LeftUpRightDownType.Right - If no match, then default is LeftUpRightDownType.None
 #### ToLeftUpRightDownType
@@ -1802,7 +1802,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a LeftTopRightBottomType to an LeftUpRightDownType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftTopRightBottomType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftTopRightBottomType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftTopRightBottomType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftTopRightBottomType to find the opposite for.<br />
 >
 ><b>Returns:</b> LeftUpRightDownType corresponding to the given LeftTopRightBottomType: - Left is converted to LeftUpRightDownType.Left - Top is converted to LeftUpRightDownType.Up - Right is converted to LeftUpRightDownType.Right - Bottom is converted to LeftUpRightDownType.Down - If no match, then default is LeftUpRightDownType.None
 #### ToLeftUpRightDownType
@@ -1812,7 +1812,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a UpDownType to an LeftUpRightDownType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`upDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The UpDownType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`upDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The UpDownType to find the opposite for.<br />
 >
 ><b>Returns:</b> LeftUpRightDownType corresponding to the given UpDownType: - Up is converted to LeftUpRightDownType.Up - Down is converted to LeftUpRightDownType.Down - If no match, then default is LeftUpRightDownType.None
 #### ToSortDirectionType
@@ -1822,7 +1822,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a UpDownType to an SortDirectionType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`upDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The UpDownType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`upDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The UpDownType to find the opposite for.<br />
 >
 ><b>Returns:</b> SortDirectionType corresponding to the given UpDownType: - Up is converted to SortDirectionType.Ascending - Down is converted to SortDirectionType.Descending - If no match, then default is SortDirectionType.None
 #### ToUpDownType
@@ -1832,7 +1832,7 @@ Provides extension methods for atc enum types.
 ><b>Summary:</b> Converts a SortDirectionType to an UpDownType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sortDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The SortDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sortDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The SortDirectionType to find the opposite for.<br />
 >
 ><b>Returns:</b> UpDownType corresponding to the given SortDirectionType: - Ascending is converted to UpDownType.Up - Descending is converted to UpDownType.Down - If no match, then default is UpDownType.None
 
@@ -1854,7 +1854,7 @@ Extension methods for enumerations.
 ><b>Summary:</b> Determines whether all specified flags of another enumeration are set in the current enumeration.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enumeration to check for flags.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enum value the extension is called on.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`flags`&nbsp;&nbsp;-&nbsp;&nbsp;The flags to verify within the enumeration.<br />
 >
 ><b>Returns:</b> True if all specified flags are set; otherwise, false.
@@ -1871,7 +1871,7 @@ Extension methods for enumerations.
 ><b>Summary:</b> Gets the description from the enumeration.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enumeration.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enum value the extension is called on.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useLocalizedIfPossible`&nbsp;&nbsp;-&nbsp;&nbsp;true to use attribute for localized/description/display if possible, default is the name; false to just use the name.<br />
 >
 ><b>Returns:</b> The description from the enumeration.
@@ -1892,7 +1892,7 @@ Extension methods for enumerations.
 ><b>Summary:</b> Gets the name from the enumeration.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enumeration.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enum value the extension is called on.<br />
 >
 ><b>Returns:</b> The name from the enumeration.
 >
@@ -1912,7 +1912,7 @@ Extension methods for enumerations.
 ><b>Summary:</b> Determines whether all bits of `matchTo` are set in `enumeration`, equivalent to `enumeration.HasFlag(matchTo)`. Works for all underlying numeric types including <see langword="long" />-backed enumerations.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enumeration to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enum value the extension is called on.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`matchTo`&nbsp;&nbsp;-&nbsp;&nbsp;The flags that must all be present in .<br />
 >
 ><b>Returns:</b> <see langword="true" /> if every bit in `matchTo` is also set in `enumeration`; otherwise, <see langword="false" />.
@@ -1933,7 +1933,7 @@ Extension methods for enumerations.
 ><b>Summary:</b> Determines whether the specified flags are set in the current enumeration value, without boxing.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enumeration value to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enum value the extension is called on.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`flags`&nbsp;&nbsp;-&nbsp;&nbsp;The flags to verify.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the flags are set; otherwise, <see langword="false" />.
@@ -1955,6 +1955,7 @@ Extension methods for enumerations.
 ><b>Summary:</b> Maps each enum value in the collection to the target enum type by name (case-insensitive), in source order.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of enum values to map.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excluded`&nbsp;&nbsp;-&nbsp;&nbsp;
             Target values to leave out of the result, such as Unknown or None.
              or empty leaves nothing out.
@@ -1972,6 +1973,7 @@ Extension methods for enumerations.
 ><b>Summary:</b> Maps each enum value in the collection to the target enum type by name (case-insensitive), in source order, and leaves out values with no matching name.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of enum values to map.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excluded`&nbsp;&nbsp;-&nbsp;&nbsp;
             Target values to leave out of the result, such as Unknown or None.
              or empty leaves nothing out.
@@ -1987,7 +1989,7 @@ Extension methods for enumerations.
 ><b>Summary:</b> Converts the named constant to <see langword="string" /> in lower case.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enum.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enum value the extension is called on.<br />
 #### ToStringUpperCase
 >```csharp
 >string ToStringUpperCase(this Enum enumeration)
@@ -1995,7 +1997,7 @@ Extension methods for enumerations.
 ><b>Summary:</b> Converts the named constant to <see langword="string" /> in upper case.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enum.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enum value the extension is called on.<br />
 #### TryMapTo
 >```csharp
 >bool TryMapTo(this Enum source, out TTarget result)
@@ -2028,7 +2030,7 @@ Extension methods for the `System.Exception` class.
 ><b>Summary:</b> Flattens the specified exception and inner exception data.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`exception`&nbsp;&nbsp;-&nbsp;&nbsp;The exception.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`exception`&nbsp;&nbsp;-&nbsp;&nbsp;The exception to extract the message from.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The message.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeStackTrace`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  include stack trace.<br />
 >
@@ -2040,7 +2042,7 @@ Extension methods for the `System.Exception` class.
 ><b>Summary:</b> Recursively traverses the inner exception chain and returns the message from the deepest inner exception.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`exception`&nbsp;&nbsp;-&nbsp;&nbsp;The exception to traverse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`exception`&nbsp;&nbsp;-&nbsp;&nbsp;The exception to extract the message from.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeExceptionName`&nbsp;&nbsp;-&nbsp;&nbsp;If set to , prefixes the message with the exception type name.<br />
 >
 ><b>Returns:</b> The message from the deepest inner exception, or the current exception's message if no inner exceptions exist.
@@ -2063,7 +2065,7 @@ Extension methods for the `System.Exception` class.
 ><b>Summary:</b> Converts the exception and all its inner exceptions to an XML document representation.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`exception`&nbsp;&nbsp;-&nbsp;&nbsp;The exception to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`exception`&nbsp;&nbsp;-&nbsp;&nbsp;The exception to extract the message from.<br />
 >
 ><b>Returns:</b> An `System.Xml.Linq.XDocument` containing the exception's message, stack trace, data, and inner exceptions in XML format.
 
@@ -2128,7 +2130,7 @@ Extensions for the `System.Int32` class.
 ><b>Summary:</b> Gets the date of the first day of a given week in a given year using the current UI culture's calendar. Use this variant when rendering dates for display in a user interface.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`year`&nbsp;&nbsp;-&nbsp;&nbsp;The four-digit year.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`year`&nbsp;&nbsp;-&nbsp;&nbsp;The year.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`weekNumber`&nbsp;&nbsp;-&nbsp;&nbsp;The ISO week number (1–53).<br />
 >
 ><b>Returns:</b> The `System.DateTime` of the Monday that starts the requested week.
@@ -2150,7 +2152,7 @@ Extensions for the `System.Int32` class.
 ><b>Summary:</b> Gets the date of the last day of a given week in a given year using the current UI culture's calendar. Use this variant when rendering dates for display in a user interface.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`year`&nbsp;&nbsp;-&nbsp;&nbsp;The four-digit year.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`year`&nbsp;&nbsp;-&nbsp;&nbsp;The year.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`weekNumber`&nbsp;&nbsp;-&nbsp;&nbsp;The ISO week number (1–53).<br />
 >
 ><b>Returns:</b> The `System.DateTime` of the Sunday that ends the requested week.
@@ -2182,7 +2184,7 @@ Extensions for the `System.Int32` class.
 ><b>Summary:</b> Returns the number of ISO weeks in the given year using the current UI culture's calendar. Use this variant when rendering the value for display in a user interface.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`year`&nbsp;&nbsp;-&nbsp;&nbsp;The four-digit year.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`year`&nbsp;&nbsp;-&nbsp;&nbsp;The year.<br />
 >
 ><b>Returns:</b> 52 or 53 depending on the year and calendar.
 #### IsBinarySequence
@@ -2410,7 +2412,7 @@ Extensions for the string class.
 ><b>Summary:</b> Sorts letters in the string alphabetically.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> The string sorted alphabetically.
 #### Base64Decode
@@ -2437,7 +2439,7 @@ Extensions for the string class.
 ><b>Summary:</b> Encodes the `value` to Base64 in UTF8.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string value to encode<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 #### Base64Encode
 >```csharp
 >string Base64Encode(this string value, Encoding encoding)
@@ -2445,7 +2447,7 @@ Extensions for the string class.
 ><b>Summary:</b> Encodes the `value` to Base64 using the specified `encoding`.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string value to encode.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`encoding`&nbsp;&nbsp;-&nbsp;&nbsp;The encoding.<br />
 #### CamelCase
 >```csharp
@@ -2454,7 +2456,7 @@ Extensions for the string class.
 ><b>Summary:</b> Converts the string to camel case format (first letter lowercase, subsequent words capitalized).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> The string in camel case format (e.g., "helloWorld").
 #### Contains
@@ -2464,7 +2466,7 @@ Extensions for the string class.
 ><b>Summary:</b> Determines whether a string contains a specified value.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`containsValue`&nbsp;&nbsp;-&nbsp;&nbsp;The string to compare with.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCaseSensitive`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  ignore case sensitive.<br />
 >
@@ -2476,7 +2478,7 @@ Extensions for the string class.
 ><b>Summary:</b> Determines whether a chars contains all specified values.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`containsValues`&nbsp;&nbsp;-&nbsp;&nbsp;The chars to compare with.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCaseSensitive`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  ignore case sensitive.<br />
 >
@@ -2488,7 +2490,7 @@ Extensions for the string class.
 ><b>Summary:</b> Determines whether a string contains all specified values.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`containsValues`&nbsp;&nbsp;-&nbsp;&nbsp;The strings to compare with.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCaseSensitive`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  ignore case sensitive.<br />
 >
@@ -2500,7 +2502,7 @@ Extensions for the string class.
 ><b>Summary:</b> Determines if the provided string contains specific template patterns based on the specified TemplatePatternType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to check for template patterns.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`templatePatternType`&nbsp;&nbsp;-&nbsp;&nbsp;The type of template pattern to look for. Defaults to HardBrackets.<br />
 >
 ><b>Returns:</b> True if the string contains the specified template pattern; otherwise, false.
@@ -2511,7 +2513,7 @@ Extensions for the string class.
 ><b>Summary:</b> Cuts the specified value.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxLength`&nbsp;&nbsp;-&nbsp;&nbsp;Length of the max.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`appendValue`&nbsp;&nbsp;-&nbsp;&nbsp;The append value.<br />
 >
@@ -2523,7 +2525,7 @@ Extensions for the string class.
 ><b>Summary:</b> Ensures the string-value ends with a ':'.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 #### EnsureEndsWithDot
 >```csharp
 >string EnsureEndsWithDot(this string value)
@@ -2531,7 +2533,7 @@ Extensions for the string class.
 ><b>Summary:</b> Ensures the string-value ends with a '.'.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 #### EnsureEnvironmentNewLines
 >```csharp
 >string EnsureEnvironmentNewLines(this string value)
@@ -2539,7 +2541,7 @@ Extensions for the string class.
 ><b>Summary:</b> Ensure the newline characters are the platform dependent System.Environment.Newline.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Remarks:</b> This method transform Windows, Unix, Mac newline characters to the platform dependent System.Environment.Newline. "\r\n" (\u000D\u000A) for Windows "\n" (\u000A) for Unix "\r" (\u000D) for Mac
 #### EnsureEnvironmentNewLinesAndSplit
@@ -2549,7 +2551,7 @@ Extensions for the string class.
 ><b>Summary:</b> Normalizes all line endings to the current environment's newline format and splits the string into an array of lines.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to normalize and split.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> An array of strings where each element represents a line from the original string, split using `System.Environment.NewLine`.
 #### EnsureFirstCharacterToLower
@@ -2559,7 +2561,7 @@ Extensions for the string class.
 ><b>Summary:</b> Ensures the first character to lower.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 #### EnsureFirstCharacterToUpper
 >```csharp
 >string EnsureFirstCharacterToUpper(this string value)
@@ -2567,7 +2569,7 @@ Extensions for the string class.
 ><b>Summary:</b> Ensures the first character to upper.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 #### EnsureFirstCharacterToUpperAndPlural
 >```csharp
 >string EnsureFirstCharacterToUpperAndPlural(this string value)
@@ -2575,7 +2577,7 @@ Extensions for the string class.
 ><b>Summary:</b> Ensures the first character to upper and plural.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 #### EnsureFirstCharacterToUpperAndSingular
 >```csharp
 >string EnsureFirstCharacterToUpperAndSingular(this string value)
@@ -2583,7 +2585,7 @@ Extensions for the string class.
 ><b>Summary:</b> Ensures the first character to upper and singular.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 #### EnsurePlural
 >```csharp
 >string EnsurePlural(this string value)
@@ -2591,7 +2593,7 @@ Extensions for the string class.
 ><b>Summary:</b> Ensures the plural.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 #### EnsureSingular
 >```csharp
 >string EnsureSingular(this string value)
@@ -2599,7 +2601,7 @@ Extensions for the string class.
 ><b>Summary:</b> Ensures the singular.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 #### FormatWith
 >```csharp
 >string FormatWith(this string template, string arg0, string arg1 = null, string arg2 = null, string arg3 = null, string arg4 = null, string arg5 = null, string arg6 = null, string arg7 = null, string arg8 = null, string arg9 = null, StringComparison comparison = OrdinalIgnoreCase, string arg0Name = null, string arg1Name = null, string arg2Name = null, string arg3Name = null, string arg4Name = null, string arg5Name = null, string arg6Name = null, string arg7Name = null, string arg8Name = null, string arg9Name = null)
@@ -2640,7 +2642,7 @@ Extensions for the string class.
 ><b>Summary:</b> Counts the unique literal (non-numeric) placeholders in a string format pattern (e.g., {name}, {value}).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string format pattern to analyze.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> The count of unique literal placeholders, or -1 if the string is invalid or placeholders are unbalanced.
 #### GetStringFormatParameterNumericCount
@@ -2650,7 +2652,7 @@ Extensions for the string class.
 ><b>Summary:</b> Counts the unique numeric placeholders in a string format pattern (e.g., {0}, {1}, {2}).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string format pattern to analyze.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> The count of unique numeric placeholders, or -1 if the string is invalid or placeholders are unbalanced.
 #### GetStringFormatParameterTemplatePlaceholders
@@ -2660,7 +2662,7 @@ Extensions for the string class.
 ><b>Summary:</b> Extracts all template placeholders from a string format pattern using curly braces notation.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string format pattern to extract placeholders from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useDoubleBracket`&nbsp;&nbsp;-&nbsp;&nbsp;If set to , matches double-bracket placeholders ({{placeholder}}); otherwise matches single-bracket placeholders ({placeholder}).<br />
 >
 ><b>Returns:</b> A list of all template placeholders found in the string.
@@ -2671,7 +2673,7 @@ Extensions for the string class.
 ><b>Summary:</b> Extracts template keys from the provided string based on the specified TemplatePatternType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to extract template keys from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`templatePatternType`&nbsp;&nbsp;-&nbsp;&nbsp;The type of template pattern to use for extraction. Defaults to HardBrackets.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeTemplatePattern`&nbsp;&nbsp;-&nbsp;&nbsp;Indicates whether to include the template pattern in the returned keys.<br />
 >
@@ -2683,7 +2685,7 @@ Extensions for the string class.
 ><b>Summary:</b> Gets unique template keys from the input string and counts their occurrences.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The input string containing template keys.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`templatePatternType`&nbsp;&nbsp;-&nbsp;&nbsp;The type of template pattern to match.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeTemplatePattern`&nbsp;&nbsp;-&nbsp;&nbsp;Determines whether to include the template pattern itself.<br />
 >
@@ -2695,7 +2697,7 @@ Extensions for the string class.
 ><b>Summary:</b> Extracts the content between the first less-than (&lt;) and greater-than (&gt;) characters if they exist.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to extract from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> The content between &lt; and &gt; characters, or the original string if no such pattern exists.
 #### GetValueBetweenLessAndGreaterThanCharsIfExist
@@ -2705,7 +2707,7 @@ Extensions for the string class.
 ><b>Summary:</b> Gets the content between the first less-than and greater-than characters in a span.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The span to extract from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The span to search within.<br />
 >
 ><b>Returns:</b> The content between &lt; and &gt; characters, or the original span.
 #### Humanize
@@ -2715,7 +2717,7 @@ Extensions for the string class.
 ><b>Summary:</b> Humanizes (make more human-readable) an identifier-style string in either camel case or snake case. For example, CamelCase will be converted to Camel Case and Snake_Case will be converted to Snake Case.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The identifier-style string.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> A `System.String` humanized.
 #### IndexersOf
@@ -2750,7 +2752,7 @@ Extensions for the string class.
 ><b>Summary:</b> Decodes a JavaScript string by unescaping special characters.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`javaScript`&nbsp;&nbsp;-&nbsp;&nbsp;The JavaScript string to decode.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`javaScript`&nbsp;&nbsp;-&nbsp;&nbsp;The JavaScript string to encode.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`htmlDecode`&nbsp;&nbsp;-&nbsp;&nbsp;If set to , also performs HTML decoding before unescaping JavaScript characters.<br />
 >
 ><b>Returns:</b> The decoded JavaScript string.
@@ -2772,7 +2774,7 @@ Extensions for the string class.
 ><b>Summary:</b> Normalizes the accents.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> The string that is normalize for accent-letter.
 #### NormalizeAccents
@@ -2782,7 +2784,7 @@ Extensions for the string class.
 ><b>Summary:</b> Normalizes the accents.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`letterAccentType`&nbsp;&nbsp;-&nbsp;&nbsp;Type of the letter accent.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decode`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  [decode].<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`forLower`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  [for lower].<br />
@@ -2796,7 +2798,7 @@ Extensions for the string class.
 ><b>Summary:</b> Converts a string from camel case to a string where space is inserted before each capital letter.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> The string with space inserted before each capital letter.
 #### ParseDateFromIso8601
@@ -2806,7 +2808,7 @@ Extensions for the string class.
 ><b>Summary:</b> Parses a string in ISO 8601 format to a `System.DateTime` object.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string in ISO 8601 format to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> A `System.DateTime` object representing the parsed date.
 #### PascalCase
@@ -2816,7 +2818,7 @@ Extensions for the string class.
 ><b>Summary:</b> Converts the string to Pascal case format (each word capitalized) using default separators (space, hyphen, underscore).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`removeSeparators`&nbsp;&nbsp;-&nbsp;&nbsp;If set to , removes all separator characters from the result.<br />
 >
 ><b>Returns:</b> The string in Pascal case format (e.g., "HelloWorld" or "Hello World").
@@ -2827,7 +2829,7 @@ Extensions for the string class.
 ><b>Summary:</b> Converts the string to Pascal case format (each word capitalized) using custom separator characters.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`separators`&nbsp;&nbsp;-&nbsp;&nbsp;An array of characters to use as word separators.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`removeSeparators`&nbsp;&nbsp;-&nbsp;&nbsp;If set to , removes all separator characters from the result.<br />
 >
@@ -2839,7 +2841,7 @@ Extensions for the string class.
 ><b>Summary:</b> Removes the data crap.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> The string without non-printable character.
 #### RemoveEnd
@@ -2849,7 +2851,7 @@ Extensions for the string class.
 ><b>Summary:</b> Remove a specified string from the string if occure in the end of the string.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`endValue`&nbsp;&nbsp;-&nbsp;&nbsp;The string to compare with.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCaseSensitive`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  ignore case sensitive.<br />
 >
@@ -2861,7 +2863,7 @@ Extensions for the string class.
 ><b>Summary:</b> Removes the ending slash if exist.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 #### RemoveNewLines
 >```csharp
 >string RemoveNewLines(this string value)
@@ -2869,7 +2871,7 @@ Extensions for the string class.
 ><b>Summary:</b> Remove the newline characters with the string.Empty.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Remarks:</b> This method don't use the platform dependent System.Environment.Newline but instead works for all platforms as Windows, Unix and Mac. "\r\n" (\u000D\u000A) for Windows "\n" (\u000A) for Unix "\r" (\u000D) for Mac
 #### RemoveNonPrintableCharacter
@@ -2879,7 +2881,7 @@ Extensions for the string class.
 ><b>Summary:</b> Removes the non-printable character.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> The string without non-printable character.
 #### RemoveStart
@@ -2889,7 +2891,7 @@ Extensions for the string class.
 ><b>Summary:</b> Remove a specified string from the string if occurs in the start of the string.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`startValue`&nbsp;&nbsp;-&nbsp;&nbsp;The string to compare with.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCaseSensitive`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  ignore case sensitive.<br />
 >
@@ -2914,7 +2916,7 @@ Extensions for the string class.
 ><b>Summary:</b> Replaces at.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`index`&nbsp;&nbsp;-&nbsp;&nbsp;The index.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`newChar`&nbsp;&nbsp;-&nbsp;&nbsp;The new character.<br />
 #### ReplaceMany
@@ -2924,7 +2926,7 @@ Extensions for the string class.
 ><b>Summary:</b> Returns a new string in which all occurrences of specified strings are replaced by other specified strings.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to filter.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`replacements`&nbsp;&nbsp;-&nbsp;&nbsp;The replacements definition.<br />
 >
 ><b>Returns:</b> The filtered string.
@@ -2935,7 +2937,7 @@ Extensions for the string class.
 ><b>Summary:</b> Returns a new string in which all occurrences of specified characters are replaced by a specified character.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to filter.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`chars`&nbsp;&nbsp;-&nbsp;&nbsp;The characters to replace.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`replacement`&nbsp;&nbsp;-&nbsp;&nbsp;The replacement character.<br />
 >
@@ -2947,7 +2949,7 @@ Extensions for the string class.
 ><b>Summary:</b> Replace the newline characters with the newValue.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`newValue`&nbsp;&nbsp;-&nbsp;&nbsp;The new value for NewLine.<br />
 >
 ><b>Remarks:</b> This method don't use the platform dependent System.Environment.Newline but instead works for all platforms as Windows, Unix and Mac. "\r\n" (\u000D\u000A) for Windows "\n" (\u000A) for Unix "\r" (\u000D) for Mac
@@ -2958,7 +2960,7 @@ Extensions for the string class.
 ><b>Summary:</b> Replaces a template key in the input string with a specified template value based on the given template pattern type.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The input string containing template keys.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`templateKey`&nbsp;&nbsp;-&nbsp;&nbsp;The template key to be replaced.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`templateValue`&nbsp;&nbsp;-&nbsp;&nbsp;The value to replace the template key with.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`templatePatternType`&nbsp;&nbsp;-&nbsp;&nbsp;The type of template pattern to match in the input string.<br />
@@ -2971,7 +2973,7 @@ Extensions for the string class.
 ><b>Summary:</b> Replaces multiple template keys in the input string with their corresponding template values based on the given template pattern type and a dictionary of key-value pairs.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The input string containing template keys.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`templateKeyValues`&nbsp;&nbsp;-&nbsp;&nbsp;A dictionary of key-value pairs where keys are template keys
             and values are the replacements for those keys.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`templatePatternType`&nbsp;&nbsp;-&nbsp;&nbsp;The type of template pattern to match in the input string.<br />
@@ -2984,7 +2986,7 @@ Extensions for the string class.
 ><b>Summary:</b> Replaces template placeholders in a string with their corresponding values from a dictionary.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string containing template placeholders.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`replacements`&nbsp;&nbsp;-&nbsp;&nbsp;A dictionary mapping placeholder names to their replacement values.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useDoubleBracket`&nbsp;&nbsp;-&nbsp;&nbsp;If set to , replaces double-bracket placeholders ({{placeholder}}); otherwise replaces single-bracket placeholders ({placeholder}).<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`comparison`&nbsp;&nbsp;-&nbsp;&nbsp;The string comparison method used for key matching. Defaults to .<br />
@@ -2997,7 +2999,7 @@ Extensions for the string class.
 ><b>Summary:</b> Splits an identifier-like text into its words. A word ends at any character that is not a letter or a digit (which is dropped), where a lower-case letter or a digit is followed by an upper-case letter ("myPet" gives "my", "Pet"), and before the last upper-case letter of an acronym that is followed by a lower-case letter ("XMLParser" gives "XML", "Parser").
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The text to split, e.g. "myPetStore", "my-pet_store", "XMLParser" or "api31Features".<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> The words in order, as written; an empty list for <see langword="null" /> or empty text.
 >
@@ -3013,7 +3015,7 @@ Extensions for the string class.
 ><b>Summary:</b> Converts an identifier-like text to the given casing style. The text is split into words with `System.StringExtensions.SplitIntoWords(System.String)`, so any input style works ("myPetStore", "my-pet-store", "MY_PET_STORE", "my.pet store").
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The text to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`casingStyle`&nbsp;&nbsp;-&nbsp;&nbsp;The casing style to produce.  returns the text unchanged.<br />
 >
 ><b>Returns:</b> The converted text; <see langword="null" /> or empty text is returned as it is.
@@ -3035,7 +3037,7 @@ Extensions for the string class.
 ><b>Summary:</b> Converts the string to the enum value with that name, or returns `defaultValue` when the string is <see langword="null" />, blank, or not a defined value of `TEnum`.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to convert, e.g. a value from configuration or an external API.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`defaultValue`&nbsp;&nbsp;-&nbsp;&nbsp;The value to return when  cannot be converted.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCase`&nbsp;&nbsp;-&nbsp;&nbsp;if set to , the name is matched case-insensitively.<br />
 >
@@ -3049,7 +3051,7 @@ Extensions for the string class.
 ><b>Summary:</b> Splits the specified text into r, n or rn separated lines.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> An array whose elements contain the substrings from this instance that are delimited by one or more characters in separator.
 #### ToStream
@@ -3059,7 +3061,7 @@ Extensions for the string class.
 ><b>Summary:</b> Converts to stream.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 #### ToStreamFromBase64
 >```csharp
 >Stream ToStreamFromBase64(this string base64Data)
@@ -3075,7 +3077,7 @@ Extensions for the string class.
 ><b>Summary:</b> TrimExtended removes all leading and trailing white-space. and multi-space characters from the current System.String object.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> The string that remains after all white-space characters. are removed from the start and end and multi-space characters of the current string. If no characters can be trimmed from the current instance, the method returns the current instance unchanged.
 #### TrimSpecial
@@ -3085,7 +3087,7 @@ Extensions for the string class.
 ><b>Summary:</b> TrimSpecial removes some doubles chars and none readable chars.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> The string without none readable chars etc.
 #### TrimToNull
@@ -3095,7 +3097,7 @@ Extensions for the string class.
 ><b>Summary:</b> Removes all leading and trailing white-space characters, and returns <see langword="null" /> when nothing is left. Use it for user input such as a search or a filter, so a value of only spaces is treated as not set rather than sent on.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value as received; may be .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> The trimmed value, or <see langword="null" /> when `value` is <see langword="null" />, empty or consists only of white-space characters.
 #### Truncate
@@ -3105,7 +3107,7 @@ Extensions for the string class.
 ><b>Summary:</b> Truncates the specified maximum length.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxLength`&nbsp;&nbsp;-&nbsp;&nbsp;The maximum length.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`appendValue`&nbsp;&nbsp;-&nbsp;&nbsp;The append value.<br />
 #### Truncate
@@ -3115,7 +3117,7 @@ Extensions for the string class.
 ><b>Summary:</b> Truncates the span to the specified maximum length.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The span to truncate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The span to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxLength`&nbsp;&nbsp;-&nbsp;&nbsp;The maximum length.<br />
 >
 ><b>Returns:</b> The truncated span, or the original if shorter than `maxLength`.
@@ -3126,7 +3128,7 @@ Extensions for the string class.
 ><b>Summary:</b> Attempts to parse a string to a `System.DateTime` object using the English culture.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the  object if parsing succeeded; otherwise, .<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the string was successfully parsed; otherwise, <see langword="false" />.
@@ -3137,7 +3139,7 @@ Extensions for the string class.
 ><b>Summary:</b> Attempts to parse a string to a `System.DateTime` object using the specified culture and styles.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the  object if parsing succeeded; otherwise, .<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture-specific format information.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeStyles`&nbsp;&nbsp;-&nbsp;&nbsp;The style elements that can be present in the input string. Defaults to .<br />
@@ -3150,7 +3152,7 @@ Extensions for the string class.
 ><b>Summary:</b> Attempts to parse a string in ISO 8601 format to a `System.DateTime` object.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string in ISO 8601 format to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the  object if parsing succeeded; otherwise, the default value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the string was successfully parsed; otherwise, <see langword="false" />.
@@ -3165,7 +3167,7 @@ Extensions for the string class.
 ><b>Summary:</b> Attempts to parse a string into a `System.Version` object. Handles input with brackets or braces and varying number of version components.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The version string to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`version`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the  object if parsing succeeded, or a default version if parsing failed.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the string was successfully parsed; otherwise, <see langword="false" />.
@@ -3176,7 +3178,7 @@ Extensions for the string class.
 ><b>Summary:</b> Counts the number of words in the string, excluding special characters.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to count words in.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> The count of words in the string, or -1 if the string is <see langword="null" /> or empty.
 #### XmlDecode
@@ -3186,7 +3188,7 @@ Extensions for the string class.
 ><b>Summary:</b> Decodes an XML string by unescaping special character entities (&amp;amp;, &amp;#39;, &amp;lt;, &amp;gt;, &amp;quot;).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`xml`&nbsp;&nbsp;-&nbsp;&nbsp;The XML string to decode.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`xml`&nbsp;&nbsp;-&nbsp;&nbsp;The XML string to encode.<br />
 >
 ><b>Returns:</b> The decoded XML string with special character entities replaced.
 >
@@ -3230,7 +3232,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified value is alpha-numeric [a- z, A-Z, 0-9].
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the specified value is alpha-numeric [a- z, A-Z, 0-9]; otherwise, <see langword="false" />.
 #### IsAlphaOnly
@@ -3240,7 +3242,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified value is alpha [a-zA-Z].
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the specified value is alpha [a-zA-Z]; otherwise, <see langword="false" />.
 #### IsCasingStyleValid
@@ -3283,7 +3285,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified value is a date.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the specified value is a date; otherwise, <see langword="false" />.
 #### IsDate
@@ -3304,7 +3306,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified value is digit [0-9].
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the specified value is digit [0-9]; otherwise, <see langword="false" />.
 #### IsEmailAddress
@@ -3314,7 +3316,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified value is a valid email address.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the specified value is a valid email address; otherwise, <see langword="false" />.
 #### IsEqual
@@ -3386,7 +3388,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified string is a System.Guid.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the specified string is a System.Guid; otherwise, <see langword="false" />.
 #### IsGuid
@@ -3396,7 +3398,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified string is a System.Guid.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`output`&nbsp;&nbsp;-&nbsp;&nbsp;If value is valid, output will be System.Guid passed from value; otherwise output will be System.Guid.Empty.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the specified string is a System.Guid; otherwise, <see langword="false" />.
@@ -3407,7 +3409,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified value is a syntactically valid DNS host name (RFC 1123).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value is a valid host name; otherwise, <see langword="false" />.
 >
@@ -3419,7 +3421,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified value is a valid IPv4 or IPv6 address.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value is a valid IP address; otherwise, <see langword="false" />.
 #### IsIPv4Address
@@ -3429,7 +3431,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified value is a valid IPv4 address.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value is a valid IPv4 address; otherwise, <see langword="false" />.
 >
@@ -3441,7 +3443,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified value is a valid IPv6 address.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value is a valid IPv6 address; otherwise, <see langword="false" />.
 >
@@ -3463,7 +3465,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified string length is even.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the specified string length is even; otherwise, <see langword="false" />.
 #### IsMacAddress
@@ -3473,7 +3475,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified value is a valid MAC address.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value is a valid 48-bit MAC address; otherwise, <see langword="false" />.
 >
@@ -3485,7 +3487,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified value is numeric [0-9].
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the specified value is numeric [0-9]; otherwise, <see langword="false" />.
 #### IsPersonCprNumber
@@ -3505,7 +3507,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified value is a valid TCP/UDP port number.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value parses to an integer in the range 1–65535; otherwise, <see langword="false" />.
 #### IsSentence
@@ -3544,7 +3546,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified value is a valid URI with any supported scheme.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value is a valid URI; otherwise, <see langword="false" />.
 #### IsUriHttpOrHttps
@@ -3554,7 +3556,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified value is a valid HTTP or HTTPS URI.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value is a valid http:// or https:// URI; otherwise, <see langword="false" />.
 #### IsUriOpcTcp
@@ -3564,7 +3566,7 @@ StringHasIsExtensions.
 ><b>Summary:</b> Determines whether the specified value is a valid OPC TCP URI.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value is a valid opc.tcp:// URI; otherwise, <see langword="false" />.
 #### IsWord
@@ -3686,7 +3688,7 @@ Extensions for the `System.TimeSpan` class.
 ><b>Summary:</b> Converts a TimeSpan to a human-readable string representation with appropriate time units.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeSpan`&nbsp;&nbsp;-&nbsp;&nbsp;The TimeSpan to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeSpan`&nbsp;&nbsp;-&nbsp;&nbsp;The TimeSpan to modify.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal places to display (default is 3).<br />
 >
 ><b>Returns:</b> A formatted string representing the time in the most appropriate unit (days, hours, minutes, seconds, or milliseconds).
@@ -3697,7 +3699,7 @@ Extensions for the `System.TimeSpan` class.
 ><b>Summary:</b> Converts a TimeSpan to a human-readable string representation with appropriate time units, using the current UI culture for number formatting and unit label casing. Use this variant when rendering output for display in a user interface.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeSpan`&nbsp;&nbsp;-&nbsp;&nbsp;The TimeSpan to format.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeSpan`&nbsp;&nbsp;-&nbsp;&nbsp;The TimeSpan to modify.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal places to display (default is 3).<br />
 >
 ><b>Returns:</b> A formatted string representing the time in the most appropriate unit (days, hours, minutes, seconds, or milliseconds).
@@ -3740,7 +3742,7 @@ Extensions for the `System.TimeSpan` class.
 ><b>Summary:</b> Determines whether the total seconds of the TimeSpan is greater than zero.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeSpan`&nbsp;&nbsp;-&nbsp;&nbsp;The TimeSpan to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeSpan`&nbsp;&nbsp;-&nbsp;&nbsp;The TimeSpan to modify.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the total seconds is greater than zero; otherwise, <see langword="false" />.
 
@@ -3825,7 +3827,7 @@ Extensions for the `System.Type` class.
 ><b>Summary:</b> Gets a method from the type by its name using the specified string comparison.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`type`&nbsp;&nbsp;-&nbsp;&nbsp;The type to search for the method.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`type`&nbsp;&nbsp;-&nbsp;&nbsp;The type.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`methodName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the method to find.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`comparison`&nbsp;&nbsp;-&nbsp;&nbsp;The string comparison type to use when matching the method name. Defaults to .<br />
 >
