@@ -523,6 +523,42 @@ DateTime end = DateTime.Now.AddHours(1);
 bool isBetween = now.IsBetween(start, end);  // true
 ```
 
+### Calendar periods in a time zone
+
+`StartOfDay()` and `StartOfMonth()` keep the value's UTC offset, so across a daylight saving time change they can miss the real start. The overloads that take a `TimeZoneInfo` use the zone's own offset at that moment.
+
+```csharp
+var copenhagen = TimeZoneInfo.FindSystemTimeZoneById("Europe/Copenhagen");
+var instant = new DateTimeOffset(2025, 10, 30, 12, 0, 0, TimeSpan.FromHours(1));
+
+instant.StartOfMonth(copenhagen);                                  // 2025-10-01 00:00 +02:00
+instant.StartOfWeek(copenhagen);                                   // Monday 2025-10-27 00:00 +01:00
+instant.IsStartOfPeriod(CalendarPeriod.Day, copenhagen);           // false
+
+// A local time that does not exist moves forward; one that occurs twice takes its first occurrence.
+copenhagen.ToDateTimeOffset(new DateTime(2025, 3, 30, 2, 30, 0)); // 2025-03-30 03:30 +02:00
+```
+
+On .NET 10 there are also `DateOnly` versions (`StartOfWeek`, `EndOfMonth`, …), `instant.ToDateOnly(timeZone)` and `timeProvider.GetToday(timeZone)`.
+
+### Time buckets and periods
+
+```csharp
+var time = new DateTimeOffset(2025, 1, 1, 10, 37, 0, TimeSpan.Zero);
+time.FloorTo(TimeSpan.FromMinutes(15));    // 10:30
+time.CeilingTo(TimeSpan.FromMinutes(15));  // 10:45
+
+// A round bucket size for a chart of the last 30 days, and a complete series with empty buckets filled in
+var bucketSize = TimeBucketHelper.GetBucketSize(TimeSpan.FromDays(30), maxBuckets: 200); // 6 hours
+var series = TimeBucketHelper.Fill(rows, r => r.Time, from, to, bucketSize, t => new Row(t, 0));
+
+// Split a long range into requests of at most 7 days
+foreach (var (periodFrom, periodTo) in from.SplitIntoPeriods(to, TimeSpan.FromDays(7)))
+{
+    await client.GetDataAsync(periodFrom, periodTo);
+}
+```
+
 ## JSON Serialization Examples
 
 ### Using `JsonSerializerOptionsFactory`

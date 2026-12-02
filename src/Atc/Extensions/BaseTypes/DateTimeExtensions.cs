@@ -338,5 +338,77 @@ public static class DateTimeExtensions
         /// <returns><see langword="true"/> if the day of the week is <see cref="DayOfWeek.Saturday"/> or <see cref="DayOfWeek.Sunday"/>; otherwise, <see langword="false"/>.</returns>
         public bool IsWeekend()
             => dateTime.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday;
+
+        /// <summary>
+        /// Returns a new <see cref="DateTime"/> set to midnight on the first day of the week that contains the date.
+        /// The <see cref="DateTime.Kind"/> of the result matches the input.
+        /// </summary>
+        /// <param name="firstDayOfWeek">The day a week starts on; Monday by default, as in ISO 8601.</param>
+        /// <returns>Midnight on the most recent <paramref name="firstDayOfWeek"/> on or before <paramref name="dateTime"/>'s date.</returns>
+        public DateTime StartOfWeek(DayOfWeek firstDayOfWeek = DayOfWeek.Monday)
+            => dateTime.Date.AddDays(-CalendarMath.DaysSinceStartOfWeek(dateTime.DayOfWeek, firstDayOfWeek));
+
+        /// <summary>
+        /// Returns a new <see cref="DateTime"/> set to the last tick of the last day of the week that contains the date.
+        /// The <see cref="DateTime.Kind"/> of the result matches the input.
+        /// </summary>
+        /// <param name="firstDayOfWeek">The day a week starts on; Monday by default, as in ISO 8601.</param>
+        /// <returns>The last representable tick of the week containing <paramref name="dateTime"/>.</returns>
+        public DateTime EndOfWeek(DayOfWeek firstDayOfWeek = DayOfWeek.Monday)
+            => dateTime.StartOfWeek(firstDayOfWeek).AddDays(7).AddTicks(-1);
+
+        /// <summary>
+        /// Returns a new <see cref="DateTime"/> set to midnight on 1 January of the same year.
+        /// The <see cref="DateTime.Kind"/> of the result matches the input.
+        /// </summary>
+        /// <returns>The first day of the year containing <paramref name="dateTime"/>.</returns>
+        public DateTime StartOfYear()
+            => new(dateTime.Year, 1, 1, 0, 0, 0, dateTime.Kind);
+
+        /// <summary>
+        /// Returns a new <see cref="DateTime"/> set to the last tick of 31 December of the same year.
+        /// The <see cref="DateTime.Kind"/> of the result matches the input.
+        /// </summary>
+        /// <returns>The last representable tick of the year containing <paramref name="dateTime"/>.</returns>
+        public DateTime EndOfYear()
+            => new DateTime(dateTime.Year, 12, 31, 0, 0, 0, dateTime.Kind)
+                .AddTicks(TimeSpan.TicksPerDay - 1);
+
+        /// <summary>
+        /// Rounds the date and time down to a whole multiple of <paramref name="interval"/>, for example to
+        /// the start of its 15-minute or 1-hour bucket.
+        /// The <see cref="DateTime.Kind"/> of the result matches the input.
+        /// </summary>
+        /// <remarks>
+        /// Buckets are counted from <see cref="DateTime.MinValue"/>, so an interval that divides a day
+        /// (such as 15 minutes, 1 hour or 6 hours) aligns with midnight, and a 7-day interval starts on a Monday.
+        /// </remarks>
+        /// <param name="interval">The bucket length.</param>
+        /// <returns>The start of the bucket that contains <paramref name="dateTime"/>.</returns>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="interval"/> is zero or negative.</exception>
+        public DateTime FloorTo(TimeSpan interval)
+        {
+            var intervalTicks = CalendarMath.GetPositiveTicks(interval, nameof(interval));
+            return new DateTime(dateTime.Ticks - (dateTime.Ticks % intervalTicks), dateTime.Kind);
+        }
+
+        /// <summary>
+        /// Rounds the date and time up to a whole multiple of <paramref name="interval"/>; a value already on
+        /// a multiple is returned unchanged.
+        /// The <see cref="DateTime.Kind"/> of the result matches the input.
+        /// </summary>
+        /// <remarks>
+        /// Buckets are counted from <see cref="DateTime.MinValue"/>, as in <see cref="FloorTo(DateTime, TimeSpan)"/>.
+        /// </remarks>
+        /// <param name="interval">The bucket length.</param>
+        /// <returns>The end of the bucket that contains <paramref name="dateTime"/>, or <paramref name="dateTime"/> when it is on a bucket boundary.</returns>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="interval"/> is zero or negative.</exception>
+        public DateTime CeilingTo(TimeSpan interval)
+        {
+            var floor = dateTime.FloorTo(interval);
+            return floor == dateTime
+                ? floor
+                : floor.Add(interval);
+        }
     }
 }
