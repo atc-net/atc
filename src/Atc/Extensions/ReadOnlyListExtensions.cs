@@ -2,50 +2,57 @@
 namespace System.Collections.Generic;
 
 [ExcludeFromCodeCoverage]
+[SuppressMessage(
+    "Design",
+    "CA1034:Nested types should not be visible",
+    Justification = "False positive on C# 14 extension blocks; analyzer mistakes the extension parameter scope for a nested type.")]
 public static class ReadOnlyListExtensions
 {
-    public static IEnumerable<IEnumerable<string>> GetUniqueCombinations(
-        this IReadOnlyList<string> list)
+    extension(IReadOnlyList<string> list)
     {
-        if (list is null)
+        public IEnumerable<IEnumerable<string>> GetUniqueCombinations()
         {
-            throw new ArgumentNullException(nameof(list));
+            if (list is null)
+            {
+                throw new ArgumentNullException(nameof(list));
+            }
+
+            return GetPowerSet(list).Where(subset => subset.Any());
         }
 
-        return GetPowerSet(list).Where(subset => subset.Any());
+        public IEnumerable<string> GetUniqueCombinationsAsCommaSeparated()
+        {
+            if (list is null)
+            {
+                throw new ArgumentNullException(nameof(list));
+            }
+
+            return GetPowerSet(list)
+                .Select(subset => string.Join(",", subset.ToArray()))
+                .Where(x => x.Length > 0)
+                .ToList();
+        }
     }
 
-    public static IEnumerable<string> GetUniqueCombinationsAsCommaSeparated(
-        this IReadOnlyList<string> list)
+    extension<T>(IReadOnlyList<T> list)
     {
-        if (list is null)
+        public IEnumerable<IEnumerable<T>> GetPowerSet()
         {
-            throw new ArgumentNullException(nameof(list));
+            if (list is null)
+            {
+                throw new ArgumentNullException(nameof(list));
+            }
+
+            if (list.Count >= 31)
+            {
+                throw new ArgumentOutOfRangeException(nameof(list), $"Cannot compute a power set for a list with {list.Count} elements; the bitmask overflows int at 31.");
+            }
+
+            return from m in Enumerable.Range(0, 1 << list.Count)
+                select
+                    from i in Enumerable.Range(0, list.Count)
+                    where (m & (1 << i)) != 0
+                    select list[i];
         }
-
-        return GetPowerSet(list)
-            .Select(subset => string.Join(",", subset.ToArray()))
-            .Where(x => x.Length > 0)
-            .ToList();
-    }
-
-    public static IEnumerable<IEnumerable<T>> GetPowerSet<T>(
-        this IReadOnlyList<T> list)
-    {
-        if (list is null)
-        {
-            throw new ArgumentNullException(nameof(list));
-        }
-
-        if (list.Count >= 31)
-        {
-            throw new ArgumentOutOfRangeException(nameof(list), $"Cannot compute a power set for a list with {list.Count} elements; the bitmask overflows int at 31.");
-        }
-
-        return from m in Enumerable.Range(0, 1 << list.Count)
-            select
-                from i in Enumerable.Range(0, list.Count)
-                where (m & (1 << i)) != 0
-                select list[i];
     }
 }

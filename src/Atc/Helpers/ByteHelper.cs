@@ -71,5 +71,8 @@ public static class ByteHelper
     /// </code>
     /// </example>
     public static string ToStringWithPrefix(byte[] bytes)
-        => bytes.ToHexWithPrefix();
+    {
+        ArgumentNullException.ThrowIfNull(bytes);
+        return bytes.ToHexWithPrefix();
+    }
 }

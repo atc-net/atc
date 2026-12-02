@@ -4,37 +4,39 @@ namespace System.ComponentModel.DataAnnotations;
 /// <summary>
 /// Extension methods for <see cref="RegularExpressionAttribute"/>.
 /// </summary>
+[SuppressMessage(
+    "Design",
+    "CA1034:Nested types should not be visible",
+    Justification = "False positive on C# 14 extension blocks; analyzer mistakes the extension parameter scope for a nested type.")]
 public static class RegularExpressionAttributeExtensions
 {
-    /// <summary>
-    /// Gets the escaped pattern from a <see cref="RegularExpressionAttribute"/> suitable for code generation.
-    /// </summary>
     /// <param name="regularExpressionAttribute">The regular expression attribute.</param>
-    /// <param name="ensureQuotes">If set to <see langword="true"/>, ensures the result is wrapped in double quotes.</param>
-    /// <returns>The escaped pattern string.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="regularExpressionAttribute"/> is <see langword="null"/>.</exception>
-    public static string GetEscapedPattern(
-        this RegularExpressionAttribute regularExpressionAttribute,
-        bool ensureQuotes = true)
+    extension(RegularExpressionAttribute regularExpressionAttribute)
     {
-        if (regularExpressionAttribute is null)
+        /// <summary>
+        /// Gets the escaped pattern from a <see cref="RegularExpressionAttribute"/> suitable for code generation.
+        /// </summary>
+        /// <param name="ensureQuotes">If set to <see langword="true"/>, ensures the result is wrapped in double quotes.</param>
+        /// <returns>The escaped pattern string.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="regularExpressionAttribute"/> is <see langword="null"/>.</exception>
+        public string GetEscapedPattern(bool ensureQuotes = true)
         {
-            throw new ArgumentNullException(nameof(regularExpressionAttribute));
-        }
+            ArgumentNullException.ThrowIfNull(regularExpressionAttribute);
 
-        if (!regularExpressionAttribute.Pattern.Contains(@"\\", StringComparison.Ordinal))
-        {
-            return FormatStringLiteral(regularExpressionAttribute.Pattern, quote: ensureQuotes);
-        }
+            if (!regularExpressionAttribute.Pattern.Contains(@"\\", StringComparison.Ordinal))
+            {
+                return FormatStringLiteral(regularExpressionAttribute.Pattern, quote: ensureQuotes);
+            }
 
-        if (ensureQuotes &&
-            !regularExpressionAttribute.Pattern.StartsWith('"') &&
-            !regularExpressionAttribute.Pattern.EndsWith('"'))
-        {
-            return $"\"{regularExpressionAttribute.Pattern}\"";
-        }
+            if (ensureQuotes &&
+                !regularExpressionAttribute.Pattern.StartsWith('"') &&
+                !regularExpressionAttribute.Pattern.EndsWith('"'))
+            {
+                return $"\"{regularExpressionAttribute.Pattern}\"";
+            }
 
-        return regularExpressionAttribute.Pattern;
+            return regularExpressionAttribute.Pattern;
+        }
     }
 
     /// <summary>

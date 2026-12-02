@@ -40,7 +40,7 @@ public static class SearchQueryHelper
     {
         options ??= new SearchQueryOptions();
         var terms = new List<SearchTerm>();
-        var text = search.TrimToNull();
+        var text = StringExtensions.TrimToNull(search);
         if (text is null)
         {
             return terms;

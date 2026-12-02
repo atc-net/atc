@@ -4,126 +4,135 @@ namespace System.Reflection;
 /// <summary>
 /// Extensions for the <see cref="MemberInfo"/> class.
 /// </summary>
+[SuppressMessage(
+    "Design",
+    "CA1034:Nested types should not be visible",
+    Justification = "False positive on C# 14 extension blocks; analyzer mistakes the extension parameter scope for a nested type.")]
 public static class MemberInfoExtensions
 {
-    /// <summary>
-    /// Determines whether the member has any custom attributes of the specified type.
-    /// </summary>
-    /// <typeparam name="T">The attribute type to check for. Must derive from <see cref="Attribute"/>.</typeparam>
     /// <param name="element">The member to check for custom attributes.</param>
-    /// <returns><see langword="true"/> if the member has one or more custom attributes of type <typeparamref name="T"/>; otherwise, <see langword="false"/>.</returns>
-    [SuppressMessage("", "CA2263:Prefer the generic overload", Justification = "OK")]
-    public static bool AnyCustomAttributes<T>(this MemberInfo element)
-        where T : Attribute
+    extension(MemberInfo element)
     {
-        ArgumentNullException.ThrowIfNull(element);
-        return element.IsDefined(typeof(T), inherit: false);
+        /// <summary>
+        /// Determines whether the member has any custom attributes of the specified type.
+        /// </summary>
+        /// <typeparam name="T">The attribute type to check for. Must derive from <see cref="Attribute"/>.</typeparam>
+        /// <returns><see langword="true"/> if the member has one or more custom attributes of type <typeparamref name="T"/>; otherwise, <see langword="false"/>.</returns>
+        [SuppressMessage("", "CA2263:Prefer the generic overload", Justification = "OK")]
+        public bool AnyCustomAttributes<T>()
+            where T : Attribute
+        {
+            ArgumentNullException.ThrowIfNull(element);
+            return element.IsDefined(typeof(T), inherit: false);
+        }
     }
 
-    /// <summary>
-    /// Determines whether [has exclude from code coverage attribute].
-    /// </summary>
     /// <param name="memberInfo">The member information.</param>
-    /// <returns>
-    ///   <see langword="true" /> if [has exclude from code coverage attribute] [the specified member information]; otherwise, <see langword="false" />.
-    /// </returns>
-    /// <exception cref="ArgumentNullException">memberInfo.</exception>
-    public static bool HasExcludeFromCodeCoverageAttribute(
-        this MemberInfo memberInfo)
+    extension(MemberInfo memberInfo)
     {
-        if (memberInfo is null)
+        /// <summary>
+        /// Determines whether [has exclude from code coverage attribute].
+        /// </summary>
+        /// <returns>
+        ///   <see langword="true" /> if [has exclude from code coverage attribute] [the specified member information]; otherwise, <see langword="false" />.
+        /// </returns>
+        /// <exception cref="ArgumentNullException">memberInfo.</exception>
+        public bool HasExcludeFromCodeCoverageAttribute()
         {
-            throw new ArgumentNullException(nameof(memberInfo));
+            if (memberInfo is null)
+            {
+                throw new ArgumentNullException(nameof(memberInfo));
+            }
+
+            return memberInfo.IsDefined(typeof(ExcludeFromCodeCoverageAttribute), inherit: false);
         }
 
-        return memberInfo.IsDefined(typeof(ExcludeFromCodeCoverageAttribute), inherit: false);
-    }
-
-    /// <summary>
-    /// Determines whether the member has the CompilerGenerated attribute.
-    /// </summary>
-    /// <param name="memberInfo">The member information to check.</param>
-    /// <returns><see langword="true"/> if the member has the CompilerGenerated attribute; otherwise, <see langword="false"/>.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="memberInfo"/> is null.</exception>
-    public static bool HasCompilerGeneratedAttribute(this MemberInfo memberInfo)
-    {
-        if (memberInfo is null)
+        /// <summary>
+        /// Determines whether the member has the CompilerGenerated attribute.
+        /// </summary>
+        /// <returns><see langword="true"/> if the member has the CompilerGenerated attribute; otherwise, <see langword="false"/>.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="memberInfo"/> is null.</exception>
+        public bool HasCompilerGeneratedAttribute()
         {
-            throw new ArgumentNullException(nameof(memberInfo));
+            if (memberInfo is null)
+            {
+                throw new ArgumentNullException(nameof(memberInfo));
+            }
+
+            return memberInfo.IsDefined(typeof(CompilerGeneratedAttribute), inherit: false);
         }
 
-        return memberInfo.IsDefined(typeof(CompilerGeneratedAttribute), inherit: false);
-    }
-
-    /// <summary>
-    /// Determines whether [has ignore display attribute].
-    /// </summary>
-    /// <param name="memberInfo">The member information.</param>
-    /// <returns>
-    ///   <see langword="true" /> if [has ignore display attribute] [the specified member information]; otherwise, <see langword="false" />.
-    /// </returns>
-    /// <exception cref="ArgumentNullException">memberInfo.</exception>
-    public static bool HasIgnoreDisplayAttribute(this MemberInfo memberInfo)
-    {
-        if (memberInfo is null)
+        /// <summary>
+        /// Determines whether [has ignore display attribute].
+        /// </summary>
+        /// <returns>
+        ///   <see langword="true" /> if [has ignore display attribute] [the specified member information]; otherwise, <see langword="false" />.
+        /// </returns>
+        /// <exception cref="ArgumentNullException">memberInfo.</exception>
+        public bool HasIgnoreDisplayAttribute()
         {
-            throw new ArgumentNullException(nameof(memberInfo));
+            if (memberInfo is null)
+            {
+                throw new ArgumentNullException(nameof(memberInfo));
+            }
+
+            return memberInfo.IsDefined(typeof(IgnoreDisplayAttribute), inherit: false);
         }
 
-        return memberInfo.IsDefined(typeof(IgnoreDisplayAttribute), inherit: false);
-    }
-
-    /// <summary>
-    /// Determines whether [has required attribute].
-    /// </summary>
-    /// <param name="memberInfo">The member information.</param>
-    /// <returns>
-    ///   <see langword="true" /> if [has required attribute] [the specified member information]; otherwise, <see langword="false" />.
-    /// </returns>
-    /// <exception cref="ArgumentNullException">memberInfo.</exception>
-    public static bool HasRequiredAttribute(this MemberInfo memberInfo)
-    {
-        if (memberInfo is null)
+        /// <summary>
+        /// Determines whether [has required attribute].
+        /// </summary>
+        /// <returns>
+        ///   <see langword="true" /> if [has required attribute] [the specified member information]; otherwise, <see langword="false" />.
+        /// </returns>
+        /// <exception cref="ArgumentNullException">memberInfo.</exception>
+        public bool HasRequiredAttribute()
         {
-            throw new ArgumentNullException(nameof(memberInfo));
-        }
+            if (memberInfo is null)
+            {
+                throw new ArgumentNullException(nameof(memberInfo));
+            }
 
-        return memberInfo.IsDefined(typeof(RequiredAttribute), inherit: false);
+            return memberInfo.IsDefined(typeof(RequiredAttribute), inherit: false);
+        }
     }
 
-    /// <summary>
-    /// Determines whether the member is a property with a setter method.
-    /// </summary>
     /// <param name="member">The member to check.</param>
-    /// <returns><see langword="true"/> if the member is a property with a setter; otherwise, <see langword="false"/>.</returns>
-    public static bool IsPropertyWithSetter(this MemberInfo member)
+    extension(MemberInfo member)
     {
-        var property = member as PropertyInfo;
-
-        return property?.GetSetMethod(true) is not null;
-    }
-
-    /// <summary>
-    /// Gets the underlying type of the member (event, field, method return, or property type).
-    /// </summary>
-    /// <param name="member">The member whose underlying type to retrieve.</param>
-    /// <returns>The underlying type of the member.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="member"/> is null.</exception>
-    /// <exception cref="UnexpectedTypeException">Thrown when the member is not an EventInfo, FieldInfo, MethodInfo, or PropertyInfo.</exception>
-    public static Type GetUnderlyingType(this MemberInfo member)
-    {
-        if (member is null)
+        /// <summary>
+        /// Determines whether the member is a property with a setter method.
+        /// </summary>
+        /// <returns><see langword="true"/> if the member is a property with a setter; otherwise, <see langword="false"/>.</returns>
+        public bool IsPropertyWithSetter()
         {
-            throw new ArgumentNullException(nameof(member));
+            var property = member as PropertyInfo;
+
+            return property?.GetSetMethod(true) is not null;
         }
 
-        return member.MemberType switch
+        /// <summary>
+        /// Gets the underlying type of the member (event, field, method return, or property type).
+        /// </summary>
+        /// <returns>The underlying type of the member.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="member"/> is null.</exception>
+        /// <exception cref="UnexpectedTypeException">Thrown when the member is not an EventInfo, FieldInfo, MethodInfo, or PropertyInfo.</exception>
+        [SuppressMessage("Design", "CA1024:Use properties where appropriate", Justification = "Kept as a method: it was a classic extension method, and changing it to a property would break callers.")]
+        public Type GetUnderlyingType()
         {
-            MemberTypes.Event => ((EventInfo)member).EventHandlerType!,
-            MemberTypes.Field => ((FieldInfo)member).FieldType,
-            MemberTypes.Method => ((MethodInfo)member).ReturnType,
-            MemberTypes.Property => ((PropertyInfo)member).PropertyType,
-            _ => throw new UnexpectedTypeException("Input MemberInfo must be if type EventInfo, FieldInfo, MethodInfo, or PropertyInfo"),
-        };
+            if (member is null)
+            {
+                throw new ArgumentNullException(nameof(member));
+            }
+
+            return member.MemberType switch
+            {
+                MemberTypes.Event => ((EventInfo)member).EventHandlerType!,
+                MemberTypes.Field => ((FieldInfo)member).FieldType,
+                MemberTypes.Method => ((MethodInfo)member).ReturnType,
+                MemberTypes.Property => ((PropertyInfo)member).PropertyType,
+                _ => throw new UnexpectedTypeException("Input MemberInfo must be if type EventInfo, FieldInfo, MethodInfo, or PropertyInfo"),
+            };
+        }
     }
 }

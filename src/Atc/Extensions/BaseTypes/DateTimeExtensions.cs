@@ -4,365 +4,339 @@ namespace System;
 /// <summary>
 /// Extensions for the <see cref="DateTime"/> class.
 /// </summary>
+[SuppressMessage(
+    "Design",
+    "CA1034:Nested types should not be visible",
+    Justification = "False positive on C# 14 extension blocks; analyzer mistakes the extension parameter scope for a nested type.")]
 public static class DateTimeExtensions
 {
-    /// <summary>
-    /// Returns true if the date is between or equal to one of the two values.
-    /// </summary>
     /// <param name="date">DateTime Base, from where the calculation will be preformed.</param>
-    /// <param name="startDate">Start date to check for.</param>
-    /// <param name="endDate">End date to check for.</param>
-    /// <returns>boolean value indicating if the date is between or equal to one of the two values.</returns>
-    public static bool IsBetween(
-        this DateTime date,
-        DateTime startDate,
-        DateTime endDate)
+    extension(DateTime date)
     {
-        var ticks = date.Ticks;
-        return ticks >= startDate.Ticks && ticks <= endDate.Ticks;
+        /// <summary>
+        /// Returns true if the date is between or equal to one of the two values.
+        /// </summary>
+        /// <param name="startDate">Start date to check for.</param>
+        /// <param name="endDate">End date to check for.</param>
+        /// <returns>boolean value indicating if the date is between or equal to one of the two values.</returns>
+        public bool IsBetween(
+            DateTime startDate,
+            DateTime endDate)
+        {
+            var ticks = date.Ticks;
+            return ticks >= startDate.Ticks && ticks <= endDate.Ticks;
+        }
+
+        /// <summary>
+        /// Gets the week number from a given date.
+        /// </summary>
+        /// <returns>The week number from the given date.</returns>
+        public int GetWeekNumber()
+            => CultureInfo.CurrentCulture.Calendar.GetWeekOfYear(date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+
+        /// <summary>
+        /// Gets the week number from a given date using the current UI culture's calendar.
+        /// Use this variant when rendering the week number for display in a user interface.
+        /// </summary>
+        /// <returns>The week number from the given date.</returns>
+        public int GetWeekNumberUi()
+            => CultureInfo.CurrentUICulture.Calendar.GetWeekOfYear(date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
     }
 
-    /// <summary>
-    /// Gets the pretty time difference.
-    /// </summary>
     /// <param name="startDate">The start date.</param>
-    /// <param name="decimalPrecision">The decimal precision.</param>
-    public static string GetPrettyTimeDiff(
-        this DateTime startDate,
-        int decimalPrecision = 3)
-        => GetPrettyTimeDiff(startDate, DateTime.Now, decimalPrecision);
-
-    /// <summary>
-    /// Gets the pretty time difference.
-    /// </summary>
-    /// <param name="startDate">The start date.</param>
-    /// <param name="endDate">The end date.</param>
-    /// <param name="decimalPrecision">The decimal precision.</param>
-    public static string GetPrettyTimeDiff(
-        this DateTime startDate,
-        DateTime endDate,
-        int decimalPrecision = 3)
+    extension(DateTime startDate)
     {
-        var timeSpan = new TimeSpan(endDate.Ticks - startDate.Ticks);
-        return timeSpan.GetPrettyTime(decimalPrecision);
-    }
+        /// <summary>
+        /// Gets the pretty time difference.
+        /// </summary>
+        /// <param name="decimalPrecision">The decimal precision.</param>
+        public string GetPrettyTimeDiff(int decimalPrecision = 3)
+            => GetPrettyTimeDiff(startDate, DateTime.Now, decimalPrecision);
 
-    /// <summary>
-    /// Gets the week number from a given date.
-    /// </summary>
-    /// <param name="date">The date.</param>
-    /// <returns>The week number from the given date.</returns>
-    public static int GetWeekNumber(this DateTime date)
-        => CultureInfo.CurrentCulture.Calendar.GetWeekOfYear(date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
-
-    /// <summary>
-    /// Gets the week number from a given date using the current UI culture's calendar.
-    /// Use this variant when rendering the week number for display in a user interface.
-    /// </summary>
-    /// <param name="date">The date.</param>
-    /// <returns>The week number from the given date.</returns>
-    public static int GetWeekNumberUi(this DateTime date)
-        => CultureInfo.CurrentUICulture.Calendar.GetWeekOfYear(date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
-
-    /// <summary>
-    /// Find the diff between to DateTimes.
-    /// </summary>
-    /// <param name="startDate">The start date.</param>
-    /// <param name="endDate">The end date.</param>
-    /// <param name="howToCompare">The how to compare.</param>
-    /// <returns>The number between start date and end date, depend on the DiffCompareType.</returns>
-    [SuppressMessage("Microsoft.Design", "CA1031:Do not catch general exception types", Justification = "OK.")]
-    public static double DateTimeDiff(
-        this DateTime startDate,
-        DateTime endDate,
-        DateTimeDiffCompareType howToCompare)
-    {
-        double diff;
-        try
+        /// <summary>
+        /// Gets the pretty time difference.
+        /// </summary>
+        /// <param name="endDate">The end date.</param>
+        /// <param name="decimalPrecision">The decimal precision.</param>
+        public string GetPrettyTimeDiff(
+            DateTime endDate,
+            int decimalPrecision = 3)
         {
             var timeSpan = new TimeSpan(endDate.Ticks - startDate.Ticks);
-            diff = howToCompare switch
+            return timeSpan.GetPrettyTime(decimalPrecision);
+        }
+
+        /// <summary>
+        /// Find the diff between to DateTimes.
+        /// </summary>
+        /// <param name="endDate">The end date.</param>
+        /// <param name="howToCompare">The how to compare.</param>
+        /// <returns>The number between start date and end date, depend on the DiffCompareType.</returns>
+        [SuppressMessage("Microsoft.Design", "CA1031:Do not catch general exception types", Justification = "OK.")]
+        public double DateTimeDiff(
+            DateTime endDate,
+            DateTimeDiffCompareType howToCompare)
+        {
+            double diff;
+            try
             {
-                DateTimeDiffCompareType.Ticks => Convert.ToDouble(timeSpan.Ticks),
-                DateTimeDiffCompareType.Milliseconds => Convert.ToDouble(timeSpan.TotalMilliseconds),
-                DateTimeDiffCompareType.Seconds => Convert.ToDouble(timeSpan.TotalSeconds),
-                DateTimeDiffCompareType.Minutes => Convert.ToDouble(timeSpan.TotalMinutes),
-                DateTimeDiffCompareType.Hours => Convert.ToDouble(timeSpan.TotalHours),
-                DateTimeDiffCompareType.Days => Convert.ToDouble(timeSpan.TotalDays),
-                DateTimeDiffCompareType.Year => Convert.ToDouble(timeSpan.TotalDays / 365),
-                DateTimeDiffCompareType.Quartal => Convert.ToDouble(timeSpan.TotalDays / 365 / 4),
-                _ => Convert.ToDouble(timeSpan.TotalDays),
-            };
-        }
-        catch
-        {
-            diff = -1;
-        }
+                var timeSpan = new TimeSpan(endDate.Ticks - startDate.Ticks);
+                diff = howToCompare switch
+                {
+                    DateTimeDiffCompareType.Ticks => Convert.ToDouble(timeSpan.Ticks),
+                    DateTimeDiffCompareType.Milliseconds => Convert.ToDouble(timeSpan.TotalMilliseconds),
+                    DateTimeDiffCompareType.Seconds => Convert.ToDouble(timeSpan.TotalSeconds),
+                    DateTimeDiffCompareType.Minutes => Convert.ToDouble(timeSpan.TotalMinutes),
+                    DateTimeDiffCompareType.Hours => Convert.ToDouble(timeSpan.TotalHours),
+                    DateTimeDiffCompareType.Days => Convert.ToDouble(timeSpan.TotalDays),
+                    DateTimeDiffCompareType.Year => Convert.ToDouble(timeSpan.TotalDays / 365),
+                    DateTimeDiffCompareType.Quartal => Convert.ToDouble(timeSpan.TotalDays / 365 / 4),
+                    _ => Convert.ToDouble(timeSpan.TotalDays),
+                };
+            }
+            catch
+            {
+                diff = -1;
+            }
 
-        return diff;
+            return diff;
+        }
     }
 
-    /// <summary>
-    /// To the iso8601 date.
-    /// </summary>
     /// <param name="dateTime">The date time.</param>
-    /// <example>
-    /// string isoDate = DateTime.UtcNow.ToIso8601Date();.
-    /// </example>
-    public static string ToIso8601Date(this DateTime dateTime)
-        => dateTime.ToString(GlobalizationConstants.DateTimeIso8601, GlobalizationConstants.EnglishCultureInfo);
-
-    /// <summary>
-    /// To the iso8601 UTC date.
-    /// </summary>
-    /// <param name="dateTime">The date time.</param>
-    public static string ToIso8601UtcDate(this DateTime dateTime)
-        => dateTime
-            .ToUniversalTime()
-            .ToString(GlobalizationConstants.DateTimeIso8601, GlobalizationConstants.EnglishCultureInfo);
-
-    /// <summary>
-    /// Converts a DateTime to a string using the long date pattern of the current UI culture.
-    /// Use this variant when rendering output for display in a user interface.
-    /// </summary>
-    /// <param name="dateTime">The DateTime to format.</param>
-    /// <returns>A string representation of the DateTime using the long date pattern of the current UI culture.</returns>
-    public static string ToLongDateStringUi(this DateTime dateTime)
-        => dateTime.ToLongDateString(CultureInfo.CurrentUICulture.DateTimeFormat);
-
-    /// <summary>
-    /// Converts a DateTime to a string using the long date pattern of a specific culture.
-    /// </summary>
-    /// <param name="dateTime">The DateTime to format.</param>
-    /// <param name="cultureInfo">The culture whose date format to use.</param>
-    /// <returns>A string representation of the DateTime using the long date pattern of the specified culture.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="cultureInfo"/> is null.</exception>
-    public static string ToLongDateStringUsingSpecificCulture(
-        this DateTime dateTime,
-        CultureInfo cultureInfo)
+    extension(DateTime dateTime)
     {
-        if (cultureInfo is null)
+        /// <summary>
+        /// To the iso8601 date.
+        /// </summary>
+        /// <example>
+        /// string isoDate = DateTime.UtcNow.ToIso8601Date();.
+        /// </example>
+        public string ToIso8601Date()
+            => dateTime.ToString(GlobalizationConstants.DateTimeIso8601, GlobalizationConstants.EnglishCultureInfo);
+
+        /// <summary>
+        /// To the iso8601 UTC date.
+        /// </summary>
+        public string ToIso8601UtcDate()
+            => dateTime
+                .ToUniversalTime()
+                .ToString(GlobalizationConstants.DateTimeIso8601, GlobalizationConstants.EnglishCultureInfo);
+
+        /// <summary>
+        /// Converts a DateTime to a string using the long date pattern of the current UI culture.
+        /// Use this variant when rendering output for display in a user interface.
+        /// </summary>
+        /// <returns>A string representation of the DateTime using the long date pattern of the current UI culture.</returns>
+        public string ToLongDateStringUi()
+            => dateTime.ToLongDateString(CultureInfo.CurrentUICulture.DateTimeFormat);
+
+        /// <summary>
+        /// Converts a DateTime to a string using the long date pattern of a specific culture.
+        /// </summary>
+        /// <param name="cultureInfo">The culture whose date format to use.</param>
+        /// <returns>A string representation of the DateTime using the long date pattern of the specified culture.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="cultureInfo"/> is null.</exception>
+        public string ToLongDateStringUsingSpecificCulture(
+            CultureInfo cultureInfo)
         {
-            throw new ArgumentNullException(nameof(cultureInfo));
+            if (cultureInfo is null)
+            {
+                throw new ArgumentNullException(nameof(cultureInfo));
+            }
+
+            return dateTime.ToLongDateString(cultureInfo.DateTimeFormat);
         }
 
-        return dateTime.ToLongDateString(cultureInfo.DateTimeFormat);
-    }
-
-    /// <summary>
-    /// Converts a DateTime to a string using the long date pattern of the provided DateTimeFormatInfo.
-    /// </summary>
-    /// <param name="dateTime">The DateTime to format.</param>
-    /// <param name="dateTimeFormatInfo">The DateTimeFormatInfo specifying the format to use.</param>
-    /// <returns>
-    /// A string representation of the DateTime using the long date pattern
-    /// of the provided DateTimeFormatInfo.
-    /// </returns>
-    public static string ToLongDateString(
-        this DateTime dateTime,
-        DateTimeFormatInfo dateTimeFormatInfo)
-    {
-        if (dateTimeFormatInfo == null)
+        /// <summary>
+        /// Converts a DateTime to a string using the long date pattern of the provided DateTimeFormatInfo.
+        /// </summary>
+        /// <param name="dateTimeFormatInfo">The DateTimeFormatInfo specifying the format to use.</param>
+        /// <returns>
+        /// A string representation of the DateTime using the long date pattern
+        /// of the provided DateTimeFormatInfo.
+        /// </returns>
+        public string ToLongDateString(DateTimeFormatInfo dateTimeFormatInfo)
         {
-            throw new ArgumentNullException(nameof(dateTimeFormatInfo));
+            if (dateTimeFormatInfo == null)
+            {
+                throw new ArgumentNullException(nameof(dateTimeFormatInfo));
+            }
+
+            return dateTime.ToString(
+                dateTimeFormatInfo.LongDatePattern,
+                dateTimeFormatInfo);
         }
 
-        return dateTime.ToString(
-            dateTimeFormatInfo.LongDatePattern,
-            dateTimeFormatInfo);
-    }
+        /// <summary>
+        /// Converts a DateTime to a string using the long time pattern of the current UI culture.
+        /// Use this variant when rendering output for display in a user interface.
+        /// </summary>
+        /// <returns>A string representation of the DateTime using the long time pattern of the current UI culture.</returns>
+        public string ToLongTimeStringUi()
+            => dateTime.ToLongTimeString(CultureInfo.CurrentUICulture.DateTimeFormat);
 
-    /// <summary>
-    /// Converts a DateTime to a string using the long time pattern of the current UI culture.
-    /// Use this variant when rendering output for display in a user interface.
-    /// </summary>
-    /// <param name="dateTime">The DateTime to format.</param>
-    /// <returns>A string representation of the DateTime using the long time pattern of the current UI culture.</returns>
-    public static string ToLongTimeStringUi(this DateTime dateTime)
-        => dateTime.ToLongTimeString(CultureInfo.CurrentUICulture.DateTimeFormat);
-
-    /// <summary>
-    /// Converts a DateTime to a string using the long time pattern of a specific culture.
-    /// </summary>
-    /// <param name="dateTime">The DateTime to format.</param>
-    /// <param name="cultureInfo">The culture whose time format to use.</param>
-    /// <returns>A string representation of the DateTime using the long time pattern of the specified culture.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="cultureInfo"/> is null.</exception>
-    public static string ToLongTimeStringUsingSpecificCulture(
-        this DateTime dateTime,
-        CultureInfo cultureInfo)
-    {
-        if (cultureInfo is null)
+        /// <summary>
+        /// Converts a DateTime to a string using the long time pattern of a specific culture.
+        /// </summary>
+        /// <param name="cultureInfo">The culture whose time format to use.</param>
+        /// <returns>A string representation of the DateTime using the long time pattern of the specified culture.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="cultureInfo"/> is null.</exception>
+        public string ToLongTimeStringUsingSpecificCulture(
+            CultureInfo cultureInfo)
         {
-            throw new ArgumentNullException(nameof(cultureInfo));
+            if (cultureInfo is null)
+            {
+                throw new ArgumentNullException(nameof(cultureInfo));
+            }
+
+            return dateTime.ToLongTimeString(cultureInfo.DateTimeFormat);
         }
 
-        return dateTime.ToLongTimeString(cultureInfo.DateTimeFormat);
-    }
-
-    /// <summary>
-    /// Converts a DateTime to a string using the long time pattern of the provided DateTimeFormatInfo.
-    /// </summary>
-    /// <param name="dateTime">The DateTime to format.</param>
-    /// <param name="dateTimeFormatInfo">The DateTimeFormatInfo specifying the format to use.</param>
-    /// <returns>
-    /// A string representation of the DateTime using the long time pattern of the provided DateTimeFormatInfo.
-    /// </returns>
-    public static string ToLongTimeString(
-        this DateTime dateTime,
-        DateTimeFormatInfo dateTimeFormatInfo)
-    {
-        if (dateTimeFormatInfo == null)
+        /// <summary>
+        /// Converts a DateTime to a string using the long time pattern of the provided DateTimeFormatInfo.
+        /// </summary>
+        /// <param name="dateTimeFormatInfo">The DateTimeFormatInfo specifying the format to use.</param>
+        /// <returns>
+        /// A string representation of the DateTime using the long time pattern of the provided DateTimeFormatInfo.
+        /// </returns>
+        public string ToLongTimeString(DateTimeFormatInfo dateTimeFormatInfo)
         {
-            throw new ArgumentNullException(nameof(dateTimeFormatInfo));
+            if (dateTimeFormatInfo == null)
+            {
+                throw new ArgumentNullException(nameof(dateTimeFormatInfo));
+            }
+
+            return dateTime.ToString(
+                dateTimeFormatInfo.LongTimePattern,
+                dateTimeFormatInfo);
         }
 
-        return dateTime.ToString(
-            dateTimeFormatInfo.LongTimePattern,
-            dateTimeFormatInfo);
-    }
+        /// <summary>
+        /// Converts a DateTime to a string using the short date pattern of the current UI culture.
+        /// Use this variant when rendering output for display in a user interface.
+        /// </summary>
+        /// <returns>A string representation of the DateTime using the short date pattern of the current UI culture.</returns>
+        public string ToShortDateStringUi()
+            => dateTime.ToShortDateString(CultureInfo.CurrentUICulture.DateTimeFormat);
 
-    /// <summary>
-    /// Converts a DateTime to a string using the short date pattern of the current UI culture.
-    /// Use this variant when rendering output for display in a user interface.
-    /// </summary>
-    /// <param name="dateTime">The DateTime to format.</param>
-    /// <returns>A string representation of the DateTime using the short date pattern of the current UI culture.</returns>
-    public static string ToShortDateStringUi(this DateTime dateTime)
-        => dateTime.ToShortDateString(CultureInfo.CurrentUICulture.DateTimeFormat);
-
-    /// <summary>
-    /// Converts a DateTime to a string using the short date pattern of a specific culture.
-    /// </summary>
-    /// <param name="dateTime">The DateTime to format.</param>
-    /// <param name="cultureInfo">The culture whose date format to use.</param>
-    /// <returns>A string representation of the DateTime using the short date pattern of the specified culture.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="cultureInfo"/> is null.</exception>
-    public static string ToShortDateStringUsingSpecificCulture(
-        this DateTime dateTime,
-        CultureInfo cultureInfo)
-    {
-        if (cultureInfo is null)
+        /// <summary>
+        /// Converts a DateTime to a string using the short date pattern of a specific culture.
+        /// </summary>
+        /// <param name="cultureInfo">The culture whose date format to use.</param>
+        /// <returns>A string representation of the DateTime using the short date pattern of the specified culture.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="cultureInfo"/> is null.</exception>
+        public string ToShortDateStringUsingSpecificCulture(
+            CultureInfo cultureInfo)
         {
-            throw new ArgumentNullException(nameof(cultureInfo));
+            if (cultureInfo is null)
+            {
+                throw new ArgumentNullException(nameof(cultureInfo));
+            }
+
+            return dateTime.ToShortDateString(cultureInfo.DateTimeFormat);
         }
 
-        return dateTime.ToShortDateString(cultureInfo.DateTimeFormat);
-    }
-
-    /// <summary>
-    /// Converts a DateTime to a string using the short date pattern of the provided DateTimeFormatInfo.
-    /// </summary>
-    /// <param name="dateTime">The DateTime to format.</param>
-    /// <param name="dateTimeFormatInfo">The DateTimeFormatInfo specifying the format to use.</param>
-    /// <returns>
-    /// A string representation of the DateTime using the short date pattern of the provided DateTimeFormatInfo.
-    /// </returns>
-    public static string ToShortDateString(
-        this DateTime dateTime,
-        DateTimeFormatInfo dateTimeFormatInfo)
-    {
-        if (dateTimeFormatInfo == null)
+        /// <summary>
+        /// Converts a DateTime to a string using the short date pattern of the provided DateTimeFormatInfo.
+        /// </summary>
+        /// <param name="dateTimeFormatInfo">The DateTimeFormatInfo specifying the format to use.</param>
+        /// <returns>
+        /// A string representation of the DateTime using the short date pattern of the provided DateTimeFormatInfo.
+        /// </returns>
+        public string ToShortDateString(DateTimeFormatInfo dateTimeFormatInfo)
         {
-            throw new ArgumentNullException(nameof(dateTimeFormatInfo));
+            if (dateTimeFormatInfo == null)
+            {
+                throw new ArgumentNullException(nameof(dateTimeFormatInfo));
+            }
+
+            return dateTime.ToString(
+                dateTimeFormatInfo.ShortDatePattern,
+                dateTimeFormatInfo);
         }
 
-        return dateTime.ToString(
-            dateTimeFormatInfo.ShortDatePattern,
-            dateTimeFormatInfo);
-    }
+        /// <summary>
+        /// Converts a DateTime to a string using the short time pattern of the current UI culture.
+        /// Use this variant when rendering output for display in a user interface.
+        /// </summary>
+        /// <returns>A string representation of the DateTime using the short time pattern of the current UI culture.</returns>
+        public string ToShortTimeStringUi()
+            => dateTime.ToShortTimeString(CultureInfo.CurrentUICulture.DateTimeFormat);
 
-    /// <summary>
-    /// Converts a DateTime to a string using the short time pattern of the current UI culture.
-    /// Use this variant when rendering output for display in a user interface.
-    /// </summary>
-    /// <param name="dateTime">The DateTime to format.</param>
-    /// <returns>A string representation of the DateTime using the short time pattern of the current UI culture.</returns>
-    public static string ToShortTimeStringUi(this DateTime dateTime)
-        => dateTime.ToShortTimeString(CultureInfo.CurrentUICulture.DateTimeFormat);
-
-    /// <summary>
-    /// Converts a DateTime to a string using the short time pattern of a specific culture.
-    /// </summary>
-    /// <param name="dateTime">The DateTime to format.</param>
-    /// <param name="cultureInfo">The culture whose time format to use.</param>
-    /// <returns>A string representation of the DateTime using the short time pattern of the specified culture.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="cultureInfo"/> is null.</exception>
-    public static string ToShortTimeStringUsingSpecificCulture(
-        this DateTime dateTime,
-        CultureInfo cultureInfo)
-    {
-        if (cultureInfo is null)
+        /// <summary>
+        /// Converts a DateTime to a string using the short time pattern of a specific culture.
+        /// </summary>
+        /// <param name="cultureInfo">The culture whose time format to use.</param>
+        /// <returns>A string representation of the DateTime using the short time pattern of the specified culture.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="cultureInfo"/> is null.</exception>
+        public string ToShortTimeStringUsingSpecificCulture(
+            CultureInfo cultureInfo)
         {
-            throw new ArgumentNullException(nameof(cultureInfo));
+            if (cultureInfo is null)
+            {
+                throw new ArgumentNullException(nameof(cultureInfo));
+            }
+
+            return dateTime.ToShortTimeString(cultureInfo.DateTimeFormat);
         }
 
-        return dateTime.ToShortTimeString(cultureInfo.DateTimeFormat);
-    }
-
-    /// <summary>
-    /// Converts a DateTime to a string using the short time pattern of the provided DateTimeFormatInfo.
-    /// </summary>
-    /// <param name="dateTime">The DateTime to format.</param>
-    /// <param name="dateTimeFormatInfo">The DateTimeFormatInfo specifying the format to use.</param>
-    /// <returns>
-    /// A string representation of the DateTime using the short time pattern of the provided DateTimeFormatInfo.
-    /// </returns>
-    public static string ToShortTimeString(
-        this DateTime dateTime,
-        DateTimeFormatInfo dateTimeFormatInfo)
-    {
-        if (dateTimeFormatInfo == null)
+        /// <summary>
+        /// Converts a DateTime to a string using the short time pattern of the provided DateTimeFormatInfo.
+        /// </summary>
+        /// <param name="dateTimeFormatInfo">The DateTimeFormatInfo specifying the format to use.</param>
+        /// <returns>
+        /// A string representation of the DateTime using the short time pattern of the provided DateTimeFormatInfo.
+        /// </returns>
+        public string ToShortTimeString(DateTimeFormatInfo dateTimeFormatInfo)
         {
-            throw new ArgumentNullException(nameof(dateTimeFormatInfo));
+            if (dateTimeFormatInfo == null)
+            {
+                throw new ArgumentNullException(nameof(dateTimeFormatInfo));
+            }
+
+            return dateTime.ToString(
+                dateTimeFormatInfo.ShortTimePattern,
+                dateTimeFormatInfo);
         }
 
-        return dateTime.ToString(
-            dateTimeFormatInfo.ShortTimePattern,
-            dateTimeFormatInfo);
+        /// <summary>
+        /// Returns a new <see cref="DateTime"/> set to the very start of the same day (00:00:00.000).
+        /// The <see cref="DateTime.Kind"/> of the result matches the input.
+        /// </summary>
+        /// <returns>Midnight at the start of <paramref name="dateTime"/>'s date.</returns>
+        public DateTime StartOfDay()
+            => dateTime.Date;
+
+        /// <summary>
+        /// Returns a new <see cref="DateTime"/> set to the very end of the same day (23:59:59.9999999).
+        /// The <see cref="DateTime.Kind"/> of the result matches the input.
+        /// </summary>
+        /// <returns>The last representable tick of <paramref name="dateTime"/>'s date.</returns>
+        public DateTime EndOfDay()
+            => dateTime.Date.AddDays(1).AddTicks(-1);
+
+        /// <summary>
+        /// Returns a new <see cref="DateTime"/> set to the first day of the same month at midnight (00:00:00.000).
+        /// </summary>
+        /// <returns>The first day of the month containing <paramref name="dateTime"/>.</returns>
+        public DateTime StartOfMonth()
+            => new(dateTime.Year, dateTime.Month, 1, 0, 0, 0, dateTime.Kind);
+
+        /// <summary>
+        /// Returns a new <see cref="DateTime"/> set to the last tick of the last day of the same month.
+        /// </summary>
+        /// <returns>The last representable tick of the last day of the month containing <paramref name="dateTime"/>.</returns>
+        public DateTime EndOfMonth()
+            => new DateTime(dateTime.Year, dateTime.Month, DateTime.DaysInMonth(dateTime.Year, dateTime.Month), 0, 0, 0, dateTime.Kind)
+                .AddDays(1)
+                .AddTicks(-1);
+
+        /// <summary>
+        /// Determines whether the specified date falls on a Saturday or Sunday.
+        /// </summary>
+        /// <returns><see langword="true"/> if the day of the week is <see cref="DayOfWeek.Saturday"/> or <see cref="DayOfWeek.Sunday"/>; otherwise, <see langword="false"/>.</returns>
+        public bool IsWeekend()
+            => dateTime.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday;
     }
-
-    /// <summary>
-    /// Returns a new <see cref="DateTime"/> set to the very start of the same day (00:00:00.000).
-    /// The <see cref="DateTime.Kind"/> of the result matches the input.
-    /// </summary>
-    /// <param name="dateTime">The date value.</param>
-    /// <returns>Midnight at the start of <paramref name="dateTime"/>'s date.</returns>
-    public static DateTime StartOfDay(this DateTime dateTime)
-        => dateTime.Date;
-
-    /// <summary>
-    /// Returns a new <see cref="DateTime"/> set to the very end of the same day (23:59:59.9999999).
-    /// The <see cref="DateTime.Kind"/> of the result matches the input.
-    /// </summary>
-    /// <param name="dateTime">The date value.</param>
-    /// <returns>The last representable tick of <paramref name="dateTime"/>'s date.</returns>
-    public static DateTime EndOfDay(this DateTime dateTime)
-        => dateTime.Date.AddDays(1).AddTicks(-1);
-
-    /// <summary>
-    /// Returns a new <see cref="DateTime"/> set to the first day of the same month at midnight (00:00:00.000).
-    /// </summary>
-    /// <param name="dateTime">The date value.</param>
-    /// <returns>The first day of the month containing <paramref name="dateTime"/>.</returns>
-    public static DateTime StartOfMonth(this DateTime dateTime)
-        => new(dateTime.Year, dateTime.Month, 1, 0, 0, 0, dateTime.Kind);
-
-    /// <summary>
-    /// Returns a new <see cref="DateTime"/> set to the last tick of the last day of the same month.
-    /// </summary>
-    /// <param name="dateTime">The date value.</param>
-    /// <returns>The last representable tick of the last day of the month containing <paramref name="dateTime"/>.</returns>
-    public static DateTime EndOfMonth(this DateTime dateTime)
-        => new DateTime(dateTime.Year, dateTime.Month, DateTime.DaysInMonth(dateTime.Year, dateTime.Month), 0, 0, 0, dateTime.Kind)
-            .AddDays(1)
-            .AddTicks(-1);
-
-    /// <summary>
-    /// Determines whether the specified date falls on a Saturday or Sunday.
-    /// </summary>
-    /// <param name="dateTime">The date to test.</param>
-    /// <returns><see langword="true"/> if the day of the week is <see cref="DayOfWeek.Saturday"/> or <see cref="DayOfWeek.Sunday"/>; otherwise, <see langword="false"/>.</returns>
-    public static bool IsWeekend(this DateTime dateTime)
-        => dateTime.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday;
 }

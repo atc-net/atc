@@ -14,7 +14,10 @@ public static class EnumHelper
     /// </summary>
     /// <param name="enumeration">The enumeration.</param>
     public static string GetName(Enum enumeration)
-        => enumeration.GetName();
+    {
+        ArgumentNullException.ThrowIfNull(enumeration);
+        return enumeration.GetName();
+    }
 
     /// <summary>
     /// Gets the enum value.
@@ -59,7 +62,10 @@ public static class EnumHelper
     /// </summary>
     /// <param name="enumeration">The enumeration.</param>
     public static string GetDescription(Enum enumeration)
-        => enumeration.GetDescription();
+    {
+        ArgumentNullException.ThrowIfNull(enumeration);
+        return enumeration.GetDescription();
+    }
 
     /// <summary>
     /// Gets the value from the description.
