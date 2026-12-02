@@ -58,6 +58,13 @@ public class XmlDocumentComment
     /// </summary>
     internal string? ParameterSignature { get; set; }
 
+    /// <summary>
+    /// Gets or sets the receiver parameter documentation of the C# 14 extension blocks this member
+    /// belongs to, mapped by parameter name. Blocks with the same receiver type share one group,
+    /// so this can hold more than one receiver; the renderer picks the one the method actually has.
+    /// </summary>
+    internal Dictionary<string, string>? ReceiverParameters { get; set; }
+
     /// <inheritdoc/>
     public override string ToString()
         => MemberType + ":" + ClassName + "." + MemberName;

@@ -27,6 +27,16 @@ internal static class XmlDocumentCommentParser
         RegexOptions.Compiled,
         TimeSpan.FromSeconds(1));
 
+    private static readonly Regex ExtensionMarkerRegex = new(
+        @"^T:(.+\.<G>\$[^.]+)\.<M>\$[^.]+$",
+        RegexOptions.Compiled,
+        TimeSpan.FromSeconds(1));
+
+    private static readonly Regex ExtensionGroupingCrefRegex = new(
+        @"^M:(.+\.<G>\$[^.(]+)\.",
+        RegexOptions.Compiled,
+        TimeSpan.FromSeconds(1));
+
     private static readonly Regex TypeNameSuffixRegex = new(
         @"\.(?:.(?!\.))+$",
         RegexOptions.Compiled,
@@ -50,6 +60,8 @@ internal static class XmlDocumentCommentParser
                 membersByName.Add(memberName, member);
             }
         }
+
+        var receiverParametersByGrouping = CollectExtensionReceiverParameters(membersByName);
 
         return members
             .Select(memberElement =>
@@ -76,7 +88,8 @@ internal static class XmlDocumentCommentParser
                     ? match.Groups[2].Value + "." + match.Groups[3].Value
                     : match.Groups[2].Value;
 
-                var x = ResolveInheritDoc(memberElement, membersByName);
+                var x = ResolveInheritDoc(memberElement, membersByName, out var inheritedFrom);
+                var receiverParameters = GetReceiverParameters(inheritedFrom, receiverParametersByGrouping);
                 var summary = x.ParseElementText("summary", namespaceMatch);
                 var returns = x.ParseElementText("returns", namespaceMatch);
                 var remarks = x.ParseElementText("remarks", namespaceMatch);
@@ -97,7 +110,8 @@ internal static class XmlDocumentCommentParser
                     .Elements("param")
                     .Select(e => Tuple.Create(e.Attribute("name")?.Value ?? "Unknown", e))
                     .Distinct(new TupleEqualityComparer<string, XElement>())
-                    .ToDictionary(e => e.Item1, e => e.Item2.Value, StringComparer.Ordinal);
+                    .GroupBy(e => e.Item1, StringComparer.Ordinal)
+                    .ToDictionary(g => g.Key, g => g.First().Item2.Value, StringComparer.Ordinal);
 
                 return new XmlDocumentComment
                 {
@@ -111,6 +125,7 @@ internal static class XmlDocumentCommentParser
                     Parameters = parameters,
                     Returns = returns,
                     ParameterSignature = match.Groups[4].Value,
+                    ReceiverParameters = receiverParameters,
                 };
             })
             .Where(x => x is not null)
@@ -125,17 +140,80 @@ internal static class XmlDocumentCommentParser
     /// </summary>
     private static XElement ResolveInheritDoc(
         XElement member,
-        Dictionary<string, XElement> membersByName)
+        Dictionary<string, XElement> membersByName,
+        out string? inheritedFrom)
     {
+        inheritedFrom = null;
         if (member.Element("summary") is not null)
         {
             return member;
         }
 
         var cref = member.Element("inheritdoc")?.Attribute("cref")?.Value;
-        return cref is not null && membersByName.TryGetValue(cref, out var target)
-            ? target
-            : member;
+        if (cref is null || !membersByName.TryGetValue(cref, out var target))
+        {
+            return member;
+        }
+
+        inheritedFrom = cref;
+        return target;
+    }
+
+    /// <summary>
+    /// Collects the receiver <c>param</c> docs of C# 14 extension blocks. The compiler writes each
+    /// block's receiver docs on a marker type (<c>T:Class.&lt;G&gt;$X.&lt;M&gt;$Y</c>) inside the grouping
+    /// type (<c>&lt;G&gt;$X</c>) that holds the block's members.
+    /// </summary>
+    private static Dictionary<string, Dictionary<string, string>> CollectExtensionReceiverParameters(
+        Dictionary<string, XElement> membersByName)
+    {
+        var result = new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
+        foreach (var pair in membersByName)
+        {
+            var match = ExtensionMarkerRegex.Match(pair.Key);
+            if (!match.Success)
+            {
+                continue;
+            }
+
+            var grouping = match.Groups[1].Value;
+            if (!result.TryGetValue(grouping, out var parameters))
+            {
+                parameters = new Dictionary<string, string>(StringComparer.Ordinal);
+                result.Add(grouping, parameters);
+            }
+
+            foreach (var param in pair.Value.Elements("param"))
+            {
+                var name = param.Attribute("name")?.Value;
+                if (name is not null && !parameters.ContainsKey(name))
+                {
+                    parameters.Add(name, param.Value);
+                }
+            }
+        }
+
+        return result;
+    }
+
+    private static Dictionary<string, string>? GetReceiverParameters(
+        string? inheritedFrom,
+        Dictionary<string, Dictionary<string, string>> receiverParametersByGrouping)
+    {
+        if (inheritedFrom is null)
+        {
+            return null;
+        }
+
+        var match = ExtensionGroupingCrefRegex.Match(inheritedFrom);
+        if (!match.Success)
+        {
+            return null;
+        }
+
+        return receiverParametersByGrouping.TryGetValue(match.Groups[1].Value, out var parameters)
+            ? parameters
+            : null;
     }
 
     [SuppressMessage("Critical Code Smell", "S3776:Cognitive Complexity of methods should not be too high", Justification = "OK.")]
