@@ -56,10 +56,11 @@ Provides public API methods for collecting and analyzing XML documentation comme
 >```csharp
 >TypeComments CollectExportedTypeWithCommentsFromType(Type type, FileInfo xmlDocPath)
 >```
-><b>Summary:</b> Collects XML documentation comments for a specific type from its assembly.
+><b>Summary:</b> Collects XML documentation comments for a specific type using an explicit XML documentation file.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`type`&nbsp;&nbsp;-&nbsp;&nbsp;The type to collect documentation for.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`xmlDocPath`&nbsp;&nbsp;-&nbsp;&nbsp;The explicit path to the XML documentation file.<br />
 >
 ><b>Returns:</b> The type comments, or <see langword="null" /> if the type was not found.
 #### CollectExportedTypesWithMissingCommentsFromAssembly
@@ -77,10 +78,11 @@ Provides public API methods for collecting and analyzing XML documentation comme
 >```csharp
 >TypeComments[] CollectExportedTypesWithMissingCommentsFromAssembly(Assembly assembly, FileInfo xmlDocPath, List<Type> excludeTypes = null)
 >```
-><b>Summary:</b> Collects all public types from an assembly that are missing XML documentation comments.
+><b>Summary:</b> Collects all public types from an assembly that are missing XML documentation comments, using an explicit XML documentation file path.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to scan for types.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`xmlDocPath`&nbsp;&nbsp;-&nbsp;&nbsp;The explicit path to the XML documentation file.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excludeTypes`&nbsp;&nbsp;-&nbsp;&nbsp;Optional list of types to exclude from the results.<br />
 >
 ><b>Returns:</b> An array of type comments for types missing documentation.

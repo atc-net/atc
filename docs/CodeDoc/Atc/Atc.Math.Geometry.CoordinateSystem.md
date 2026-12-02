@@ -54,24 +54,24 @@ CoordinateSystemHelper
 >```csharp
 >double DistanceBetweenTwoPoints(Point3D pointA, Point3D pointB)
 >```
-><b>Summary:</b> The Euclidean distance between two points of the plane with Cartesian coordinates (x1,y1) and (x2,y2). d = Sqrt((x2-x1)^2 + (y2-y1)^2)
+><b>Summary:</b> This is the Cartesian version of Pythagoras' theorem. In three-dimensional space, the distance between points (x1,y1,z1) and (x2,y2,z2). d = Sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pointA`&nbsp;&nbsp;-&nbsp;&nbsp;The first point2d<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pointB`&nbsp;&nbsp;-&nbsp;&nbsp;The second point2d<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pointA`&nbsp;&nbsp;-&nbsp;&nbsp;The first point<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pointB`&nbsp;&nbsp;-&nbsp;&nbsp;The second point<br />
 >
 ><b>Returns:</b> The distance
 #### DistanceBetweenTwoPoints
 >```csharp
 >double DistanceBetweenTwoPoints(CartesianCoordinate coordinateA, CartesianCoordinate coordinateB)
 >```
-><b>Summary:</b> The Euclidean distance between two points of the plane with Cartesian coordinates (x1,y1) and (x2,y2). d = Sqrt((x2-x1)^2 + (y2-y1)^2)
+><b>Summary:</b> Calculate the distance between two points.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pointA`&nbsp;&nbsp;-&nbsp;&nbsp;The first point2d<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pointB`&nbsp;&nbsp;-&nbsp;&nbsp;The second point2d<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`coordinateA`&nbsp;&nbsp;-&nbsp;&nbsp;The coordinate a.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`coordinateB`&nbsp;&nbsp;-&nbsp;&nbsp;The coordinate b.<br />
 >
-><b>Returns:</b> The distance
+><b>Returns:</b> Returns the distance between two points.
 #### DistanceBetweenTwoPoints
 >```csharp
 >double DistanceBetweenTwoPoints(double x1, double y1, double x2, double y2)
@@ -79,21 +79,27 @@ CoordinateSystemHelper
 ><b>Summary:</b> The Euclidean distance between two points of the plane with Cartesian coordinates (x1,y1) and (x2,y2). d = Sqrt((x2-x1)^2 + (y2-y1)^2)
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pointA`&nbsp;&nbsp;-&nbsp;&nbsp;The first point2d<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pointB`&nbsp;&nbsp;-&nbsp;&nbsp;The second point2d<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`x1`&nbsp;&nbsp;-&nbsp;&nbsp;The point on the x-axis of the first point<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`y1`&nbsp;&nbsp;-&nbsp;&nbsp;The point on the y-axis of the first point<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`x2`&nbsp;&nbsp;-&nbsp;&nbsp;The point on the x-axis of the second point<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`y2`&nbsp;&nbsp;-&nbsp;&nbsp;The point on the y-axis of the second point<br />
 >
-><b>Returns:</b> The distance
+><b>Returns:</b> Returns the distance between two points.
 #### DistanceBetweenTwoPoints
 >```csharp
 >double DistanceBetweenTwoPoints(double x1, double y1, double z1, double x2, double y2, double z2)
 >```
-><b>Summary:</b> The Euclidean distance between two points of the plane with Cartesian coordinates (x1,y1) and (x2,y2). d = Sqrt((x2-x1)^2 + (y2-y1)^2)
+><b>Summary:</b> This is the Cartesian version of Pythagoras' theorem. In three-dimensional space, the distance between points (x1,y1,z1) and (x2,y2,z2). d = Sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pointA`&nbsp;&nbsp;-&nbsp;&nbsp;The first point2d<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pointB`&nbsp;&nbsp;-&nbsp;&nbsp;The second point2d<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`x1`&nbsp;&nbsp;-&nbsp;&nbsp;The point on the x-axis of the first point<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`y1`&nbsp;&nbsp;-&nbsp;&nbsp;The point on the y-axis of the first point<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`z1`&nbsp;&nbsp;-&nbsp;&nbsp;The point on the z-axis of the first point<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`x2`&nbsp;&nbsp;-&nbsp;&nbsp;The point on the x-axis of the second point<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`y2`&nbsp;&nbsp;-&nbsp;&nbsp;The point on the y-axis of the second point<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`z2`&nbsp;&nbsp;-&nbsp;&nbsp;The point on the z-axis of the second point<br />
 >
-><b>Returns:</b> The distance
+><b>Returns:</b> Returns the distance between two points.
 #### HeadingDegrees
 >```csharp
 >double HeadingDegrees(Point2D from, Point2D to)

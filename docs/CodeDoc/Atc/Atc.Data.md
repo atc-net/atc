@@ -115,24 +115,27 @@ Factory for creating `Atc.Data.Models.LogItem` and `Atc.Data.Models.LogKeyValueI
 >```csharp
 >LogKeyValueItem Create(LogCategoryType logCategoryType, string key, string value)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with the specified log category and message.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with the specified log category, key, and value.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`logCategoryType`&nbsp;&nbsp;-&nbsp;&nbsp;The log category type.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance.
 #### Create
 >```csharp
 >LogKeyValueItem Create(LogCategoryType logCategoryType, string key, string value, string description)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with the specified log category and message.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with the specified log category, key, value, and description.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`logCategoryType`&nbsp;&nbsp;-&nbsp;&nbsp;The log category type.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`description`&nbsp;&nbsp;-&nbsp;&nbsp;The log item description.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance.
 #### CreateAudit
 >```csharp
 >LogItem CreateAudit(string message)
@@ -147,22 +150,25 @@ Factory for creating `Atc.Data.Models.LogItem` and `Atc.Data.Models.LogKeyValueI
 >```csharp
 >LogKeyValueItem CreateAudit(string key, string value)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with audit severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with audit severity.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with audit severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with audit severity.
 #### CreateAudit
 >```csharp
 >LogKeyValueItem CreateAudit(string key, string value, string description)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with audit severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with audit severity and a description.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`description`&nbsp;&nbsp;-&nbsp;&nbsp;The log item description.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with audit severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with audit severity.
 #### CreateCritical
 >```csharp
 >LogItem CreateCritical(string message)
@@ -177,22 +183,25 @@ Factory for creating `Atc.Data.Models.LogItem` and `Atc.Data.Models.LogKeyValueI
 >```csharp
 >LogKeyValueItem CreateCritical(string key, string value)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with critical severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with critical severity.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with critical severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with critical severity.
 #### CreateCritical
 >```csharp
 >LogKeyValueItem CreateCritical(string key, string value, string description)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with critical severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with critical severity and a description.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`description`&nbsp;&nbsp;-&nbsp;&nbsp;The log item description.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with critical severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with critical severity.
 #### CreateDebug
 >```csharp
 >LogItem CreateDebug(string message)
@@ -207,22 +216,25 @@ Factory for creating `Atc.Data.Models.LogItem` and `Atc.Data.Models.LogKeyValueI
 >```csharp
 >LogKeyValueItem CreateDebug(string key, string value)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with debug severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with debug severity.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with debug severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with debug severity.
 #### CreateDebug
 >```csharp
 >LogKeyValueItem CreateDebug(string key, string value, string description)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with debug severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with debug severity and a description.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`description`&nbsp;&nbsp;-&nbsp;&nbsp;The log item description.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with debug severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with debug severity.
 #### CreateError
 >```csharp
 >LogItem CreateError(string message)
@@ -237,22 +249,25 @@ Factory for creating `Atc.Data.Models.LogItem` and `Atc.Data.Models.LogKeyValueI
 >```csharp
 >LogKeyValueItem CreateError(string key, string value)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with error severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with error severity.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with error severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with error severity.
 #### CreateError
 >```csharp
 >LogKeyValueItem CreateError(string key, string value, string description)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with error severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with error severity and a description.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`description`&nbsp;&nbsp;-&nbsp;&nbsp;The log item description.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with error severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with error severity.
 #### CreateInformation
 >```csharp
 >LogItem CreateInformation(string message)
@@ -267,22 +282,25 @@ Factory for creating `Atc.Data.Models.LogItem` and `Atc.Data.Models.LogKeyValueI
 >```csharp
 >LogKeyValueItem CreateInformation(string key, string value)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with information severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with information severity.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with information severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with information severity.
 #### CreateInformation
 >```csharp
 >LogKeyValueItem CreateInformation(string key, string value, string description)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with information severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with information severity and a description.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`description`&nbsp;&nbsp;-&nbsp;&nbsp;The log item description.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with information severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with information severity.
 #### CreateSecurity
 >```csharp
 >LogItem CreateSecurity(string message)
@@ -297,22 +315,25 @@ Factory for creating `Atc.Data.Models.LogItem` and `Atc.Data.Models.LogKeyValueI
 >```csharp
 >LogKeyValueItem CreateSecurity(string key, string value)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with security severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with security severity.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with security severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with security severity.
 #### CreateSecurity
 >```csharp
 >LogKeyValueItem CreateSecurity(string key, string value, string description)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with security severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with security severity and a description.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`description`&nbsp;&nbsp;-&nbsp;&nbsp;The log item description.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with security severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with security severity.
 #### CreateService
 >```csharp
 >LogItem CreateService(string message)
@@ -327,22 +348,25 @@ Factory for creating `Atc.Data.Models.LogItem` and `Atc.Data.Models.LogKeyValueI
 >```csharp
 >LogKeyValueItem CreateService(string key, string value)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with service severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with service severity.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with service severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with service severity.
 #### CreateService
 >```csharp
 >LogKeyValueItem CreateService(string key, string value, string description)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with service severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with service severity and a description.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`description`&nbsp;&nbsp;-&nbsp;&nbsp;The log item description.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with service severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with service severity.
 #### CreateTrace
 >```csharp
 >LogItem CreateTrace(string message)
@@ -357,22 +381,25 @@ Factory for creating `Atc.Data.Models.LogItem` and `Atc.Data.Models.LogKeyValueI
 >```csharp
 >LogKeyValueItem CreateTrace(string key, string value)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with trace severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with trace severity.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with trace severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with trace severity.
 #### CreateTrace
 >```csharp
 >LogKeyValueItem CreateTrace(string key, string value, string description)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with trace severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with trace severity and a description.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`description`&nbsp;&nbsp;-&nbsp;&nbsp;The log item description.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with trace severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with trace severity.
 #### CreateUi
 >```csharp
 >LogItem CreateUi(string message)
@@ -387,22 +414,25 @@ Factory for creating `Atc.Data.Models.LogItem` and `Atc.Data.Models.LogKeyValueI
 >```csharp
 >LogKeyValueItem CreateUi(string key, string value)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with UI severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with UI severity.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with UI severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with UI severity.
 #### CreateUi
 >```csharp
 >LogKeyValueItem CreateUi(string key, string value, string description)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with UI severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with UI severity and a description.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`description`&nbsp;&nbsp;-&nbsp;&nbsp;The log item description.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with UI severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with UI severity.
 #### CreateWarning
 >```csharp
 >LogItem CreateWarning(string message)
@@ -417,20 +447,23 @@ Factory for creating `Atc.Data.Models.LogItem` and `Atc.Data.Models.LogKeyValueI
 >```csharp
 >LogKeyValueItem CreateWarning(string key, string value)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with warning severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with warning severity.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with warning severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with warning severity.
 #### CreateWarning
 >```csharp
 >LogKeyValueItem CreateWarning(string key, string value, string description)
 >```
-><b>Summary:</b> Creates a new `Atc.Data.Models.LogItem` with warning severity.
+><b>Summary:</b> Creates a new `Atc.Data.Models.LogKeyValueItem` with warning severity and a description.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The log message.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The log item key.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The log item value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`description`&nbsp;&nbsp;-&nbsp;&nbsp;The log item description.<br />
 >
-><b>Returns:</b> A new `Atc.Data.Models.LogItem` instance with warning severity.
+><b>Returns:</b> A new `Atc.Data.Models.LogKeyValueItem` instance with warning severity.
 <hr /><div style='text-align: right'><i>Generated by MarkdownCodeDoc version 1.2</i></div>

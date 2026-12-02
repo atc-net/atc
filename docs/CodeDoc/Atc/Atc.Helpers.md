@@ -188,9 +188,16 @@ The AssemblyHelper module contains procedures used to preform assembly operation
 >```csharp
 >string GetSystemVersion(int fieldCount)
 >```
-><b>Summary:</b> Gets the system version.
+><b>Summary:</b> Gets the system version formatted as a string with the specified number of components.
 >
-><b>Returns:</b> System version.
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fieldCount`&nbsp;&nbsp;-&nbsp;&nbsp;
+            The number of version components to include (1-4). Pass 3 for SemVer-style
+            "Major.Minor.Patch" formatting, which discards build-height/revision components added
+            by tools like Nerdbank.GitVersioning.
+            <br />
+>
+><b>Returns:</b> The system version as a string (e.g., "1.0.6").
 #### Load
 >```csharp
 >Assembly Load(FileInfo assemblyFile)
@@ -486,7 +493,6 @@ Enumeration Helper: CardinalDirectionTypeHelper.
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cardinalDirectionTypeToInclude`&nbsp;&nbsp;-&nbsp;&nbsp;The cardinal direction type to include.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cardinalDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;Type of the cardinal direction.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rotationNumber`&nbsp;&nbsp;-&nbsp;&nbsp;The rotation number.<br />
 #### GetWhenRotateRight
 >```csharp
 >CardinalDirectionType GetWhenRotateRight(CardinalDirectionType cardinalDirectionTypeToInclude, CardinalDirectionType cardinalDirectionType, int rotationNumber)
@@ -506,7 +512,6 @@ Enumeration Helper: CardinalDirectionTypeHelper.
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cardinalDirectionTypeToInclude`&nbsp;&nbsp;-&nbsp;&nbsp;The cardinal direction type to include.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cardinalDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;Type of the cardinal direction.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rotationNumber`&nbsp;&nbsp;-&nbsp;&nbsp;The rotation number.<br />
 
 <br />
 
@@ -553,6 +558,7 @@ CultureHelper.
 ><b>Summary:</b> Gets the country names.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`displayLanguageLcid`&nbsp;&nbsp;-&nbsp;&nbsp;The display language lcid.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dropDownFirstItemType`&nbsp;&nbsp;-&nbsp;&nbsp;Type of the dropdown first item.<br />
 #### GetCountryNames
 >```csharp
@@ -561,6 +567,7 @@ CultureHelper.
 ><b>Summary:</b> Gets the country names.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeOnlyLcids`&nbsp;&nbsp;-&nbsp;&nbsp;The include only lcids.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dropDownFirstItemType`&nbsp;&nbsp;-&nbsp;&nbsp;Type of the dropdown first item.<br />
 #### GetCountryNames
 >```csharp
@@ -569,6 +576,8 @@ CultureHelper.
 ><b>Summary:</b> Gets the country names.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`displayLanguageLcid`&nbsp;&nbsp;-&nbsp;&nbsp;The display language lcid.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeOnlyLcids`&nbsp;&nbsp;-&nbsp;&nbsp;The include only lcids.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dropDownFirstItemType`&nbsp;&nbsp;-&nbsp;&nbsp;Type of the dropdown first item.<br />
 #### GetCountryNames
 >```csharp
@@ -577,6 +586,7 @@ CultureHelper.
 ><b>Summary:</b> Gets the country names.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeOnlyCultureNames`&nbsp;&nbsp;-&nbsp;&nbsp;The include only culture names.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dropDownFirstItemType`&nbsp;&nbsp;-&nbsp;&nbsp;Type of the dropdown first item.<br />
 #### GetCountryNames
 >```csharp
@@ -585,6 +595,8 @@ CultureHelper.
 ><b>Summary:</b> Gets the country names.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`displayLanguageLcid`&nbsp;&nbsp;-&nbsp;&nbsp;The display language lcid.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeOnlyCultureNames`&nbsp;&nbsp;-&nbsp;&nbsp;The include only culture names.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dropDownFirstItemType`&nbsp;&nbsp;-&nbsp;&nbsp;Type of the dropdown first item.<br />
 #### GetCultureByCountryCodeA2
 >```csharp
@@ -601,6 +613,7 @@ CultureHelper.
 ><b>Summary:</b> Gets the culture by country code a2.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`displayLanguageLcid`&nbsp;&nbsp;-&nbsp;&nbsp;The display language lcid.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 #### GetCultureByLcid
 >```csharp
@@ -617,6 +630,7 @@ CultureHelper.
 ><b>Summary:</b> Gets the culture by lcid.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`displayLanguageLcid`&nbsp;&nbsp;-&nbsp;&nbsp;The display language lcid.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`lcid`&nbsp;&nbsp;-&nbsp;&nbsp;The lcid.<br />
 #### GetCultureFromValue
 >```csharp
@@ -633,6 +647,7 @@ CultureHelper.
 ><b>Summary:</b> Gets the culture from value.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`displayLanguageLcid`&nbsp;&nbsp;-&nbsp;&nbsp;The display language lcid.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 #### GetCultureFromValue
 >```csharp
@@ -641,6 +656,8 @@ CultureHelper.
 ><b>Summary:</b> Gets the culture from value.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`displayLanguageLcid`&nbsp;&nbsp;-&nbsp;&nbsp;The display language lcid.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeLcids`&nbsp;&nbsp;-&nbsp;&nbsp;The include lcids.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 #### GetCultureLcidsWhereCountryIsNotTranslated
 >```csharp
@@ -669,27 +686,44 @@ CultureHelper.
 >```csharp
 >List<Culture> GetCultures(List<int> includeOnlyLcids)
 >```
-><b>Summary:</b> Gets cultures.
+><b>Summary:</b> Gets the cultures.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeOnlyLcids`&nbsp;&nbsp;-&nbsp;&nbsp;The include only lcids.<br />
 #### GetCultures
 >```csharp
 >List<Culture> GetCultures(List<string> includeOnlyCultureNames)
 >```
-><b>Summary:</b> Gets cultures.
+><b>Summary:</b> Gets the cultures.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeOnlyCultureNames`&nbsp;&nbsp;-&nbsp;&nbsp;The include only culture names.<br />
 #### GetCultures
 >```csharp
 >List<Culture> GetCultures(int displayLanguageLcid)
 >```
-><b>Summary:</b> Gets cultures.
+><b>Summary:</b> Gets the cultures.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`displayLanguageLcid`&nbsp;&nbsp;-&nbsp;&nbsp;The display language lcid.<br />
 #### GetCultures
 >```csharp
 >List<Culture> GetCultures(int displayLanguageLcid, List<int> includeOnlyLcids)
 >```
-><b>Summary:</b> Gets cultures.
+><b>Summary:</b> Gets the cultures.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`displayLanguageLcid`&nbsp;&nbsp;-&nbsp;&nbsp;The display language lcid.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeOnlyLcids`&nbsp;&nbsp;-&nbsp;&nbsp;The include only lcids.<br />
 #### GetCultures
 >```csharp
 >List<Culture> GetCultures(int displayLanguageLcid, List<string> includeOnlyCultureNames)
 >```
-><b>Summary:</b> Gets cultures.
+><b>Summary:</b> Gets the cultures.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`displayLanguageLcid`&nbsp;&nbsp;-&nbsp;&nbsp;The display language lcid.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeOnlyCultureNames`&nbsp;&nbsp;-&nbsp;&nbsp;The include only culture names.<br />
 #### GetCulturesByCountryCodeA2
 >```csharp
 >List<Culture> GetCulturesByCountryCodeA2(string value)
@@ -705,6 +739,7 @@ CultureHelper.
 ><b>Summary:</b> Gets the cultures by country code a2.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`displayLanguageLcid`&nbsp;&nbsp;-&nbsp;&nbsp;The display language lcid.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 #### GetCulturesByLanguageCodeA2
 >```csharp
@@ -721,6 +756,7 @@ CultureHelper.
 ><b>Summary:</b> Gets the cultures by language code a2.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`displayLanguageLcid`&nbsp;&nbsp;-&nbsp;&nbsp;The display language lcid.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 #### GetCulturesForCountries
 >```csharp
@@ -747,6 +783,7 @@ CultureHelper.
 ><b>Summary:</b> Gets the language names.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`displayLanguageLcid`&nbsp;&nbsp;-&nbsp;&nbsp;The display language lcid.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dropDownFirstItemType`&nbsp;&nbsp;-&nbsp;&nbsp;Type of the dropdown first item.<br />
 #### GetLanguageNames
 >```csharp
@@ -755,6 +792,7 @@ CultureHelper.
 ><b>Summary:</b> Gets the language names.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeOnlyLcids`&nbsp;&nbsp;-&nbsp;&nbsp;The include only lcids.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dropDownFirstItemType`&nbsp;&nbsp;-&nbsp;&nbsp;Type of the dropdown first item.<br />
 #### GetLanguageNames
 >```csharp
@@ -763,6 +801,8 @@ CultureHelper.
 ><b>Summary:</b> Gets the language names.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`displayLanguageLcid`&nbsp;&nbsp;-&nbsp;&nbsp;The display language lcid.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeOnlyLcids`&nbsp;&nbsp;-&nbsp;&nbsp;The include only lcids.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dropDownFirstItemType`&nbsp;&nbsp;-&nbsp;&nbsp;Type of the dropdown first item.<br />
 #### GetLanguageNames
 >```csharp
@@ -771,6 +811,7 @@ CultureHelper.
 ><b>Summary:</b> Gets the language names.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeOnlyCultureNames`&nbsp;&nbsp;-&nbsp;&nbsp;The include only culture names.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dropDownFirstItemType`&nbsp;&nbsp;-&nbsp;&nbsp;Type of the dropdown first item.<br />
 #### GetLanguageNames
 >```csharp
@@ -779,6 +820,8 @@ CultureHelper.
 ><b>Summary:</b> Gets the language names.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`displayLanguageLcid`&nbsp;&nbsp;-&nbsp;&nbsp;The display language lcid.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeOnlyCultureNames`&nbsp;&nbsp;-&nbsp;&nbsp;The include only culture names.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dropDownFirstItemType`&nbsp;&nbsp;-&nbsp;&nbsp;Type of the dropdown first item.<br />
 #### GetSupportedCultures
 >```csharp
@@ -1420,7 +1463,7 @@ File-related helper methods with safe wrappers around common I/O operations.
 ><b>Summary:</b> Gets files under `path` that match `searchPattern`, recursively if `searchOption` is `System.IO.SearchOption.AllDirectories`, skipping any files or directories where access is unauthorized.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`path`&nbsp;&nbsp;-&nbsp;&nbsp;The root directory path.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`path`&nbsp;&nbsp;-&nbsp;&nbsp;The root directory.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchPattern`&nbsp;&nbsp;-&nbsp;&nbsp;The search pattern. Default is *.*.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchOption`&nbsp;&nbsp;-&nbsp;&nbsp;
             The directory search option. Default is .
@@ -1559,29 +1602,31 @@ File-related helper methods with safe wrappers around common I/O operations.
 >```csharp
 >void WriteModelToJsonFile(FileInfo fileInfo, T model, JsonSerializerOptions serializeOptions)
 >```
-><b>Summary:</b> Writes `model` to `fileInfo` as JSON using default serializer options. Delegates to `Atc.Helpers.FileHelper`1.WriteModelToJsonFile(System.IO.FileInfo,`0)`.
+><b>Summary:</b> Writes `model` to `fileInfo` as JSON using the provided serializer options. Delegates to `Atc.Helpers.FileHelper`1.WriteModelToJsonFile(System.IO.FileInfo,`0,System.Text.Json.JsonSerializerOptions)`.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The destination JSON file.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`model`&nbsp;&nbsp;-&nbsp;&nbsp;The model instance to serialize.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`serializeOptions`&nbsp;&nbsp;-&nbsp;&nbsp;The  to use.<br />
 #### WriteModelToJsonFile
 >```csharp
 >void WriteModelToJsonFile(Stream utf8Json, T model)
 >```
-><b>Summary:</b> Writes `model` to `fileInfo` as JSON using default serializer options. Delegates to `Atc.Helpers.FileHelper`1.WriteModelToJsonFile(System.IO.FileInfo,`0)`.
+><b>Summary:</b> Serializes `model` as JSON to a writable stream using default serializer options. Delegates to `Atc.Helpers.FileHelper`1.WriteModelToJsonFile(System.IO.Stream,`0)`. The stream is <b>not</b> disposed.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The destination JSON file.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utf8Json`&nbsp;&nbsp;-&nbsp;&nbsp;A writable stream that will receive UTF-8 JSON.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`model`&nbsp;&nbsp;-&nbsp;&nbsp;The model instance to serialize.<br />
 #### WriteModelToJsonFile
 >```csharp
 >void WriteModelToJsonFile(Stream utf8Json, T model, JsonSerializerOptions serializeOptions)
 >```
-><b>Summary:</b> Writes `model` to `fileInfo` as JSON using default serializer options. Delegates to `Atc.Helpers.FileHelper`1.WriteModelToJsonFile(System.IO.FileInfo,`0)`.
+><b>Summary:</b> Serializes `model` as JSON to a writable stream using the provided serializer options. Delegates to `Atc.Helpers.FileHelper`1.WriteModelToJsonFile(System.IO.Stream,`0,System.Text.Json.JsonSerializerOptions)`. The stream is <b>not</b> disposed.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The destination JSON file.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utf8Json`&nbsp;&nbsp;-&nbsp;&nbsp;A writable stream that will receive UTF-8 JSON.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`model`&nbsp;&nbsp;-&nbsp;&nbsp;The model instance to serialize.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`serializeOptions`&nbsp;&nbsp;-&nbsp;&nbsp;The  to use.<br />
 #### WriteModelToJsonFileAsync
 >```csharp
 >Task WriteModelToJsonFileAsync(FileInfo fileInfo, T model, CancellationToken cancellationToken = null)
@@ -1598,11 +1643,12 @@ File-related helper methods with safe wrappers around common I/O operations.
 >```csharp
 >Task WriteModelToJsonFileAsync(FileInfo fileInfo, T model, JsonSerializerOptions serializeOptions, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Asynchronously writes `model` to `fileInfo` as JSON using default serializer options. Delegates to `Atc.Helpers.FileHelper`1.WriteModelToJsonFileAsync(System.IO.FileInfo,`0,System.Threading.CancellationToken)`.
+><b>Summary:</b> Asynchronously writes `model` to `fileInfo` as JSON using the provided serializer options. Delegates to `Atc.Helpers.FileHelper`1.WriteModelToJsonFileAsync(System.IO.FileInfo,`0,System.Text.Json.JsonSerializerOptions,System.Threading.CancellationToken)`.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The destination JSON file.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`model`&nbsp;&nbsp;-&nbsp;&nbsp;The model instance to serialize.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`serializeOptions`&nbsp;&nbsp;-&nbsp;&nbsp;The  to use.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the operation.<br />
 >
 ><b>Returns:</b> A task that completes when the write has finished.
@@ -1610,10 +1656,10 @@ File-related helper methods with safe wrappers around common I/O operations.
 >```csharp
 >Task WriteModelToJsonFileAsync(Stream utf8Json, T model, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Asynchronously writes `model` to `fileInfo` as JSON using default serializer options. Delegates to `Atc.Helpers.FileHelper`1.WriteModelToJsonFileAsync(System.IO.FileInfo,`0,System.Threading.CancellationToken)`.
+><b>Summary:</b> Asynchronously serializes `model` as JSON to a writable stream using default serializer options. Delegates to `Atc.Helpers.FileHelper`1.WriteModelToJsonFileAsync(System.IO.Stream,`0,System.Threading.CancellationToken)`. The stream is <b>not</b> disposed.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The destination JSON file.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utf8Json`&nbsp;&nbsp;-&nbsp;&nbsp;A writable stream that will receive UTF-8 JSON.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`model`&nbsp;&nbsp;-&nbsp;&nbsp;The model instance to serialize.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the operation.<br />
 >
@@ -1622,11 +1668,12 @@ File-related helper methods with safe wrappers around common I/O operations.
 >```csharp
 >Task WriteModelToJsonFileAsync(Stream utf8Json, T model, JsonSerializerOptions serializeOptions, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Asynchronously writes `model` to `fileInfo` as JSON using default serializer options. Delegates to `Atc.Helpers.FileHelper`1.WriteModelToJsonFileAsync(System.IO.FileInfo,`0,System.Threading.CancellationToken)`.
+><b>Summary:</b> Asynchronously serializes `model` as JSON to a writable stream using the provided options. Delegates to `Atc.Helpers.FileHelper`1.WriteModelToJsonFileAsync(System.IO.Stream,`0,System.Text.Json.JsonSerializerOptions,System.Threading.CancellationToken)`. The stream is <b>not</b> disposed.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The destination JSON file.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utf8Json`&nbsp;&nbsp;-&nbsp;&nbsp;A writable stream that will receive UTF-8 JSON.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`model`&nbsp;&nbsp;-&nbsp;&nbsp;The model instance to serialize.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`serializeOptions`&nbsp;&nbsp;-&nbsp;&nbsp;The  to use.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the operation.<br />
 >
 ><b>Returns:</b> A task that completes when the write has finished.
@@ -1665,30 +1712,32 @@ JSON file helper for reading/writing a model of type `T`.
 >```csharp
 >T ReadJsonFileToModel(FileInfo fileInfo, JsonSerializerOptions serializeOptions)
 >```
-><b>Summary:</b> Reads the JSON file and deserializes it to `T` using default serializer options.
+><b>Summary:</b> Reads the JSON file and deserializes it to `T` using the provided serializer options.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The JSON file to read.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`serializeOptions`&nbsp;&nbsp;-&nbsp;&nbsp;The  to use.<br />
 >
 ><b>Returns:</b> The deserialized model, or <see langword="null" /> if the payload is JSON <see langword="null" /> .
 #### ReadJsonFileToModel
 >```csharp
 >T ReadJsonFileToModel(Stream utf8Json)
 >```
-><b>Summary:</b> Reads the JSON file and deserializes it to `T` using default serializer options.
+><b>Summary:</b> Deserializes JSON from a readable stream to `T` using default serializer options.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The JSON file to read.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utf8Json`&nbsp;&nbsp;-&nbsp;&nbsp;A readable stream containing UTF-8 encoded JSON. The stream is NOT disposed.<br />
 >
 ><b>Returns:</b> The deserialized model, or <see langword="null" /> if the payload is JSON <see langword="null" /> .
 #### ReadJsonFileToModel
 >```csharp
 >T ReadJsonFileToModel(Stream utf8Json, JsonSerializerOptions serializeOptions)
 >```
-><b>Summary:</b> Reads the JSON file and deserializes it to `T` using default serializer options.
+><b>Summary:</b> Deserializes JSON from a readable stream to `T` using the provided options.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The JSON file to read.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utf8Json`&nbsp;&nbsp;-&nbsp;&nbsp;A readable stream containing UTF-8 encoded JSON. The stream is NOT disposed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`serializeOptions`&nbsp;&nbsp;-&nbsp;&nbsp;The  to use.<br />
 >
 ><b>Returns:</b> The deserialized model, or <see langword="null" /> if the payload is JSON <see langword="null" /> .
 #### ReadJsonFileToModelAsync
@@ -1706,10 +1755,11 @@ JSON file helper for reading/writing a model of type `T`.
 >```csharp
 >Task<T> ReadJsonFileToModelAsync(FileInfo fileInfo, JsonSerializerOptions serializeOptions, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Asynchronously reads the JSON file and deserializes it to `T` using default serializer options.
+><b>Summary:</b> Asynchronously reads the JSON file and deserializes it to `T` using the provided serializer options.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The JSON file to read.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`serializeOptions`&nbsp;&nbsp;-&nbsp;&nbsp;The  to use.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the operation.<br />
 >
 ><b>Returns:</b> A task whose result is the deserialized model, or <see langword="null" /> if the payload is JSON <see langword="null" /> .
@@ -1717,24 +1767,25 @@ JSON file helper for reading/writing a model of type `T`.
 >```csharp
 >Task<T> ReadJsonFileToModelAsync(Stream utf8Json, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Asynchronously reads the JSON file and deserializes it to `T` using default serializer options.
+><b>Summary:</b> Asynchronously deserializes JSON from a readable stream to `T` using default serializer options.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The JSON file to read.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utf8Json`&nbsp;&nbsp;-&nbsp;&nbsp;A readable stream containing UTF-8 encoded JSON. The stream is NOT disposed.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the operation.<br />
 >
-><b>Returns:</b> A task whose result is the deserialized model, or <see langword="null" /> if the payload is JSON <see langword="null" /> .
+><b>Returns:</b> A task whose result is the deserialized model, or <see langword="null" /> if the payload is JSON `null`.
 #### ReadJsonFileToModelAsync
 >```csharp
 >Task<T> ReadJsonFileToModelAsync(Stream utf8Json, JsonSerializerOptions serializeOptions, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Asynchronously reads the JSON file and deserializes it to `T` using default serializer options.
+><b>Summary:</b> Asynchronously deserializes JSON from a readable stream to `T` using the provided options.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The JSON file to read.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utf8Json`&nbsp;&nbsp;-&nbsp;&nbsp;A readable stream containing UTF-8 encoded JSON. The stream is NOT disposed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`serializeOptions`&nbsp;&nbsp;-&nbsp;&nbsp;The  to use.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the operation.<br />
 >
-><b>Returns:</b> A task whose result is the deserialized model, or <see langword="null" /> if the payload is JSON <see langword="null" /> .
+><b>Returns:</b> A task whose result is the deserialized model, or <see langword="null" /> if the payload is JSON `null`.
 #### WriteModelToJsonFile
 >```csharp
 >void WriteModelToJsonFile(FileInfo fileInfo, T model)
@@ -1748,29 +1799,31 @@ JSON file helper for reading/writing a model of type `T`.
 >```csharp
 >void WriteModelToJsonFile(FileInfo fileInfo, T model, JsonSerializerOptions serializeOptions)
 >```
-><b>Summary:</b> Writes `model` to `fileInfo` as JSON using default serializer options.
+><b>Summary:</b> Writes `model` to `fileInfo` as JSON using the provided serializer options.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The destination JSON file.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`model`&nbsp;&nbsp;-&nbsp;&nbsp;The model instance to serialize.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`serializeOptions`&nbsp;&nbsp;-&nbsp;&nbsp;The  to use.<br />
 #### WriteModelToJsonFile
 >```csharp
 >void WriteModelToJsonFile(Stream utf8Json, T model)
 >```
-><b>Summary:</b> Writes `model` to `fileInfo` as JSON using default serializer options.
+><b>Summary:</b> Serializes `model` as JSON to a writable stream using default serializer options.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The destination JSON file.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utf8Json`&nbsp;&nbsp;-&nbsp;&nbsp;A writable stream that will receive UTF-8 JSON. The stream is NOT disposed.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`model`&nbsp;&nbsp;-&nbsp;&nbsp;The model instance to serialize.<br />
 #### WriteModelToJsonFile
 >```csharp
 >void WriteModelToJsonFile(Stream utf8Json, T model, JsonSerializerOptions serializeOptions)
 >```
-><b>Summary:</b> Writes `model` to `fileInfo` as JSON using default serializer options.
+><b>Summary:</b> Serializes `model` as JSON to a writable stream using the provided options.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The destination JSON file.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utf8Json`&nbsp;&nbsp;-&nbsp;&nbsp;A writable stream that will receive UTF-8 JSON. The stream is NOT disposed.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`model`&nbsp;&nbsp;-&nbsp;&nbsp;The model instance to serialize.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`serializeOptions`&nbsp;&nbsp;-&nbsp;&nbsp;The  to use.<br />
 #### WriteModelToJsonFileAsync
 >```csharp
 >Task WriteModelToJsonFileAsync(FileInfo fileInfo, T model, CancellationToken cancellationToken = null)
@@ -1787,11 +1840,12 @@ JSON file helper for reading/writing a model of type `T`.
 >```csharp
 >Task WriteModelToJsonFileAsync(FileInfo fileInfo, T model, JsonSerializerOptions serializeOptions, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Asynchronously writes `model` to `fileInfo` as JSON using default serializer options.
+><b>Summary:</b> Asynchronously writes `model` to `fileInfo` as JSON using the provided serializer options.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The destination JSON file.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`model`&nbsp;&nbsp;-&nbsp;&nbsp;The model instance to serialize.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`serializeOptions`&nbsp;&nbsp;-&nbsp;&nbsp;The  to use.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the operation.<br />
 >
 ><b>Returns:</b> A task that completes when the write has finished.
@@ -1799,10 +1853,10 @@ JSON file helper for reading/writing a model of type `T`.
 >```csharp
 >Task WriteModelToJsonFileAsync(Stream utf8Json, T model, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Asynchronously writes `model` to `fileInfo` as JSON using default serializer options.
+><b>Summary:</b> Asynchronously serializes `model` as JSON to a writable stream using default serializer options.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The destination JSON file.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utf8Json`&nbsp;&nbsp;-&nbsp;&nbsp;A writable stream that will receive UTF-8 JSON. The stream is NOT disposed.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`model`&nbsp;&nbsp;-&nbsp;&nbsp;The model instance to serialize.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the operation.<br />
 >
@@ -1811,11 +1865,12 @@ JSON file helper for reading/writing a model of type `T`.
 >```csharp
 >Task WriteModelToJsonFileAsync(Stream utf8Json, T model, JsonSerializerOptions serializeOptions, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Asynchronously writes `model` to `fileInfo` as JSON using default serializer options.
+><b>Summary:</b> Asynchronously serializes `model` as JSON to a writable stream using the provided options.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The destination JSON file.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utf8Json`&nbsp;&nbsp;-&nbsp;&nbsp;A writable stream that will receive UTF-8 JSON. The stream is NOT disposed.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`model`&nbsp;&nbsp;-&nbsp;&nbsp;The model instance to serialize.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`serializeOptions`&nbsp;&nbsp;-&nbsp;&nbsp;The  to use.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the operation.<br />
 >
 ><b>Returns:</b> A task that completes when the write has finished.
@@ -1916,11 +1971,12 @@ Records file and folder changes so that an operation that fails half-way can lea
 >```csharp
 >void WriteAllText(string path, string contents, Encoding encoding)
 >```
-><b>Summary:</b> Writes a text file as `System.IO.File.WriteAllText(System.String,System.String)` does, recording it in the open transaction first.
+><b>Summary:</b> Writes a text file as `System.IO.File.WriteAllText(System.String,System.String,System.Text.Encoding)` does, recording it in the open transaction first.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`path`&nbsp;&nbsp;-&nbsp;&nbsp;The file.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`contents`&nbsp;&nbsp;-&nbsp;&nbsp;The text to write.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`encoding`&nbsp;&nbsp;-&nbsp;&nbsp;The encoding to write the text with.<br />
 ### Properties
 
 #### HasChanges
@@ -2215,7 +2271,7 @@ Provides utility methods for detecting, controlling, and opening URLs in common 
 ><b>Summary:</b> Open the given url in the default browser on the machine.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`url`&nbsp;&nbsp;-&nbsp;&nbsp;The URL.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`uri`&nbsp;&nbsp;-&nbsp;&nbsp;The URL.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the url is started in a browser; otherwise, <see langword="false" />.
 >
@@ -2248,13 +2304,13 @@ Changes the case of text with the invariant culture, but keeps a letter as writt
 >```csharp
 >string Keep(string original, string cased)
 >```
-><b>Summary:</b> Returns the cased character, unless a letter was cased to a character this runtime does not know as a letter.
+><b>Summary:</b> Returns the cased text, with each letter that was cased to a character this runtime does not know as a letter put back as it was. A letter of two code units (a surrogate pair) is checked as one.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`original`&nbsp;&nbsp;-&nbsp;&nbsp;The character before casing.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cased`&nbsp;&nbsp;-&nbsp;&nbsp;The character after casing.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`original`&nbsp;&nbsp;-&nbsp;&nbsp;The text before casing.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cased`&nbsp;&nbsp;-&nbsp;&nbsp;The text after casing (invariant casing keeps the length).<br />
 >
-><b>Returns:</b> `cased`, or `original` when only that one is a letter.
+><b>Returns:</b> The cased text with such letters as they were; `cased` when the lengths differ.
 #### ToLower
 >```csharp
 >char ToLower(char value)
@@ -2269,12 +2325,12 @@ Changes the case of text with the invariant culture, but keeps a letter as writt
 >```csharp
 >string ToLower(string value)
 >```
-><b>Summary:</b> Lower-cases a character with the invariant culture, keeping a letter whose lower case is no letter to this runtime.
+><b>Summary:</b> Lower-cases a text with the invariant culture, keeping each letter whose lower case is no letter to this runtime.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The character.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The text.<br />
 >
-><b>Returns:</b> The lower-case character, or `value` itself.
+><b>Returns:</b> The lower-case text; <see langword="null" /> or empty text is returned as it is.
 #### ToLowerFirst
 >```csharp
 >string ToLowerFirst(string value)
@@ -2299,12 +2355,12 @@ Changes the case of text with the invariant culture, but keeps a letter as writt
 >```csharp
 >string ToUpper(string value)
 >```
-><b>Summary:</b> Upper-cases a character with the invariant culture, keeping a letter whose upper case is no letter to this runtime.
+><b>Summary:</b> Upper-cases a text with the invariant culture, keeping each letter whose upper case is no letter to this runtime.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The character.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The text.<br />
 >
-><b>Returns:</b> The upper-case character, or `value` itself.
+><b>Returns:</b> The upper-case text; <see langword="null" /> or empty text is returned as it is.
 #### ToUpperFirst
 >```csharp
 >string ToUpperFirst(string value)
@@ -2423,22 +2479,22 @@ The MathHelper module contains procedures used to preform math operations.
 >```csharp
 >Point2D EnsureDegreesAreBetween0And360(Point2D degrees)
 >```
-><b>Summary:</b> Returns the specified angle as the same angle with a value in the range [0, 360).
+><b>Summary:</b> Returns the 2 specified angles as the same 2 angles with values in the range [0, 360).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees`&nbsp;&nbsp;-&nbsp;&nbsp;An angle, measured in degrees.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees`&nbsp;&nbsp;-&nbsp;&nbsp;2 angles, measured in degrees.<br />
 >
-><b>Returns:</b> The equivalent angle in the range [0, 360), computed in constant time for any finite value; `System.Double.NaN` if `degrees` is `System.Double.NaN` or infinite.
+><b>Returns:</b> The angles in the range [0, 360); an axis that is `System.Double.NaN` or infinite becomes `System.Double.NaN`.
 #### EnsureDegreesAreBetween0And360
 >```csharp
 >Point3D EnsureDegreesAreBetween0And360(Point3D degrees)
 >```
-><b>Summary:</b> Returns the specified angle as the same angle with a value in the range [0, 360).
+><b>Summary:</b> Returns the 3 specified angles as the same 3 angles with values in the range [0, 360).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees`&nbsp;&nbsp;-&nbsp;&nbsp;An angle, measured in degrees.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees`&nbsp;&nbsp;-&nbsp;&nbsp;3 angles, measured in degrees.<br />
 >
-><b>Returns:</b> The equivalent angle in the range [0, 360), computed in constant time for any finite value; `System.Double.NaN` if `degrees` is `System.Double.NaN` or infinite.
+><b>Returns:</b> The angles in the range [0, 360); an axis that is `System.Double.NaN` or infinite becomes `System.Double.NaN`.
 #### FahrenheitToCelsius
 >```csharp
 >double FahrenheitToCelsius(double fahrenheit)
@@ -2472,13 +2528,14 @@ The MathHelper module contains procedures used to preform math operations.
 >```csharp
 >bool IsEquals(double value1, double value2, double tolerance)
 >```
-><b>Summary:</b> Determines whether the specified value1 is equals.
+><b>Summary:</b> Determines whether two values are equal within the specified tolerance.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value1`&nbsp;&nbsp;-&nbsp;&nbsp;The value1.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value2`&nbsp;&nbsp;-&nbsp;&nbsp;The value2.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value1`&nbsp;&nbsp;-&nbsp;&nbsp;The first value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value2`&nbsp;&nbsp;-&nbsp;&nbsp;The second value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`tolerance`&nbsp;&nbsp;-&nbsp;&nbsp;The largest allowed absolute difference.<br />
 >
-><b>Returns:</b> <see langword="true" /> if the specified value1 is equals; otherwise, <see langword="false" />.
+><b>Returns:</b> <see langword="true" /> if the values differ by at most `tolerance`; otherwise, <see langword="false" /> (also when either value is `System.Double.NaN`).
 #### Max
 >```csharp
 >int Max(int[] values)
@@ -2689,7 +2746,10 @@ Provides utility methods for checking network connectivity and retrieving networ
 >```csharp
 >bool HasConnection(IPAddress ipAddress)
 >```
-><b>Summary:</b> Determines whether there is network connectivity by pinging Google's DNS server (8.8.8.8).
+><b>Summary:</b> Determines whether there is network connectivity to a specified IP address.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ipAddress`&nbsp;&nbsp;-&nbsp;&nbsp;The IP address to ping.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if a ping response is received; otherwise, <see langword="false" />.
 #### HasConnectionAsync
@@ -2706,9 +2766,10 @@ Provides utility methods for checking network connectivity and retrieving networ
 >```csharp
 >Task<bool> HasConnectionAsync(IPAddress ipAddress, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Asynchronously determines whether there is network connectivity by pinging Google's DNS server (8.8.8.8).
+><b>Summary:</b> Asynchronously determines whether there is network connectivity to a specified IP address.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ipAddress`&nbsp;&nbsp;-&nbsp;&nbsp;The IP address to ping.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the asynchronous operation.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if a ping response is received; otherwise, <see langword="false" />.
@@ -2723,7 +2784,10 @@ Provides utility methods for checking network connectivity and retrieving networ
 >```csharp
 >bool HasHttpConnection(Uri uri)
 >```
-><b>Summary:</b> Determines whether there is HTTP connectivity by making a request to Google's website.
+><b>Summary:</b> Determines whether there is HTTP connectivity to a specified URI.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`uri`&nbsp;&nbsp;-&nbsp;&nbsp;The URI to request.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the HTTP request succeeds; otherwise, <see langword="false" />.
 #### HasHttpConnectionAsync
@@ -2740,9 +2804,10 @@ Provides utility methods for checking network connectivity and retrieving networ
 >```csharp
 >Task<bool> HasHttpConnectionAsync(Uri uri, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Asynchronously determines whether there is HTTP connectivity by making a request to Google's website.
+><b>Summary:</b> Asynchronously determines whether there is HTTP connectivity to a specified URI.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`uri`&nbsp;&nbsp;-&nbsp;&nbsp;The URI to request.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the asynchronous operation.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the HTTP request succeeds; otherwise, <see langword="false" />.
@@ -2796,20 +2861,22 @@ Provides utility methods for parsing and validating numeric string values across
 >```csharp
 >bool IsDecimal(string value, bool useUiCulture)
 >```
-><b>Summary:</b> Determines whether the specified string can be parsed as a decimal.
+><b>Summary:</b> Determines whether the specified string can be parsed as a decimal using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useUiCulture`&nbsp;&nbsp;-&nbsp;&nbsp;If , uses CurrentUICulture; otherwise, uses CurrentCulture.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value can be parsed as a decimal; otherwise, <see langword="false" />.
 #### IsDecimal
 >```csharp
 >bool IsDecimal(string value, CultureInfo cultureInfo)
 >```
-><b>Summary:</b> Determines whether the specified string can be parsed as a decimal.
+><b>Summary:</b> Determines whether the specified string can be parsed as a decimal using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture to use for parsing.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value can be parsed as a decimal; otherwise, <see langword="false" />.
 #### IsDouble
@@ -2826,20 +2893,22 @@ Provides utility methods for parsing and validating numeric string values across
 >```csharp
 >bool IsDouble(string value, bool useUiCulture)
 >```
-><b>Summary:</b> Determines whether the specified string can be parsed as a double.
+><b>Summary:</b> Determines whether the specified string can be parsed as a double using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useUiCulture`&nbsp;&nbsp;-&nbsp;&nbsp;If , uses CurrentUICulture; otherwise, uses CurrentCulture.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value can be parsed as a double; otherwise, <see langword="false" />.
 #### IsDouble
 >```csharp
 >bool IsDouble(string value, CultureInfo cultureInfo)
 >```
-><b>Summary:</b> Determines whether the specified string can be parsed as a double.
+><b>Summary:</b> Determines whether the specified string can be parsed as a double using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture to use for parsing.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value can be parsed as a double; otherwise, <see langword="false" />.
 #### IsFloat
@@ -2856,20 +2925,22 @@ Provides utility methods for parsing and validating numeric string values across
 >```csharp
 >bool IsFloat(string value, bool useUiCulture)
 >```
-><b>Summary:</b> Determines whether the specified string can be parsed as a float.
+><b>Summary:</b> Determines whether the specified string can be parsed as a float using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useUiCulture`&nbsp;&nbsp;-&nbsp;&nbsp;If , uses CurrentUICulture; otherwise, uses CurrentCulture.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value can be parsed as a float; otherwise, <see langword="false" />.
 #### IsFloat
 >```csharp
 >bool IsFloat(string value, CultureInfo cultureInfo)
 >```
-><b>Summary:</b> Determines whether the specified string can be parsed as a float.
+><b>Summary:</b> Determines whether the specified string can be parsed as a float using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture to use for parsing.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value can be parsed as a float; otherwise, <see langword="false" />.
 #### IsInt
@@ -2896,20 +2967,22 @@ Provides utility methods for parsing and validating numeric string values across
 >```csharp
 >bool IsNumber(string value, bool useUiCulture)
 >```
-><b>Summary:</b> Determines whether the specified string can be parsed as any numeric type (int, decimal, double, or float).
+><b>Summary:</b> Determines whether the specified string can be parsed as any numeric type using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useUiCulture`&nbsp;&nbsp;-&nbsp;&nbsp;If , uses CurrentUICulture; otherwise, uses CurrentCulture.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value can be parsed as a number; otherwise, <see langword="false" />.
 #### IsNumber
 >```csharp
 >bool IsNumber(string value, CultureInfo cultureInfo)
 >```
-><b>Summary:</b> Determines whether the specified string can be parsed as any numeric type (int, decimal, double, or float).
+><b>Summary:</b> Determines whether the specified string can be parsed as any numeric type using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture to use for parsing.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value can be parsed as a number; otherwise, <see langword="false" />.
 #### ParseToDecimal
@@ -2926,20 +2999,22 @@ Provides utility methods for parsing and validating numeric string values across
 >```csharp
 >decimal ParseToDecimal(string value, bool useUiCulture)
 >```
-><b>Summary:</b> Parses the specified string to a decimal.
+><b>Summary:</b> Parses the specified string to a decimal using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useUiCulture`&nbsp;&nbsp;-&nbsp;&nbsp;If , uses CurrentUICulture; otherwise, uses CurrentCulture.<br />
 >
 ><b>Returns:</b> The parsed decimal value, or -1 if parsing fails.
 #### ParseToDecimal
 >```csharp
 >decimal ParseToDecimal(string value, CultureInfo cultureInfo)
 >```
-><b>Summary:</b> Parses the specified string to a decimal.
+><b>Summary:</b> Parses the specified string to a decimal using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture to use for parsing.<br />
 >
 ><b>Returns:</b> The parsed decimal value, or -1 if parsing fails.
 #### ParseToDouble
@@ -2956,20 +3031,22 @@ Provides utility methods for parsing and validating numeric string values across
 >```csharp
 >double ParseToDouble(string value, bool useUiCulture)
 >```
-><b>Summary:</b> Parses the specified string to a double.
+><b>Summary:</b> Parses the specified string to a double using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useUiCulture`&nbsp;&nbsp;-&nbsp;&nbsp;If , uses CurrentUICulture; otherwise, uses CurrentCulture.<br />
 >
 ><b>Returns:</b> The parsed double value, or -1 if parsing fails.
 #### ParseToDouble
 >```csharp
 >double ParseToDouble(string value, CultureInfo cultureInfo)
 >```
-><b>Summary:</b> Parses the specified string to a double.
+><b>Summary:</b> Parses the specified string to a double using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture to use for parsing.<br />
 >
 ><b>Returns:</b> The parsed double value, or -1 if parsing fails.
 #### ParseToFloat
@@ -2986,20 +3063,22 @@ Provides utility methods for parsing and validating numeric string values across
 >```csharp
 >float ParseToFloat(string value, bool useUiCulture)
 >```
-><b>Summary:</b> Parses the specified string to a float.
+><b>Summary:</b> Parses the specified string to a float using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useUiCulture`&nbsp;&nbsp;-&nbsp;&nbsp;If , uses CurrentUICulture; otherwise, uses CurrentCulture.<br />
 >
 ><b>Returns:</b> The parsed float value, or -1 if parsing fails.
 #### ParseToFloat
 >```csharp
 >float ParseToFloat(string value, CultureInfo cultureInfo)
 >```
-><b>Summary:</b> Parses the specified string to a float.
+><b>Summary:</b> Parses the specified string to a float using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture to use for parsing.<br />
 >
 ><b>Returns:</b> The parsed float value, or -1 if parsing fails.
 #### ParseToInt
@@ -3027,10 +3106,11 @@ Provides utility methods for parsing and validating numeric string values across
 >```csharp
 >bool TryParseToDecimal(string value, bool useUiCulture, out decimal result)
 >```
-><b>Summary:</b> Tries to parse the specified string to a decimal using CurrentCulture.
+><b>Summary:</b> Tries to parse the specified string to a decimal using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useUiCulture`&nbsp;&nbsp;-&nbsp;&nbsp;If , uses CurrentUICulture; otherwise, uses CurrentCulture.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`result`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the parsed decimal value if successful; otherwise, 0.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if parsing succeeded; otherwise, <see langword="false" />.
@@ -3038,10 +3118,11 @@ Provides utility methods for parsing and validating numeric string values across
 >```csharp
 >bool TryParseToDecimal(string value, CultureInfo cultureInfo, out decimal result)
 >```
-><b>Summary:</b> Tries to parse the specified string to a decimal using CurrentCulture.
+><b>Summary:</b> Tries to parse the specified string to a decimal using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture to use for parsing.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`result`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the parsed decimal value if successful; otherwise, 0.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if parsing succeeded; otherwise, <see langword="false" />.
@@ -3060,10 +3141,11 @@ Provides utility methods for parsing and validating numeric string values across
 >```csharp
 >bool TryParseToDouble(string value, bool useUiCulture, out double result)
 >```
-><b>Summary:</b> Tries to parse the specified string to a double using CurrentCulture.
+><b>Summary:</b> Tries to parse the specified string to a double using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useUiCulture`&nbsp;&nbsp;-&nbsp;&nbsp;If , uses CurrentUICulture; otherwise, uses CurrentCulture.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`result`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the parsed double value if successful; otherwise, 0.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if parsing succeeded; otherwise, <see langword="false" />.
@@ -3071,10 +3153,11 @@ Provides utility methods for parsing and validating numeric string values across
 >```csharp
 >bool TryParseToDouble(string value, CultureInfo cultureInfo, out double result)
 >```
-><b>Summary:</b> Tries to parse the specified string to a double using CurrentCulture.
+><b>Summary:</b> Tries to parse the specified string to a double using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture to use for parsing.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`result`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the parsed double value if successful; otherwise, 0.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if parsing succeeded; otherwise, <see langword="false" />.
@@ -3093,10 +3176,11 @@ Provides utility methods for parsing and validating numeric string values across
 >```csharp
 >bool TryParseToFloat(string value, bool useUiCulture, out float result)
 >```
-><b>Summary:</b> Tries to parse the specified string to a float using CurrentCulture.
+><b>Summary:</b> Tries to parse the specified string to a float using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useUiCulture`&nbsp;&nbsp;-&nbsp;&nbsp;If , uses CurrentUICulture; otherwise, uses CurrentCulture.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`result`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the parsed float value if successful; otherwise, 0.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if parsing succeeded; otherwise, <see langword="false" />.
@@ -3104,10 +3188,11 @@ Provides utility methods for parsing and validating numeric string values across
 >```csharp
 >bool TryParseToFloat(string value, CultureInfo cultureInfo, out float result)
 >```
-><b>Summary:</b> Tries to parse the specified string to a float using CurrentCulture.
+><b>Summary:</b> Tries to parse the specified string to a float using the specified culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture to use for parsing.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`result`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the parsed float value if successful; otherwise, 0.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if parsing succeeded; otherwise, <see langword="false" />.
@@ -3226,9 +3311,10 @@ Provides utility methods for executing external processes, managing process life
 >```csharp
 >Task<ValueTuple<bool, string>> Execute(DirectoryInfo workingDirectory, FileInfo fileInfo, string arguments, bool runAsAdministrator = False, ushort timeoutInSec = 30, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Executes a process with the specified file and arguments, with an optional timeout.
+><b>Summary:</b> Executes a process with the specified working directory, file, and arguments, with an optional timeout.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`workingDirectory`&nbsp;&nbsp;-&nbsp;&nbsp;The working directory for the process.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The executable file to run.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arguments`&nbsp;&nbsp;-&nbsp;&nbsp;The command-line arguments to pass to the executable.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`runAsAdministrator`&nbsp;&nbsp;-&nbsp;&nbsp;If , attempts to run the process with elevated privileges.<br />
@@ -3254,9 +3340,10 @@ Provides utility methods for executing external processes, managing process life
 >```csharp
 >Task<bool> ExecuteAndIgnoreOutput(DirectoryInfo workingDirectory, FileInfo fileInfo, string arguments, bool runAsAdministrator = False, ushort timeoutInSec = 30, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Executes a process without capturing its output, returning only success status.
+><b>Summary:</b> Executes a process with a working directory without capturing its output, returning only success status.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`workingDirectory`&nbsp;&nbsp;-&nbsp;&nbsp;The working directory for the process.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The executable file to run.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arguments`&nbsp;&nbsp;-&nbsp;&nbsp;The command-line arguments to pass to the executable.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`runAsAdministrator`&nbsp;&nbsp;-&nbsp;&nbsp;If , attempts to run the process with elevated privileges.<br />
@@ -3282,9 +3369,10 @@ Provides utility methods for executing external processes, managing process life
 >```csharp
 >Task<ProcessExecutionResult> ExecuteAsync(DirectoryInfo workingDirectory, FileInfo fileInfo, string arguments, bool runAsAdministrator = False, ushort timeoutInSec = 30, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Executes a process with cooperative cancellation and returns a detailed result.
+><b>Summary:</b> Executes a process with a working directory, cooperative cancellation, and a detailed result.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`workingDirectory`&nbsp;&nbsp;-&nbsp;&nbsp;The working directory for the process.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The executable file to run.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arguments`&nbsp;&nbsp;-&nbsp;&nbsp;The command-line arguments to pass to the executable.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`runAsAdministrator`&nbsp;&nbsp;-&nbsp;&nbsp;If , attempts to run the process with elevated privileges.<br />
@@ -3296,12 +3384,16 @@ Provides utility methods for executing external processes, managing process life
 >```csharp
 >Task<ProcessExecutionResult> ExecuteAsync(ProcessStartInfo startInfo, ushort timeoutInSec = 30, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Executes a process with cooperative cancellation and returns a detailed result.
+><b>Summary:</b> Executes a process described by a caller-supplied `System.Diagnostics.ProcessStartInfo` with cooperative cancellation and a detailed result. Use this overload when you need full control over the start configuration (for example custom environment variables, encoding, or stdin/stdout/stderr redirection beyond the defaults of the other overloads).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The executable file to run.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arguments`&nbsp;&nbsp;-&nbsp;&nbsp;The command-line arguments to pass to the executable.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`runAsAdministrator`&nbsp;&nbsp;-&nbsp;&nbsp;If , attempts to run the process with elevated privileges.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`startInfo`&nbsp;&nbsp;-&nbsp;&nbsp;
+            The fully configured start information. Must have 
+            set. The method will force  to
+            ,  and
+             to , because
+            it captures output into the returned .
+            <br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeoutInSec`&nbsp;&nbsp;-&nbsp;&nbsp;The maximum time in seconds to wait for the process to complete. Default is 30 seconds.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the operation cooperatively.<br />
 >
@@ -3310,16 +3402,16 @@ Provides utility methods for executing external processes, managing process life
 >```csharp
 >Task<ProcessExecutionResult> ExecuteAsync(ProcessStartInfo startInfo, TimeSpan timeout, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Executes a process with cooperative cancellation and returns a detailed result.
+><b>Summary:</b> Executes a process described by a caller-supplied `System.Diagnostics.ProcessStartInfo` so that it cannot hold the caller up: standard input is closed right after the start (a tool that asks a question reads end-of-input instead of waiting for an answer), both output streams are read while it runs, and after `timeout` the process and the processes it started are stopped.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The executable file to run.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arguments`&nbsp;&nbsp;-&nbsp;&nbsp;The command-line arguments to pass to the executable.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`runAsAdministrator`&nbsp;&nbsp;-&nbsp;&nbsp;If , attempts to run the process with elevated privileges.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeoutInSec`&nbsp;&nbsp;-&nbsp;&nbsp;The maximum time in seconds to wait for the process to complete. Default is 30 seconds.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`startInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The start information. Must have  set.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeout`&nbsp;&nbsp;-&nbsp;&nbsp;The maximum time to wait for the process to complete.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the operation cooperatively.<br />
 >
 ><b>Returns:</b> A `Atc.Helpers.ProcessExecutionResult` with detailed execution information.
+>
+><b>Remarks:</b> The method forces `System.Diagnostics.ProcessStartInfo.UseShellExecute` to <see langword="false" /> and `System.Diagnostics.ProcessStartInfo.RedirectStandardInput`, `System.Diagnostics.ProcessStartInfo.RedirectStandardOutput` and `System.Diagnostics.ProcessStartInfo.RedirectStandardError` to <see langword="true" />. Standard output and standard error are also returned apart in `Atc.Helpers.ProcessExecutionResult.StandardOutput` and `Atc.Helpers.ProcessExecutionResult.StandardError`. Use `Atc.Helpers.ProcessHelper.FindExecutableInPath(System.String)` to turn a bare tool name such as `git` into a full path first.
 #### ExecutePrompt
 >```csharp
 >Task<ValueTuple<bool, string>> ExecutePrompt(DirectoryInfo workingDirectory, FileInfo fileInfo, string arguments, string[] inputLines, bool runAsAdministrator = False, ushort timeoutInSec = 30, CancellationToken cancellationToken = null)
@@ -3354,9 +3446,10 @@ Provides utility methods for executing external processes, managing process life
 >```csharp
 >Task<ValueTuple<bool, string, string>> ExecuteWithSeparateOutput(DirectoryInfo workingDirectory, FileInfo fileInfo, string arguments, bool runAsAdministrator = False, ushort timeoutInSec = 30, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Executes a process with the specified file and arguments, returning standard output and standard error separately.
+><b>Summary:</b> Executes a process with the specified working directory, file, and arguments, returning standard output and standard error separately.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`workingDirectory`&nbsp;&nbsp;-&nbsp;&nbsp;The working directory for the process.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The executable file to run.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arguments`&nbsp;&nbsp;-&nbsp;&nbsp;The command-line arguments to pass to the executable.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`runAsAdministrator`&nbsp;&nbsp;-&nbsp;&nbsp;If , attempts to run the process with elevated privileges.<br />
@@ -3425,16 +3518,17 @@ Provides utility methods for executing external processes, managing process life
 >```csharp
 >Process StartProcess(DirectoryInfo workingDirectory, FileInfo fileInfo, string arguments = , bool runAsAdministrator = False)
 >```
-><b>Summary:</b> Starts a process without waiting for it to complete. Supports UAC elevation via the "runas" verb when `runAsAdministrator` is <see langword="true" />.
+><b>Summary:</b> Starts a process with the specified working directory without waiting for it to complete. Supports UAC elevation via the "runas" verb when `runAsAdministrator` is <see langword="true" />.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`workingDirectory`&nbsp;&nbsp;-&nbsp;&nbsp;The working directory for the process.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The executable file to run.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arguments`&nbsp;&nbsp;-&nbsp;&nbsp;The command-line arguments to pass to the executable.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`runAsAdministrator`&nbsp;&nbsp;-&nbsp;&nbsp;If , launches the process with elevated privileges (triggers a UAC prompt on Windows).<br />
 >
 ><b>Returns:</b> The started `System.Diagnostics.Process`, or <see langword="null" /> if the process could not be started.
 >
-><b>Remarks:</b> Unlike `Atc.Helpers.ProcessHelper.Execute(System.IO.FileInfo,System.String,System.Boolean,System.UInt16,System.Threading.CancellationToken)` and `Atc.Helpers.ProcessHelper.ExecuteAsync(System.IO.FileInfo,System.String,System.Boolean,System.UInt16,System.Threading.CancellationToken)`, this method uses `UseShellExecute = true` and does not capture standard output or error. This is suitable for launching GUI applications or detached processes.
+><b>Remarks:</b> Unlike `Atc.Helpers.ProcessHelper.Execute(System.IO.DirectoryInfo,System.IO.FileInfo,System.String,System.Boolean,System.UInt16,System.Threading.CancellationToken)` and `Atc.Helpers.ProcessHelper.ExecuteAsync(System.IO.DirectoryInfo,System.IO.FileInfo,System.String,System.Boolean,System.UInt16,System.Threading.CancellationToken)`, this method uses `UseShellExecute = true` and does not capture standard output or error. This is suitable for launching GUI applications or detached processes.
 
 <br />
 
@@ -3719,7 +3813,10 @@ Provides utility methods for working with stack traces.
 >```
 ><b>Summary:</b> Checks if the current stack trace contains a constructor call.
 >
-><b>Returns:</b> True if a constructor call is found; otherwise, false.
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`drillDownFrameMax`&nbsp;&nbsp;-&nbsp;&nbsp;The maximum number of frames to inspect.<br />
+>
+><b>Returns:</b> True if a constructor call is found within the specified frames; otherwise, false.
 #### ContainsPropertyGetterName
 >```csharp
 >bool ContainsPropertyGetterName(string propertyName)
@@ -3734,12 +3831,13 @@ Provides utility methods for working with stack traces.
 >```csharp
 >bool ContainsPropertyGetterName(string propertyName, int drillDownFrameMax)
 >```
-><b>Summary:</b> Checks if the current stack trace contains a property getter call for a specified property name.
+><b>Summary:</b> Checks if the current stack trace contains a property getter call for a specified property name within a specified number of frames.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`propertyName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the property to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`drillDownFrameMax`&nbsp;&nbsp;-&nbsp;&nbsp;The maximum number of frames to inspect.<br />
 >
-><b>Returns:</b> True if a getter call is found for the specified property; otherwise, false.
+><b>Returns:</b> True if a getter call is found for the specified property within the specified frames; otherwise, false.
 #### ContainsPropertyName
 >```csharp
 >bool ContainsPropertyName(string propertyName)
@@ -3754,12 +3852,13 @@ Provides utility methods for working with stack traces.
 >```csharp
 >bool ContainsPropertyName(string propertyName, int drillDownFrameMax)
 >```
-><b>Summary:</b> Checks if the current stack trace contains a property call for a specified property name.
+><b>Summary:</b> Checks if the current stack trace contains a property call for a specified property name within a specified number of frames.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`propertyName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the property to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`drillDownFrameMax`&nbsp;&nbsp;-&nbsp;&nbsp;The maximum number of frames to inspect.<br />
 >
-><b>Returns:</b> True if a call is found for the specified property; otherwise, false.
+><b>Returns:</b> True if a call is found for the specified property within the specified frames; otherwise, false.
 #### ContainsPropertySetterName
 >```csharp
 >bool ContainsPropertySetterName(string propertyName)
@@ -3774,12 +3873,13 @@ Provides utility methods for working with stack traces.
 >```csharp
 >bool ContainsPropertySetterName(string propertyName, int drillDownFrameMax)
 >```
-><b>Summary:</b> Checks if the current stack trace contains a property setter call for a specified property name.
+><b>Summary:</b> Checks if the current stack trace contains a property setter call for a specified property name within a specified number of frames.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`propertyName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the property to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`drillDownFrameMax`&nbsp;&nbsp;-&nbsp;&nbsp;The maximum number of frames to inspect.<br />
 >
-><b>Returns:</b> True if a setter call is found for the specified property; otherwise, false.
+><b>Returns:</b> True if a setter call is found for the specified property within the specified frames; otherwise, false.
 
 <br />
 
@@ -3814,10 +3914,10 @@ TaskHelper.
 >```csharp
 >void FireAndForget(Task task)
 >```
-><b>Summary:</b> Executes the provided action on a background thread, ignoring its completion status. This method is intended for fire-and-forget scenarios where the action is non-critical and does not need to be awaited or monitored.
+><b>Summary:</b> Initiates the execution of a provided task and intentionally ignores its result or completion status. This is a fire-and-forget utility method, used when the outcome of the task is not needed or is handled elsewhere. It's primarily used for tasks where the result is not critical and does not need to be awaited or monitored.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`action`&nbsp;&nbsp;-&nbsp;&nbsp;The action to execute asynchronously.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`task`&nbsp;&nbsp;-&nbsp;&nbsp;The task to execute and forget.<br />
 #### RunSync
 >```csharp
 >void RunSync(Func<Task> func)
@@ -3963,13 +4063,13 @@ Provides utility methods for comparing and handling version strings and Version 
 >```csharp
 >bool IsSourceNewerThanDestination(Version sourceVersion, Version destinationVersion)
 >```
-><b>Summary:</b> Compares two version strings to determine if the source version is newer than the destination version.
+><b>Summary:</b> Compares two Version objects to determine if the source version is newer than the destination version.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sourceVersion`&nbsp;&nbsp;-&nbsp;&nbsp;The source version as a string.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`destinationVersion`&nbsp;&nbsp;-&nbsp;&nbsp;The destination version as a string.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sourceVersion`&nbsp;&nbsp;-&nbsp;&nbsp;The source version as a Version object.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`destinationVersion`&nbsp;&nbsp;-&nbsp;&nbsp;The destination version as a Version object.<br />
 >
 ><b>Returns:</b> True if the source version is newer than the destination version; otherwise, false.
 >
-><b>Remarks:</b> If either version string is null, or if they are equal, the method returns false. If the version strings cannot be parsed into System.Version, a lexical comparison is performed.
+><b>Remarks:</b> If either Version object is null, or if they are equal, the method returns false.
 <hr /><div style='text-align: right'><i>Generated by MarkdownCodeDoc version 1.2</i></div>

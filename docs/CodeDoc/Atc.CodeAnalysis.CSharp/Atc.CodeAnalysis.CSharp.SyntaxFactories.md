@@ -206,20 +206,20 @@ Factory for creating `Microsoft.CodeAnalysis.CSharp.Syntax.AttributeArgumentSynt
 >```csharp
 >AttributeArgumentSyntax Create(int attributeValue)
 >```
-><b>Summary:</b> Creates an attribute argument from a string value.
+><b>Summary:</b> Creates an attribute argument from an integer value.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeValue`&nbsp;&nbsp;-&nbsp;&nbsp;The string value for the attribute argument.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeValue`&nbsp;&nbsp;-&nbsp;&nbsp;The integer value for the attribute argument.<br />
 >
 ><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.AttributeArgumentSyntax` node.
 #### Create
 >```csharp
 >AttributeArgumentSyntax Create(object attributeValue)
 >```
-><b>Summary:</b> Creates an attribute argument from a string value.
+><b>Summary:</b> Creates an attribute argument from an object value converted to a numeric literal.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeValue`&nbsp;&nbsp;-&nbsp;&nbsp;The string value for the attribute argument.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeValue`&nbsp;&nbsp;-&nbsp;&nbsp;The object value for the attribute argument.<br />
 >
 ><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.AttributeArgumentSyntax` node.
 #### CreateWithNameEquals
@@ -237,11 +237,11 @@ Factory for creating `Microsoft.CodeAnalysis.CSharp.Syntax.AttributeArgumentSynt
 >```csharp
 >AttributeArgumentSyntax CreateWithNameEquals(string attributeName, int attributeValue)
 >```
-><b>Summary:</b> Creates an attribute argument with a name-equals syntax from a string value.
+><b>Summary:</b> Creates an attribute argument with a name-equals syntax from an integer value.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the attribute property.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeValue`&nbsp;&nbsp;-&nbsp;&nbsp;The string value for the attribute argument.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeValue`&nbsp;&nbsp;-&nbsp;&nbsp;The integer value for the attribute argument.<br />
 >
 ><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.AttributeArgumentSyntax` node with a name-equals clause.
 
@@ -271,11 +271,11 @@ Factory for creating `Microsoft.CodeAnalysis.CSharp.Syntax.AttributeArgumentList
 >```csharp
 >AttributeArgumentListSyntax CreateWithOneItemWithNameEquals(string attributeName, int attributeValue)
 >```
-><b>Summary:</b> Creates an attribute argument list with a single named argument from a string value.
+><b>Summary:</b> Creates an attribute argument list with a single named argument from an integer value.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the attribute property.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeValue`&nbsp;&nbsp;-&nbsp;&nbsp;The string value for the attribute argument.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeValue`&nbsp;&nbsp;-&nbsp;&nbsp;The integer value for the attribute argument.<br />
 >
 ><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.AttributeArgumentListSyntax` containing one named argument.
 
@@ -326,11 +326,11 @@ Syntax Attribute Factory.
 >```csharp
 >AttributeSyntax CreateWithOneItemWithOneArgument(string attributeName, int argumentValue)
 >```
-><b>Summary:</b> Creates an attribute with a single string argument.
+><b>Summary:</b> Creates an attribute with a single integer argument.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the attribute (with or without "Attribute" suffix).<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`argumentValue`&nbsp;&nbsp;-&nbsp;&nbsp;The string value for the argument.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`argumentValue`&nbsp;&nbsp;-&nbsp;&nbsp;The integer value for the argument.<br />
 >
 ><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.AttributeSyntax` node with one argument.
 #### CreateWithOneItemWithTwoArgument
@@ -381,12 +381,13 @@ Factory for creating `Microsoft.CodeAnalysis.CSharp.Syntax.AttributeListSyntax` 
 >```csharp
 >AttributeListSyntax Create(string attributeName, AttributeArgumentListSyntax attributeArgumentList)
 >```
-><b>Summary:</b> Creates an attribute list with a single attribute.
+><b>Summary:</b> Creates an attribute list with a single attribute that has an argument list.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the attribute.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeArgumentList`&nbsp;&nbsp;-&nbsp;&nbsp;The argument list for the attribute.<br />
 >
-><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.AttributeListSyntax` containing one attribute.
+><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.AttributeListSyntax` containing one attribute with arguments.
 #### CreateWithOneItemWithOneArgument
 >```csharp
 >AttributeListSyntax CreateWithOneItemWithOneArgument(string attributeName, string argumentValue)
@@ -729,57 +730,52 @@ Factory for creating `Microsoft.CodeAnalysis.CSharp.Syntax.LiteralExpressionSynt
 >```csharp
 >LiteralExpressionSyntax Create(int value)
 >```
-><b>Summary:</b> Creates a literal expression from a string value with the specified syntax kind.
+><b>Summary:</b> Creates a numeric literal expression from an integer value.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value for the literal expression.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`syntaxKind`&nbsp;&nbsp;-&nbsp;&nbsp;The syntax kind for the literal (string or numeric).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The integer value for the literal expression.<br />
 >
-><b>Returns:</b> A `Microsoft.CodeAnalysis.CSharp.Syntax.LiteralExpressionSyntax` node.
+><b>Returns:</b> A `Microsoft.CodeAnalysis.CSharp.Syntax.LiteralExpressionSyntax` node representing the integer.
 #### Create
 >```csharp
 >LiteralExpressionSyntax Create(long value)
 >```
-><b>Summary:</b> Creates a literal expression from a string value with the specified syntax kind.
+><b>Summary:</b> Creates a numeric literal expression from a long value.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value for the literal expression.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`syntaxKind`&nbsp;&nbsp;-&nbsp;&nbsp;The syntax kind for the literal (string or numeric).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The long value for the literal expression.<br />
 >
-><b>Returns:</b> A `Microsoft.CodeAnalysis.CSharp.Syntax.LiteralExpressionSyntax` node.
+><b>Returns:</b> A `Microsoft.CodeAnalysis.CSharp.Syntax.LiteralExpressionSyntax` node representing the long.
 #### Create
 >```csharp
 >LiteralExpressionSyntax Create(double value)
 >```
-><b>Summary:</b> Creates a literal expression from a string value with the specified syntax kind.
+><b>Summary:</b> Creates a numeric literal expression from a double value.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value for the literal expression.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`syntaxKind`&nbsp;&nbsp;-&nbsp;&nbsp;The syntax kind for the literal (string or numeric).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The double value for the literal expression.<br />
 >
-><b>Returns:</b> A `Microsoft.CodeAnalysis.CSharp.Syntax.LiteralExpressionSyntax` node.
+><b>Returns:</b> A `Microsoft.CodeAnalysis.CSharp.Syntax.LiteralExpressionSyntax` node representing the double.
 #### Create
 >```csharp
 >LiteralExpressionSyntax Create(bool value)
 >```
-><b>Summary:</b> Creates a literal expression from a string value with the specified syntax kind.
+><b>Summary:</b> Creates a boolean literal expression.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value for the literal expression.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`syntaxKind`&nbsp;&nbsp;-&nbsp;&nbsp;The syntax kind for the literal (string or numeric).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The boolean value.<br />
 >
-><b>Returns:</b> A `Microsoft.CodeAnalysis.CSharp.Syntax.LiteralExpressionSyntax` node.
+><b>Returns:</b> A `Microsoft.CodeAnalysis.CSharp.Syntax.LiteralExpressionSyntax` node representing <see langword="true" /> or <see langword="false" />.
 #### Create
 >```csharp
 >LiteralExpressionSyntax Create(char value)
 >```
-><b>Summary:</b> Creates a literal expression from a string value with the specified syntax kind.
+><b>Summary:</b> Creates a character literal expression.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value for the literal expression.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`syntaxKind`&nbsp;&nbsp;-&nbsp;&nbsp;The syntax kind for the literal (string or numeric).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The character value.<br />
 >
-><b>Returns:</b> A `Microsoft.CodeAnalysis.CSharp.Syntax.LiteralExpressionSyntax` node.
+><b>Returns:</b> A `Microsoft.CodeAnalysis.CSharp.Syntax.LiteralExpressionSyntax` node representing the character literal.
 #### CreateNull
 >```csharp
 >LiteralExpressionSyntax CreateNull()
@@ -858,9 +854,10 @@ Factory for creating `Microsoft.CodeAnalysis.CSharp.Syntax.ObjectCreationExpress
 >```csharp
 >ObjectCreationExpressionSyntax Create(string namespaceName, string identifierName)
 >```
-><b>Summary:</b> Creates an object creation expression for a type.
+><b>Summary:</b> Creates an object creation expression for a qualified type name (namespace.type).
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`namespaceName`&nbsp;&nbsp;-&nbsp;&nbsp;The namespace containing the type.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`identifierName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the type to instantiate.<br />
 >
 ><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.ObjectCreationExpressionSyntax` node.
@@ -868,22 +865,25 @@ Factory for creating `Microsoft.CodeAnalysis.CSharp.Syntax.ObjectCreationExpress
 >```csharp
 >ObjectCreationExpressionSyntax Create(string identifierName, ArgumentListSyntax argumentList)
 >```
-><b>Summary:</b> Creates an object creation expression for a type.
+><b>Summary:</b> Creates an object creation expression for a type with an explicit argument list.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`identifierName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the type to instantiate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`argumentList`&nbsp;&nbsp;-&nbsp;&nbsp;The argument list to pass to the constructor.<br />
 >
-><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.ObjectCreationExpressionSyntax` node.
+><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.ObjectCreationExpressionSyntax` node with the given arguments.
 #### Create
 >```csharp
 >ObjectCreationExpressionSyntax Create(string namespaceName, string identifierName, ArgumentListSyntax argumentList)
 >```
-><b>Summary:</b> Creates an object creation expression for a type.
+><b>Summary:</b> Creates an object creation expression for a qualified type name with an explicit argument list.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`namespaceName`&nbsp;&nbsp;-&nbsp;&nbsp;The namespace containing the type.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`identifierName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the type to instantiate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`argumentList`&nbsp;&nbsp;-&nbsp;&nbsp;The argument list to pass to the constructor.<br />
 >
-><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.ObjectCreationExpressionSyntax` node.
+><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.ObjectCreationExpressionSyntax` node with the given arguments.
 #### CreateGeneric
 >```csharp
 >ObjectCreationExpressionSyntax CreateGeneric(string identifierName, TypeArgumentListSyntax typeArgumentList)
@@ -899,35 +899,37 @@ Factory for creating `Microsoft.CodeAnalysis.CSharp.Syntax.ObjectCreationExpress
 >```csharp
 >ObjectCreationExpressionSyntax CreateGeneric(string identifierName, string typeArgumentName)
 >```
-><b>Summary:</b> Creates a generic object creation expression (e.g. `new List&lt;T&gt;()`).
+><b>Summary:</b> Creates a generic object creation expression with a single named type argument (e.g. `new List&lt;MyType&gt;()`).
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`identifierName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the generic type to instantiate.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`typeArgumentList`&nbsp;&nbsp;-&nbsp;&nbsp;The type argument list (e.g. <T>).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`typeArgumentName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the single type argument.<br />
 >
 ><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.ObjectCreationExpressionSyntax` node for the generic type.
 #### CreateGeneric
 >```csharp
 >ObjectCreationExpressionSyntax CreateGeneric(string identifierName, TypeArgumentListSyntax typeArgumentList, ArgumentListSyntax argumentList)
 >```
-><b>Summary:</b> Creates a generic object creation expression (e.g. `new List&lt;T&gt;()`).
+><b>Summary:</b> Creates a generic object creation expression with an explicit argument list (e.g. `new Dictionary&lt;K,V&gt;(capacity)`).
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`identifierName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the generic type to instantiate.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`typeArgumentList`&nbsp;&nbsp;-&nbsp;&nbsp;The type argument list (e.g. <T>).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`typeArgumentList`&nbsp;&nbsp;-&nbsp;&nbsp;The type argument list.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`argumentList`&nbsp;&nbsp;-&nbsp;&nbsp;The argument list to pass to the constructor.<br />
 >
-><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.ObjectCreationExpressionSyntax` node for the generic type.
+><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.ObjectCreationExpressionSyntax` node for the generic type with arguments.
 #### CreateGeneric
 >```csharp
 >ObjectCreationExpressionSyntax CreateGeneric(string identifierName, string typeArgumentName, ArgumentListSyntax argumentList)
 >```
-><b>Summary:</b> Creates a generic object creation expression (e.g. `new List&lt;T&gt;()`).
+><b>Summary:</b> Creates a generic object creation expression with a single named type argument and an argument list.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`identifierName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the generic type to instantiate.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`typeArgumentList`&nbsp;&nbsp;-&nbsp;&nbsp;The type argument list (e.g. <T>).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`typeArgumentName`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the single type argument.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`argumentList`&nbsp;&nbsp;-&nbsp;&nbsp;The argument list to pass to the constructor.<br />
 >
-><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.ObjectCreationExpressionSyntax` node for the generic type.
+><b>Returns:</b> An `Microsoft.CodeAnalysis.CSharp.Syntax.ObjectCreationExpressionSyntax` node for the generic type with arguments.
 
 <br />
 

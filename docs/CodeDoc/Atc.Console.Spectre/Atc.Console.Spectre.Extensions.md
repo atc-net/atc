@@ -28,10 +28,11 @@ Extension methods for `Microsoft.Extensions.DependencyInjection.IServiceCollecti
 >```csharp
 >void AddConsoleLogging(this IServiceCollection serviceCollection, ConsoleLoggerConfiguration consoleLoggerConfiguration)
 >```
-><b>Summary:</b> Adds console logging to the service collection using default configuration.
+><b>Summary:</b> Adds console logging to the service collection using custom configuration.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`serviceCollection`&nbsp;&nbsp;-&nbsp;&nbsp;The service collection to configure.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`consoleLoggerConfiguration`&nbsp;&nbsp;-&nbsp;&nbsp;The custom console logger configuration.<br />
 #### AutoRegisterCliCommandSettings
 >```csharp
 >void AutoRegisterCliCommandSettings(this IServiceCollection serviceCollection)

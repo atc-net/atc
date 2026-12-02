@@ -31,13 +31,13 @@ Provides extended mathematical operations including number theory, signal proces
 >```csharp
 >Func<int, int> Ceiling(Func<int, int> f, int period)
 >```
-><b>Summary:</b> Rounds a value up to the nearest multiple of a specified period.
+><b>Summary:</b> Creates a quantized version of a function by applying ceiling quantization to its input.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`x`&nbsp;&nbsp;-&nbsp;&nbsp;The value to round.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`period`&nbsp;&nbsp;-&nbsp;&nbsp;The period (interval) to round to.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`f`&nbsp;&nbsp;-&nbsp;&nbsp;The function to quantize.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`period`&nbsp;&nbsp;-&nbsp;&nbsp;The quantization period.<br />
 >
-><b>Returns:</b> The smallest multiple of `period` that is greater than or equal to `x`.
+><b>Returns:</b> A function that evaluates `f` at ceiling-quantized inputs.
 #### Compose
 >```csharp
 >Func<int, int> Compose(Func<int, int> f, Func<int, int> g)
@@ -64,13 +64,13 @@ Provides extended mathematical operations including number theory, signal proces
 >```csharp
 >Func<int, int> Floor(Func<int, int> f, int period)
 >```
-><b>Summary:</b> Rounds a value down to the nearest multiple of a specified period.
+><b>Summary:</b> Creates a quantized version of a function by applying floor quantization to its input.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`x`&nbsp;&nbsp;-&nbsp;&nbsp;The value to round.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`period`&nbsp;&nbsp;-&nbsp;&nbsp;The period (interval) to round to.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`f`&nbsp;&nbsp;-&nbsp;&nbsp;The function to quantize.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`period`&nbsp;&nbsp;-&nbsp;&nbsp;The quantization period.<br />
 >
-><b>Returns:</b> The largest multiple of `period` that is less than or equal to `x`.
+><b>Returns:</b> A function that evaluates `f` at floor-quantized inputs.
 #### GetDivisorsLessThanOrEqual
 >```csharp
 >IEnumerable<int> GetDivisorsLessThanOrEqual(int value, int max)
@@ -95,13 +95,15 @@ Provides extended mathematical operations including number theory, signal proces
 >```csharp
 >double GreatestCommonDivisor(double v1, double v2)
 >```
-><b>Summary:</b> Calculates the greatest common divisor (GCD) of two integers using Euclid's algorithm.
+><b>Summary:</b> Calculates the greatest common divisor (GCD) of two double-precision floating-point numbers.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`v1`&nbsp;&nbsp;-&nbsp;&nbsp;The first integer value.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`v2`&nbsp;&nbsp;-&nbsp;&nbsp;The second integer value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`v1`&nbsp;&nbsp;-&nbsp;&nbsp;The first double value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`v2`&nbsp;&nbsp;-&nbsp;&nbsp;The second double value.<br />
 >
 ><b>Returns:</b> The greatest common divisor of `v1` and `v2`.
+>
+><b>Remarks:</b> This method converts the decimal portions to integers by scaling based on decimal precision before applying the GCD algorithm.
 #### Hysteron
 >```csharp
 >int Hysteron(ref int state, int x, int width = 1, int height = 1)

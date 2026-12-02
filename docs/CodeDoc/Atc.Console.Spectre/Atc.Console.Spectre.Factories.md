@@ -30,10 +30,11 @@ Factory for creating preconfigured `Spectre.Console.Cli.CommandApp` instances fo
 >```csharp
 >CommandApp Create(ServiceCollection serviceCollection, Encoding encoding)
 >```
-><b>Summary:</b> Creates a new `Spectre.Console.Cli.CommandApp` with UTF-8 encoding and English culture.
+><b>Summary:</b> Creates a new `Spectre.Console.Cli.CommandApp` with specified encoding and English culture.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`serviceCollection`&nbsp;&nbsp;-&nbsp;&nbsp;The service collection containing registered services and command settings.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`encoding`&nbsp;&nbsp;-&nbsp;&nbsp;The console output encoding to use.<br />
 >
 ><b>Returns:</b> A configured `Spectre.Console.Cli.CommandApp` instance.
 #### CreateWithRootCommand
@@ -73,10 +74,10 @@ Factory for creating preconfigured `Microsoft.Extensions.DependencyInjection.Ser
 >```csharp
 >ServiceCollection Create(ConsoleLoggerConfiguration consoleLoggerConfiguration, bool autoRegisterCliCommandSettings = True)
 >```
-><b>Summary:</b> Creates a new `Microsoft.Extensions.DependencyInjection.ServiceCollection` with optional console logging and automatic command settings registration.
+><b>Summary:</b> Creates a new `Microsoft.Extensions.DependencyInjection.ServiceCollection` with custom console logger configuration and optional automatic command settings registration.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`addConsoleLogger`&nbsp;&nbsp;-&nbsp;&nbsp;If true, adds console logging with default configuration.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`consoleLoggerConfiguration`&nbsp;&nbsp;-&nbsp;&nbsp;The custom console logger configuration to use.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`autoRegisterCliCommandSettings`&nbsp;&nbsp;-&nbsp;&nbsp;If true, automatically registers all CLI command settings from loaded assemblies.<br />
 >
 ><b>Returns:</b> A configured `Microsoft.Extensions.DependencyInjection.ServiceCollection` instance.

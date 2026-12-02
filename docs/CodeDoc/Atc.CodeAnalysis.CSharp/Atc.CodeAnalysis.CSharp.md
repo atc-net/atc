@@ -103,12 +103,6 @@ An immutable array with value-based equality, for models that flow through an in
 >```csharp
 >bool Equals(object obj)
 >```
-><b>Summary:</b> Determines whether this array holds the same elements, in the same order, as `other`. Elements are compared with `System.Collections.Generic.EqualityComparer`1.Default`, so <see langword="null" /> elements are allowed.
->
-><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The array to compare with.<br />
->
-><b>Returns:</b> <see langword="true" /> when the arrays are equal; otherwise <see langword="false" />.
 #### GetEnumerator
 >```csharp
 >Enumerator GetEnumerator()

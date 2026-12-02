@@ -115,11 +115,11 @@ Factory methods for creating standardized HTTP response results.
 >```csharp
 >ContentResult CreateContentResultWithProblemDetails(HttpStatusCode statusCode, object value, string contentType = application/json)
 >```
-><b>Summary:</b> Creates a `Microsoft.AspNetCore.Mvc.ContentResult` containing serialized ProblemDetails.
+><b>Summary:</b> Creates a `Microsoft.AspNetCore.Mvc.ContentResult` containing serialized ProblemDetails from an object value.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`statusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The detail message describing the problem.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The object to include as the detail message (serialized to string or JSON).<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`contentType`&nbsp;&nbsp;-&nbsp;&nbsp;The content type. Defaults to application/json.<br />
 >
 ><b>Returns:</b> A `Microsoft.AspNetCore.Mvc.ContentResult` with JSON-serialized ProblemDetails.
@@ -139,10 +139,11 @@ Factory methods for creating standardized HTTP response results.
 >```csharp
 >ContentResult CreateContentResultWithValidationProblemDetails(HttpStatusCode statusCode, Dictionary<string, string[]> errors, string message, string contentType = application/json)
 >```
-><b>Summary:</b> Creates a `Microsoft.AspNetCore.Mvc.ContentResult` containing serialized ValidationProblemDetails without specific field errors.
+><b>Summary:</b> Creates a `Microsoft.AspNetCore.Mvc.ContentResult` containing serialized ValidationProblemDetails with field-specific validation errors.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`statusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`errors`&nbsp;&nbsp;-&nbsp;&nbsp;A dictionary of field names and their associated validation errors.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The detail message describing the validation failure.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`contentType`&nbsp;&nbsp;-&nbsp;&nbsp;The content type. Defaults to application/json.<br />
 >
@@ -185,10 +186,11 @@ Factory methods for creating standardized HTTP response results.
 >```csharp
 >ObjectResult CreateObjectResultWithValidationProblemDetails(HttpStatusCode statusCode, Dictionary<string, string[]> errors, string message)
 >```
-><b>Summary:</b> Creates an `Microsoft.AspNetCore.Mvc.ObjectResult` containing ValidationProblemDetails without field-specific errors, allowing ASP.NET Core's output formatters to serialize it using the app-configured `System.Text.Json.JsonSerializerOptions`. Prefer this over `Atc.Rest.Results.ResultFactory.CreateContentResultWithValidationProblemDetails(System.Net.HttpStatusCode,System.String,System.String)` when consistent casing with the rest of the API is required.
+><b>Summary:</b> Creates an `Microsoft.AspNetCore.Mvc.ObjectResult` containing ValidationProblemDetails with field-specific errors, allowing ASP.NET Core's output formatters to serialize it using the app-configured `System.Text.Json.JsonSerializerOptions`. Prefer this over `Atc.Rest.Results.ResultFactory.CreateContentResultWithValidationProblemDetails(System.Net.HttpStatusCode,System.Collections.Generic.Dictionary{System.String,System.String[]},System.String,System.String)` when consistent casing with the rest of the API is required.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`statusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`errors`&nbsp;&nbsp;-&nbsp;&nbsp;A dictionary of field names and their associated validation errors.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`message`&nbsp;&nbsp;-&nbsp;&nbsp;The detail message describing the validation failure.<br />
 >
 ><b>Returns:</b> An `Microsoft.AspNetCore.Mvc.ObjectResult` wrapping a `Microsoft.AspNetCore.Mvc.ValidationProblemDetails` instance.

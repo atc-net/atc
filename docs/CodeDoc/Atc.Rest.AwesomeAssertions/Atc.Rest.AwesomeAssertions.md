@@ -74,7 +74,7 @@ Provides AwesomeAssertions-style assertions for `Microsoft.AspNetCore.Mvc.Conten
 ><b>Summary:</b> Asserts that the content result has the specified HTTP status code.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`expectedStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The expected HTTP status code.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`expectedStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The expected HTTP status code as an integer.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`because`&nbsp;&nbsp;-&nbsp;&nbsp;Optional explanation of why the assertion is needed.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`becauseArgs`&nbsp;&nbsp;-&nbsp;&nbsp;Optional formatting arguments for the  parameter.<br />
 >

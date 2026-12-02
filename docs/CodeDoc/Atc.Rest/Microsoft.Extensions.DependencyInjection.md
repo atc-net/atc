@@ -54,22 +54,27 @@ Extension methods for configuring REST API services in the dependency injection 
 >```csharp
 >IServiceCollection AddRestApi(this IServiceCollection services, RestApiOptions restApiOptions)
 >```
-><b>Summary:</b> Registers REST API services with default configuration options.
+><b>Summary:</b> Registers REST API services with the specified configuration options.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`services`&nbsp;&nbsp;-&nbsp;&nbsp;The service collection.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`restApiOptions`&nbsp;&nbsp;-&nbsp;&nbsp;The REST API configuration options.<br />
 >
 ><b>Returns:</b> The service collection for method chaining.
 #### AddRestApi
 >```csharp
 >IServiceCollection AddRestApi(this IServiceCollection services, Action<IMvcBuilder> setupMvcAction, RestApiOptions restApiOptions)
 >```
-><b>Summary:</b> Registers REST API services with default configuration options.
+><b>Summary:</b> Registers REST API services with custom MVC configuration and options.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`services`&nbsp;&nbsp;-&nbsp;&nbsp;The service collection.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`setupMvcAction`&nbsp;&nbsp;-&nbsp;&nbsp;Custom action to configure the MVC builder.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`restApiOptions`&nbsp;&nbsp;-&nbsp;&nbsp;The REST API configuration options.<br />
 >
 ><b>Returns:</b> The service collection for method chaining.
+>
+><b>Remarks:</b> This method configures the following services: <list type="bullet"><item>HTTP context accessor and request context (if enabled)</item><item>API behavior options for model validation</item><item>Application Insights telemetry (if enabled)</item><item>Auto-registration of services from assembly pairs (if enabled)</item><item>Error handling exception filter (if enabled)</item><item>MVC controllers with JSON serialization options</item><item>Anonymous access for development mode (if enabled)</item></list>
 
 <br />
 

@@ -49,9 +49,10 @@ Provides helper methods for building .NET projects and solutions using the dotne
 >```csharp
 >Task<Dictionary<string, int>> BuildAndCollectErrors(ILogger logger, DirectoryInfo rootPath, int? runNumber = null, FileInfo buildFile = null, bool useNugetRestore = True, bool useConfigurationReleaseMode = True, int timeoutInSec = 1200, string logPrefix = , string additionalBuildArguments = , CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Builds a .NET project or solution and collects compilation errors grouped by error code.
+><b>Summary:</b> Builds a .NET project or solution with logging support and collects compilation errors grouped by error code.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`logger`&nbsp;&nbsp;-&nbsp;&nbsp;The logger to use for build progress and results.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rootPath`&nbsp;&nbsp;-&nbsp;&nbsp;The root directory containing the project or solution to build.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`runNumber`&nbsp;&nbsp;-&nbsp;&nbsp;Optional run number for logging purposes.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`buildFile`&nbsp;&nbsp;-&nbsp;&nbsp;Optional specific solution or project file to build. If not specified, discovers the build file automatically.<br />
@@ -63,8 +64,6 @@ Provides helper methods for building .NET projects and solutions using the dotne
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;Token to cancel the build operation.<br />
 >
 ><b>Returns:</b> A dictionary mapping error codes to their occurrence counts.
->
-><b>Remarks:</b> This is a convenience overload that uses `Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance`; for build progress visibility prefer the overload accepting an `Microsoft.Extensions.Logging.ILogger`.
 #### BuildAndCollectWarnings
 >```csharp
 >Task<Dictionary<string, int>> BuildAndCollectWarnings(DirectoryInfo rootPath, int? runNumber = null, FileInfo buildFile = null, bool useNugetRestore = True, bool useConfigurationReleaseMode = True, int timeoutInSec = 1200, string logPrefix = , string additionalBuildArguments = , CancellationToken cancellationToken = null)
@@ -89,9 +88,10 @@ Provides helper methods for building .NET projects and solutions using the dotne
 >```csharp
 >Task<Dictionary<string, int>> BuildAndCollectWarnings(ILogger logger, DirectoryInfo rootPath, int? runNumber = null, FileInfo buildFile = null, bool useNugetRestore = True, bool useConfigurationReleaseMode = True, int timeoutInSec = 1200, string logPrefix = , string additionalBuildArguments = , CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Builds a .NET project or solution and collects compilation warnings grouped by warning code.
+><b>Summary:</b> Builds a .NET project or solution with logging support and collects compilation warnings grouped by warning code.
 >
 ><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`logger`&nbsp;&nbsp;-&nbsp;&nbsp;The logger to use for build progress and results.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rootPath`&nbsp;&nbsp;-&nbsp;&nbsp;The root directory containing the project or solution to build.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`runNumber`&nbsp;&nbsp;-&nbsp;&nbsp;Optional run number for logging purposes.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`buildFile`&nbsp;&nbsp;-&nbsp;&nbsp;Optional specific solution or project file to build. If not specified, discovers the build file automatically.<br />
@@ -103,8 +103,6 @@ Provides helper methods for building .NET projects and solutions using the dotne
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;Token to cancel the build operation.<br />
 >
 ><b>Returns:</b> A dictionary mapping warning codes to their occurrence counts.
->
-><b>Remarks:</b> This is a convenience overload that uses `Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance`; for build progress visibility prefer the overload accepting an `Microsoft.Extensions.Logging.ILogger`.
 #### ParseErrors
 >```csharp
 >Dictionary<string, int> ParseErrors(string buildOutput)
@@ -173,12 +171,12 @@ Provides helper methods for discovering and analyzing .NET C# project files (.cs
 >```csharp
 >DotnetProjectType GetProjectType(string fileContent)
 >```
-><b>Summary:</b> Determines the project type by analyzing the .csproj file content.
+><b>Summary:</b> Determines the project type by analyzing .csproj file content as a string.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The .csproj file to analyze.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileContent`&nbsp;&nbsp;-&nbsp;&nbsp;The XML content of a .csproj file.<br />
 >
-><b>Returns:</b> The `Atc.DotNet.DotnetProjectType` determined from the project file.
+><b>Returns:</b> The `Atc.DotNet.DotnetProjectType` determined from the file content.
 #### PredictProjectType
 >```csharp
 >DotnetProjectType PredictProjectType(FileInfo fileInfo)
@@ -286,10 +284,10 @@ Provides helper methods for extracting NuGet package references from .NET projec
 >```csharp
 >List<DotnetNugetPackageMetadataBase> GetAllPackageReferences(string fileContent)
 >```
-><b>Summary:</b> Extracts all PackageReference elements from a .csproj or similar project file.
+><b>Summary:</b> Extracts all PackageReference elements from project file content.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The project file to parse.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileContent`&nbsp;&nbsp;-&nbsp;&nbsp;The XML content of a project file.<br />
 >
 ><b>Returns:</b> A sorted list of `Atc.DotNet.Models.DotnetNugetPackageMetadataBase` containing package IDs and versions.
 
@@ -384,12 +382,12 @@ Utilities for discovering Visual Studio solution files and extracting basic meta
 >```csharp
 >VisualStudioSolutionFileMetadata GetSolutionFileMetadata(string fileContent)
 >```
-><b>Summary:</b> Reads a `.sln` or `.slnx` file from disk and returns parsed metadata.
+><b>Summary:</b> Detects the solution format from `fileContent` and extracts metadata.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;A  pointing to the solution file.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileContent`&nbsp;&nbsp;-&nbsp;&nbsp;Raw file text of either a .sln or .slnx file.<br />
 >
-><b>Returns:</b> Populated `Atc.DotNet.Models.VisualStudioSolutionFileMetadata` for the given file.
+><b>Returns:</b> A `Atc.DotNet.Models.VisualStudioSolutionFileMetadata` instance with any discoverable fields populated.
 >
-><b>Remarks:</b> For `.slnx` (XML) solutions, only properties present in the XML are populated. If the `OpenWith` property is present under `&lt;Properties Name="Visual Studio"&gt;`, it is parsed as `Atc.DotNet.Models.VisualStudioSolutionFileMetadata.VisualStudioVersionNumber`.
+><b>Remarks:</b> If the content parses as XML and the root element is `Solution`, it is treated as `.slnx` and Visual Studio properties are read from the `&lt;Properties Name="Visual Studio"&gt;` node.<br>Otherwise the content is treated as a classic `.sln` and the header lines are parsed: `Format Version`, `# Visual Studio`, `VisualStudioVersion`, and `MinimumVisualStudioVersion`.
 <hr /><div style='text-align: right'><i>Generated by MarkdownCodeDoc version 1.2</i></div>
