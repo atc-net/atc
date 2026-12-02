@@ -51,11 +51,13 @@ Provides utility methods for geospatial calculations including distance measurem
 >```csharp
 >double Bearing(double longitude1, double latitude1, double longitude2, double latitude2)
 >```
-><b>Summary:</b> Calculates the initial bearing (forward azimuth) from one geographic coordinate to another. The bearing is the angle measured clockwise from true north (0°) to the direction of travel.
+><b>Summary:</b> Calculates the initial bearing (forward azimuth) from one geographic point to another. The bearing is the angle measured clockwise from true north (0°) to the direction of travel.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`coordinate1`&nbsp;&nbsp;-&nbsp;&nbsp;The starting coordinate.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`coordinate2`&nbsp;&nbsp;-&nbsp;&nbsp;The destination coordinate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`longitude1`&nbsp;&nbsp;-&nbsp;&nbsp;The longitude of the starting point in degrees.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`latitude1`&nbsp;&nbsp;-&nbsp;&nbsp;The latitude of the starting point in degrees.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`longitude2`&nbsp;&nbsp;-&nbsp;&nbsp;The longitude of the destination point in degrees.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`latitude2`&nbsp;&nbsp;-&nbsp;&nbsp;The latitude of the destination point in degrees.<br />
 >
 ><b>Returns:</b> The initial bearing in degrees (0–360), where 0° is north, 90° east, 180° south, 270° west.
 #### Distance
@@ -74,14 +76,19 @@ Provides utility methods for geospatial calculations including distance measurem
 >```csharp
 >double Distance(double longitude1, double latitude1, double longitude2, double latitude2, DistanceMeasurementType measurement = Kilometers, double earthRadiusKm = 6371)
 >```
-><b>Summary:</b> Calculates the great-circle distance between two geographic coordinates.
+><b>Summary:</b> Calculates the great-circle distance between two geographic points using the Haversine formula.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`coordinate1`&nbsp;&nbsp;-&nbsp;&nbsp;The first coordinate.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`coordinate2`&nbsp;&nbsp;-&nbsp;&nbsp;The second coordinate.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`measurement`&nbsp;&nbsp;-&nbsp;&nbsp;The unit of measurement for the result.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`longitude1`&nbsp;&nbsp;-&nbsp;&nbsp;The longitude of the first point in degrees.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`latitude1`&nbsp;&nbsp;-&nbsp;&nbsp;The latitude of the first point in degrees.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`longitude2`&nbsp;&nbsp;-&nbsp;&nbsp;The longitude of the second point in degrees.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`latitude2`&nbsp;&nbsp;-&nbsp;&nbsp;The latitude of the second point in degrees.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`measurement`&nbsp;&nbsp;-&nbsp;&nbsp;The unit of measurement for the result. Default is kilometers.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`earthRadiusKm`&nbsp;&nbsp;-&nbsp;&nbsp;The Earth radius in kilometers used for the calculation. Defaults to the mean Earth radius of 6371 km.<br />
 >
-><b>Returns:</b> The distance between the two coordinates in the specified measurement unit.
+><b>Returns:</b> The great-circle distance between the two points in the specified measurement unit.
+>
+><b>Remarks:</b> This method assumes a spherical Earth and uses the Haversine formula for calculation. The result represents the shortest distance over the Earth's surface.
 
 <br />
 
@@ -150,7 +157,8 @@ UniversalTransverseMercatorConverter
 ><b>Summary:</b> To UTM.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`coordinate`&nbsp;&nbsp;-&nbsp;&nbsp;The coordinate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`latitude`&nbsp;&nbsp;-&nbsp;&nbsp;The latitude (also know as Y or Easting).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`longitude`&nbsp;&nbsp;-&nbsp;&nbsp;The longitude (also know as X or Northing).<br />
 #### ToWgs84
 >```csharp
 >CartesianCoordinate ToWgs84(UniversalTransverseMercatorResult utmResult, int maxDecimalPrecision = 8)
@@ -166,13 +174,14 @@ UniversalTransverseMercatorConverter
 >```csharp
 >CartesianCoordinate ToWgs84(int utmZoneNumber, string utmZoneLetter, double utmEasting, double utmNorthing, int maxDecimalPrecision = 8)
 >```
-><b>Summary:</b> Converts a `Atc.Math.GeoSpatial.UniversalTransverseMercatorResult` back to a WGS84 geographic coordinate. This is a convenience overload that unpacks the fields from the result returned by `Atc.Math.GeoSpatial.UniversalTransverseMercatorConverter.ToUtm(Atc.Structs.CartesianCoordinate)` or `Atc.Math.GeoSpatial.UniversalTransverseMercatorConverter.ToUtm(System.Double,System.Double)`.
+><b>Summary:</b> To WGS84.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utmResult`&nbsp;&nbsp;-&nbsp;&nbsp;The UTM result to convert.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxDecimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The maximum number of decimal places in the returned latitude/longitude values.<br />
->
-><b>Returns:</b> A `Atc.Structs.CartesianCoordinate` containing the WGS84 latitude and longitude.
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utmZoneNumber`&nbsp;&nbsp;-&nbsp;&nbsp;The utm zone number.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utmZoneLetter`&nbsp;&nbsp;-&nbsp;&nbsp;The utm zone letter.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utmEasting`&nbsp;&nbsp;-&nbsp;&nbsp;The utm easting.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`utmNorthing`&nbsp;&nbsp;-&nbsp;&nbsp;The utm northing.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxDecimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The maximum decimal precision.<br />
 
 <br />
 

@@ -291,10 +291,10 @@ Extensions for the `System.Boolean` class.
 >```csharp
 >int ToInt(this bool? source)
 >```
-><b>Summary:</b> Converts the boolean to an integer.
+><b>Summary:</b> Converts the nullable boolean to an integer.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The boolean source.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The nullable boolean source.<br />
 >
 ><b>Returns:</b> 1 if the source is true; otherwise, 0.
 #### ToYesNoString
@@ -321,12 +321,12 @@ Extensions for the `System.Boolean` class.
 >```csharp
 >YesNoType ToYesNoType(this bool? source)
 >```
-><b>Summary:</b> Converts the boolean to a `Atc.YesNoType`.
+><b>Summary:</b> Converts the nullable boolean to a `Atc.YesNoType`.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The boolean source.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The nullable boolean source.<br />
 >
-><b>Returns:</b> `Atc.YesNoType.Yes` if the source is true; otherwise, `Atc.YesNoType.No`.
+><b>Returns:</b> `Atc.YesNoType.Yes` if the source is true; `Atc.YesNoType.No` if the source is false; `Atc.YesNoType.None` if the source is null.
 
 <br />
 
@@ -691,6 +691,7 @@ Extensions for the `System.DateTime` class.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`startDate`&nbsp;&nbsp;-&nbsp;&nbsp;The start date.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`endDate`&nbsp;&nbsp;-&nbsp;&nbsp;The end date.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The decimal precision.<br />
 #### GetWeekNumber
 >```csharp
@@ -964,6 +965,7 @@ Extensions for the `System.DateTimeOffset` class.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`startDate`&nbsp;&nbsp;-&nbsp;&nbsp;The start date.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`endDate`&nbsp;&nbsp;-&nbsp;&nbsp;The end date.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The decimal precision.<br />
 #### GetWeekNumber
 >```csharp
@@ -1207,10 +1209,11 @@ Extensions for the `System.Decimal` class.
 >```csharp
 >decimal CurrencyRounding(this decimal value, int digits)
 >```
-><b>Summary:</b> Rounds a decimal value using the currency decimal digits of the current culture.
+><b>Summary:</b> Rounds a decimal value to a specified number of decimal digits using midpoint rounding away from zero.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The decimal value to round.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`digits`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal digits to round to (negative values are treated as 0).<br />
 >
 ><b>Returns:</b> The rounded decimal value.
 #### CurrencyRoundingAsInteger
@@ -1259,24 +1262,26 @@ Extensions for the `System.Decimal` class.
 >```csharp
 >bool IsEqual(this decimal a, decimal b, int decimalPrecision)
 >```
-><b>Summary:</b> Compare two values. Return <see langword="true" /> if they are equals.
+><b>Summary:</b> Compares two decimal values for equality with a specified precision.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first value.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`b`&nbsp;&nbsp;-&nbsp;&nbsp;The second value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first decimal value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`b`&nbsp;&nbsp;-&nbsp;&nbsp;The second decimal value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal places to consider for comparison.<br />
 >
-><b>Returns:</b> <see langword="true" /> if the two values are equals, <see langword="false" /> otherwise.
+><b>Returns:</b> <see langword="true" /> if the values are equal up to the specified precision; otherwise, <see langword="false" />.
 #### IsEqual
 >```csharp
 >bool IsEqual(this decimal? a, decimal? b, int decimalPrecision)
 >```
-><b>Summary:</b> Compare two values. Return <see langword="true" /> if they are equals.
+><b>Summary:</b> Compares two nullable decimal values for equality with a specified precision.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first value.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`b`&nbsp;&nbsp;-&nbsp;&nbsp;The second value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first nullable decimal value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`b`&nbsp;&nbsp;-&nbsp;&nbsp;The second nullable decimal value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal places to consider for comparison.<br />
 >
-><b>Returns:</b> <see langword="true" /> if the two values are equals, <see langword="false" /> otherwise.
+><b>Returns:</b> <see langword="true" /> if both values are null or equal up to the specified precision; otherwise, <see langword="false" />.
 #### RoundOff
 >```csharp
 >decimal RoundOff(this decimal value, int numberOfDecimals)
@@ -1383,10 +1388,11 @@ Extensions for the `System.Double` class.
 >```csharp
 >double CurrencyRounding(this double value, int digits)
 >```
-><b>Summary:</b> Rounds a double value using the currency decimal digits of the current culture.
+><b>Summary:</b> Rounds a double value to a specified number of decimal digits using midpoint rounding away from zero.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The double value to round.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`digits`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal digits to round to (negative values are treated as 0).<br />
 >
 ><b>Returns:</b> The rounded double value.
 #### CurrencyRoundingAsInteger
@@ -1435,35 +1441,37 @@ Extensions for the `System.Double` class.
 >```csharp
 >bool IsEqual(this double? a, double? b)
 >```
-><b>Summary:</b> Determines whether two double values are approximately equal within a tolerance of `System.DoubleExtensions.DoubleEpsilon` (1e-9). This handles common floating-point arithmetic rounding, for example `0.1 + 0.2 == 0.3`. Use `System.DoubleExtensions.IsEqual(System.Double,System.Double,System.Int32)` when an exact decimal-precision comparison is needed.
+><b>Summary:</b> Compare two values. Return <see langword="true" /> if they are equals.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first value.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`b`&nbsp;&nbsp;-&nbsp;&nbsp;The second value.<br />
 >
-><b>Returns:</b> <see langword="true" /> if the absolute difference between `a` and `b` is at most `System.DoubleExtensions.DoubleEpsilon`; otherwise, <see langword="false" />.
+><b>Returns:</b> <see langword="true" /> if the two values are equals, <see langword="false" /> otherwise.
 #### IsEqual
 >```csharp
 >bool IsEqual(this double a, double b, int decimalPrecision)
 >```
-><b>Summary:</b> Determines whether two double values are approximately equal within a tolerance of `System.DoubleExtensions.DoubleEpsilon` (1e-9). This handles common floating-point arithmetic rounding, for example `0.1 + 0.2 == 0.3`. Use `System.DoubleExtensions.IsEqual(System.Double,System.Double,System.Int32)` when an exact decimal-precision comparison is needed.
+><b>Summary:</b> Compares two double values for equality with a specified precision.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first value.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`b`&nbsp;&nbsp;-&nbsp;&nbsp;The second value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first double value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`b`&nbsp;&nbsp;-&nbsp;&nbsp;The second double value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal places to consider for comparison.<br />
 >
-><b>Returns:</b> <see langword="true" /> if the absolute difference between `a` and `b` is at most `System.DoubleExtensions.DoubleEpsilon`; otherwise, <see langword="false" />.
+><b>Returns:</b> <see langword="true" /> if the values are equal up to the specified precision; otherwise, <see langword="false" />.
 #### IsEqual
 >```csharp
 >bool IsEqual(this double? a, double? b, int decimalPrecision)
 >```
-><b>Summary:</b> Determines whether two double values are approximately equal within a tolerance of `System.DoubleExtensions.DoubleEpsilon` (1e-9). This handles common floating-point arithmetic rounding, for example `0.1 + 0.2 == 0.3`. Use `System.DoubleExtensions.IsEqual(System.Double,System.Double,System.Int32)` when an exact decimal-precision comparison is needed.
+><b>Summary:</b> Compares two nullable double values for equality with a specified precision.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first value.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`b`&nbsp;&nbsp;-&nbsp;&nbsp;The second value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`a`&nbsp;&nbsp;-&nbsp;&nbsp;The first nullable double value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`b`&nbsp;&nbsp;-&nbsp;&nbsp;The second nullable double value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decimalPrecision`&nbsp;&nbsp;-&nbsp;&nbsp;The number of decimal places to consider for comparison.<br />
 >
-><b>Returns:</b> <see langword="true" /> if the absolute difference between `a` and `b` is at most `System.DoubleExtensions.DoubleEpsilon`; otherwise, <see langword="false" />.
+><b>Returns:</b> <see langword="true" /> if both values are null or equal up to the specified precision; otherwise, <see langword="false" />.
 #### IsZero
 >```csharp
 >bool IsZero(this double value)
@@ -1551,102 +1559,102 @@ Provides extension methods for atc enum types.
 >```csharp
 >CardinalDirectionType Opposite(this CardinalDirectionType cardinalDirectionType)
 >```
-><b>Summary:</b> Gets the opposite direction of the specified ArrowDirectionType.
+><b>Summary:</b> Gets the opposite direction of the specified CardinalDirectionType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to find the opposite for.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cardinalDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The CardinalDirectionType to find the opposite for.<br />
 >
-><b>Returns:</b> The opposite ArrowDirectionType. Returns ArrowDirectionType.None if no opposite is defined.
+><b>Returns:</b> The opposite CardinalDirectionType. Returns CardinalDirectionType.None if no opposite is defined.
 #### Opposite
 >```csharp
 >ForwardReverseType Opposite(this ForwardReverseType forwardReverseType)
 >```
-><b>Summary:</b> Gets the opposite direction of the specified ArrowDirectionType.
+><b>Summary:</b> Gets the opposite state of the specified ForwardReverseType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to find the opposite for.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`forwardReverseType`&nbsp;&nbsp;-&nbsp;&nbsp;The ForwardReverseType to find the opposite for.<br />
 >
-><b>Returns:</b> The opposite ArrowDirectionType. Returns ArrowDirectionType.None if no opposite is defined.
+><b>Returns:</b> The opposite ForwardReverseType. Returns ForwardReverseType.None if no opposite is defined.
 #### Opposite
 >```csharp
 >InsertRemoveType Opposite(this InsertRemoveType insertRemoveType)
 >```
-><b>Summary:</b> Gets the opposite direction of the specified ArrowDirectionType.
+><b>Summary:</b> Gets the opposite state of the specified InsertRemoveType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to find the opposite for.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`insertRemoveType`&nbsp;&nbsp;-&nbsp;&nbsp;The InsertRemoveType to find the opposite for.<br />
 >
-><b>Returns:</b> The opposite ArrowDirectionType. Returns ArrowDirectionType.None if no opposite is defined.
+><b>Returns:</b> The opposite InsertRemoveType. Returns InsertRemoveType.None if no opposite is defined.
 #### Opposite
 >```csharp
 >LeftRightType Opposite(this LeftRightType leftRightType)
 >```
-><b>Summary:</b> Gets the opposite direction of the specified ArrowDirectionType.
+><b>Summary:</b> Gets the opposite state of the specified LeftRightType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to find the opposite for.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftRightType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftRightType to find the opposite for.<br />
 >
-><b>Returns:</b> The opposite ArrowDirectionType. Returns ArrowDirectionType.None if no opposite is defined.
+><b>Returns:</b> The opposite LeftRightType. Returns LeftRightType.None if no opposite is defined.
 #### Opposite
 >```csharp
 >LeftTopRightBottomType Opposite(this LeftTopRightBottomType leftTopRightBottomType)
 >```
-><b>Summary:</b> Gets the opposite direction of the specified ArrowDirectionType.
+><b>Summary:</b> Gets the opposite state of the specified LeftTopRightBottomType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to find the opposite for.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftTopRightBottomType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftTopRightBottomType to find the opposite for.<br />
 >
-><b>Returns:</b> The opposite ArrowDirectionType. Returns ArrowDirectionType.None if no opposite is defined.
+><b>Returns:</b> The opposite LeftTopRightBottomType. Returns LeftTopRightBottomType.None if no opposite is defined.
 #### Opposite
 >```csharp
 >LeftUpRightDownType Opposite(this LeftUpRightDownType leftUpRightDownType)
 >```
-><b>Summary:</b> Gets the opposite direction of the specified ArrowDirectionType.
+><b>Summary:</b> Gets the opposite state of the specified LeftUpRightDownType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to find the opposite for.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftUpRightDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftUpRightDownType to find the opposite for.<br />
 >
-><b>Returns:</b> The opposite ArrowDirectionType. Returns ArrowDirectionType.None if no opposite is defined.
+><b>Returns:</b> The opposite LeftUpRightDownType. Returns LeftUpRightDownType.None if no opposite is defined.
 #### Opposite
 >```csharp
 >OnOffType Opposite(this OnOffType onOffType)
 >```
-><b>Summary:</b> Gets the opposite direction of the specified ArrowDirectionType.
+><b>Summary:</b> Gets the opposite state of the specified OnOffType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to find the opposite for.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`onOffType`&nbsp;&nbsp;-&nbsp;&nbsp;The OnOffType to find the opposite for.<br />
 >
-><b>Returns:</b> The opposite ArrowDirectionType. Returns ArrowDirectionType.None if no opposite is defined.
+><b>Returns:</b> The opposite OnOffType. Returns OnOffType.None if no opposite is defined.
 #### Opposite
 >```csharp
 >SortDirectionType Opposite(this SortDirectionType sortDirectionType)
 >```
-><b>Summary:</b> Gets the opposite direction of the specified ArrowDirectionType.
+><b>Summary:</b> Gets the opposite state of the specified SortDirectionType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to find the opposite for.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sortDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The SortDirectionType to find the opposite for.<br />
 >
-><b>Returns:</b> The opposite ArrowDirectionType. Returns ArrowDirectionType.None if no opposite is defined.
+><b>Returns:</b> The opposite SortDirectionType. Returns SortDirectionType.None if no opposite is defined.
 #### Opposite
 >```csharp
 >UpDownType Opposite(this UpDownType upDownType)
 >```
-><b>Summary:</b> Gets the opposite direction of the specified ArrowDirectionType.
+><b>Summary:</b> Gets the opposite state of the specified UpDownType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to find the opposite for.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`upDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The UpDownType to find the opposite for.<br />
 >
-><b>Returns:</b> The opposite ArrowDirectionType. Returns ArrowDirectionType.None if no opposite is defined.
+><b>Returns:</b> The opposite UpDownType. Returns UpDownType.None if no opposite is defined.
 #### Opposite
 >```csharp
 >YesNoType Opposite(this YesNoType yesNoType)
 >```
-><b>Summary:</b> Gets the opposite direction of the specified ArrowDirectionType.
+><b>Summary:</b> Gets the opposite state of the specified YesNoType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to find the opposite for.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`yesNoType`&nbsp;&nbsp;-&nbsp;&nbsp;The YesNoType to find the opposite for.<br />
 >
-><b>Returns:</b> The opposite ArrowDirectionType. Returns ArrowDirectionType.None if no opposite is defined.
+><b>Returns:</b> The opposite YesNoType. Returns YesNoType.None if no opposite is defined.
 #### ToArrowDirectionType
 >```csharp
 >ArrowDirectionType ToArrowDirectionType(this CardinalDirectionType cardinalDirectionType)
@@ -1661,22 +1669,22 @@ Provides extension methods for atc enum types.
 >```csharp
 >ArrowDirectionType ToArrowDirectionType(this LeftTopRightBottomType leftTopRightBottomType)
 >```
-><b>Summary:</b> Converts a CardinalDirectionType to an ArrowDirectionType.
+><b>Summary:</b> Converts a LeftTopRightBottomType to an ArrowDirectionType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cardinalDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The CardinalDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftTopRightBottomType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftTopRightBottomType to convert.<br />
 >
-><b>Returns:</b> ArrowDirectionType corresponding to the given CardinalDirectionType: - West is converted to ArrowDirectionType.Left - North is converted to ArrowDirectionType.Up - East is converted to ArrowDirectionType.Right - South is converted to ArrowDirectionType.Down - If no match, then default is ArrowDirectionType.None.
+><b>Returns:</b> ArrowDirectionType corresponding to the given LeftTopRightBottomType: - Left is converted to ArrowDirectionType.Left - Top is converted to ArrowDirectionType.Up - Right is converted to ArrowDirectionType.Right - Bottom is converted to ArrowDirectionType.Down - If no match, then default is ArrowDirectionType.None
 #### ToArrowDirectionType
 >```csharp
 >ArrowDirectionType ToArrowDirectionType(this LeftUpRightDownType leftUpRightDownType)
 >```
-><b>Summary:</b> Converts a CardinalDirectionType to an ArrowDirectionType.
+><b>Summary:</b> Converts a LeftUpRightDownType to an ArrowDirectionType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cardinalDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The CardinalDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftUpRightDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftUpRightDownType to convert.<br />
 >
-><b>Returns:</b> ArrowDirectionType corresponding to the given CardinalDirectionType: - West is converted to ArrowDirectionType.Left - North is converted to ArrowDirectionType.Up - East is converted to ArrowDirectionType.Right - South is converted to ArrowDirectionType.Down - If no match, then default is ArrowDirectionType.None.
+><b>Returns:</b> ArrowDirectionType corresponding to the given LeftUpRightDownType: - Left is converted to ArrowDirectionType.Left - Up is converted to ArrowDirectionType.Up - Right is converted to ArrowDirectionType.Right - Down is converted to ArrowDirectionType.Down - If no match, then default is ArrowDirectionType.None
 #### ToCardinalDirectionType
 >```csharp
 >CardinalDirectionType ToCardinalDirectionType(this ArrowDirectionType arrowDirectionType)
@@ -1691,22 +1699,22 @@ Provides extension methods for atc enum types.
 >```csharp
 >CardinalDirectionType ToCardinalDirectionType(this LeftTopRightBottomType leftTopRightBottomType)
 >```
-><b>Summary:</b> Converts a ArrowDirectionType to an CardinalDirectionType.
+><b>Summary:</b> Converts a LeftTopRightBottomType to an CardinalDirectionType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftTopRightBottomType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftTopRightBottomType to convert.<br />
 >
-><b>Returns:</b> CardinalDirectionType corresponding to the given ArrowDirectionType: - Left is converted to CardinalDirectionType.West - Up is converted to CardinalDirectionType.North - Right is converted to CardinalDirectionType.East - Down is converted to CardinalDirectionType.South - If no match, then default is CardinalDirectionType.None
+><b>Returns:</b> CardinalDirectionType corresponding to the given LeftTopRightBottomType: - Left is converted to CardinalDirectionType.West - Top is converted to CardinalDirectionType.North - Right is converted to CardinalDirectionType.East - Bottom is converted to CardinalDirectionType.South - If no match, then default is CardinalDirectionType.None
 #### ToCardinalDirectionType
 >```csharp
 >CardinalDirectionType ToCardinalDirectionType(this LeftUpRightDownType leftUpRightDownType)
 >```
-><b>Summary:</b> Converts a ArrowDirectionType to an CardinalDirectionType.
+><b>Summary:</b> Converts a LeftUpRightDownType to an CardinalDirectionType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftUpRightDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftUpRightDownType to convert.<br />
 >
-><b>Returns:</b> CardinalDirectionType corresponding to the given ArrowDirectionType: - Left is converted to CardinalDirectionType.West - Up is converted to CardinalDirectionType.North - Right is converted to CardinalDirectionType.East - Down is converted to CardinalDirectionType.South - If no match, then default is CardinalDirectionType.None
+><b>Returns:</b> CardinalDirectionType corresponding to the given LeftUpRightDownType: - Left is converted to CardinalDirectionType.West - Top is converted to CardinalDirectionType.North - Right is converted to CardinalDirectionType.East - Bottom is converted to CardinalDirectionType.South - If no match, then default is CardinalDirectionType.None
 #### ToLeftTopRightBottomType
 >```csharp
 >LeftTopRightBottomType ToLeftTopRightBottomType(this ArrowDirectionType arrowDirectionType)
@@ -1721,42 +1729,42 @@ Provides extension methods for atc enum types.
 >```csharp
 >LeftTopRightBottomType ToLeftTopRightBottomType(this CardinalDirectionType cardinalDirectionType)
 >```
-><b>Summary:</b> Converts a ArrowDirectionType to an LeftTopRightBottomType.
+><b>Summary:</b> Converts a CardinalDirectionType to an LeftTopRightBottomType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cardinalDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The CardinalDirectionType to convert.<br />
 >
-><b>Returns:</b> LeftTopRightBottomType corresponding to the given ArrowDirectionType: - Left is converted to LeftTopRightBottomType.Left - Up is converted to LeftTopRightBottomType.Top - Right is converted to LeftTopRightBottomType.Right - Down is converted to LeftTopRightBottomType.Bottom - If no match, then default is LeftTopRightBottomType.None
+><b>Returns:</b> LeftTopRightBottomType corresponding to the given CardinalDirectionType: - West is converted to LeftTopRightBottomType.Left - Up is converted to LeftTopRightBottomType.Top - Right is converted to LeftTopRightBottomType.Right - Down is converted to LeftTopRightBottomType.Bottom - If no match, then default is LeftTopRightBottomType.None
 #### ToLeftTopRightBottomType
 >```csharp
 >LeftTopRightBottomType ToLeftTopRightBottomType(this LeftRightType leftRightType)
 >```
-><b>Summary:</b> Converts a ArrowDirectionType to an LeftTopRightBottomType.
+><b>Summary:</b> Converts a LeftRightType to an LeftTopRightBottomType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftRightType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftRightType to convert.<br />
 >
-><b>Returns:</b> LeftTopRightBottomType corresponding to the given ArrowDirectionType: - Left is converted to LeftTopRightBottomType.Left - Up is converted to LeftTopRightBottomType.Top - Right is converted to LeftTopRightBottomType.Right - Down is converted to LeftTopRightBottomType.Bottom - If no match, then default is LeftTopRightBottomType.None
+><b>Returns:</b> LeftTopRightBottomType corresponding to the given LeftRightType: - Left is converted to LeftTopRightBottomType.Left - Right is converted to LeftTopRightBottomType.Right - If no match, then default is LeftTopRightBottomType.None
 #### ToLeftTopRightBottomType
 >```csharp
 >LeftTopRightBottomType ToLeftTopRightBottomType(this LeftUpRightDownType leftUpRightDownType)
 >```
-><b>Summary:</b> Converts a ArrowDirectionType to an LeftTopRightBottomType.
+><b>Summary:</b> Converts a LeftUpRightDownType to an LeftTopRightBottomType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftUpRightDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftUpRightDownType to convert.<br />
 >
-><b>Returns:</b> LeftTopRightBottomType corresponding to the given ArrowDirectionType: - Left is converted to LeftTopRightBottomType.Left - Up is converted to LeftTopRightBottomType.Top - Right is converted to LeftTopRightBottomType.Right - Down is converted to LeftTopRightBottomType.Bottom - If no match, then default is LeftTopRightBottomType.None
+><b>Returns:</b> LeftTopRightBottomType corresponding to the given LeftUpRightDownType: - Left is converted to LeftTopRightBottomType.Left - Up is converted to LeftTopRightBottomType.Top - Right is converted to LeftTopRightBottomType.Right - Down is converted to LeftTopRightBottomType.Bottom - If no match, then default is LeftTopRightBottomType.None
 #### ToLeftTopRightBottomType
 >```csharp
 >LeftTopRightBottomType ToLeftTopRightBottomType(this UpDownType upDownType)
 >```
-><b>Summary:</b> Converts a ArrowDirectionType to an LeftTopRightBottomType.
+><b>Summary:</b> Converts a UpDownType to an LeftTopRightBottomType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`upDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The UpDownType to convert.<br />
 >
-><b>Returns:</b> LeftTopRightBottomType corresponding to the given ArrowDirectionType: - Left is converted to LeftTopRightBottomType.Left - Up is converted to LeftTopRightBottomType.Top - Right is converted to LeftTopRightBottomType.Right - Down is converted to LeftTopRightBottomType.Bottom - If no match, then default is LeftTopRightBottomType.None
+><b>Returns:</b> LeftTopRightBottomType corresponding to the given UpDownType: - Up is converted to LeftTopRightBottomType.Top - Down is converted to LeftTopRightBottomType.Bottom - If no match, then default is LeftTopRightBottomType.None
 #### ToLeftUpRightDownType
 >```csharp
 >LeftUpRightDownType ToLeftUpRightDownType(this ArrowDirectionType arrowDirectionType)
@@ -1771,42 +1779,42 @@ Provides extension methods for atc enum types.
 >```csharp
 >LeftUpRightDownType ToLeftUpRightDownType(this CardinalDirectionType cardinalDirectionType)
 >```
-><b>Summary:</b> Converts a ArrowDirectionType to an LeftUpRightDownType.
+><b>Summary:</b> Converts a CardinalDirectionType to an LeftUpRightDownType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cardinalDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The CardinalDirectionType to convert.<br />
 >
-><b>Returns:</b> LeftUpRightDownType corresponding to the given ArrowDirectionType: - Left is converted to LeftUpRightDownType.Left - Up is converted to LeftUpRightDownType.Up - Right is converted to LeftUpRightDownType.Right - Down is converted to LeftUpRightDownType.Down - If no match, then default is LeftUpRightDownType.None
+><b>Returns:</b> LeftUpRightDownType corresponding to the given CardinalDirectionType: - Left is converted to LeftUpRightDownType.Left - Up is converted to LeftUpRightDownType.Up - Right is converted to LeftUpRightDownType.Right - Down is converted to LeftUpRightDownType.Down - If no match, then default is LeftUpRightDownType.None
 #### ToLeftUpRightDownType
 >```csharp
 >LeftUpRightDownType ToLeftUpRightDownType(this LeftRightType leftRightType)
 >```
-><b>Summary:</b> Converts a ArrowDirectionType to an LeftUpRightDownType.
+><b>Summary:</b> Converts a LeftRightType to an LeftUpRightDownType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftRightType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftRightType to convert.<br />
 >
-><b>Returns:</b> LeftUpRightDownType corresponding to the given ArrowDirectionType: - Left is converted to LeftUpRightDownType.Left - Up is converted to LeftUpRightDownType.Up - Right is converted to LeftUpRightDownType.Right - Down is converted to LeftUpRightDownType.Down - If no match, then default is LeftUpRightDownType.None
+><b>Returns:</b> LeftUpRightDownType corresponding to the given LeftRightType: - Left is converted to LeftUpRightDownType.Left - Right is converted to LeftUpRightDownType.Right - If no match, then default is LeftUpRightDownType.None
 #### ToLeftUpRightDownType
 >```csharp
 >LeftUpRightDownType ToLeftUpRightDownType(this LeftTopRightBottomType leftTopRightBottomType)
 >```
-><b>Summary:</b> Converts a ArrowDirectionType to an LeftUpRightDownType.
+><b>Summary:</b> Converts a LeftTopRightBottomType to an LeftUpRightDownType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`leftTopRightBottomType`&nbsp;&nbsp;-&nbsp;&nbsp;The LeftTopRightBottomType to convert.<br />
 >
-><b>Returns:</b> LeftUpRightDownType corresponding to the given ArrowDirectionType: - Left is converted to LeftUpRightDownType.Left - Up is converted to LeftUpRightDownType.Up - Right is converted to LeftUpRightDownType.Right - Down is converted to LeftUpRightDownType.Down - If no match, then default is LeftUpRightDownType.None
+><b>Returns:</b> LeftUpRightDownType corresponding to the given LeftTopRightBottomType: - Left is converted to LeftUpRightDownType.Left - Top is converted to LeftUpRightDownType.Up - Right is converted to LeftUpRightDownType.Right - Bottom is converted to LeftUpRightDownType.Down - If no match, then default is LeftUpRightDownType.None
 #### ToLeftUpRightDownType
 >```csharp
 >LeftUpRightDownType ToLeftUpRightDownType(this UpDownType upDownType)
 >```
-><b>Summary:</b> Converts a ArrowDirectionType to an LeftUpRightDownType.
+><b>Summary:</b> Converts a UpDownType to an LeftUpRightDownType.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arrowDirectionType`&nbsp;&nbsp;-&nbsp;&nbsp;The ArrowDirectionType to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`upDownType`&nbsp;&nbsp;-&nbsp;&nbsp;The UpDownType to convert.<br />
 >
-><b>Returns:</b> LeftUpRightDownType corresponding to the given ArrowDirectionType: - Left is converted to LeftUpRightDownType.Left - Up is converted to LeftUpRightDownType.Up - Right is converted to LeftUpRightDownType.Right - Down is converted to LeftUpRightDownType.Down - If no match, then default is LeftUpRightDownType.None
+><b>Returns:</b> LeftUpRightDownType corresponding to the given UpDownType: - Up is converted to LeftUpRightDownType.Up - Down is converted to LeftUpRightDownType.Down - If no match, then default is LeftUpRightDownType.None
 #### ToSortDirectionType
 >```csharp
 >SortDirectionType ToSortDirectionType(this UpDownType upDownType)
@@ -1922,23 +1930,13 @@ Extension methods for enumerations.
 >```csharp
 >bool IsSet(this T enumeration, T flags)
 >```
-><b>Summary:</b> Determines whether all bits of `matchTo` are set in `enumeration`, equivalent to `enumeration.HasFlag(matchTo)`. Works for all underlying numeric types including <see langword="long" />-backed enumerations.
+><b>Summary:</b> Determines whether the specified flags are set in the current enumeration value, without boxing.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enumeration to check.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`matchTo`&nbsp;&nbsp;-&nbsp;&nbsp;The flags that must all be present in .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enumeration value to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`flags`&nbsp;&nbsp;-&nbsp;&nbsp;The flags to verify.<br />
 >
-><b>Returns:</b> <see langword="true" /> if every bit in `matchTo` is also set in `enumeration`; otherwise, <see langword="false" />.
->
-><b>Code usage:</b>
->```csharp
->bool match = DayOfWeek.Monday.IsSet(DayOfWeek.Monday);
->```
->
-><b>Code example:</b>
->```csharp
->Assert.True(DayOfWeek.Monday.IsSet(DayOfWeek.Monday));
->```
+><b>Returns:</b> <see langword="true" /> if the flags are set; otherwise, <see langword="false" />.
 #### MapTo
 >```csharp
 >TTarget MapTo(this Enum source, TTarget? defaultValue = null)
@@ -1950,6 +1948,38 @@ Extension methods for enumerations.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`defaultValue`&nbsp;&nbsp;-&nbsp;&nbsp;The default value if no match is found, or  to throw on mismatch.<br />
 >
 ><b>Returns:</b> The matched target enum value, or `defaultValue`.
+#### MapTo
+>```csharp
+>List<TTarget> MapTo(this IEnumerable source, IEnumerable<TTarget> excluded = null)
+>```
+><b>Summary:</b> Maps each enum value in the collection to the target enum type by name (case-insensitive), in source order.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excluded`&nbsp;&nbsp;-&nbsp;&nbsp;
+            Target values to leave out of the result, such as Unknown or None.
+             or empty leaves nothing out.
+            Unlike the defaultValue of the single-value
+            , these values are removed, not used as a fallback.
+            <br />
+>
+><b>Returns:</b> A new list with the mapped values, in source order.
+>
+><b>Remarks:</b> The collection is non-generic so callers give only `TTarget` (`values.MapTo&lt;ApiRoleType&gt;()`); every item must be an enum value. Duplicates in the source are kept. The result is built when the method is called, so a value with no match throws here and not when the result is enumerated. Exclusion applies only to values that map: a value with no match still throws, even when `excluded` is given. Matching uses the value's name, so a value that isn't defined in its own enum is matched by its number.
+#### MapToOrSkip
+>```csharp
+>List<TTarget> MapToOrSkip(this IEnumerable source, IEnumerable<TTarget> excluded = null)
+>```
+><b>Summary:</b> Maps each enum value in the collection to the target enum type by name (case-insensitive), in source order, and leaves out values with no matching name.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excluded`&nbsp;&nbsp;-&nbsp;&nbsp;
+            Target values to leave out of the result, such as Unknown or None.
+             or empty leaves nothing out.
+            <br />
+>
+><b>Returns:</b> A new list with the values that matched, in source order.
+>
+><b>Remarks:</b> The collection is non-generic so callers give only `TTarget` (`values.MapToOrSkip&lt;ApiRoleType&gt;()`); every item must be an enum value. Duplicates in the source are kept. This method never throws for a value with no match. Matching uses the value's name, so a value that isn't defined in its own enum is matched by its number.
 #### ToStringLowerCase
 >```csharp
 >string ToStringLowerCase(this Enum enumeration)
@@ -2395,10 +2425,11 @@ Extensions for the string class.
 >```csharp
 >string Base64Decode(this string base64EncodedData, Encoding encoding)
 >```
-><b>Summary:</b> Decodes the `base64EncodedData`<see langword="string" /> using UTF8.
+><b>Summary:</b> Decodes the `base64EncodedData` using the specified `encoding`
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`base64EncodedData`&nbsp;&nbsp;-&nbsp;&nbsp;The Base64 encoded data.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`encoding`&nbsp;&nbsp;-&nbsp;&nbsp;The encoding.<br />
 #### Base64Encode
 >```csharp
 >string Base64Encode(this string value)
@@ -2411,10 +2442,11 @@ Extensions for the string class.
 >```csharp
 >string Base64Encode(this string value, Encoding encoding)
 >```
-><b>Summary:</b> Encodes the `value` to Base64 in UTF8.
+><b>Summary:</b> Encodes the `value` to Base64 using the specified `encoding`.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string value to encode<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string value to encode.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`encoding`&nbsp;&nbsp;-&nbsp;&nbsp;The encoding.<br />
 #### CamelCase
 >```csharp
 >string CamelCase(this string value)
@@ -2441,26 +2473,26 @@ Extensions for the string class.
 >```csharp
 >bool Contains(this string value, char[] containsValues, bool ignoreCaseSensitive = True)
 >```
-><b>Summary:</b> Determines whether a string contains a specified value.
+><b>Summary:</b> Determines whether a chars contains all specified values.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`containsValue`&nbsp;&nbsp;-&nbsp;&nbsp;The string to compare with.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`containsValues`&nbsp;&nbsp;-&nbsp;&nbsp;The chars to compare with.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCaseSensitive`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  ignore case sensitive.<br />
 >
-><b>Returns:</b> <see langword="true" /> if input string contains a value from specified value; otherwise, <see langword="false" />.
+><b>Returns:</b> <see langword="true" /> if input string contains a value from specified char-values; otherwise, <see langword="false" />.
 #### Contains
 >```csharp
 >bool Contains(this string value, string[] containsValues, bool ignoreCaseSensitive = True)
 >```
-><b>Summary:</b> Determines whether a string contains a specified value.
+><b>Summary:</b> Determines whether a string contains all specified values.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`containsValue`&nbsp;&nbsp;-&nbsp;&nbsp;The string to compare with.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`containsValues`&nbsp;&nbsp;-&nbsp;&nbsp;The strings to compare with.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCaseSensitive`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  ignore case sensitive.<br />
 >
-><b>Returns:</b> <see langword="true" /> if input string contains a value from specified value; otherwise, <see langword="false" />.
+><b>Returns:</b> <see langword="true" /> if input string contains a value from specified string-values; otherwise, <see langword="false" />.
 #### ContainsTemplatePattern
 >```csharp
 >bool ContainsTemplatePattern(this string value, TemplatePatternType templatePatternType = HardBrackets)
@@ -2670,12 +2702,12 @@ Extensions for the string class.
 >```csharp
 >ReadOnlySpan<char> GetValueBetweenLessAndGreaterThanCharsIfExist(this ReadOnlySpan<char> value)
 >```
-><b>Summary:</b> Extracts the content between the first less-than (&lt;) and greater-than (&gt;) characters if they exist.
+><b>Summary:</b> Gets the content between the first less-than and greater-than characters in a span.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to extract from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The span to extract from.<br />
 >
-><b>Returns:</b> The content between &lt; and &gt; characters, or the original string if no such pattern exists.
+><b>Returns:</b> The content between &lt; and &gt; characters, or the original span.
 #### Humanize
 >```csharp
 >string Humanize(this string value)
@@ -2703,15 +2735,14 @@ Extensions for the string class.
 >```csharp
 >int[] IndexersOf(this ReadOnlySpan<char> value, ReadOnlySpan<char> pattern, StringComparison comparison = OrdinalIgnoreCase)
 >```
-><b>Summary:</b> Finds all indexes of a pattern within the string.
+><b>Summary:</b> Finds all indexes of a pattern within the span without allocating a new string.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The span to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pattern`&nbsp;&nbsp;-&nbsp;&nbsp;The pattern to search for.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCaseSensitive`&nbsp;&nbsp;-&nbsp;&nbsp;If set to , performs case-insensitive matching.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useEndOfPatternToMatch`&nbsp;&nbsp;-&nbsp;&nbsp;If set to , returns the index at the end of each pattern match; otherwise returns the start index.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`comparison`&nbsp;&nbsp;-&nbsp;&nbsp;The string comparison type to use.<br />
 >
-><b>Returns:</b> An array of integers representing all indexes where the pattern was found.
+><b>Returns:</b> An array of integers representing all start indexes where the pattern was found.
 #### JavaScriptDecode
 >```csharp
 >string JavaScriptDecode(this string javaScript, bool htmlDecode)
@@ -2752,6 +2783,10 @@ Extensions for the string class.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`letterAccentType`&nbsp;&nbsp;-&nbsp;&nbsp;Type of the letter accent.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decode`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  [decode].<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`forLower`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  [for lower].<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`forUpper`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  [for upper].<br />
 >
 ><b>Returns:</b> The string that is normalize for accent-letter.
 #### NormalizePascalCase
@@ -2789,13 +2824,14 @@ Extensions for the string class.
 >```csharp
 >string PascalCase(this string value, char[] separators, bool removeSeparators = False)
 >```
-><b>Summary:</b> Converts the string to Pascal case format (each word capitalized) using default separators (space, hyphen, underscore).
+><b>Summary:</b> Converts the string to Pascal case format (each word capitalized) using custom separator characters.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`separators`&nbsp;&nbsp;-&nbsp;&nbsp;An array of characters to use as word separators.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`removeSeparators`&nbsp;&nbsp;-&nbsp;&nbsp;If set to , removes all separator characters from the result.<br />
 >
-><b>Returns:</b> The string in Pascal case format (e.g., "HelloWorld" or "Hello World").
+><b>Returns:</b> The string in Pascal case format.
 #### RemoveDataCrap
 >```csharp
 >string RemoveDataCrap(this string value)
@@ -2896,11 +2932,12 @@ Extensions for the string class.
 >```csharp
 >string ReplaceMany(this string value, char[] chars, char replacement)
 >```
-><b>Summary:</b> Returns a new string in which all occurrences of specified strings are replaced by other specified strings.
+><b>Summary:</b> Returns a new string in which all occurrences of specified characters are replaced by a specified character.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to filter.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`replacements`&nbsp;&nbsp;-&nbsp;&nbsp;The replacements definition.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`chars`&nbsp;&nbsp;-&nbsp;&nbsp;The characters to replace.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`replacement`&nbsp;&nbsp;-&nbsp;&nbsp;The replacement character.<br />
 >
 ><b>Returns:</b> The filtered string.
 #### ReplaceNewLines
@@ -3075,12 +3112,13 @@ Extensions for the string class.
 >```csharp
 >ReadOnlySpan<char> Truncate(this ReadOnlySpan<char> value, int maxLength)
 >```
-><b>Summary:</b> Truncates the specified maximum length.
+><b>Summary:</b> Truncates the span to the specified maximum length.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The span to truncate.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxLength`&nbsp;&nbsp;-&nbsp;&nbsp;The maximum length.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`appendValue`&nbsp;&nbsp;-&nbsp;&nbsp;The append value.<br />
+>
+><b>Returns:</b> The truncated span, or the original if shorter than `maxLength`.
 #### TryParseDate
 >```csharp
 >bool TryParseDate(this string value, out DateTime dateTime)
@@ -3096,11 +3134,13 @@ Extensions for the string class.
 >```csharp
 >bool TryParseDate(this string value, out DateTime dateTime, CultureInfo cultureInfo, DateTimeStyles dateTimeStyles = None)
 >```
-><b>Summary:</b> Attempts to parse a string to a `System.DateTime` object using the English culture.
+><b>Summary:</b> Attempts to parse a string to a `System.DateTime` object using the specified culture and styles.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to parse.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the  object if parsing succeeded; otherwise, .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture-specific format information.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeStyles`&nbsp;&nbsp;-&nbsp;&nbsp;The style elements that can be present in the input string. Defaults to .<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the string was successfully parsed; otherwise, <see langword="false" />.
 #### TryParseDateFromIso8601
@@ -3250,12 +3290,13 @@ StringHasIsExtensions.
 >```csharp
 >bool IsDate(this string value, CultureInfo cultureInfo)
 >```
-><b>Summary:</b> Determines whether the specified value is a date.
+><b>Summary:</b> Determines whether the specified culture information is date.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cultureInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The culture information.<br />
 >
-><b>Returns:</b> <see langword="true" /> if the specified value is a date; otherwise, <see langword="false" />.
+><b>Returns:</b> <see langword="true" /> if the specified culture information is date; otherwise, <see langword="false" />.
 #### IsDigitOnly
 >```csharp
 >bool IsDigitOnly(this string value)
@@ -3356,6 +3397,7 @@ StringHasIsExtensions.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to work on.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`output`&nbsp;&nbsp;-&nbsp;&nbsp;If value is valid, output will be System.Guid passed from value; otherwise output will be System.Guid.Empty.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the specified string is a System.Guid; otherwise, <see langword="false" />.
 #### IsHostName
@@ -3570,10 +3612,10 @@ The exception that is thrown when an unexpected value is encountered in a switch
 >```csharp
 >void Throw(object value)
 >```
-><b>Summary:</b> Throws a `System.SwitchCaseDefaultException` for the given enum value.
+><b>Summary:</b> Throws a `System.SwitchCaseDefaultException` for the given value.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The unexpected enum value encountered in the switch default case.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The unexpected value encountered in the switch default case.<br />
 
 <br />
 
@@ -3613,6 +3655,7 @@ Extensions for the `System.Threading.Tasks.Task` class.
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`tasksToRun`&nbsp;&nbsp;-&nbsp;&nbsp;The tasks to run.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxTasksToRunInParallel`&nbsp;&nbsp;-&nbsp;&nbsp;The maximum number of tasks to run in parallel.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeoutInMilliseconds`&nbsp;&nbsp;-&nbsp;&nbsp;The maximum milliseconds we should allow the max tasks to run in parallel before allowing another task to start. Specify -1 to wait indefinitely.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;The cancellation token.<br />
 
 <br />

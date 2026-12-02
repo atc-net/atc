@@ -32,14 +32,23 @@ Extension methods for configuring the REST API middleware pipeline using `Micros
 >```csharp
 >IApplicationBuilder ConfigureRestApi(this IApplicationBuilder app, IWebHostEnvironment env, RestApiOptions restApiOptions, Action<IApplicationBuilder> setupAction)
 >```
-><b>Summary:</b> Configures the REST API middleware pipeline with the specified options.
+><b>Summary:</b> Configures the REST API middleware pipeline with custom setup action.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`app`&nbsp;&nbsp;-&nbsp;&nbsp;The application builder.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`env`&nbsp;&nbsp;-&nbsp;&nbsp;The web host environment.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`restApiOptions`&nbsp;&nbsp;-&nbsp;&nbsp;The REST API configuration options.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`setupAction`&nbsp;&nbsp;-&nbsp;&nbsp;
+             Custom setup action invoked after the built-in middleware (CORS, correlation, telemetry,
+             optional request/response logger) and before HSTS, HTTPS redirection, static files,
+             routing, authentication and authorization. This is the recommended hook point for adding
+             app.UseRateLimiter() (.NET 7+), app.UseRequestTimeouts() (.NET 8+), output
+             caching, response compression, header policies or any other application-level middleware.
+             <br />
 >
 ><b>Returns:</b> The application builder for method chaining.
+>
+><b>Remarks:</b> This method configures the following middleware in order:<br><list type="number"> <item>Developer exception page (Development only)</item> <item>CORS with permissive policy</item> <item>Keep-alive middleware</item> <item>Request correlation middleware</item> <item>Exception telemetry middleware</item> <item>Request/response logger middleware (if enabled)</item> <item> `setupAction` — recommended position for rate-limiting, request timeouts and other custom middleware</item> <item>HSTS (non-Development only)</item> <item>HTTPS redirection</item> <item>Static files</item> <item>Routing, authentication, and authorization</item> <item>Endpoints (controllers and API specification)</item> </list> Example — enabling rate-limiting and a 30-second per-request timeout:<br><code> services.AddRateLimiter(options =&gt; options.AddFixedWindowLimiter("api", o =&gt; { o.PermitLimit = 100; o.Window = TimeSpan.FromMinutes(1); })); services.AddRequestTimeouts(options =&gt; options.DefaultPolicy = new RequestTimeoutPolicy { Timeout = TimeSpan.FromSeconds(30) }); app.ConfigureRestApi(env, restApiOptions, builder =&gt; { builder.UseRateLimiter(); builder.UseRequestTimeouts(); }); </code>
 #### UseRestApi
 >```csharp
 >IApplicationBuilder UseRestApi(this IApplicationBuilder app, IWebHostEnvironment env)

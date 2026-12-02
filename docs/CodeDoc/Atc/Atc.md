@@ -593,20 +593,19 @@ Extension methods for enums.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;A string containing the name or value to convert.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCase`&nbsp;&nbsp;-&nbsp;&nbsp;true to ignore case; false to regard case.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`returnedValue`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the enum value, if the conversion succeeded, or default enum if the conversion failed.<br />
 >
 ><b>Returns:</b> If parsed successfully and defined as a valid enum value, the enum value is returned. Otherwise the default value is returned.
 >
 ><b>Code usage:</b>
 >```csharp
->bool isParsed = Enum<DayOfWeek>.TryGetEnumValue(value, ignoreCase, out var dayOfWeek);
+>bool isParsed = Enum<DayOfWeek>.TryGetEnumValue(value, out var dayOfWeek);
 >```
 >
 ><b>Code example:</b>
 >```csharp
 >DayOfWeek expectedOut;
->bool isParsed = Enum<DayOfWeek>.TryGetEnumValue("Monday", true, out var dayOfWeek);
+>bool isParsed = Enum<DayOfWeek>.TryGetEnumValue("Monday", out var dayOfWeek);
 >Assert.True(isParsed);
 >Assert.Equal(expectedOut, dayOfWeek);
 >```
@@ -642,19 +641,20 @@ Extension methods for enums.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;A string containing a enum to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCase`&nbsp;&nbsp;-&nbsp;&nbsp;true to ignore case; false to regard case.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`returnedValue`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the enum value, if the conversion succeeded, or default enum if the conversion failed.<br />
 >
 ><b>Returns:</b> true if the value was converted successfully; otherwise, false.
 >
 ><b>Code usage:</b>
 >```csharp
->bool isParsed = Enum<DayOfWeek>.TryParse(value, out var dayOfWeek);
+>bool isParsed = Enum<DayOfWeek>.TryParse(value, ignoreCase, out var dayOfWeek);
 >```
 >
 ><b>Code example:</b>
 >```csharp
 >DayOfWeek expectedOut;
->bool isParsed = Enum<DayOfWeek>.TryParse("Monday", out var dayOfWeek);
+>bool isParsed = Enum<DayOfWeek>.TryParse("Monday", true, out var dayOfWeek);
 >Assert.True(isParsed);
 >Assert.Equal(expectedOut, dayOfWeek);
 >```
@@ -1000,10 +1000,12 @@ Defines different categories of log messages for classification and filtering pu
 >```csharp
 >string ToShortName(this LogCategoryType logCategoryType)
 >```
+><b>Summary:</b> Returns a 3-character abbreviation of the log category, padded so the width is constant (e.g. `UI` → `"UI "`) for visually aligned log output.
 #### ToShortNameBracketed
 >```csharp
 >string ToShortNameBracketed(this LogCategoryType logCategoryType)
 >```
+><b>Summary:</b> Returns the 3-character abbreviation wrapped in square brackets (e.g. `"[INF]"`), suitable as a log-line prefix.
 
 <br />
 
@@ -1572,15 +1574,19 @@ Provides custom string formatting based on specified case formatting options.<br
 >```csharp
 >string Format(string format, object[] args)
 >```
-><b>Summary:</b> Converts the value of a specified object to an equivalent string representation using specified format and culture-specific formatting information.
+><b>Summary:</b> Formats the given arguments using the specified format string and the custom case formatting rules defined in StringCaseFormatter. Each format item in the format string is replaced by the string representation of the corresponding object argument, formatted according to the custom case formatting rules.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`format`&nbsp;&nbsp;-&nbsp;&nbsp;A format string containing formatting specifications.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arg`&nbsp;&nbsp;-&nbsp;&nbsp;The object to format.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`formatProvider`&nbsp;&nbsp;-&nbsp;&nbsp;An object that supplies format information about the current instance.
-            This parameter is ignored in this implementation.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`format`&nbsp;&nbsp;-&nbsp;&nbsp;A composite format string that includes one or more format items, each of which corresponds to an object in the  array.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`args`&nbsp;&nbsp;-&nbsp;&nbsp;An object array that contains zero or more objects to format and insert in the format string.<br />
 >
-><b>Returns:</b> The string representation of the value of `arg`, formatted as specified by `format` and `formatProvider`.
+><b>Returns:</b> A copy of `format` in which the format items have been replaced by the string representation of the corresponding objects in `args`, formatted according to the custom case formatting rules.
+>
+><b>Code example:</b>
+>```csharp
+>var result = StringCaseFormatter.Format("{0:U} {1:u} {2:L} {3:l}", "john", "dove", "HALLO", "WORLD");
+>// Result: "JOHN Dove hallo wORLD"
+>```
 ### Methods
 
 #### Format

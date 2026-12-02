@@ -63,12 +63,12 @@ Represents a size in bytes.
 >```csharp
 >int CompareTo(object obj)
 >```
-><b>Summary:</b> Compares this instance to another `Atc.Units.DigitalInformation.ByteSize` value.
+><b>Summary:</b> Compares this instance to another object.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The other value to compare to.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`obj`&nbsp;&nbsp;-&nbsp;&nbsp;An object to compare to, or .<br />
 >
-><b>Returns:</b> A negative number if this instance is less than `other`; zero if they are equal; a positive number if this instance is greater.
+><b>Returns:</b> A negative number if this instance is less than `obj`; zero if they are equal; a positive number if this instance is greater.
 #### Equals
 >```csharp
 >bool Equals(ByteSize other)
@@ -81,10 +81,6 @@ Represents a size in bytes.
 >```csharp
 >bool Equals(object obj)
 >```
-><b>Summary:</b> Equals the specified other.
->
-><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The other.<br />
 #### Format
 >```csharp
 >string Format()
@@ -98,11 +94,12 @@ Represents a size in bytes.
 >```csharp
 >string Format(ByteSizeFormatter formatter)
 >```
-><b>Summary:</b> Returns a `System.String` that represents this instance.
+><b>Summary:</b> Returns a `System.String` that represents this instance, using the specified formatter.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`formatter`&nbsp;&nbsp;-&nbsp;&nbsp;The formatter to use.<br />
 >
 ><b>Returns:</b> A `System.String` that represents this instance.
->
-><b>Remarks:</b> The size is formatted to a human readable format using the default formatter (`Atc.Units.DigitalInformation.ByteSizeFormatter.Default`).
 #### GetHashCode
 >```csharp
 >int GetHashCode()
@@ -120,11 +117,12 @@ Represents a size in bytes.
 >```csharp
 >string ToString(ByteSizeFormatter formatter)
 >```
-><b>Summary:</b> Returns a `System.String` that represents this instance.
+><b>Summary:</b> Returns a `System.String` that represents this instance, using the specified formatter.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`formatter`&nbsp;&nbsp;-&nbsp;&nbsp;The formatter to use.<br />
 >
 ><b>Returns:</b> A `System.String` that represents this instance.
->
-><b>Remarks:</b> The size is formatted to a human readable format using the default formatter (`Atc.Units.DigitalInformation.ByteSizeFormatter.Default`).
 
 <br />
 

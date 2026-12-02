@@ -51,11 +51,11 @@ A start-up check that tells the user of a .NET tool when a newer stable version 
 >```csharp
 >Task<Version> CheckForUpdatesAsync(string[] args, CliUpdateCheckOptions options, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Runs the update check with default settings for the given tool package: nuget.org, a 2 second budget, the entry assembly version and `Spectre.Console.AnsiConsole.Console`.
+><b>Summary:</b> Runs the update check: unless the command line, the environment or a development build says to skip it, looks up the latest stable version within the budget and, when it is newer than the running version, writes the "Update available" panel (see `Atc.Console.Spectre.Helpers.CliUpdateCheckHelper.WriteUpdateAvailable(Spectre.Console.IAnsiConsole,System.String,System.Version,System.Version)`).
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`args`&nbsp;&nbsp;-&nbsp;&nbsp;The command-line arguments of the tool.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`packageId`&nbsp;&nbsp;-&nbsp;&nbsp;The NuGet package id of the tool.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`options`&nbsp;&nbsp;-&nbsp;&nbsp;The settings of the check.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token that cancels the check.<br />
 >
 ><b>Returns:</b> The newer version that was announced, or <see langword="null" /> when nothing was written.
@@ -187,10 +187,11 @@ Opt-in settings for a Spectre.Console `Spectre.Console.Cli.ICommandApp`, such as
 >```csharp
 >void UseSingleLineExceptionHandler(ICommandApp app, IAnsiConsole console)
 >```
-><b>Summary:</b> Makes the application report a parse error, a validation error or an unhandled exception as a single red line on `Spectre.Console.AnsiConsole.Console` and exit with code 1, instead of printing a stack trace.
+><b>Summary:</b> Makes the application report a parse error, a validation error or an unhandled exception as a single red line on the given console and exit with code 1, instead of printing a stack trace.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`app`&nbsp;&nbsp;-&nbsp;&nbsp;The command application to configure.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`console`&nbsp;&nbsp;-&nbsp;&nbsp;The console the error is written to.<br />
 #### UseStrictParsing
 >```csharp
 >void UseStrictParsing(ICommandApp app)
@@ -234,10 +235,11 @@ Helper methods for writing formatted output to the console using Spectre.Console
 >```csharp
 >void WriteHeader(string text, Color color)
 >```
-><b>Summary:</b> Writes a header in ASCII art format with cornflower blue color.
+><b>Summary:</b> Writes a header in ASCII art format with a specified color.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`text`&nbsp;&nbsp;-&nbsp;&nbsp;The text to render as an ASCII header.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`color`&nbsp;&nbsp;-&nbsp;&nbsp;The color to use for the header.<br />
 #### WriteLog
 >```csharp
 >void WriteLog(ILogger logger, LogKeyValueItem logItem, bool includeKey = True, bool includeDescription = True)
@@ -296,9 +298,14 @@ Sets the width Spectre.Console writes in when the output is redirected (a pipe, 
 >```csharp
 >bool ApplyRedirectedOutputWidth(IAnsiConsole console, bool isOutputRedirected, string columns)
 >```
-><b>Summary:</b> Sets the width of `Spectre.Console.AnsiConsole.Console` for redirected output when the standard output is redirected, using the `COLUMNS` environment variable or `Atc.Console.Spectre.Helpers.ConsoleOutputWidthHelper.RedirectedOutputWidth`. Nothing is changed when the output goes to a console window.
+><b>Summary:</b> Sets the width of the given console for redirected output when `isOutputRedirected` is true.
 >
-><b>Returns:</b> <see langword="true" /> when the output is redirected and the width was set; otherwise <see langword="false" />.
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`console`&nbsp;&nbsp;-&nbsp;&nbsp;The console whose profile width is set.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`isOutputRedirected`&nbsp;&nbsp;-&nbsp;&nbsp;Whether the output is redirected, normally .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`columns`&nbsp;&nbsp;-&nbsp;&nbsp;The value of the COLUMNS environment variable, if any.<br />
+>
+><b>Returns:</b> <see langword="true" /> when the width was set; otherwise <see langword="false" />.
 #### GetRedirectedOutputWidth
 >```csharp
 >int GetRedirectedOutputWidth(string columns)

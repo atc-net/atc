@@ -190,7 +190,7 @@ Represents an axis-aligned rectangle in 2-D space, for example the extent of a d
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`points`&nbsp;&nbsp;-&nbsp;&nbsp;The points to enclose.<br />
 >
-><b>Returns:</b> The enclosing box; `Atc.Math.Geometry.BoundingBox2D.Empty` when no points are given.
+><b>Returns:</b> The enclosing box; `Atc.Math.Geometry.BoundingBox2D.Empty` when the sequence is empty.
 ### Properties
 
 #### Center
@@ -259,12 +259,12 @@ Represents an axis-aligned rectangle in 2-D space, for example the extent of a d
 >```csharp
 >bool Contains(BoundingBox2D other)
 >```
-><b>Summary:</b> Determines whether a point lies inside the box or on its edge.
+><b>Summary:</b> Determines whether another box lies completely inside this box (edges may touch).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`point`&nbsp;&nbsp;-&nbsp;&nbsp;The point to test.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The box to test.<br />
 >
-><b>Returns:</b> <see langword="true" /> if the point is inside or on the edge; otherwise, <see langword="false" />.
+><b>Returns:</b> <see langword="true" /> if `other` is not empty and lies inside this box; otherwise, <see langword="false" />.
 #### Deconstruct
 >```csharp
 >void Deconstruct(out double MinX, out double MinY, out double MaxX, out double MaxY)
@@ -364,7 +364,7 @@ Represents an axis-aligned box in 3-D space.
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`points`&nbsp;&nbsp;-&nbsp;&nbsp;The points to enclose.<br />
 >
-><b>Returns:</b> The enclosing box; `Atc.Math.Geometry.BoundingBox3D.Empty` when no points are given.
+><b>Returns:</b> The enclosing box; `Atc.Math.Geometry.BoundingBox3D.Empty` when the sequence is empty.
 ### Properties
 
 #### Center
@@ -893,26 +893,26 @@ Finds where line segments, arcs and boxes meet, for example to detect crossings,
 >```csharp
 >IReadOnlyList<Point2D> Intersect(LineSegment2D segment, Arc2D arc, double tolerance = 1E-09)
 >```
-><b>Summary:</b> Returns the points where two line segments meet.
+><b>Summary:</b> Returns the points where a line segment meets an arc.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`first`&nbsp;&nbsp;-&nbsp;&nbsp;The first segment.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`second`&nbsp;&nbsp;-&nbsp;&nbsp;The second segment.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`tolerance`&nbsp;&nbsp;-&nbsp;&nbsp;The distance within which the segments count as touching.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`segment`&nbsp;&nbsp;-&nbsp;&nbsp;The line segment.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arc`&nbsp;&nbsp;-&nbsp;&nbsp;The arc.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`tolerance`&nbsp;&nbsp;-&nbsp;&nbsp;The distance within which the shapes count as touching.<br />
 >
-><b>Returns:</b> No points when the segments don't meet, one point when they cross or touch, and the two ends of the shared part when they lie on the same line and overlap.
+><b>Returns:</b> No points, one point (a crossing or a tangent touch) or two points.
 #### Intersect
 >```csharp
 >IReadOnlyList<Point2D> Intersect(Arc2D first, Arc2D second, double tolerance = 1E-09)
 >```
-><b>Summary:</b> Returns the points where two line segments meet.
+><b>Summary:</b> Returns the points where two arcs meet.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`first`&nbsp;&nbsp;-&nbsp;&nbsp;The first segment.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`second`&nbsp;&nbsp;-&nbsp;&nbsp;The second segment.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`tolerance`&nbsp;&nbsp;-&nbsp;&nbsp;The distance within which the segments count as touching.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`first`&nbsp;&nbsp;-&nbsp;&nbsp;The first arc.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`second`&nbsp;&nbsp;-&nbsp;&nbsp;The second arc.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`tolerance`&nbsp;&nbsp;-&nbsp;&nbsp;The distance within which the arcs count as touching.<br />
 >
-><b>Returns:</b> No points when the segments don't meet, one point when they cross or touch, and the two ends of the shared part when they lie on the same line and overlap.
+><b>Returns:</b> No points, one point (a crossing or a touch) or two points. When both arcs lie on the same circle and overlap, the ends of the shared part are returned.
 #### Intersects
 >```csharp
 >bool Intersects(LineSegment2D segment, BoundingBox2D box)
@@ -928,13 +928,13 @@ Finds where line segments, arcs and boxes meet, for example to detect crossings,
 >```csharp
 >bool Intersects(Arc2D arc, BoundingBox2D box)
 >```
-><b>Summary:</b> Determines whether a line segment lies inside a box or crosses or touches its edge.
+><b>Summary:</b> Determines whether an arc lies inside a box or crosses or touches its edge.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`segment`&nbsp;&nbsp;-&nbsp;&nbsp;The line segment.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`arc`&nbsp;&nbsp;-&nbsp;&nbsp;The arc.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`box`&nbsp;&nbsp;-&nbsp;&nbsp;The box.<br />
 >
-><b>Returns:</b> <see langword="true" /> if the segment and the box share at least one point; otherwise, <see langword="false" />.
+><b>Returns:</b> <see langword="true" /> if the arc and the box share at least one point; otherwise, <see langword="false" />.
 
 <br />
 
@@ -1152,10 +1152,11 @@ Represents a 2-D affine transform (rotation, translation, mirroring and scaling)
 >```csharp
 >Transform2D Mirror(Point2D linePoint, double axisDegrees)
 >```
-><b>Summary:</b> Creates a transform that mirrors across a line through the origin.
+><b>Summary:</b> Creates a transform that mirrors across a line through a point.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`axisDegrees`&nbsp;&nbsp;-&nbsp;&nbsp;The direction of the mirror line, in degrees (0 mirrors across the x axis, 90 across the y axis).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`linePoint`&nbsp;&nbsp;-&nbsp;&nbsp;A point on the mirror line.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`axisDegrees`&nbsp;&nbsp;-&nbsp;&nbsp;The direction of the mirror line, in degrees.<br />
 >
 ><b>Returns:</b> The mirroring.
 #### Rotation
@@ -1172,10 +1173,11 @@ Represents a 2-D affine transform (rotation, translation, mirroring and scaling)
 >```csharp
 >Transform2D Rotation(double degrees, Point2D pivot)
 >```
-><b>Summary:</b> Creates a transform that rotates about the origin; positive angles turn counter-clockwise.
+><b>Summary:</b> Creates a transform that rotates about a pivot point; positive angles turn counter-clockwise.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`degrees`&nbsp;&nbsp;-&nbsp;&nbsp;The rotation angle, in degrees.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pivot`&nbsp;&nbsp;-&nbsp;&nbsp;The point to rotate about.<br />
 >
 ><b>Returns:</b> The rotation.
 #### Scale
@@ -1207,8 +1209,7 @@ Represents a 2-D affine transform (rotation, translation, mirroring and scaling)
 ><b>Summary:</b> Creates a transform that moves every point by an offset.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`offsetX`&nbsp;&nbsp;-&nbsp;&nbsp;The distance to move along x.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`offsetY`&nbsp;&nbsp;-&nbsp;&nbsp;The distance to move along y.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`offset`&nbsp;&nbsp;-&nbsp;&nbsp;The offset to move by.<br />
 >
 ><b>Returns:</b> The translation.
 ### Properties

@@ -5584,6 +5584,8 @@
      - IsSet(this Enum enumeration, Enum matchTo)
      - IsSet(this T enumeration, T flags)
      - MapTo(this Enum source, TTarget? defaultValue = null)
+     - MapTo(this IEnumerable source, IEnumerable&lt;TTarget&gt; excluded = null)
+     - MapToOrSkip(this IEnumerable source, IEnumerable&lt;TTarget&gt; excluded = null)
      - ToStringLowerCase(this Enum enumeration)
      - ToStringUpperCase(this Enum enumeration)
      - TryMapTo(this Enum source, out TTarget result)

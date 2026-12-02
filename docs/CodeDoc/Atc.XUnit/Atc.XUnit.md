@@ -94,11 +94,10 @@ Provides helper methods for asserting code compliance related to XML documentati
 >```csharp
 >void AssertExportedTypesWithMissingComments(Assembly assembly, List<Type> excludeTypes = null)
 >```
-><b>Summary:</b> Asserts that all exported types in an assembly have XML documentation comments, using an explicit XML documentation file path instead of relying on automatic path resolution. Use this overload when the XML documentation file is not located next to the assembly or in `System.AppDomain.CurrentDomain` base directory.
+><b>Summary:</b> Asserts that all exported types in an assembly have XML documentation comments. Fails the test if any types are missing documentation.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to validate.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`xmlDocPath`&nbsp;&nbsp;-&nbsp;&nbsp;The explicit path to the XML documentation file for .<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excludeTypes`&nbsp;&nbsp;-&nbsp;&nbsp;Optional list of types to exclude from validation.<br />
 
 <br />
@@ -125,11 +124,12 @@ Provides helper methods for asserting code compliance related to naming conventi
 >```csharp
 >void AssertExportedTypesWithWrongDefinitions(Assembly assembly, List<Type> excludeTypes = null, bool useFullName = False)
 >```
-><b>Summary:</b> Asserts that the given type's exported methods follow the project's naming conventions (e.g. extension method classes ending in `Extensions` have a matching first-parameter type).
+><b>Summary:</b> Asserts that exported types in an assembly have correct naming definitions. Validates that extension methods follow proper naming conventions.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`type`&nbsp;&nbsp;-&nbsp;&nbsp;The type to validate.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useFullName`&nbsp;&nbsp;-&nbsp;&nbsp;If set to , use full type names in output.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to validate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excludeTypes`&nbsp;&nbsp;-&nbsp;&nbsp;Optional list of types to exclude from validation.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useFullName`&nbsp;&nbsp;-&nbsp;&nbsp;If set to true, use full type names in output.<br />
 #### AssertLocalizationResources
 >```csharp
 >void AssertLocalizationResources(Assembly assembly, IList<string> cultureNames, IList<string> allowSuffixTermsForKeySuffixWithPlaceholders = null)
@@ -187,24 +187,25 @@ Provides helper methods for asserting code compliance related to test coverage.
 >```csharp
 >void AssertExportedMethodsWithMissingTests(DecompilerType decompilerType, Type sourceType, Assembly testAssembly, bool useFullName = False, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Asserts that all public methods in a source type have corresponding unit tests. Fails the test if any methods are missing test coverage.
+><b>Summary:</b> Asserts that all public methods in a source type have corresponding unit tests. Searches the entire test assembly for tests covering the source type.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decompilerType`&nbsp;&nbsp;-&nbsp;&nbsp;The  to use for analyzing test method bodies.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sourceType`&nbsp;&nbsp;-&nbsp;&nbsp;The source type to validate for test coverage.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`testType`&nbsp;&nbsp;-&nbsp;&nbsp;The test type containing unit tests for the source type.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`testAssembly`&nbsp;&nbsp;-&nbsp;&nbsp;The test assembly to search for unit tests.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useFullName`&nbsp;&nbsp;-&nbsp;&nbsp;If set to true, use full type names in output.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the analysis operation.<br />
 #### AssertExportedMethodsWithMissingTests
 >```csharp
 >void AssertExportedMethodsWithMissingTests(DecompilerType decompilerType, Assembly sourceAssembly, Assembly testAssembly, List<Type> excludeSourceTypes = null, bool useFullName = False, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Asserts that all public methods in a source type have corresponding unit tests. Fails the test if any methods are missing test coverage.
+><b>Summary:</b> Asserts that all public methods in a source assembly have corresponding unit tests. Fails the test if any methods are missing test coverage.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decompilerType`&nbsp;&nbsp;-&nbsp;&nbsp;The  to use for analyzing test method bodies.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sourceType`&nbsp;&nbsp;-&nbsp;&nbsp;The source type to validate for test coverage.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`testType`&nbsp;&nbsp;-&nbsp;&nbsp;The test type containing unit tests for the source type.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sourceAssembly`&nbsp;&nbsp;-&nbsp;&nbsp;The source assembly to validate for test coverage.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`testAssembly`&nbsp;&nbsp;-&nbsp;&nbsp;The test assembly containing unit tests.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excludeSourceTypes`&nbsp;&nbsp;-&nbsp;&nbsp;Optional list of source types to exclude from validation.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`useFullName`&nbsp;&nbsp;-&nbsp;&nbsp;If set to true, use full type names in output.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the analysis operation.<br />
 #### CollectExportedMethodsWithMissingTestsAndGenerateText
@@ -267,10 +268,11 @@ Provides helper methods for asserting code compliance related to test coverage.
 >```csharp
 >void CollectExportedMethodsWithMissingTestsToExcel(DecompilerType decompilerType, DirectoryInfo reportDirectory, Assembly sourceAssembly, Assembly testAssembly, List<Type> excludeSourceTypes = null, CancellationToken cancellationToken = null)
 >```
-><b>Summary:</b> Collects exported methods with missing tests and exports them to an Excel file at the system temp directory.
+><b>Summary:</b> Collects exported methods with missing tests and exports them to an Excel file in the specified directory.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`decompilerType`&nbsp;&nbsp;-&nbsp;&nbsp;The  to use for analyzing test method bodies.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`reportDirectory`&nbsp;&nbsp;-&nbsp;&nbsp;The directory where the Excel report will be saved.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sourceAssembly`&nbsp;&nbsp;-&nbsp;&nbsp;The source assembly to analyze.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`testAssembly`&nbsp;&nbsp;-&nbsp;&nbsp;The test assembly to search for unit tests.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excludeSourceTypes`&nbsp;&nbsp;-&nbsp;&nbsp;Optional list of source types to exclude from analysis.<br />
@@ -363,6 +365,7 @@ Specifies the decompiler strategy to use for analyzing test method bodies.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`programTypeForCliExe`&nbsp;&nbsp;-&nbsp;&nbsp;The program type for the cli executable.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchFromSubFolderName`&nbsp;&nbsp;-&nbsp;&nbsp;The subfolder to search from.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pathFolderNameFilter`&nbsp;&nbsp;-&nbsp;&nbsp;Path should include this folder name.<br />
 >
 ><b>Returns:</b> The filePath to CLI-Exe file's 'appsettings.json'.
@@ -371,12 +374,12 @@ Specifies the decompiler strategy to use for analyzing test method bodies.
 >
 ><b>Code usage:</b>
 >```csharp
->FileInfo appSettingsFile = GetAppSettingsFileForCli(programTypeForCliExe);
+>FileInfo appSettingsFile = GetAppSettingsFileForCli(programTypeForCliExe, searchFromSubFolderName);
 >```
 >
 ><b>Code example:</b>
 >```csharp
->var appSettingsFile = GetAppSettingsFileForCli(typeof(global::Demo.Atc.Console.Spectre.Cli.Program));
+>var appSettingsFile = GetAppSettingsFileForCli(typeof(global::Demo.Atc.Console.Spectre.Cli.Program), "sample");
 >```
 #### GetAppSettingsFileForCli
 >```csharp
@@ -386,7 +389,7 @@ Specifies the decompiler strategy to use for analyzing test method bodies.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`programTypeForCliExe`&nbsp;&nbsp;-&nbsp;&nbsp;The program type for the cli executable.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pathFolderNameFilter`&nbsp;&nbsp;-&nbsp;&nbsp;Path should include this folder name.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchFromPath`&nbsp;&nbsp;-&nbsp;&nbsp;The path to search from.<br />
 >
 ><b>Returns:</b> The filePath to CLI-Exe file's 'appsettings.json'.
 >
@@ -394,12 +397,12 @@ Specifies the decompiler strategy to use for analyzing test method bodies.
 >
 ><b>Code usage:</b>
 >```csharp
->FileInfo appSettingsFile = GetAppSettingsFileForCli(programTypeForCliExe);
+>FileInfo appSettingsFile = GetAppSettingsFileForCli(programTypeForCliExe, searchFromPath);
 >```
 >
 ><b>Code example:</b>
 >```csharp
->var appSettingsFile = GetAppSettingsFileForCli(typeof(global::Demo.Atc.Console.Spectre.Cli.Program));
+>var appSettingsFile = GetAppSettingsFileForCli(typeof(global::Demo.Atc.Console.Spectre.Cli.Program), new DirectoryInfo(@"C:\Code\atc-net\atc"));
 >```
 #### GetExecutableFileForCli
 >```csharp
@@ -432,6 +435,7 @@ Specifies the decompiler strategy to use for analyzing test method bodies.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`programTypeForCliExe`&nbsp;&nbsp;-&nbsp;&nbsp;The program type for the cli executable.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchFromSubFolderName`&nbsp;&nbsp;-&nbsp;&nbsp;The subfolder to search from.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pathFolderNameFilter`&nbsp;&nbsp;-&nbsp;&nbsp;Path should include this folder name.<br />
 >
 ><b>Returns:</b> The filePath to CLI-Exe file.
@@ -440,12 +444,12 @@ Specifies the decompiler strategy to use for analyzing test method bodies.
 >
 ><b>Code usage:</b>
 >```csharp
->FileInfo cliFile = GetExecutableFileForCli(programTypeForCliExe);
+>FileInfo cliFile = GetExecutableFileForCli(programTypeForCliExe, searchFromSubFolderName);
 >```
 >
 ><b>Code example:</b>
 >```csharp
->var cliFile = GetExecutableFileForCli(typeof(global::Demo.Atc.Console.Spectre.Cli.Program));
+>var cliFile = GetExecutableFileForCli(typeof(global::Demo.Atc.Console.Spectre.Cli.Program), "sample");
 >```
 #### GetExecutableFileForCli
 >```csharp
@@ -455,6 +459,7 @@ Specifies the decompiler strategy to use for analyzing test method bodies.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`programTypeForCliExe`&nbsp;&nbsp;-&nbsp;&nbsp;The program type for the cli executable.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchFromPath`&nbsp;&nbsp;-&nbsp;&nbsp;The path to search from.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pathFolderNameFilter`&nbsp;&nbsp;-&nbsp;&nbsp;Path should include this folder name.<br />
 >
 ><b>Returns:</b> The filePath to CLI-Exe file.
@@ -463,12 +468,12 @@ Specifies the decompiler strategy to use for analyzing test method bodies.
 >
 ><b>Code usage:</b>
 >```csharp
->FileInfo cliFile = GetExecutableFileForCli(programTypeForCliExe);
+>FileInfo cliFile = GetExecutableFileForCli(programTypeForCliExe, searchFromPath);
 >```
 >
 ><b>Code example:</b>
 >```csharp
->var cliFile = GetExecutableFileForCli(typeof(global::Demo.Atc.Console.Spectre.Cli.Program));
+>var cliFile = GetExecutableFileForCli(typeof(global::Demo.Atc.Console.Spectre.Cli.Program), new DirectoryInfo(@"C:\Code\atc-net\atc"));
 >```
 
 <br />

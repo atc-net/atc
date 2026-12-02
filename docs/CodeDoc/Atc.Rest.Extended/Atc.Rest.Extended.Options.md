@@ -49,7 +49,7 @@ Post-configures JWT Bearer authentication and authorization options based on `At
 >```csharp
 >void PostConfigure(string name, AuthenticationOptions options)
 >```
-><b>Summary:</b> Post-configures JWT Bearer options with token validation parameters. Signing keys are not pre-fetched; JwtBearer's built-in `Microsoft.IdentityModel.Protocols.ConfigurationManager`1` discovers and caches them from the OIDC discovery endpoint on the first authentication request.
+><b>Summary:</b> Post-configures authentication options to use JWT Bearer as the default authentication scheme.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`name`&nbsp;&nbsp;-&nbsp;&nbsp;The name of the options instance being configured.<br />

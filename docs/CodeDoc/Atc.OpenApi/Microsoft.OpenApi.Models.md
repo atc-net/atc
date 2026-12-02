@@ -803,10 +803,11 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 >```csharp
 >bool HasAnyPropertiesFormatTypeFromSystemNamespace(this OpenApiSchema schema, IDictionary<string, OpenApiSchema> componentSchemas)
 >```
-><b>Summary:</b> Determines whether the schema has any properties with format types from the System namespace. This includes UUID (Guid), date/time types, and URI types.
+><b>Summary:</b> Determines whether the schema has any properties with format types from the System namespace, recursively checking nested schemas using component schemas for reference resolution. This includes UUID (Guid), date/time types, and URI types.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`componentSchemas`&nbsp;&nbsp;-&nbsp;&nbsp;The dictionary of component schemas from the OpenAPI document.<br />
 >
 ><b>Returns:</b> True if any property has a System namespace format type; otherwise, false.
 #### HasAnyPropertiesWithFormatTypeBinary
@@ -854,13 +855,13 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 >```csharp
 >bool HasDataTypeFromSystemCollectionGenericNamespace(this IList<OpenApiSchema> schemas, IDictionary<string, OpenApiSchema> componentSchemas)
 >```
-><b>Summary:</b> Determines whether the schema uses data types from the System.Collections.Generic namespace. This includes array types and oneOf compositions with collection properties.
+><b>Summary:</b> Determines whether any schema in the collection uses data types from the System.Collections.Generic namespace. This includes array types and oneOf compositions with collection properties.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schemas`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of  to check.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`componentSchemas`&nbsp;&nbsp;-&nbsp;&nbsp;The dictionary of component schemas from the OpenAPI document.<br />
 >
-><b>Returns:</b> True if the schema uses System.Collections.Generic types; otherwise, false.
+><b>Returns:</b> True if any schema uses System.Collections.Generic types; otherwise, false.
 #### HasDataTypeList
 >```csharp
 >bool HasDataTypeList(this IList<OpenApiSchema> schemas)
@@ -935,12 +936,12 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 >```csharp
 >bool HasFormatTypeFromAspNetCoreHttpNamespace(this IList<OpenApiSchema> schemas)
 >```
-><b>Summary:</b> Determines whether the schema uses format types from the Microsoft.AspNetCore.Http namespace. This includes binary format types that map to IFormFile for file uploads.
+><b>Summary:</b> Determines whether any schema in the collection uses format types from the Microsoft.AspNetCore.Http namespace. This includes binary format types that map to IFormFile for file uploads.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schemas`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of  to check.<br />
 >
-><b>Returns:</b> True if the schema uses AspNetCore.Http format types; otherwise, false.
+><b>Returns:</b> True if any schema uses AspNetCore.Http format types; otherwise, false.
 #### HasFormatTypeFromDataAnnotationsNamespace
 >```csharp
 >bool HasFormatTypeFromDataAnnotationsNamespace(this OpenApiSchema schema)
@@ -955,12 +956,12 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 >```csharp
 >bool HasFormatTypeFromDataAnnotationsNamespace(this IList<OpenApiSchema> schemas)
 >```
-><b>Summary:</b> Determines whether the schema uses format types or validation rules from the System.ComponentModel.DataAnnotations namespace. This includes email format, URI format, string validation rules (length), and number validation rules (min/max).
+><b>Summary:</b> Determines whether any schema in the collection uses format types or validation rules from the System.ComponentModel.DataAnnotations namespace. This includes email format, URI format, string validation rules (length), and number validation rules (min/max).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schemas`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of  to check.<br />
 >
-><b>Returns:</b> True if the schema uses DataAnnotations format types or validation rules; otherwise, false.
+><b>Returns:</b> True if any schema uses DataAnnotations format types or validation rules; otherwise, false.
 #### HasFormatTypeFromSystemNamespace
 >```csharp
 >bool HasFormatTypeFromSystemNamespace(this OpenApiSchema schema)
@@ -975,12 +976,12 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 >```csharp
 >bool HasFormatTypeFromSystemNamespace(this IList<OpenApiSchema> schemas)
 >```
-><b>Summary:</b> Determines whether the schema uses format types from the System namespace. This includes UUID (Guid), date/time types, URI, and arrays containing such types.
+><b>Summary:</b> Determines whether any schema in the collection uses format types from the System namespace. This includes UUID (Guid), date/time types, URI, and arrays containing such types.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schemas`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of  to check.<br />
 >
-><b>Returns:</b> True if the schema uses System namespace format types; otherwise, false.
+><b>Returns:</b> True if any schema uses System namespace format types; otherwise, false.
 #### HasFormatTypeInt32
 >```csharp
 >bool HasFormatTypeInt32(this IList<OpenApiSchema> schemas)

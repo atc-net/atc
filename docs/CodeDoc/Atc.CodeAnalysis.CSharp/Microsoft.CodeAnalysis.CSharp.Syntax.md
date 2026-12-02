@@ -280,12 +280,15 @@ Extension methods for `Microsoft.CodeAnalysis.SyntaxNode`.
 >```csharp
 >bool IsPartialClassWithAttribute(this SyntaxNode syntaxNode, string attributeName)
 >```
-><b>Summary:</b> Determines whether the node is a <see langword="partial" /> class declaration with at least one attribute. This is a fast, syntax-only check meant for the `predicate` of `Microsoft.CodeAnalysis.SyntaxValueProvider.CreateSyntaxProvider``1(System.Func{Microsoft.CodeAnalysis.SyntaxNode,System.Threading.CancellationToken,System.Boolean},System.Func{Microsoft.CodeAnalysis.GeneratorSyntaxContext,System.Threading.CancellationToken,``0})` in an incremental source generator.
+><b>Summary:</b> Determines whether the node is a <see langword="partial" /> class declaration with a given attribute. This is a fast, syntax-only check meant for the `predicate` of `Microsoft.CodeAnalysis.SyntaxValueProvider.CreateSyntaxProvider``1(System.Func{Microsoft.CodeAnalysis.SyntaxNode,System.Threading.CancellationToken,System.Boolean},System.Func{Microsoft.CodeAnalysis.GeneratorSyntaxContext,System.Threading.CancellationToken,``0})` in an incremental source generator.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`syntaxNode`&nbsp;&nbsp;-&nbsp;&nbsp;The syntax node to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attributeName`&nbsp;&nbsp;-&nbsp;&nbsp;The attribute name, with or without the Attribute suffix, for example Generate or GenerateAttribute.<br />
 >
-><b>Returns:</b> <see langword="true" /> when the node is a partial class with attributes; otherwise <see langword="false" />.
+><b>Returns:</b> <see langword="true" /> when the node is a partial class with the attribute; otherwise <see langword="false" />.
+>
+><b>Remarks:</b> The attribute is matched by name as written in the source, case-sensitively: `Foo`, `FooAttribute`, a qualified name such as `My.Namespace.Foo`, and `global::` aliases all match `Foo`. Because the check does not use the semantic model, an attribute with the same name from another namespace also matches; confirm the attribute type in the transform step.
 #### Select
 >```csharp
 >IEnumerable<T> Select(this SyntaxNode syntaxNode)

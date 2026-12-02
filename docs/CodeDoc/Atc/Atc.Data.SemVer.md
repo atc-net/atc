@@ -46,6 +46,7 @@ Represents a version object, compliant with the Semantic Version standard 2.0 (h
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`input`&nbsp;&nbsp;-&nbsp;&nbsp;The version string.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`looseMode`&nbsp;&nbsp;-&nbsp;&nbsp;When true, be more forgiving of some invalid version specifications.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`result`&nbsp;&nbsp;-&nbsp;&nbsp;The Version, or null when parse fails.<br />
 >
 ><b>Returns:</b> A boolean indicating success of the parse operation.
@@ -116,7 +117,7 @@ Represents a version object, compliant with the Semantic Version standard 2.0 (h
 ><b>Summary:</b> Compares two versions are semantically.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`obj`&nbsp;&nbsp;-&nbsp;&nbsp;The other.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The other version.<br />
 #### CompareTo
 >```csharp
 >int CompareTo(SemanticVersion otherVersion, int significantParts, int startingPart, bool looseMode = False)
@@ -124,7 +125,10 @@ Represents a version object, compliant with the Semantic Version standard 2.0 (h
 ><b>Summary:</b> Compares two versions are semantically.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`obj`&nbsp;&nbsp;-&nbsp;&nbsp;The other.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`otherVersion`&nbsp;&nbsp;-&nbsp;&nbsp;The other version.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`significantParts`&nbsp;&nbsp;-&nbsp;&nbsp;The significant parts.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`startingPart`&nbsp;&nbsp;-&nbsp;&nbsp;The starting part.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`looseMode`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  [loose mode].<br />
 #### Equals
 >```csharp
 >bool Equals(SemanticVersion other)
@@ -140,7 +144,7 @@ Represents a version object, compliant with the Semantic Version standard 2.0 (h
 ><b>Summary:</b> Test whether two versions are semantically equivalent.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The other.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`obj`&nbsp;&nbsp;-&nbsp;&nbsp;The object.<br />
 #### GetHashCode
 >```csharp
 >int GetHashCode()
@@ -185,6 +189,13 @@ Represents a version object, compliant with the Semantic Version standard 2.0 (h
 >```csharp
 >string ToString(string format, IFormatProvider formatProvider)
 >```
+><b>Summary:</b> Formats the value of the current instance using the specified format. Both parameters are ignored; `Atc.Data.SemVer.SemanticVersion` uses a fixed, culture-invariant format.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`format`&nbsp;&nbsp;-&nbsp;&nbsp;Format specifier — not used by this type.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`formatProvider`&nbsp;&nbsp;-&nbsp;&nbsp;Culture provider — not used by this type.<br />
+>
+><b>Returns:</b> The string representation of the current instance.
 #### ToVersion
 >```csharp
 >Version ToVersion()
