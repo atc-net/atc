@@ -402,6 +402,33 @@ internal static class MarkdownHelper
         return candidates.FirstOrDefault();
     }
 
+    /// <summary>
+    /// Gets the parameter docs to render. For a C# 14 extension-block member, the receiver's docs
+    /// live on the block, so the receiver (the method's first parameter) is put first.
+    /// </summary>
+    private static List<KeyValuePair<string, string>> GetParametersToRender<T>(
+        XmlDocumentComment comment,
+        T item)
+    {
+        var result = new List<KeyValuePair<string, string>>();
+        if (comment.ReceiverParameters is not null &&
+            item is MethodInfo method &&
+            method.GetParameters() is { Length: > 0 } methodParameters &&
+            methodParameters[0].Name is { } receiverName &&
+            comment.Parameters?.ContainsKey(receiverName) != true &&
+            comment.ReceiverParameters.TryGetValue(receiverName, out var receiverDoc))
+        {
+            result.Add(new KeyValuePair<string, string>(receiverName, receiverDoc));
+        }
+
+        if (comment.Parameters is not null)
+        {
+            result.AddRange(comment.Parameters);
+        }
+
+        return result;
+    }
+
     private static string SafeBeautifyEventHandlerName(EventInfo eventInfo)
         => eventInfo.EventHandlerType?.BeautifyName() ?? string.Empty;
 
@@ -519,11 +546,12 @@ internal static class MarkdownHelper
                     mb.AppendLine($"><b>Summary:</b> {commentForMember.Summary.Replace("  ", "<br>", StringComparison.Ordinal)}");
                 }
 
-                if (commentForMember.Parameters is not null && commentForMember.Parameters.Count > 0)
+                var parametersToRender = GetParametersToRender(commentForMember, item);
+                if (parametersToRender.Count > 0)
                 {
                     mb.AppendLine(">");
                     mb.AppendLine("><b>Parameters:</b><br>");
-                    foreach (var parameter in commentForMember.Parameters)
+                    foreach (var parameter in parametersToRender)
                     {
                         mb.Append(">");
                         mb.AppendLine(5, $"`{parameter.Key}`&nbsp;&nbsp;-&nbsp;&nbsp;{parameter.Value}<br />");
