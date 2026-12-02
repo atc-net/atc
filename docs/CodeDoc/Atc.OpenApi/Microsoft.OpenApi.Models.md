@@ -220,7 +220,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiOperation`.
 ><b>Summary:</b> Retrieves the model schema from the operation's request body.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`openApiOperation`&nbsp;&nbsp;-&nbsp;&nbsp;The  to extract the schema from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`openApiOperation`&nbsp;&nbsp;-&nbsp;&nbsp;The  to extract the name from.<br />
 >
 ><b>Returns:</b> The `Microsoft.OpenApi.Models.OpenApiSchema` from the request body, or null if not found.
 #### GetModelSchemaFromResponse
@@ -230,7 +230,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiOperation`.
 ><b>Summary:</b> Retrieves the model schema from the operation's response for successful status codes (OK or Created).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`openApiOperation`&nbsp;&nbsp;-&nbsp;&nbsp;The  to extract the schema from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`openApiOperation`&nbsp;&nbsp;-&nbsp;&nbsp;The  to extract the name from.<br />
 >
 ><b>Returns:</b> The `Microsoft.OpenApi.Models.OpenApiSchema` from the response, or null if not found.
 #### GetOperationName
@@ -260,7 +260,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiOperation`.
 ><b>Summary:</b> Determines whether the operation has any parameters or a request body defined.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`openApiOperation`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`openApiOperation`&nbsp;&nbsp;-&nbsp;&nbsp;The  to extract the name from.<br />
 >
 ><b>Returns:</b> True if the operation has parameters or a request body; otherwise, false.
 #### HasRequestBodyWithAnythingAsFormatTypeBinary
@@ -270,7 +270,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiOperation`.
 ><b>Summary:</b> Determines whether the operation's request body contains any binary format type data.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`openApiOperation`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`openApiOperation`&nbsp;&nbsp;-&nbsp;&nbsp;The  to extract the name from.<br />
 >
 ><b>Returns:</b> True if the request body contains binary format data; otherwise, false.
 #### IsOperationIdPluralized
@@ -280,7 +280,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiOperation`.
 ><b>Summary:</b> Determines whether the operation ID is pluralized based on naming conventions. This is an alias for `Microsoft.OpenApi.Models.OpenApiOperationExtensions.IsOperationNamePluralized(Microsoft.OpenApi.Models.OpenApiOperation,Microsoft.OpenApi.Models.OperationType)`.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`openApiOperation`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`openApiOperation`&nbsp;&nbsp;-&nbsp;&nbsp;The  to extract the name from.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`operationType`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP operation type (GET, POST, etc.) used to strip the verb prefix.<br />
 >
 ><b>Returns:</b> True if the operation ID is pluralized; otherwise, false.
@@ -291,7 +291,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiOperation`.
 ><b>Summary:</b> Determines whether the operation name is pluralized based on naming conventions. This checks if the operation name ends with 's' or contains plural forms, excluding common exceptions like "Ids", "Identifiers", and "Status".
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`openApiOperation`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`openApiOperation`&nbsp;&nbsp;-&nbsp;&nbsp;The  to extract the name from.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`operationType`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP operation type (GET, POST, etc.) used to strip the verb prefix.<br />
 >
 ><b>Returns:</b> True if the operation name is pluralized; otherwise, false.
@@ -302,7 +302,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiOperation`.
 ><b>Summary:</b> Determines whether the operation references the specified schema in its request body or responses.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`openApiOperation`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`openApiOperation`&nbsp;&nbsp;-&nbsp;&nbsp;The  to extract the name from.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schemaKey`&nbsp;&nbsp;-&nbsp;&nbsp;The schema reference ID to search for.<br />
 >
 ><b>Returns:</b> True if the operation references the schema; otherwise, false.
@@ -325,7 +325,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiParameter` collections.
 ><b>Summary:</b> Retrieves all parameters from the collection that are located in the header.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`parameters`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of  to filter.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`parameters`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of  to check.<br />
 >
 ><b>Returns:</b> A list of parameters that are header parameters.
 #### GetAllFromQuery
@@ -335,7 +335,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiParameter` collections.
 ><b>Summary:</b> Retrieves all parameters from the collection that are located in the query string.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`parameters`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of  to filter.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`parameters`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of  to check.<br />
 >
 ><b>Returns:</b> A list of parameters that are query parameters.
 #### GetAllFromRoute
@@ -345,7 +345,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiParameter` collections.
 ><b>Summary:</b> Retrieves all parameters from the collection that are located in the route (path).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`parameters`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of  to filter.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`parameters`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of  to check.<br />
 >
 ><b>Returns:</b> A list of parameters that are path parameters.
 #### HasFormatTypeByte
@@ -543,7 +543,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiResponses`.
 ><b>Summary:</b> Retrieves the data type from the schema associated with the specified HTTP status code.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to search.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to process.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to retrieve the data type for.<br />
 >
 ><b>Returns:</b> The data type of the response schema, or an empty string if not found.
@@ -564,7 +564,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiResponses`.
 ><b>Summary:</b> Retrieves the model name from the schema associated with the specified HTTP status code.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to search.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to process.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to retrieve the model name for.<br />
 >
 ><b>Returns:</b> The model name of the response schema, or an empty string if not found.
@@ -575,7 +575,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiResponses`.
 ><b>Summary:</b> Retrieves the `Microsoft.OpenApi.Models.OpenApiSchema` for the specified HTTP status code and content type.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to search.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to process.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to retrieve the schema for.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`contentType`&nbsp;&nbsp;-&nbsp;&nbsp;The content type to retrieve the schema for. Defaults to application/json.<br />
 >
@@ -587,7 +587,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiResponses`.
 ><b>Summary:</b> Determines whether the responses contain any HTTP status codes that require the Microsoft.AspNetCore.Http namespace. Currently checks for the Created (201) status code.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to process.<br />
 >
 ><b>Returns:</b> True if any response uses an ASP.NET Core HTTP status code; otherwise, false.
 #### HasSchemaHttpStatusCodeUsingSystemNet
@@ -597,7 +597,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiResponses`.
 ><b>Summary:</b> Determines whether the responses contain any HTTP status codes that require the System.Net namespace. These include error status codes like BadRequest, InternalServerError, etc.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to process.<br />
 >
 ><b>Returns:</b> True if any response uses a System.Net HTTP status code; otherwise, false.
 #### HasSchemaTypeArray
@@ -607,7 +607,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiResponses`.
 ><b>Summary:</b> Determines whether any response in the collection has a schema with array type.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to process.<br />
 >
 ><b>Returns:</b> True if any response schema is an array type; otherwise, false.
 #### IsSchemaTypeArrayForStatusCode
@@ -617,7 +617,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiResponses`.
 ><b>Summary:</b> Determines whether the schema for the specified HTTP status code is an array type.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to process.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to check the schema type for.<br />
 >
 ><b>Returns:</b> True if the response schema is an array type; otherwise, false.
@@ -628,7 +628,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiResponses`.
 ><b>Summary:</b> Determines whether the schema for the specified HTTP status code is a pagination wrapper type. A pagination type is identified by having two allOf schemas where one references "Pagination".
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to process.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to check the schema type for.<br />
 >
 ><b>Returns:</b> True if the response schema is a pagination type; otherwise, false.
@@ -639,7 +639,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiResponses`.
 ><b>Summary:</b> Determines whether the schema for the specified HTTP status code references ProblemDetails.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to process.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to check the schema type for.<br />
 >
 ><b>Returns:</b> True if the response schema references ProblemDetails; otherwise, false.
@@ -650,7 +650,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiResponses`.
 ><b>Summary:</b> Determines whether the OK (200) response uses a binary format type schema.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`responses`&nbsp;&nbsp;-&nbsp;&nbsp;The  collection to process.<br />
 >
 ><b>Returns:</b> True if the OK response schema uses binary format; otherwise, false.
 
@@ -682,7 +682,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 ><b>Summary:</b> Gets the .NET data type for the schema, converting OpenAPI types and formats to their corresponding .NET types. Examples: "number" with "int32" format becomes "int", "string" with "uuid" format becomes "Guid", "string" with "binary" format becomes "IFormFile", etc.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to get the data type from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
 >
 ><b>Returns:</b> The .NET data type as a string, or empty string if no type can be determined.
 #### GetEnumSchema
@@ -692,7 +692,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 ><b>Summary:</b> Extracts the enum schema from the schema, either from the schema itself or from its first enum property. Returns a tuple containing the enum name and the enum schema.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to extract the enum from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
 >
 ><b>Returns:</b> A tuple containing the enum name and the enum schema.
 #### GetModelName
@@ -702,7 +702,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 ><b>Summary:</b> Extracts the model name from the schema. For reference types, returns the reference ID (optionally PascalCased). For pagination types, extracts the model name from the non-pagination allOf element. For arrays of objects, returns the item's model name. For inline objects, returns "object". For primitives, returns empty string.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to extract the model name from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ensureFirstCharacterToUpper`&nbsp;&nbsp;-&nbsp;&nbsp;If true, ensures the model name is PascalCased; otherwise returns as-is.<br />
 >
 ><b>Returns:</b> The model name, or empty string if the schema doesn't represent a model.
@@ -713,7 +713,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 ><b>Summary:</b> Extracts the model type from the schema. For pagination types, extracts the type from the non-pagination allOf element. For regular schemas, returns the Type property.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to extract the model type from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
 >
 ><b>Returns:</b> The model type, or null if not available.
 #### GetSchemaByModelName
@@ -734,7 +734,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 ><b>Summary:</b> Extracts the simple data type from an array schema's items. Returns empty string if the schema is not an array or doesn't have simple data type items.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to extract the data type from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
 >
 ><b>Returns:</b> The simple data type of the array items, or empty string if not applicable.
 #### GetSimpleDataTypeFromPagination
@@ -744,7 +744,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 ><b>Summary:</b> Extracts the simple data type from a pagination schema's items. Returns empty string if the schema is not a pagination type.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to extract the data type from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
 >
 ><b>Returns:</b> The simple data type of the paginated items, or empty string if not a pagination type.
 #### GetTitleFromPropertyByPropertyKey
@@ -754,7 +754,7 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 ><b>Summary:</b> Gets the title of a property by its property key (name).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  containing the properties.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`propertyKey`&nbsp;&nbsp;-&nbsp;&nbsp;The property key to search for.<br />
 >
 ><b>Returns:</b> The title of the property.
@@ -842,17 +842,6 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 ><b>Returns:</b> True if the schema is an array with simple data type items; otherwise, false.
 #### HasDataTypeFromSystemCollectionGenericNamespace
 >```csharp
->bool HasDataTypeFromSystemCollectionGenericNamespace(this OpenApiSchema schema, IDictionary<string, OpenApiSchema> componentSchemas)
->```
-><b>Summary:</b> Determines whether the schema uses data types from the System.Collections.Generic namespace. This includes array types and oneOf compositions with collection properties.
->
-><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`componentSchemas`&nbsp;&nbsp;-&nbsp;&nbsp;The dictionary of component schemas from the OpenAPI document.<br />
->
-><b>Returns:</b> True if the schema uses System.Collections.Generic types; otherwise, false.
-#### HasDataTypeFromSystemCollectionGenericNamespace
->```csharp
 >bool HasDataTypeFromSystemCollectionGenericNamespace(this IList<OpenApiSchema> schemas, IDictionary<string, OpenApiSchema> componentSchemas)
 >```
 ><b>Summary:</b> Determines whether any schema in the collection uses data types from the System.Collections.Generic namespace. This includes array types and oneOf compositions with collection properties.
@@ -862,6 +851,17 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`componentSchemas`&nbsp;&nbsp;-&nbsp;&nbsp;The dictionary of component schemas from the OpenAPI document.<br />
 >
 ><b>Returns:</b> True if any schema uses System.Collections.Generic types; otherwise, false.
+#### HasDataTypeFromSystemCollectionGenericNamespace
+>```csharp
+>bool HasDataTypeFromSystemCollectionGenericNamespace(this OpenApiSchema schema, IDictionary<string, OpenApiSchema> componentSchemas)
+>```
+><b>Summary:</b> Determines whether the schema uses data types from the System.Collections.Generic namespace. This includes array types and oneOf compositions with collection properties.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`componentSchemas`&nbsp;&nbsp;-&nbsp;&nbsp;The dictionary of component schemas from the OpenAPI document.<br />
+>
+><b>Returns:</b> True if the schema uses System.Collections.Generic types; otherwise, false.
 #### HasDataTypeList
 >```csharp
 >bool HasDataTypeList(this IList<OpenApiSchema> schemas)
@@ -924,16 +924,6 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 ><b>Returns:</b> True if any schema has email format type; otherwise, false.
 #### HasFormatTypeFromAspNetCoreHttpNamespace
 >```csharp
->bool HasFormatTypeFromAspNetCoreHttpNamespace(this OpenApiSchema schema)
->```
-><b>Summary:</b> Determines whether the schema uses format types from the Microsoft.AspNetCore.Http namespace. This includes binary format types that map to IFormFile for file uploads.
->
-><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
->
-><b>Returns:</b> True if the schema uses AspNetCore.Http format types; otherwise, false.
-#### HasFormatTypeFromAspNetCoreHttpNamespace
->```csharp
 >bool HasFormatTypeFromAspNetCoreHttpNamespace(this IList<OpenApiSchema> schemas)
 >```
 ><b>Summary:</b> Determines whether any schema in the collection uses format types from the Microsoft.AspNetCore.Http namespace. This includes binary format types that map to IFormFile for file uploads.
@@ -942,16 +932,16 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schemas`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of  to check.<br />
 >
 ><b>Returns:</b> True if any schema uses AspNetCore.Http format types; otherwise, false.
-#### HasFormatTypeFromDataAnnotationsNamespace
+#### HasFormatTypeFromAspNetCoreHttpNamespace
 >```csharp
->bool HasFormatTypeFromDataAnnotationsNamespace(this OpenApiSchema schema)
+>bool HasFormatTypeFromAspNetCoreHttpNamespace(this OpenApiSchema schema)
 >```
-><b>Summary:</b> Determines whether the schema uses format types or validation rules from the System.ComponentModel.DataAnnotations namespace. This includes email format, URI format, string validation rules (length), and number validation rules (min/max).
+><b>Summary:</b> Determines whether the schema uses format types from the Microsoft.AspNetCore.Http namespace. This includes binary format types that map to IFormFile for file uploads.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
 >
-><b>Returns:</b> True if the schema uses DataAnnotations format types or validation rules; otherwise, false.
+><b>Returns:</b> True if the schema uses AspNetCore.Http format types; otherwise, false.
 #### HasFormatTypeFromDataAnnotationsNamespace
 >```csharp
 >bool HasFormatTypeFromDataAnnotationsNamespace(this IList<OpenApiSchema> schemas)
@@ -962,16 +952,16 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schemas`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of  to check.<br />
 >
 ><b>Returns:</b> True if any schema uses DataAnnotations format types or validation rules; otherwise, false.
-#### HasFormatTypeFromSystemNamespace
+#### HasFormatTypeFromDataAnnotationsNamespace
 >```csharp
->bool HasFormatTypeFromSystemNamespace(this OpenApiSchema schema)
+>bool HasFormatTypeFromDataAnnotationsNamespace(this OpenApiSchema schema)
 >```
-><b>Summary:</b> Determines whether the schema uses format types from the System namespace. This includes UUID (Guid), date/time types, URI, and arrays containing such types.
+><b>Summary:</b> Determines whether the schema uses format types or validation rules from the System.ComponentModel.DataAnnotations namespace. This includes email format, URI format, string validation rules (length), and number validation rules (min/max).
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
 >
-><b>Returns:</b> True if the schema uses System namespace format types; otherwise, false.
+><b>Returns:</b> True if the schema uses DataAnnotations format types or validation rules; otherwise, false.
 #### HasFormatTypeFromSystemNamespace
 >```csharp
 >bool HasFormatTypeFromSystemNamespace(this IList<OpenApiSchema> schemas)
@@ -982,6 +972,16 @@ Extension methods for `Microsoft.OpenApi.Models.OpenApiSchema`. Provides utiliti
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schemas`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of  to check.<br />
 >
 ><b>Returns:</b> True if any schema uses System namespace format types; otherwise, false.
+#### HasFormatTypeFromSystemNamespace
+>```csharp
+>bool HasFormatTypeFromSystemNamespace(this OpenApiSchema schema)
+>```
+><b>Summary:</b> Determines whether the schema uses format types from the System namespace. This includes UUID (Guid), date/time types, URI, and arrays containing such types.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`schema`&nbsp;&nbsp;-&nbsp;&nbsp;The  to check.<br />
+>
+><b>Returns:</b> True if the schema uses System namespace format types; otherwise, false.
 #### HasFormatTypeInt32
 >```csharp
 >bool HasFormatTypeInt32(this IList<OpenApiSchema> schemas)

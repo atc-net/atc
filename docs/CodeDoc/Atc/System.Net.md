@@ -23,7 +23,7 @@ Provides extension methods for the `System.Net.HttpStatusCode` enumeration.
 ><b>Summary:</b> Determines whether the HTTP status code indicates a client error (4xx range).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to convert.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the status code is between 400-499; otherwise, <see langword="false" />.
 #### IsClientOrServerError
@@ -33,7 +33,7 @@ Provides extension methods for the `System.Net.HttpStatusCode` enumeration.
 ><b>Summary:</b> Determines whether the HTTP status code indicates either a client error or a server error (4xx or 5xx range).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to convert.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the status code is between 400-599; otherwise, <see langword="false" />.
 #### IsInformational
@@ -43,7 +43,7 @@ Provides extension methods for the `System.Net.HttpStatusCode` enumeration.
 ><b>Summary:</b> Determines whether the HTTP status code is informational (1xx range).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to convert.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the status code is between 100-199; otherwise, <see langword="false" />.
 #### IsRedirect
@@ -53,7 +53,7 @@ Provides extension methods for the `System.Net.HttpStatusCode` enumeration.
 ><b>Summary:</b> Determines whether the HTTP status code indicates a redirect (3xx range).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to convert.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the status code is between 300-399; otherwise, <see langword="false" />.
 #### IsServerError
@@ -63,7 +63,7 @@ Provides extension methods for the `System.Net.HttpStatusCode` enumeration.
 ><b>Summary:</b> Determines whether the HTTP status code indicates a server error (5xx range).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to convert.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the status code is between 500-599; otherwise, <see langword="false" />.
 #### IsSuccessful
@@ -73,7 +73,7 @@ Provides extension methods for the `System.Net.HttpStatusCode` enumeration.
 ><b>Summary:</b> Determines whether the HTTP status code indicates success (2xx range).
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to convert.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the status code is between 200-299; otherwise, <see langword="false" />.
 #### ToEnumName
@@ -83,7 +83,7 @@ Provides extension methods for the `System.Net.HttpStatusCode` enumeration.
 ><b>Summary:</b> Gets a stable C# identifier for the HTTP status code: the `System.Net.HttpStatusCode` member name, with one fixed name for the codes that have aliases, and `Status{code}` for a code that is not a member.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to convert.<br />
 >
 ><b>Returns:</b> An identifier such as `OK`, `NotFound`, `Found` or `Status499`.
 >

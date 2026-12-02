@@ -34,7 +34,7 @@ Provides extension methods for the DirectoryInfo class.
 ><b>Summary:</b> Calculates the total size in bytes of all files in the directory matching the search pattern.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directoryInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The directory to calculate size for.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directoryInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The base directory information.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchPattern`&nbsp;&nbsp;-&nbsp;&nbsp;The search pattern to match file names against (e.g., "*.txt"). Defaults to "*.*" for all files.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchOption`&nbsp;&nbsp;-&nbsp;&nbsp;Specifies whether to search only the current directory or all subdirectories. Defaults to .<br />
 >
@@ -46,7 +46,7 @@ Provides extension methods for the DirectoryInfo class.
 ><b>Summary:</b> Creates a `System.IO.FileInfo` object for a file within the directory.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directoryInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The directory containing the file.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directoryInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The base directory information.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`file`&nbsp;&nbsp;-&nbsp;&nbsp;The file name (without path) to get information for.<br />
 >
 ><b>Returns:</b> A `System.IO.FileInfo` object representing the combined directory and file name.
@@ -57,7 +57,7 @@ Provides extension methods for the DirectoryInfo class.
 ><b>Summary:</b> Counts the total number of files in the directory matching the search pattern.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directoryInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The directory to search in.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directoryInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The base directory information.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchPattern`&nbsp;&nbsp;-&nbsp;&nbsp;The search pattern to match file names against (e.g., "*.txt"). Defaults to "*.*" for all files.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchOption`&nbsp;&nbsp;-&nbsp;&nbsp;Specifies whether to search only the current directory or all subdirectories. Defaults to .<br />
 >
@@ -69,7 +69,7 @@ Provides extension methods for the DirectoryInfo class.
 ><b>Summary:</b> Gets all files matching the search pattern while gracefully skipping files and folders with unauthorized access.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directoryInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The directory to search in.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directoryInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The base directory information.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchPattern`&nbsp;&nbsp;-&nbsp;&nbsp;The search pattern to match file names against (e.g., "*.txt"). Defaults to "*.*" for all files.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchOption`&nbsp;&nbsp;-&nbsp;&nbsp;Specifies whether to search only the current directory or all subdirectories. Defaults to .<br />
 >
@@ -81,7 +81,7 @@ Provides extension methods for the DirectoryInfo class.
 ><b>Summary:</b> Counts the total number of subdirectories in the directory matching the search pattern.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directoryInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The directory to search in.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directoryInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The base directory information.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchPattern`&nbsp;&nbsp;-&nbsp;&nbsp;The search pattern to match directory names against (e.g., "temp*"). Defaults to "*" for all directories.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchOption`&nbsp;&nbsp;-&nbsp;&nbsp;Specifies whether to search only the current directory or all subdirectories. Defaults to .<br />
 >
@@ -93,7 +93,7 @@ Provides extension methods for the DirectoryInfo class.
 ><b>Summary:</b> Gets the byte size as pretty formatted text like '1.933.212.103 bytes'.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directoryInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The directory information.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directoryInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The base directory information.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchPattern`&nbsp;&nbsp;-&nbsp;&nbsp;The search pattern.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchOption`&nbsp;&nbsp;-&nbsp;&nbsp;The search option.<br />
 #### GetPrettySize
@@ -103,7 +103,7 @@ Provides extension methods for the DirectoryInfo class.
 ><b>Summary:</b> Gets the byte size as pretty formatted text like '1.82 GB'.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directoryInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The directory information.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directoryInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The base directory information.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchPattern`&nbsp;&nbsp;-&nbsp;&nbsp;The search pattern.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`searchOption`&nbsp;&nbsp;-&nbsp;&nbsp;The search option.<br />
 
@@ -213,7 +213,7 @@ Extensions for the `System.IO.Stream` class.
 ><b>Summary:</b> Asynchronously copies the contents of the stream to a new `System.IO.MemoryStream`.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stream`&nbsp;&nbsp;-&nbsp;&nbsp;The source stream to copy from. The stream position will be reset to 0 before copying if the stream supports seeking.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stream`&nbsp;&nbsp;-&nbsp;&nbsp;The source stream to copy from. The stream position will be reset to 0 before copying.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`bufferSize`&nbsp;&nbsp;-&nbsp;&nbsp;The size of the buffer used for copying. Defaults to 4096 bytes.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the asynchronous operation.<br />
 >
@@ -225,7 +225,7 @@ Extensions for the `System.IO.Stream` class.
 ><b>Summary:</b> Reads all bytes from the stream and returns them as a byte array.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stream`&nbsp;&nbsp;-&nbsp;&nbsp;The stream to read from. The stream position will be reset to 0 before reading.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stream`&nbsp;&nbsp;-&nbsp;&nbsp;The source stream to copy from. The stream position will be reset to 0 before copying.<br />
 >
 ><b>Returns:</b> A byte array containing all data from the stream.
 #### ToBytesAsync
@@ -235,7 +235,7 @@ Extensions for the `System.IO.Stream` class.
 ><b>Summary:</b> Asynchronously reads all bytes from the stream and returns them as a byte array.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stream`&nbsp;&nbsp;-&nbsp;&nbsp;The stream to read from. The stream position will be reset to 0 before reading if the stream supports seeking.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stream`&nbsp;&nbsp;-&nbsp;&nbsp;The source stream to copy from. The stream position will be reset to 0 before copying.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the asynchronous operation.<br />
 >
 ><b>Returns:</b> A `System.Threading.Tasks.Task`1` that represents the asynchronous operation, containing a byte array with all data from the stream.
@@ -246,7 +246,7 @@ Extensions for the `System.IO.Stream` class.
 ><b>Summary:</b> Reads all content from the stream and converts it to a string using the default encoding.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stream`&nbsp;&nbsp;-&nbsp;&nbsp;The stream to read from. The stream position will be reset to 0 before reading.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stream`&nbsp;&nbsp;-&nbsp;&nbsp;The source stream to copy from. The stream position will be reset to 0 before copying.<br />
 >
 ><b>Returns:</b> A string containing all text content from the stream.
 #### ToStringDataAsync
@@ -256,7 +256,7 @@ Extensions for the `System.IO.Stream` class.
 ><b>Summary:</b> Asynchronously reads all content from the stream and converts it to a string using UTF-8 encoding.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stream`&nbsp;&nbsp;-&nbsp;&nbsp;The stream to read from. The stream position will be reset to 0 before reading if the stream supports seeking.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stream`&nbsp;&nbsp;-&nbsp;&nbsp;The source stream to copy from. The stream position will be reset to 0 before copying.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;A token to cancel the asynchronous operation.<br />
 >
 ><b>Returns:</b> A `System.Threading.Tasks.Task`1` that represents the asynchronous operation, containing a string with all text content from the stream.
