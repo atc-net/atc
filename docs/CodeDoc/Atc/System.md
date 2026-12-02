@@ -633,6 +633,94 @@ The exception that is thrown when a configuration error occurs, such as missing 
 
 <br />
 
+## DateOnlyExtensions
+Extensions for the `System.DateOnly` struct.
+
+>```csharp
+>public static class DateOnlyExtensions
+>```
+
+### Static Methods
+
+#### EndOfMonth
+>```csharp
+>DateOnly EndOfMonth(this DateOnly date)
+>```
+><b>Summary:</b> Returns the last day of the month that contains the date.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;The date to calculate from.<br />
+>
+><b>Returns:</b> The last day of the month of `date`.
+#### EndOfWeek
+>```csharp
+>DateOnly EndOfWeek(this DateOnly date, DayOfWeek firstDayOfWeek = Monday)
+>```
+><b>Summary:</b> Returns the last day of the week that contains the date.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;The date to calculate from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`firstDayOfWeek`&nbsp;&nbsp;-&nbsp;&nbsp;The day a week starts on; Monday by default, as in ISO 8601.<br />
+>
+><b>Returns:</b> The day six days after `System.DateOnlyExtensions.StartOfWeek(System.DateOnly,System.DayOfWeek)`.
+#### EndOfYear
+>```csharp
+>DateOnly EndOfYear(this DateOnly date)
+>```
+><b>Summary:</b> Returns the last day of the year that contains the date.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;The date to calculate from.<br />
+>
+><b>Returns:</b> 31 December of the year of `date`.
+#### SplitIntoPeriods
+>```csharp
+>IReadOnlyList<ValueTuple<DateOnly, DateOnly>> SplitIntoPeriods(this DateOnly date, DateOnly to, int maxMonths)
+>```
+><b>Summary:</b> Splits the range from the date up to `to` into consecutive periods of at most `maxMonths` months, for example to stay within an API's maximum request period.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;The date to calculate from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`to`&nbsp;&nbsp;-&nbsp;&nbsp;The end of the range (exclusive).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxMonths`&nbsp;&nbsp;-&nbsp;&nbsp;The longest period, in months.<br />
+>
+><b>Returns:</b> The periods in order; empty when `to` is not after the date.
+>
+><b>Remarks:</b> Each period is half-open: it includes its `From` and excludes its `To`, which is the next period's `From`. The last period ends at `to`.<br>Period boundaries are counted from the date itself, so a month-end start keeps landing on month ends: from 31 January in one-month periods, the boundaries are 28 (or 29) February, 31 March, 30 April, and so on.
+#### StartOfMonth
+>```csharp
+>DateOnly StartOfMonth(this DateOnly date)
+>```
+><b>Summary:</b> Returns the first day of the month that contains the date.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;The date to calculate from.<br />
+>
+><b>Returns:</b> The 1st of the month of `date`.
+#### StartOfWeek
+>```csharp
+>DateOnly StartOfWeek(this DateOnly date, DayOfWeek firstDayOfWeek = Monday)
+>```
+><b>Summary:</b> Returns the first day of the week that contains the date.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;The date to calculate from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`firstDayOfWeek`&nbsp;&nbsp;-&nbsp;&nbsp;The day a week starts on; Monday by default, as in ISO 8601.<br />
+>
+><b>Returns:</b> The most recent `firstDayOfWeek` on or before `date`.
+#### StartOfYear
+>```csharp
+>DateOnly StartOfYear(this DateOnly date)
+>```
+><b>Summary:</b> Returns the first day of the year that contains the date.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;The date to calculate from.<br />
+>
+><b>Returns:</b> 1 January of the year of `date`.
+
+<br />
+
 ## DateTimeExtensions
 Extensions for the `System.DateTime` class.
 
@@ -642,6 +730,19 @@ Extensions for the `System.DateTime` class.
 
 ### Static Methods
 
+#### CeilingTo
+>```csharp
+>DateTime CeilingTo(this DateTime dateTime, TimeSpan interval)
+>```
+><b>Summary:</b> Rounds the date and time up to a whole multiple of `interval`; a value already on a multiple is returned unchanged. The `System.DateTime.Kind` of the result matches the input.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`interval`&nbsp;&nbsp;-&nbsp;&nbsp;The bucket length.<br />
+>
+><b>Returns:</b> The end of the bucket that contains `dateTime`, or `dateTime` when it is on a bucket boundary.
+>
+><b>Remarks:</b> Buckets are counted from `System.DateTime.MinValue`, as in `System.DateTimeExtensions.FloorTo(System.DateTime,System.TimeSpan)`.
 #### DateTimeDiff
 >```csharp
 >double DateTimeDiff(this DateTime startDate, DateTime endDate, DateTimeDiffCompareType howToCompare)
@@ -674,6 +775,40 @@ Extensions for the `System.DateTime` class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >
 ><b>Returns:</b> The last representable tick of the last day of the month containing `dateTime`.
+#### EndOfWeek
+>```csharp
+>DateTime EndOfWeek(this DateTime dateTime, DayOfWeek firstDayOfWeek = Monday)
+>```
+><b>Summary:</b> Returns a new `System.DateTime` set to the last tick of the last day of the week that contains the date. The `System.DateTime.Kind` of the result matches the input.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`firstDayOfWeek`&nbsp;&nbsp;-&nbsp;&nbsp;The day a week starts on; Monday by default, as in ISO 8601.<br />
+>
+><b>Returns:</b> The last representable tick of the week containing `dateTime`.
+#### EndOfYear
+>```csharp
+>DateTime EndOfYear(this DateTime dateTime)
+>```
+><b>Summary:</b> Returns a new `System.DateTime` set to the last tick of 31 December of the same year. The `System.DateTime.Kind` of the result matches the input.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
+>
+><b>Returns:</b> The last representable tick of the year containing `dateTime`.
+#### FloorTo
+>```csharp
+>DateTime FloorTo(this DateTime dateTime, TimeSpan interval)
+>```
+><b>Summary:</b> Rounds the date and time down to a whole multiple of `interval`, for example to the start of its 15-minute or 1-hour bucket. The `System.DateTime.Kind` of the result matches the input.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`interval`&nbsp;&nbsp;-&nbsp;&nbsp;The bucket length.<br />
+>
+><b>Returns:</b> The start of the bucket that contains `dateTime`.
+>
+><b>Remarks:</b> Buckets are counted from `System.DateTime.MinValue`, so an interval that divides a day (such as 15 minutes, 1 hour or 6 hours) aligns with midnight, and a 7-day interval starts on a Monday.
 #### GetPrettyTimeDiff
 >```csharp
 >string GetPrettyTimeDiff(this DateTime startDate, int decimalPrecision = 3)
@@ -755,6 +890,27 @@ Extensions for the `System.DateTime` class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
 >
 ><b>Returns:</b> The first day of the month containing `dateTime`.
+#### StartOfWeek
+>```csharp
+>DateTime StartOfWeek(this DateTime dateTime, DayOfWeek firstDayOfWeek = Monday)
+>```
+><b>Summary:</b> Returns a new `System.DateTime` set to midnight on the first day of the week that contains the date. The `System.DateTime.Kind` of the result matches the input.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`firstDayOfWeek`&nbsp;&nbsp;-&nbsp;&nbsp;The day a week starts on; Monday by default, as in ISO 8601.<br />
+>
+><b>Returns:</b> Midnight on the most recent `firstDayOfWeek` on or before `dateTime`'s date.
+#### StartOfYear
+>```csharp
+>DateTime StartOfYear(this DateTime dateTime)
+>```
+><b>Summary:</b> Returns a new `System.DateTime` set to midnight on 1 January of the same year. The `System.DateTime.Kind` of the result matches the input.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The date time.<br />
+>
+><b>Returns:</b> The first day of the year containing `dateTime`.
 #### ToIso8601Date
 >```csharp
 >string ToIso8601Date(this DateTime dateTime)
@@ -916,6 +1072,19 @@ Extensions for the `System.DateTimeOffset` class.
 
 ### Static Methods
 
+#### CeilingTo
+>```csharp
+>DateTimeOffset CeilingTo(this DateTimeOffset dateTimeOffset, TimeSpan interval)
+>```
+><b>Summary:</b> Rounds the instant up to a whole multiple of `interval`, preserving the original `System.DateTimeOffset.Offset`; an instant already on a multiple is returned unchanged.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`interval`&nbsp;&nbsp;-&nbsp;&nbsp;The bucket length.<br />
+>
+><b>Returns:</b> The end of the bucket that contains the instant, or the instant itself when it is on a bucket boundary.
+>
+><b>Remarks:</b> Buckets are counted in UTC from `System.DateTime.MinValue`, as in `System.DateTimeOffsetExtensions.FloorTo(System.DateTimeOffset,System.TimeSpan)`.
 #### DateTimeDiff
 >```csharp
 >double DateTimeDiff(this DateTimeOffset startDate, DateTimeOffset endDate, DateTimeDiffCompareType howToCompare)
@@ -948,6 +1117,40 @@ Extensions for the `System.DateTimeOffset` class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> The last representable tick of the month, with the same UTC offset.
+#### EndOfWeek
+>```csharp
+>DateTimeOffset EndOfWeek(this DateTimeOffset dateTimeOffset, DayOfWeek firstDayOfWeek = Monday)
+>```
+><b>Summary:</b> Returns a new `System.DateTimeOffset` set to the last tick of the last day of the week that contains the date, preserving the original `System.DateTimeOffset.Offset`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`firstDayOfWeek`&nbsp;&nbsp;-&nbsp;&nbsp;The day a week starts on; Monday by default, as in ISO 8601.<br />
+>
+><b>Returns:</b> The last representable tick of the week, with the same UTC offset.
+#### EndOfYear
+>```csharp
+>DateTimeOffset EndOfYear(this DateTimeOffset dateTimeOffset)
+>```
+><b>Summary:</b> Returns a new `System.DateTimeOffset` set to the last tick of 31 December of the same year, preserving the original `System.DateTimeOffset.Offset`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>
+><b>Returns:</b> The last representable tick of the year, with the same UTC offset.
+#### FloorTo
+>```csharp
+>DateTimeOffset FloorTo(this DateTimeOffset dateTimeOffset, TimeSpan interval)
+>```
+><b>Summary:</b> Rounds the instant down to a whole multiple of `interval`, for example to the start of its 15-minute or 1-hour bucket, preserving the original `System.DateTimeOffset.Offset`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`interval`&nbsp;&nbsp;-&nbsp;&nbsp;The bucket length.<br />
+>
+><b>Returns:</b> The start of the bucket that contains the instant, with the same UTC offset.
+>
+><b>Remarks:</b> Buckets are counted in UTC from `System.DateTime.MinValue`, so the same instant always lands in the same bucket whatever its offset. An interval that divides a day (such as 15 minutes, 1 hour or 6 hours) aligns with midnight UTC, and a 7-day interval starts on a Monday, UTC.
 #### GetPrettyTimeDiff
 >```csharp
 >string GetPrettyTimeDiff(this DateTimeOffset startDate, int decimalPrecision = 3)
@@ -999,6 +1202,19 @@ Extensions for the `System.DateTimeOffset` class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`endDate`&nbsp;&nbsp;-&nbsp;&nbsp;End date to check for.<br />
 >
 ><b>Returns:</b> boolean value indicating if the date is between or equal to one of the two values.
+#### IsStartOfPeriod
+>```csharp
+>bool IsStartOfPeriod(this DateTimeOffset dateTimeOffset, CalendarPeriod period, TimeZoneInfo timeZone, DayOfWeek firstDayOfWeek = Monday)
+>```
+><b>Summary:</b> Determines whether this instant is exactly where a calendar period starts in a time zone, for example local midnight, local midnight on a Monday, or local midnight on the 1st.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`period`&nbsp;&nbsp;-&nbsp;&nbsp;The calendar period.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeZone`&nbsp;&nbsp;-&nbsp;&nbsp;The time zone whose calendar to use.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`firstDayOfWeek`&nbsp;&nbsp;-&nbsp;&nbsp;The day a week starts on, for ; Monday by default, as in ISO 8601.<br />
+>
+><b>Returns:</b> <see langword="true" /> if the instant equals `System.DateTimeOffsetExtensions.StartOfPeriod(System.DateTimeOffset,Atc.CalendarPeriod,System.TimeZoneInfo,System.DayOfWeek)`; otherwise, <see langword="false" />.
 #### IsWeekend
 >```csharp
 >bool IsWeekend(this DateTimeOffset dateTimeOffset)
@@ -1031,6 +1247,20 @@ Extensions for the `System.DateTimeOffset` class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`minutes`&nbsp;&nbsp;-&nbsp;&nbsp;The minutes.<br />
 >
 ><b>Returns:</b> The dateTimeOffset with the specified hour and minutes.
+#### SplitIntoPeriods
+>```csharp
+>IReadOnlyList<ValueTuple<DateTimeOffset, DateTimeOffset>> SplitIntoPeriods(this DateTimeOffset dateTimeOffset, DateTimeOffset to, TimeSpan maxLength)
+>```
+><b>Summary:</b> Splits the range from this instant up to `to` into consecutive periods no longer than `maxLength`, for example to stay within an API's maximum request period.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`to`&nbsp;&nbsp;-&nbsp;&nbsp;The end of the range (exclusive).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxLength`&nbsp;&nbsp;-&nbsp;&nbsp;The longest period.<br />
+>
+><b>Returns:</b> The periods in order; empty when `to` is not after this instant.
+>
+><b>Remarks:</b> Each period is half-open: it includes its `From` and excludes its `To`, which is the next period's `From`. All periods but the last are exactly `maxLength` long, and the last ends at `to`.
 #### StartOfDay
 >```csharp
 >DateTimeOffset StartOfDay(this DateTimeOffset dateTimeOffset)
@@ -1041,6 +1271,19 @@ Extensions for the `System.DateTimeOffset` class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> Midnight at the start of the date, with the same UTC offset.
+#### StartOfDay
+>```csharp
+>DateTimeOffset StartOfDay(this DateTimeOffset dateTimeOffset, TimeZoneInfo timeZone)
+>```
+><b>Summary:</b> Returns the instant the day containing this instant starts, in a time zone.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeZone`&nbsp;&nbsp;-&nbsp;&nbsp;The time zone whose calendar to use.<br />
+>
+><b>Returns:</b> The start of the local day, with the time zone's UTC offset at that instant.
+>
+><b>Remarks:</b> Unlike `System.DateTimeOffsetExtensions.StartOfDay(System.DateTimeOffset)`, this uses the time zone's own offset at midnight, so it is right on days when daylight saving time starts or ends. If the clocks skip midnight, the day starts at the first moment after the gap.
 #### StartOfMonth
 >```csharp
 >DateTimeOffset StartOfMonth(this DateTimeOffset dateTimeOffset)
@@ -1051,6 +1294,93 @@ Extensions for the `System.DateTimeOffset` class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> The first day of the month, with the same UTC offset.
+#### StartOfMonth
+>```csharp
+>DateTimeOffset StartOfMonth(this DateTimeOffset dateTimeOffset, TimeZoneInfo timeZone)
+>```
+><b>Summary:</b> Returns the instant the month containing this instant starts, in a time zone.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeZone`&nbsp;&nbsp;-&nbsp;&nbsp;The time zone whose calendar to use.<br />
+>
+><b>Returns:</b> The start of the local month, with the time zone's UTC offset at that instant.
+>
+><b>Remarks:</b> Unlike `System.DateTimeOffsetExtensions.StartOfMonth(System.DateTimeOffset)`, this uses the time zone's own offset at the start of the month, so it is right across daylight saving time changes.
+#### StartOfPeriod
+>```csharp
+>DateTimeOffset StartOfPeriod(this DateTimeOffset dateTimeOffset, CalendarPeriod period, TimeZoneInfo timeZone, DayOfWeek firstDayOfWeek = Monday)
+>```
+><b>Summary:</b> Returns the instant the calendar period containing this instant starts, in a time zone.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`period`&nbsp;&nbsp;-&nbsp;&nbsp;The calendar period.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeZone`&nbsp;&nbsp;-&nbsp;&nbsp;The time zone whose calendar to use.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`firstDayOfWeek`&nbsp;&nbsp;-&nbsp;&nbsp;The day a week starts on, for ; Monday by default, as in ISO 8601.<br />
+>
+><b>Returns:</b> The start of the local period, with the time zone's UTC offset at that instant.
+>
+><b>Remarks:</b> The period starts at local midnight on its first day, read with the time zone's own offset at that moment, so the result is right on days when daylight saving time starts or ends. If the clocks skip midnight, the period starts at the first moment after the gap.
+#### StartOfWeek
+>```csharp
+>DateTimeOffset StartOfWeek(this DateTimeOffset dateTimeOffset, DayOfWeek firstDayOfWeek = Monday)
+>```
+><b>Summary:</b> Returns a new `System.DateTimeOffset` set to midnight on the first day of the week that contains the date, preserving the original `System.DateTimeOffset.Offset`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`firstDayOfWeek`&nbsp;&nbsp;-&nbsp;&nbsp;The day a week starts on; Monday by default, as in ISO 8601.<br />
+>
+><b>Returns:</b> Midnight on the most recent `firstDayOfWeek`, with the same UTC offset.
+>
+><b>Remarks:</b> The offset is kept as is, so on a week where daylight saving time starts or ends the result may not be the true start of the week in a time zone. Use `System.DateTimeOffsetExtensions.StartOfWeek(System.DateTimeOffset,System.TimeZoneInfo,System.DayOfWeek)` for that.
+#### StartOfWeek
+>```csharp
+>DateTimeOffset StartOfWeek(this DateTimeOffset dateTimeOffset, TimeZoneInfo timeZone, DayOfWeek firstDayOfWeek = Monday)
+>```
+><b>Summary:</b> Returns the instant the week containing this instant starts, in a time zone.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeZone`&nbsp;&nbsp;-&nbsp;&nbsp;The time zone whose calendar to use.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`firstDayOfWeek`&nbsp;&nbsp;-&nbsp;&nbsp;The day a week starts on; Monday by default, as in ISO 8601.<br />
+>
+><b>Returns:</b> The start of the local week, with the time zone's UTC offset at that instant.
+>
+><b>Remarks:</b> Unlike `System.DateTimeOffsetExtensions.StartOfWeek(System.DateTimeOffset,System.DayOfWeek)`, this uses the time zone's own offset at the start of the week, so it is right across daylight saving time changes.
+#### StartOfYear
+>```csharp
+>DateTimeOffset StartOfYear(this DateTimeOffset dateTimeOffset)
+>```
+><b>Summary:</b> Returns a new `System.DateTimeOffset` set to midnight on 1 January of the same year, preserving the original `System.DateTimeOffset.Offset`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>
+><b>Returns:</b> The first day of the year, with the same UTC offset.
+#### StartOfYear
+>```csharp
+>DateTimeOffset StartOfYear(this DateTimeOffset dateTimeOffset, TimeZoneInfo timeZone)
+>```
+><b>Summary:</b> Returns the instant the year containing this instant starts, in a time zone.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeZone`&nbsp;&nbsp;-&nbsp;&nbsp;The time zone whose calendar to use.<br />
+>
+><b>Returns:</b> The start of the local year, with the time zone's UTC offset at that instant.
+#### ToDateOnly
+>```csharp
+>DateOnly ToDateOnly(this DateTimeOffset dateTimeOffset, TimeZoneInfo timeZone)
+>```
+><b>Summary:</b> Returns the calendar date of this instant in a time zone, for example the local business day.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeZone`&nbsp;&nbsp;-&nbsp;&nbsp;The time zone whose calendar to use.<br />
+>
+><b>Returns:</b> The local date in `timeZone`.
 #### ToIso8601Date
 >```csharp
 >string ToIso8601Date(this DateTimeOffset dateTimeOffset)
@@ -3672,6 +4002,29 @@ The exception that is thrown when a TCP error occurred.
 
 <br />
 
+## TimeProviderExtensions
+Extensions for the `System.TimeProvider` class.
+
+>```csharp
+>public static class TimeProviderExtensions
+>```
+
+### Static Methods
+
+#### GetToday
+>```csharp
+>DateOnly GetToday(this TimeProvider timeProvider, TimeZoneInfo timeZone)
+>```
+><b>Summary:</b> Returns today's date in a time zone, for example the business day a job runs for.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeProvider`&nbsp;&nbsp;-&nbsp;&nbsp;The time provider to read the current time from.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeZone`&nbsp;&nbsp;-&nbsp;&nbsp;The time zone whose calendar date to return.<br />
+>
+><b>Returns:</b> The calendar date in `timeZone` at the provider's current time.
+
+<br />
+
 ## TimeSpanExtensions
 Extensions for the `System.TimeSpan` class.
 
@@ -3745,6 +4098,45 @@ Extensions for the `System.TimeSpan` class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeSpan`&nbsp;&nbsp;-&nbsp;&nbsp;The TimeSpan to modify.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the total seconds is greater than zero; otherwise, <see langword="false" />.
+
+<br />
+
+## TimeZoneInfoExtensions
+Extensions for the `System.TimeZoneInfo` class.
+
+>```csharp
+>public static class TimeZoneInfoExtensions
+>```
+
+### Static Methods
+
+#### ToDateTimeOffset
+>```csharp
+>DateTimeOffset ToDateTimeOffset(this TimeZoneInfo timeZone, DateTime localDateTime)
+>```
+><b>Summary:</b> Converts a local date and time in the time zone to the instant it names, also on days when daylight saving time starts or ends.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeZone`&nbsp;&nbsp;-&nbsp;&nbsp;The time zone the local date and time belongs to.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`localDateTime`&nbsp;&nbsp;-&nbsp;&nbsp;The wall-clock date and time in the time zone.<br />
+>
+><b>Returns:</b> The instant, with the time zone's UTC offset at that instant.
+>
+><b>Remarks:</b> The `System.DateTime.Kind` of `localDateTime` is ignored: its date and time are always read as a wall-clock time in the time zone.<br>A time that does not exist, because the clocks moved forward over it, moves forward by the length of the gap (02:30 on a day the clocks jump from 02:00 to 03:00 becomes 03:30). A time that occurs twice, because the clocks moved back, resolves to its first occurrence.
+#### ToDateTimeOffset
+>```csharp
+>DateTimeOffset ToDateTimeOffset(this TimeZoneInfo timeZone, DateOnly date, TimeOnly time)
+>```
+><b>Summary:</b> Converts a local date and time in the time zone to the instant it names, also on days when daylight saving time starts or ends.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeZone`&nbsp;&nbsp;-&nbsp;&nbsp;The time zone the local date and time belongs to.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;The local date in the time zone.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`time`&nbsp;&nbsp;-&nbsp;&nbsp;The local time of day in the time zone.<br />
+>
+><b>Returns:</b> The instant, with the time zone's UTC offset at that instant.
+>
+><b>Remarks:</b> A time that does not exist, because the clocks moved forward over it, moves forward by the length of the gap. A time that occurs twice, because the clocks moved back, resolves to its first occurrence.
 
 <br />
 

@@ -141,6 +141,25 @@ Provides equality comparison for byte arrays based on their content. Two byte ar
 
 <br />
 
+## CalendarPeriod
+Defines a calendar period, used to find where a day, week, month or year starts.
+
+>```csharp
+>public enum CalendarPeriod
+>```
+
+
+| Value | Name | Description | Summary | 
+| --- | --- | --- | --- | 
+| 0 | Day | Day | A calendar day, starting at midnight. | 
+| 1 | Week | Week | A calendar week, starting at midnight on a chosen first day of the week. | 
+| 2 | Month | Month | A calendar month, starting at midnight on the 1st. | 
+| 3 | Year | Year | A calendar year, starting at midnight on 1 January. | 
+
+
+
+<br />
+
 ## CardinalDirectionType
 Represents compass directions including the four cardinal points and intermediate directions. This is a flags enumeration that allows multiple directions to be combined.
 
