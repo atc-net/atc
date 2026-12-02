@@ -34,7 +34,10 @@ public static class ConsoleHelper
         LogKeyValueItem logItem,
         bool includeKey = true,
         bool includeDescription = true)
-            => logger.LogKeyValueItem(logItem, includeKey, includeDescription);
+    {
+        ArgumentNullException.ThrowIfNull(logger);
+        logger.LogKeyValueItem(logItem, includeKey, includeDescription);
+    }
 
     /// <summary>
     /// Writes multiple log key-value items through the logger.
@@ -48,5 +51,8 @@ public static class ConsoleHelper
         List<LogKeyValueItem> logItems,
         bool includeKey = true,
         bool includeDescription = true)
-            => logger.LogKeyValueItems(logItems, includeKey, includeDescription);
+    {
+        ArgumentNullException.ThrowIfNull(logger);
+        logger.LogKeyValueItems(logItems, includeKey, includeDescription);
+    }
 }
