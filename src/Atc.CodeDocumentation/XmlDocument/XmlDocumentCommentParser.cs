@@ -36,11 +36,25 @@ internal static class XmlDocumentCommentParser
     internal static XmlDocumentComment?[] ParseXmlComment(
         XDocument xDocument,
         string? namespaceMatch)
-        => xDocument
+    {
+        var members = xDocument
             .Descendants("member")
-            .Select(x =>
+            .ToList();
+
+        var membersByName = new Dictionary<string, XElement>(StringComparer.Ordinal);
+        foreach (var member in members)
+        {
+            var memberName = member.Attribute("name")?.Value;
+            if (memberName is not null && !membersByName.ContainsKey(memberName))
             {
-                var attributeValue = x.Attribute("name")?.Value;
+                membersByName.Add(memberName, member);
+            }
+        }
+
+        return members
+            .Select(memberElement =>
+            {
+                var attributeValue = memberElement.Attribute("name")?.Value;
                 if (attributeValue is null)
                 {
                     return null;
@@ -62,6 +76,7 @@ internal static class XmlDocumentCommentParser
                     ? match.Groups[2].Value + "." + match.Groups[3].Value
                     : match.Groups[2].Value;
 
+                var x = ResolveInheritDoc(memberElement, membersByName);
                 var summary = x.ParseElementText("summary", namespaceMatch);
                 var returns = x.ParseElementText("returns", namespaceMatch);
                 var remarks = x.ParseElementText("remarks", namespaceMatch);
@@ -95,10 +110,33 @@ internal static class XmlDocumentCommentParser
                     Example = example,
                     Parameters = parameters,
                     Returns = returns,
+                    ParameterSignature = match.Groups[4].Value,
                 };
             })
             .Where(x => x is not null)
             .ToArray();
+    }
+
+    /// <summary>
+    /// Returns the element that holds a member's documentation. A member with no
+    /// <c>summary</c> of its own and an <c>inheritdoc cref</c> to another member in the same file
+    /// takes that member's documentation. The compiler writes C# 14 extension-block members this way:
+    /// the public method points to a generated <c>&lt;G&gt;$...</c> member that holds the real docs.
+    /// </summary>
+    private static XElement ResolveInheritDoc(
+        XElement member,
+        Dictionary<string, XElement> membersByName)
+    {
+        if (member.Element("summary") is not null)
+        {
+            return member;
+        }
+
+        var cref = member.Element("inheritdoc")?.Attribute("cref")?.Value;
+        return cref is not null && membersByName.TryGetValue(cref, out var target)
+            ? target
+            : member;
+    }
 
     [SuppressMessage("Critical Code Smell", "S3776:Cognitive Complexity of methods should not be too high", Justification = "OK.")]
     private static string TrimCode(
