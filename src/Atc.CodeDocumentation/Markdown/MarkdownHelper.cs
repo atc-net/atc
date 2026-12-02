@@ -378,6 +378,30 @@ internal static class MarkdownHelper
         Build(mb, typeComments, "Methods", GetMethods(typeComments.Type), typeDocs, x => x.ReturnType.BeautifyName(), x => x.Name, x => x.BeautifyName(useFullName: false, useHtmlFormat: false, includeReturnType: true));
     }
 
+    private static XmlDocumentComment? FindCommentForMember<T>(
+        IEnumerable<XmlDocumentComment> docs,
+        T item,
+        string memberName)
+    {
+        var candidates = docs
+            .Where(x =>
+                string.Equals(x.MemberName, memberName, StringComparison.Ordinal) ||
+                x.MemberName?.StartsWith(memberName + "`", StringComparison.Ordinal) == true)
+            .ToList();
+
+        if (candidates.Count > 1 && item is MethodBase method)
+        {
+            var signature = XmlDocumentSignatureHelper.GetParameterSignature(method);
+            var exactMatch = candidates.FirstOrDefault(x => string.Equals(x.ParameterSignature, signature, StringComparison.Ordinal));
+            if (exactMatch is not null)
+            {
+                return exactMatch;
+            }
+        }
+
+        return candidates.FirstOrDefault();
+    }
+
     private static string SafeBeautifyEventHandlerName(EventInfo eventInfo)
         => eventInfo.EventHandlerType?.BeautifyName() ?? string.Empty;
 
@@ -483,9 +507,7 @@ internal static class MarkdownHelper
                 mb.Code("csharp", finalName(item));
 
                 // ReSharper disable once PossibleMultipleEnumeration
-                var commentForMember = docs.FirstOrDefault(x =>
-                    string.Equals(x.MemberName, name(item), StringComparison.Ordinal) ||
-                    x.MemberName?.StartsWith(name(item) + "`", StringComparison.Ordinal) == true);
+                var commentForMember = FindCommentForMember(docs, item, name(item));
 
                 if (commentForMember?.Summary is not { Length: > 0 })
                 {

@@ -51,6 +51,13 @@ public class XmlDocumentComment
     /// </summary>
     public string? Returns { get; set; }
 
+    /// <summary>
+    /// Gets or sets the parameter part of the member's XML documentation ID, such as
+    /// <c>(System.Enum,System.Nullable{``0})</c>, or an empty string when the member has no parameters.
+    /// Used to tell overloads apart.
+    /// </summary>
+    internal string? ParameterSignature { get; set; }
+
     /// <inheritdoc/>
     public override string ToString()
         => MemberType + ":" + ClassName + "." + MemberName;
