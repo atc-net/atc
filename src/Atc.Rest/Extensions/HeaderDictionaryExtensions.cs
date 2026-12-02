@@ -4,90 +4,91 @@ namespace Microsoft.AspNetCore.Http;
 /// <summary>
 /// Extension methods for <see cref="IHeaderDictionary"/> to manage request correlation and identity headers.
 /// </summary>
+[SuppressMessage(
+    "Design",
+    "CA1034:Nested types should not be visible",
+    Justification = "False positive on C# 14 extension blocks; analyzer mistakes the extension parameter scope for a nested type.")]
 public static class HeaderDictionaryExtensions
 {
-    /// <summary>
-    /// Gets the correlation ID from the header, or generates and adds a new one if not found.
-    /// </summary>
     /// <param name="headers">The headers.</param>
-    /// <returns>The correlation ID for the request.</returns>
-    public static string GetOrAddCorrelationId(this IHeaderDictionary headers)
+    extension(IHeaderDictionary headers)
     {
-        ArgumentNullException.ThrowIfNull(headers);
-
-        if (headers.TryGetValue(WellKnownHttpHeaders.CorrelationId, out var header))
+        /// <summary>
+        /// Gets the correlation ID from the header, or generates and adds a new one if not found.
+        /// </summary>
+        /// <returns>The correlation ID for the request.</returns>
+        public string GetOrAddCorrelationId()
         {
-            var value = header.FirstOrDefault();
-            if (!string.IsNullOrEmpty(value) && IsValidCorrelationId(value))
+            ArgumentNullException.ThrowIfNull(headers);
+
+            if (headers.TryGetValue(WellKnownHttpHeaders.CorrelationId, out var header))
             {
-                return value;
+                var value = header.FirstOrDefault();
+                if (!string.IsNullOrEmpty(value) && IsValidCorrelationId(value))
+                {
+                    return value;
+                }
             }
+
+            return headers.AddCorrelationId(
+                Guid
+                    .NewGuid()
+                    .ToString()
+                    .ToUpperInvariant());
         }
 
-        return headers.AddCorrelationId(
-            Guid
+        /// <summary>
+        /// Adds a correlation ID to the header dictionary.
+        /// </summary>
+        /// <param name="correlationId">The correlation ID to add.</param>
+        /// <returns>The correlation ID that was added.</returns>
+        public string AddCorrelationId(string correlationId)
+        {
+            ArgumentNullException.ThrowIfNull(headers);
+
+            headers[WellKnownHttpHeaders.CorrelationId] = correlationId;
+            return correlationId;
+        }
+
+        /// <summary>
+        /// Gets the request ID from the header, or generates and adds a new one if not found.
+        /// </summary>
+        /// <returns>The request ID for the request.</returns>
+        public string? GetOrAddRequestId()
+        {
+            ArgumentNullException.ThrowIfNull(headers);
+
+            if (headers.TryGetValue(WellKnownHttpHeaders.RequestId, out var header))
+            {
+                var value = header.FirstOrDefault();
+                if (!string.IsNullOrEmpty(value) && IsSafeRequestId(value!))
+                {
+                    return value;
+                }
+            }
+
+            var requestId = Guid
                 .NewGuid()
-                .ToString()
-                .ToUpperInvariant());
-    }
-
-    /// <summary>
-    /// Adds a correlation ID to the header dictionary.
-    /// </summary>
-    /// <param name="headers">The headers.</param>
-    /// <param name="correlationId">The correlation ID to add.</param>
-    /// <returns>The correlation ID that was added.</returns>
-    public static string AddCorrelationId(
-        this IHeaderDictionary headers,
-        string correlationId)
-    {
-        ArgumentNullException.ThrowIfNull(headers);
-
-        headers[WellKnownHttpHeaders.CorrelationId] = correlationId;
-        return correlationId;
-    }
-
-    /// <summary>
-    /// Gets the request ID from the header, or generates and adds a new one if not found.
-    /// </summary>
-    /// <param name="headers">The headers.</param>
-    /// <returns>The request ID for the request.</returns>
-    public static string? GetOrAddRequestId(this IHeaderDictionary headers)
-    {
-        ArgumentNullException.ThrowIfNull(headers);
-
-        if (headers.TryGetValue(WellKnownHttpHeaders.RequestId, out var header))
-        {
-            var value = header.FirstOrDefault();
-            if (!string.IsNullOrEmpty(value) && IsSafeRequestId(value!))
-            {
-                return value;
-            }
+                .ToStringUpper();
+            headers[WellKnownHttpHeaders.RequestId] = requestId;
+            return requestId;
         }
 
-        var requestId = Guid
-            .NewGuid()
-            .ToStringUpper();
-        headers[WellKnownHttpHeaders.RequestId] = requestId;
-        return requestId;
-    }
+        /// <summary>
+        /// Gets the on-behalf-of identity from the x-on-behalf-of header.
+        /// </summary>
+        /// <returns>The on-behalf-of identity if present; otherwise, null.</returns>
+        /// <remarks>
+        /// This header is used in scenarios where a service acts on behalf of a user or another service.
+        /// </remarks>
+        public string? GetCallingOnBehalfOfIdentity()
+        {
+            ArgumentNullException.ThrowIfNull(headers);
 
-    /// <summary>
-    /// Gets the on-behalf-of identity from the x-on-behalf-of header.
-    /// </summary>
-    /// <param name="headers">The headers.</param>
-    /// <returns>The on-behalf-of identity if present; otherwise, null.</returns>
-    /// <remarks>
-    /// This header is used in scenarios where a service acts on behalf of a user or another service.
-    /// </remarks>
-    public static string? GetCallingOnBehalfOfIdentity(
-        this IHeaderDictionary headers)
-    {
-        ArgumentNullException.ThrowIfNull(headers);
-
-        return headers.TryGetValue(WellKnownHttpHeaders.OnBehalfOf, out var header)
-            ? header.FirstOrDefault()
-            : null;
+            return headers.TryGetValue(WellKnownHttpHeaders.OnBehalfOf, out var header)
+                ? header.FirstOrDefault()
+                : null;
+        }
     }
 
     /// <summary>
