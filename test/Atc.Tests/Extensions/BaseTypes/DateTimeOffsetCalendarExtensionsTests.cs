@@ -304,6 +304,37 @@ public class DateTimeOffsetCalendarExtensionsTests
         Assert.Equal(expected, actual);
     }
 
+    [Theory]
+    [InlineData("2025-01-15T12:00:00+00:00", "2025-01-15T13:00:00+01:00")]
+    [InlineData("2025-07-15T12:00:00+00:00", "2025-07-15T14:00:00+02:00")]
+    [InlineData("2025-07-15T12:00:00-05:00", "2025-07-15T19:00:00+02:00")]
+    public void ToTimeZone_KeepsTheInstantAndUsesTheZoneOffset(
+        string instant,
+        string expected)
+    {
+        // Arrange
+        var value = DateTimeOffset.Parse(instant, CultureInfo.InvariantCulture);
+        var expectedValue = DateTimeOffset.Parse(expected, CultureInfo.InvariantCulture);
+
+        // Act
+        var actual = value.ToTimeZone(Copenhagen);
+
+        // Assert
+        Assert.Equal(expectedValue, actual);
+        Assert.Equal(expectedValue.Offset, actual.Offset);
+        Assert.Equal(expectedValue.DateTime, actual.DateTime);
+    }
+
+    [Fact]
+    public void ToTimeZone_NullTimeZone_Throws()
+    {
+        // Arrange
+        var value = new DateTimeOffset(2025, 1, 15, 12, 0, 0, TimeSpan.Zero);
+
+        // Act & Assert
+        Assert.Throws<ArgumentNullException>(() => value.ToTimeZone(null!));
+    }
+
     [Fact]
     public void SplitIntoPeriods_SplitsIntoFullPeriodsAndARemainder()
     {
