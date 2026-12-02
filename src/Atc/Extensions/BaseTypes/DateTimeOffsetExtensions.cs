@@ -214,6 +214,19 @@ public static class DateTimeOffsetExtensions
             => new(dateTimeOffset.Year, dateTimeOffset.Month, dateTimeOffset.Day, 0, 0, 0, dateTimeOffset.Offset);
 
         /// <summary>
+        /// Returns the instant the day containing this instant starts, in a time zone.
+        /// </summary>
+        /// <remarks>
+        /// Unlike <see cref="StartOfDay(DateTimeOffset)"/>, this uses the time zone's own offset at midnight, so it
+        /// is right on days when daylight saving time starts or ends. If the clocks skip midnight, the day starts
+        /// at the first moment after the gap.
+        /// </remarks>
+        /// <param name="timeZone">The time zone whose calendar to use.</param>
+        /// <returns>The start of the local day, with the time zone's UTC offset at that instant.</returns>
+        public DateTimeOffset StartOfDay(TimeZoneInfo timeZone)
+            => dateTimeOffset.StartOfPeriod(CalendarPeriod.Day, timeZone);
+
+        /// <summary>
         /// Returns a new <see cref="DateTimeOffset"/> set to the very end of the same day (23:59:59.9999999),
         /// preserving the original <see cref="DateTimeOffset.Offset"/>.
         /// </summary>
@@ -232,6 +245,18 @@ public static class DateTimeOffsetExtensions
             => new(dateTimeOffset.Year, dateTimeOffset.Month, 1, 0, 0, 0, dateTimeOffset.Offset);
 
         /// <summary>
+        /// Returns the instant the month containing this instant starts, in a time zone.
+        /// </summary>
+        /// <remarks>
+        /// Unlike <see cref="StartOfMonth(DateTimeOffset)"/>, this uses the time zone's own offset at the start of
+        /// the month, so it is right across daylight saving time changes.
+        /// </remarks>
+        /// <param name="timeZone">The time zone whose calendar to use.</param>
+        /// <returns>The start of the local month, with the time zone's UTC offset at that instant.</returns>
+        public DateTimeOffset StartOfMonth(TimeZoneInfo timeZone)
+            => dateTimeOffset.StartOfPeriod(CalendarPeriod.Month, timeZone);
+
+        /// <summary>
         /// Returns a new <see cref="DateTimeOffset"/> set to the last tick of the last day of the same month,
         /// preserving the original <see cref="DateTimeOffset.Offset"/>.
         /// </summary>
@@ -247,6 +272,204 @@ public static class DateTimeOffsetExtensions
         /// <returns><see langword="true"/> if the day of week is <see cref="DayOfWeek.Saturday"/> or <see cref="DayOfWeek.Sunday"/>; otherwise, <see langword="false"/>.</returns>
         public bool IsWeekend()
             => dateTimeOffset.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday;
+
+        /// <summary>
+        /// Returns a new <see cref="DateTimeOffset"/> set to midnight on the first day of the week that contains the date,
+        /// preserving the original <see cref="DateTimeOffset.Offset"/>.
+        /// </summary>
+        /// <remarks>
+        /// The offset is kept as is, so on a week where daylight saving time starts or ends the result may not be
+        /// the true start of the week in a time zone. Use <see cref="StartOfWeek(DateTimeOffset, TimeZoneInfo, DayOfWeek)"/> for that.
+        /// </remarks>
+        /// <param name="firstDayOfWeek">The day a week starts on; Monday by default, as in ISO 8601.</param>
+        /// <returns>Midnight on the most recent <paramref name="firstDayOfWeek"/>, with the same UTC offset.</returns>
+        public DateTimeOffset StartOfWeek(
+            DayOfWeek firstDayOfWeek = DayOfWeek.Monday)
+            => dateTimeOffset.StartOfDay().AddDays(-CalendarMath.DaysSinceStartOfWeek(dateTimeOffset.DayOfWeek, firstDayOfWeek));
+
+        /// <summary>
+        /// Returns the instant the week containing this instant starts, in a time zone.
+        /// </summary>
+        /// <remarks>
+        /// Unlike <see cref="StartOfWeek(DateTimeOffset, DayOfWeek)"/>, this uses the time zone's own offset at
+        /// the start of the week, so it is right across daylight saving time changes.
+        /// </remarks>
+        /// <param name="timeZone">The time zone whose calendar to use.</param>
+        /// <param name="firstDayOfWeek">The day a week starts on; Monday by default, as in ISO 8601.</param>
+        /// <returns>The start of the local week, with the time zone's UTC offset at that instant.</returns>
+        public DateTimeOffset StartOfWeek(
+            TimeZoneInfo timeZone,
+            DayOfWeek firstDayOfWeek = DayOfWeek.Monday)
+            => dateTimeOffset.StartOfPeriod(CalendarPeriod.Week, timeZone, firstDayOfWeek);
+
+        /// <summary>
+        /// Returns a new <see cref="DateTimeOffset"/> set to the last tick of the last day of the week that contains the date,
+        /// preserving the original <see cref="DateTimeOffset.Offset"/>.
+        /// </summary>
+        /// <param name="firstDayOfWeek">The day a week starts on; Monday by default, as in ISO 8601.</param>
+        /// <returns>The last representable tick of the week, with the same UTC offset.</returns>
+        public DateTimeOffset EndOfWeek(
+            DayOfWeek firstDayOfWeek = DayOfWeek.Monday)
+            => dateTimeOffset.StartOfWeek(firstDayOfWeek).AddDays(7).AddTicks(-1);
+
+        /// <summary>
+        /// Returns a new <see cref="DateTimeOffset"/> set to midnight on 1 January of the same year,
+        /// preserving the original <see cref="DateTimeOffset.Offset"/>.
+        /// </summary>
+        /// <returns>The first day of the year, with the same UTC offset.</returns>
+        public DateTimeOffset StartOfYear()
+            => new(dateTimeOffset.Year, 1, 1, 0, 0, 0, dateTimeOffset.Offset);
+
+        /// <summary>
+        /// Returns the instant the year containing this instant starts, in a time zone.
+        /// </summary>
+        /// <param name="timeZone">The time zone whose calendar to use.</param>
+        /// <returns>The start of the local year, with the time zone's UTC offset at that instant.</returns>
+        public DateTimeOffset StartOfYear(TimeZoneInfo timeZone)
+            => dateTimeOffset.StartOfPeriod(CalendarPeriod.Year, timeZone);
+
+        /// <summary>
+        /// Returns a new <see cref="DateTimeOffset"/> set to the last tick of 31 December of the same year,
+        /// preserving the original <see cref="DateTimeOffset.Offset"/>.
+        /// </summary>
+        /// <returns>The last representable tick of the year, with the same UTC offset.</returns>
+        public DateTimeOffset EndOfYear()
+            => new DateTimeOffset(dateTimeOffset.Year, 12, 31, 0, 0, 0, dateTimeOffset.Offset)
+                .AddTicks(TimeSpan.TicksPerDay - 1);
+
+        /// <summary>
+        /// Rounds the instant down to a whole multiple of <paramref name="interval"/>, for example to the start
+        /// of its 15-minute or 1-hour bucket, preserving the original <see cref="DateTimeOffset.Offset"/>.
+        /// </summary>
+        /// <remarks>
+        /// Buckets are counted in UTC from <see cref="DateTime.MinValue"/>, so the same instant always lands in
+        /// the same bucket whatever its offset. An interval that divides a day (such as 15 minutes, 1 hour or
+        /// 6 hours) aligns with midnight UTC, and a 7-day interval starts on a Monday, UTC.
+        /// </remarks>
+        /// <param name="interval">The bucket length.</param>
+        /// <returns>The start of the bucket that contains the instant, with the same UTC offset.</returns>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="interval"/> is zero or negative.</exception>
+        public DateTimeOffset FloorTo(TimeSpan interval)
+        {
+            var intervalTicks = CalendarMath.GetPositiveTicks(interval, nameof(interval));
+            var utcTicks = dateTimeOffset.UtcTicks;
+            return new DateTimeOffset(utcTicks - (utcTicks % intervalTicks), TimeSpan.Zero)
+                .ToOffset(dateTimeOffset.Offset);
+        }
+
+        /// <summary>
+        /// Rounds the instant up to a whole multiple of <paramref name="interval"/>, preserving the original
+        /// <see cref="DateTimeOffset.Offset"/>; an instant already on a multiple is returned unchanged.
+        /// </summary>
+        /// <remarks>
+        /// Buckets are counted in UTC from <see cref="DateTime.MinValue"/>, as in <see cref="FloorTo(DateTimeOffset, TimeSpan)"/>.
+        /// </remarks>
+        /// <param name="interval">The bucket length.</param>
+        /// <returns>The end of the bucket that contains the instant, or the instant itself when it is on a bucket boundary.</returns>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="interval"/> is zero or negative.</exception>
+        public DateTimeOffset CeilingTo(TimeSpan interval)
+        {
+            var floor = dateTimeOffset.FloorTo(interval);
+            return floor == dateTimeOffset
+                ? floor
+                : floor.Add(interval);
+        }
+
+        /// <summary>
+        /// Returns the instant the calendar period containing this instant starts, in a time zone.
+        /// </summary>
+        /// <remarks>
+        /// The period starts at local midnight on its first day, read with the time zone's own offset at that
+        /// moment, so the result is right on days when daylight saving time starts or ends. If the clocks skip
+        /// midnight, the period starts at the first moment after the gap.
+        /// </remarks>
+        /// <param name="period">The calendar period.</param>
+        /// <param name="timeZone">The time zone whose calendar to use.</param>
+        /// <param name="firstDayOfWeek">The day a week starts on, for <see cref="CalendarPeriod.Week"/>; Monday by default, as in ISO 8601.</param>
+        /// <returns>The start of the local period, with the time zone's UTC offset at that instant.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="timeZone"/> is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="period"/> is not a defined <see cref="CalendarPeriod"/>.</exception>
+        public DateTimeOffset StartOfPeriod(
+            CalendarPeriod period,
+            TimeZoneInfo timeZone,
+            DayOfWeek firstDayOfWeek = DayOfWeek.Monday)
+        {
+            ArgumentNullException.ThrowIfNull(timeZone);
+
+            var local = TimeZoneInfo.ConvertTime(dateTimeOffset, timeZone).DateTime;
+            var localStart = period switch
+            {
+                CalendarPeriod.Day => local.Date,
+                CalendarPeriod.Week => local.Date.AddDays(-CalendarMath.DaysSinceStartOfWeek(local.DayOfWeek, firstDayOfWeek)),
+                CalendarPeriod.Month => new DateTime(local.Year, local.Month, 1),
+                CalendarPeriod.Year => new DateTime(local.Year, 1, 1),
+                _ => throw new ArgumentOutOfRangeException(nameof(period), period, "Unknown calendar period."),
+            };
+
+            return timeZone.ToDateTimeOffset(localStart);
+        }
+
+        /// <summary>
+        /// Determines whether this instant is exactly where a calendar period starts in a time zone,
+        /// for example local midnight, local midnight on a Monday, or local midnight on the 1st.
+        /// </summary>
+        /// <param name="period">The calendar period.</param>
+        /// <param name="timeZone">The time zone whose calendar to use.</param>
+        /// <param name="firstDayOfWeek">The day a week starts on, for <see cref="CalendarPeriod.Week"/>; Monday by default, as in ISO 8601.</param>
+        /// <returns><see langword="true"/> if the instant equals <see cref="StartOfPeriod(DateTimeOffset, CalendarPeriod, TimeZoneInfo, DayOfWeek)"/>; otherwise, <see langword="false"/>.</returns>
+        public bool IsStartOfPeriod(
+            CalendarPeriod period,
+            TimeZoneInfo timeZone,
+            DayOfWeek firstDayOfWeek = DayOfWeek.Monday)
+            => dateTimeOffset.StartOfPeriod(period, timeZone, firstDayOfWeek).UtcTicks == dateTimeOffset.UtcTicks;
+
+        /// <summary>
+        /// Splits the range from this instant up to <paramref name="to"/> into consecutive periods no longer than
+        /// <paramref name="maxLength"/>, for example to stay within an API's maximum request period.
+        /// </summary>
+        /// <remarks>
+        /// Each period is half-open: it includes its <c>From</c> and excludes its <c>To</c>, which is the next
+        /// period's <c>From</c>. All periods but the last are exactly <paramref name="maxLength"/> long, and the last
+        /// ends at <paramref name="to"/>.
+        /// </remarks>
+        /// <param name="to">The end of the range (exclusive).</param>
+        /// <param name="maxLength">The longest period.</param>
+        /// <returns>The periods in order; empty when <paramref name="to"/> is not after this instant.</returns>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="maxLength"/> is zero or negative.</exception>
+        public IReadOnlyList<(DateTimeOffset From, DateTimeOffset To)> SplitIntoPeriods(
+            DateTimeOffset to,
+            TimeSpan maxLength)
+        {
+            CalendarMath.GetPositiveTicks(maxLength, nameof(maxLength));
+
+            var periods = new List<(DateTimeOffset From, DateTimeOffset To)>();
+            var periodStart = dateTimeOffset;
+            while (periodStart < to)
+            {
+                var periodEnd = to - periodStart > maxLength
+                    ? periodStart + maxLength
+                    : to;
+                periods.Add((periodStart, periodEnd));
+                periodStart = periodEnd;
+            }
+
+            return periods;
+        }
+
+#if NET
+        /// <summary>
+        /// Returns the calendar date of this instant in a time zone, for example the local business day.
+        /// </summary>
+        /// <param name="timeZone">The time zone whose calendar to use.</param>
+        /// <returns>The local date in <paramref name="timeZone"/>.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="timeZone"/> is <see langword="null"/>.</exception>
+        public DateOnly ToDateOnly(TimeZoneInfo timeZone)
+        {
+            ArgumentNullException.ThrowIfNull(timeZone);
+
+            return DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(dateTimeOffset, timeZone).DateTime);
+        }
+#endif
     }
 
     /// <param name="startDate">The start date.</param>
