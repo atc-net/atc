@@ -4,6 +4,10 @@ namespace System;
 /// <summary>
 /// Extension methods for enumerations.
 /// </summary>
+[SuppressMessage(
+    "Design",
+    "CA1034:Nested types should not be visible",
+    Justification = "False positive on C# 14 extension blocks; analyzer mistakes the extension parameter scope for a nested type.")]
 public static class EnumExtensions
 {
     private static readonly ConcurrentDictionary<(Type EnumType, string MemberName, Type AttributeType), object?> AttributeCache = new();
@@ -201,7 +205,7 @@ public static class EnumExtensions
 
     /// <summary>
     /// Tries to map the current enum value to a target enum type by matching the name (case-insensitive).
-    /// Unlike <see cref="MapTo{TTarget}"/>, this method never throws — it returns <see langword="false"/> when no match is found.
+    /// Unlike <see cref="MapTo{TTarget}(Enum, TTarget?)"/>, this method never throws — it returns <see langword="false"/> when no match is found.
     /// </summary>
     /// <typeparam name="TTarget">The target enum type.</typeparam>
     /// <param name="source">The source enum value.</param>
@@ -225,6 +229,98 @@ public static class EnumExtensions
         result = default;
         return false;
     }
+
+    extension(IEnumerable source)
+    {
+        /// <summary>
+        /// Maps each enum value in the collection to the target enum type by name (case-insensitive), in source order.
+        /// </summary>
+        /// <typeparam name="TTarget">The target enum type.</typeparam>
+        /// <param name="excluded">
+        /// Target values to leave out of the result, such as <c>Unknown</c> or <c>None</c>.
+        /// <see langword="null"/> or empty leaves nothing out.
+        /// Unlike the <c>defaultValue</c> of the single-value
+        /// <see cref="MapTo{TTarget}(Enum, TTarget?)"/>, these values are removed, not used as a fallback.
+        /// </param>
+        /// <returns>A new list with the mapped values, in source order.</returns>
+        /// <remarks>
+        /// The collection is non-generic so callers give only <typeparamref name="TTarget"/>
+        /// (<c>values.MapTo&lt;ApiRoleType&gt;()</c>); every item must be an enum value.
+        /// Duplicates in the source are kept. The result is built when the method is called,
+        /// so a value with no match throws here and not when the result is enumerated.
+        /// Exclusion applies only to values that map: a value with no match still throws,
+        /// even when <paramref name="excluded"/> is given.
+        /// Matching uses the value's name, so a value that isn't defined in its own enum
+        /// is matched by its number.
+        /// </remarks>
+        /// <exception cref="ArgumentNullException">Thrown when the source collection is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentException">Thrown when an item in the collection is <see langword="null"/> or not an enum value.</exception>
+        /// <exception cref="InvalidOperationException">Thrown when a value has no matching name in <typeparamref name="TTarget"/>.</exception>
+        public List<TTarget> MapTo<TTarget>(
+            IEnumerable<TTarget>? excluded = null)
+            where TTarget : struct, Enum
+        {
+            ArgumentNullException.ThrowIfNull(source);
+
+            var excludedSet = excluded is null ? null : new HashSet<TTarget>(excluded);
+            var result = new List<TTarget>();
+            foreach (var item in source)
+            {
+                var mapped = AsEnum(item, nameof(source)).MapTo<TTarget>();
+                if (excludedSet is null || !excludedSet.Contains(mapped))
+                {
+                    result.Add(mapped);
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Maps each enum value in the collection to the target enum type by name (case-insensitive), in source order,
+        /// and leaves out values with no matching name.
+        /// </summary>
+        /// <typeparam name="TTarget">The target enum type.</typeparam>
+        /// <param name="excluded">
+        /// Target values to leave out of the result, such as <c>Unknown</c> or <c>None</c>.
+        /// <see langword="null"/> or empty leaves nothing out.
+        /// </param>
+        /// <returns>A new list with the values that matched, in source order.</returns>
+        /// <remarks>
+        /// The collection is non-generic so callers give only <typeparamref name="TTarget"/>
+        /// (<c>values.MapToOrSkip&lt;ApiRoleType&gt;()</c>); every item must be an enum value.
+        /// Duplicates in the source are kept. This method never throws for a value with no match.
+        /// Matching uses the value's name, so a value that isn't defined in its own enum
+        /// is matched by its number.
+        /// </remarks>
+        /// <exception cref="ArgumentNullException">Thrown when the source collection is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentException">Thrown when an item in the collection is <see langword="null"/> or not an enum value.</exception>
+        public List<TTarget> MapToOrSkip<TTarget>(
+            IEnumerable<TTarget>? excluded = null)
+            where TTarget : struct, Enum
+        {
+            ArgumentNullException.ThrowIfNull(source);
+
+            var excludedSet = excluded is null ? null : new HashSet<TTarget>(excluded);
+            var result = new List<TTarget>();
+            foreach (var item in source)
+            {
+                if (AsEnum(item, nameof(source)).TryMapTo<TTarget>(out var mapped) &&
+                    (excludedSet is null || !excludedSet.Contains(mapped)))
+                {
+                    result.Add(mapped);
+                }
+            }
+
+            return result;
+        }
+    }
+
+    private static Enum AsEnum(
+        object? item,
+        string paramName)
+        => item as Enum
+           ?? throw new ArgumentException($"The collection contains '{item ?? "null"}' of type {item?.GetType().Name ?? "null"}, which is not an enum value.", paramName);
 
     /// <summary>Gets the attribute value.</summary>
     /// <typeparam name="T">The type.</typeparam>

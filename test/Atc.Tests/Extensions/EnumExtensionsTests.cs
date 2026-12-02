@@ -134,6 +134,74 @@ public class EnumExtensionsTests
         Assert.Equal(default(TestPetTypeA), result);
     }
 
+    [Fact]
+    public void MapTo_Collection_MapsEachValueByName_InSourceOrder()
+        => Assert.Equal(
+            [TestPetTypeA.Cat, TestPetTypeA.Dog],
+            new[] { TestPetTypeB.Cat, TestPetTypeB.Dog }.MapTo<TestPetTypeA>());
+
+    [Fact]
+    public void MapTo_Collection_KeepsDuplicates()
+        => Assert.Equal(
+            [TestPetTypeA.Dog, TestPetTypeA.Dog],
+            new[] { TestPetTypeB.Dog, TestPetTypeB.Dog }.MapTo<TestPetTypeA>());
+
+    [Fact]
+    public void MapTo_Collection_Empty_ReturnsEmptyList()
+        => Assert.Empty(Array.Empty<TestPetTypeB>().MapTo<TestPetTypeA>());
+
+    [Fact]
+    public void MapTo_Collection_NoMatch_Throws()
+        => Assert.Throws<InvalidOperationException>(
+            () => new[] { TestPetTypeB.Dog, TestPetTypeB.Unknown }.MapTo<TestPetTypeA>());
+
+    [Fact]
+    public void MapTo_Collection_Null_Throws()
+        => Assert.Throws<ArgumentNullException>(
+            () => ((IEnumerable<TestPetTypeB>)null!).MapTo<TestPetTypeA>());
+
+    [Fact]
+    public void MapToOrSkip_Collection_DropsUnmatched_InSourceOrder()
+        => Assert.Equal(
+            [TestPetTypeA.Cat, TestPetTypeA.Dog],
+            new[] { TestPetTypeB.Unknown, TestPetTypeB.Cat, (TestPetTypeB)24, TestPetTypeB.Dog }.MapToOrSkip<TestPetTypeA>());
+
+    [Fact]
+    public void MapToOrSkip_Collection_Empty_ReturnsEmptyList()
+        => Assert.Empty(Array.Empty<TestPetTypeB>().MapToOrSkip<TestPetTypeA>());
+
+    [Fact]
+    public void MapToOrSkip_Collection_Null_Throws()
+        => Assert.Throws<ArgumentNullException>(
+            () => ((IEnumerable<TestPetTypeB>)null!).MapToOrSkip<TestPetTypeA>());
+
+    [Fact]
+    public void MapTo_Collection_Excluded_LeavesOutExcludedTargets()
+        => Assert.Equal(
+            [TestPetTypeA.Cat, TestPetTypeA.Dog],
+            new[] { TestPetTypeA.None, TestPetTypeA.Cat, TestPetTypeA.Dog }.MapTo<TestPetTypeA>([TestPetTypeA.None]));
+
+    [Fact]
+    public void MapTo_Collection_Excluded_StillThrowsOnNoMatch()
+        => Assert.Throws<InvalidOperationException>(
+            () => new[] { TestPetTypeB.Unknown }.MapTo<TestPetTypeA>([TestPetTypeA.None]));
+
+    [Fact]
+    public void MapToOrSkip_Collection_Excluded_LeavesOutUnmatchedAndExcluded()
+        => Assert.Equal(
+            [TestPetTypeA.Cat],
+            new[] { TestPetTypeB.Unknown, TestPetTypeB.Cat, TestPetTypeB.Dog }.MapToOrSkip<TestPetTypeA>([TestPetTypeA.Dog]));
+
+    [Fact]
+    public void MapTo_Collection_NonEnumItem_Throws()
+        => Assert.Throws<ArgumentException>(
+            () => new object[] { TestPetTypeB.Dog, "Dog" }.MapTo<TestPetTypeA>());
+
+    [Fact]
+    public void MapToOrSkip_Collection_NonEnumItem_Throws()
+        => Assert.Throws<ArgumentException>(
+            () => new object?[] { TestPetTypeB.Dog, null }.MapToOrSkip<TestPetTypeA>());
+
     [Theory]
     [InlineData("Display Red", TestColorType.Red)]
     [InlineData("Display Green", TestColorType.Green)]
