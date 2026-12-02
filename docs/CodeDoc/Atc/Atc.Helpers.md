@@ -3994,6 +3994,48 @@ ThreadHelper.
 
 <br />
 
+## TimeBucketHelper
+Helps turn time-series data into evenly spaced buckets, for example for a chart or a histogram.
+
+>```csharp
+>public static class TimeBucketHelper
+>```
+
+### Static Methods
+
+#### Fill
+>```csharp
+>IReadOnlyList<T> Fill(IEnumerable<T> items, Func<T, DateTimeOffset> timeSelector, DateTimeOffset start, DateTimeOffset end, TimeSpan bucketSize, Func<DateTimeOffset, T> createEmpty)
+>```
+><b>Summary:</b> Turns a sparse, bucketed time series (for example the result of a query that groups by time) into a complete series: one item for every bucket from `start` up to `end`, with an empty item where the series has no data.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`items`&nbsp;&nbsp;-&nbsp;&nbsp;The items of the series, in any order.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeSelector`&nbsp;&nbsp;-&nbsp;&nbsp;Returns the time of an item.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`start`&nbsp;&nbsp;-&nbsp;&nbsp;The start of the range (inclusive).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`end`&nbsp;&nbsp;-&nbsp;&nbsp;The end of the range (exclusive).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`bucketSize`&nbsp;&nbsp;-&nbsp;&nbsp;The length of each bucket.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`createEmpty`&nbsp;&nbsp;-&nbsp;&nbsp;Creates the item for a bucket without data, given the bucket's start.<br />
+>
+><b>Returns:</b> One item per bucket, in time order; empty when `end` is not after `start`.
+>
+><b>Remarks:</b> The first bucket starts at `start` rounded down to a whole bucket (see `System.DateTimeOffsetExtensions.FloorTo(System.DateTimeOffset,System.TimeSpan)`), and buckets follow every `bucketSize` while they start before `end`.<br>An item belongs to the bucket its time falls in. Items before the first bucket or from `end` on are left out.
+#### GetBucketSize
+>```csharp
+>TimeSpan GetBucketSize(TimeSpan window, int maxBuckets = 200)
+>```
+><b>Summary:</b> Picks a round bucket size (such as 5 minutes, 1 hour or 1 day) that splits a time window into at most `maxBuckets` buckets.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`window`&nbsp;&nbsp;-&nbsp;&nbsp;The length of the time window.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxBuckets`&nbsp;&nbsp;-&nbsp;&nbsp;The most buckets the window may be split into.<br />
+>
+><b>Returns:</b> The smallest round bucket size that gives at most `maxBuckets` buckets.
+>
+><b>Remarks:</b> The sizes tried, smallest first, are 1, 5, 10, 15 and 30 seconds; 1, 5, 10, 15 and 30 minutes; 1, 2, 3, 6 and 12 hours; 1 day and 1 week. A window too long for one week per bucket gets a whole number of weeks.
+
+<br />
+
 ## UniqueNameHelper
 Hands out unique names within a scope by numbering repeats: `name`, `name2`, `name3`, ...
 ><b>Remarks:</b> Useful for code generators where every source item needs its own name and none may be dropped, e.g. two parameters that both become `id` after sanitizing.
