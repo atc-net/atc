@@ -1,63 +1,60 @@
 namespace Atc.XUnit.Internal.AbstractSyntaxTree;
 
+[SuppressMessage(
+    "Design",
+    "CA1034:Nested types should not be visible",
+    Justification = "False positive on C# 14 extension blocks; analyzer mistakes the extension parameter scope for a nested type.")]
 internal static class AstNodeExtensions
 {
-    internal static AstNode GetRoot(this AstNode astNode)
+    extension(AstNode astNode)
     {
-        while (true)
+        internal AstNode GetRoot()
         {
-            if (astNode.Parent is null)
+            while (true)
             {
-                return astNode;
+                if (astNode.Parent is null)
+                {
+                    return astNode;
+                }
+
+                astNode = astNode.Parent;
+            }
+        }
+
+        internal bool IsType(Type type)
+        {
+            ArgumentNullException.ThrowIfNull(astNode);
+
+            if (type is null)
+            {
+                throw new ArgumentNullException(nameof(type));
             }
 
-            astNode = astNode.Parent;
+            return astNode.GetType() == type;
         }
-    }
 
-    internal static bool IsType(
-        this AstNode astNode,
-        Type type)
-    {
-        if (astNode is null)
+        internal AstNode? GetFirstOrDefaultByExpressionType(Type expressionType)
         {
-            throw new ArgumentNullException(nameof(astNode));
+            ArgumentNullException.ThrowIfNull(astNode);
+
+            if (expressionType is null)
+            {
+                throw new ArgumentNullException(nameof(expressionType));
+            }
+
+            if (expressionType.BaseType is null)
+            {
+                throw new UnexpectedTypeException(typeof(Nullable), typeof(Expression));
+            }
+
+            if (expressionType.BaseType != typeof(Expression))
+            {
+                throw new UnexpectedTypeException(expressionType.BaseType, typeof(Expression));
+            }
+
+            return astNode.HasChildren
+                ? astNode.Children.FirstOrDefault(x => x.GetType() == expressionType)
+                : null;
         }
-
-        if (type is null)
-        {
-            throw new ArgumentNullException(nameof(type));
-        }
-
-        return astNode.GetType() == type;
-    }
-
-    internal static AstNode? GetFirstOrDefaultByExpressionType(
-        this AstNode astNode,
-        Type expressionType)
-    {
-        if (astNode is null)
-        {
-            throw new ArgumentNullException(nameof(astNode));
-        }
-
-        if (expressionType is null)
-        {
-            throw new ArgumentNullException(nameof(expressionType));
-        }
-
-        if (expressionType.BaseType is null)
-        {
-            throw new UnexpectedTypeException(typeof(Nullable), typeof(Expression));
-        }
-
-        if (expressionType.BaseType != typeof(Expression))
-        {
-            throw new UnexpectedTypeException(expressionType.BaseType, typeof(Expression));
-        }
-
-        return astNode.HasChildren
-            ? astNode.Children.FirstOrDefault(x => x.GetType() == expressionType)
-            : null;
     }
 }

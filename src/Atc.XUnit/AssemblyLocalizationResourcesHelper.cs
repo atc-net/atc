@@ -17,6 +17,8 @@ public static class AssemblyLocalizationResourcesHelper
         Assembly assembly,
         IList<string> cultureNames)
     {
+        ArgumentNullException.ThrowIfNull(assembly);
+
         var resourceManagers = assembly.GetResourceManagers();
 
         var cultures = CultureInfoHelper.GetCulturesFromNames(cultureNames);
@@ -47,6 +49,8 @@ public static class AssemblyLocalizationResourcesHelper
         IList<string> cultureNames,
         IList<string>? allowSuffixTerms = null)
     {
+        ArgumentNullException.ThrowIfNull(assembly);
+
         var resourceManagers = assembly.GetResourceManagers();
 
         var cultures = CultureInfoHelper.GetCulturesFromNames(cultureNames);
