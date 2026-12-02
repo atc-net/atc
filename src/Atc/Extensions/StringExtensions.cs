@@ -15,6 +15,10 @@ namespace System;
 /// </summary>
 [SuppressMessage("Spacing Rules", "SA1028:Code should not contain trailing whitespace", Justification = "OK - #if")]
 [SuppressMessage("Documentation Rules", "SA1625:Element documentation should not be copied and pasted", Justification = "OK - #if")]
+[SuppressMessage(
+    "Design",
+    "CA1034:Nested types should not be visible",
+    Justification = "False positive on C# 14 extension blocks; analyzer mistakes the extension parameter scope for a nested type.")]
 public static class StringExtensions
 {
     private static string CapitalizeWord(string word)
@@ -58,2381 +62,2270 @@ public static class StringExtensions
 
     private static readonly char[] TrimCharsForTryParseVersion = { '[', ']', '(', ')', ',' };
 
-    /// <summary>
-    /// Finds all indexes of a pattern within the string.
-    /// </summary>
     /// <param name="value">The string to search within.</param>
-    /// <param name="pattern">The pattern to search for.</param>
-    /// <param name="ignoreCaseSensitive">If set to <see langword="true" />, performs case-insensitive matching.</param>
-    /// <param name="useEndOfPatternToMatch">If set to <see langword="true" />, returns the index at the end of each pattern match; otherwise returns the start index.</param>
-    /// <returns>An array of integers representing all indexes where the pattern was found.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="value"/> or <paramref name="pattern"/> is <see langword="null"/>.</exception>
-    public static int[] IndexersOf(
-        this string value,
-        string pattern,
-        bool ignoreCaseSensitive = true,
-        bool useEndOfPatternToMatch = false)
+    extension(string value)
     {
-        if (value is null)
+        /// <summary>
+        /// Finds all indexes of a pattern within the string.
+        /// </summary>
+        /// <param name="pattern">The pattern to search for.</param>
+        /// <param name="ignoreCaseSensitive">If set to <see langword="true" />, performs case-insensitive matching.</param>
+        /// <param name="useEndOfPatternToMatch">If set to <see langword="true" />, returns the index at the end of each pattern match; otherwise returns the start index.</param>
+        /// <returns>An array of integers representing all indexes where the pattern was found.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="value"/> or <paramref name="pattern"/> is <see langword="null"/>.</exception>
+        public int[] IndexersOf(
+            string pattern,
+            bool ignoreCaseSensitive = true,
+            bool useEndOfPatternToMatch = false)
         {
-            throw new ArgumentNullException(nameof(value));
-        }
+            ArgumentNullException.ThrowIfNull(value);
 
-        if (pattern is null)
-        {
-            throw new ArgumentNullException(nameof(pattern));
-        }
-
-        var indexes = new List<int>();
-        var index = 0;
-        while ((index = value.IndexOf(
-                   pattern,
-                   index,
-                   ignoreCaseSensitive ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal)) != -1)
-        {
-            if (useEndOfPatternToMatch)
+            if (pattern is null)
             {
-                indexes.Add(index++ + pattern.Length);
-            }
-            else
-            {
-                indexes.Add(index++);
-            }
-        }
-
-        return indexes.ToArray();
-    }
-
-#if NET9_0_OR_GREATER
-    /// <summary>
-    /// Finds all indexes of a pattern within the span without allocating a new string.
-    /// </summary>
-    /// <param name="value">The span to search within.</param>
-    /// <param name="pattern">The pattern to search for.</param>
-    /// <param name="comparison">The string comparison type to use.</param>
-    /// <returns>An array of integers representing all start indexes where the pattern was found.</returns>
-    public static int[] IndexersOf(
-        this ReadOnlySpan<char> value,
-        ReadOnlySpan<char> pattern,
-        StringComparison comparison = StringComparison.OrdinalIgnoreCase)
-    {
-        if (value.IsEmpty || pattern.IsEmpty)
-        {
-            return [];
-        }
-
-        var indexes = new List<int>();
-        var remaining = value;
-        var offset = 0;
-        int index;
-        while ((index = remaining.IndexOf(pattern, comparison)) != -1)
-        {
-            indexes.Add(offset + index);
-            offset += index + 1;
-            remaining = value[offset..];
-        }
-
-        return indexes.ToArray();
-    }
-#endif
-
-    /// <summary>
-    /// Counts the number of words in the string, excluding special characters.
-    /// </summary>
-    /// <param name="value">The string to count words in.</param>
-    /// <returns>The count of words in the string, or -1 if the string is <see langword="null"/> or empty.</returns>
-    public static int WordCount(this string value)
-    {
-        if (string.IsNullOrEmpty(value))
-        {
-            return -1;
-        }
-
-        value = RxWordCountClean.Value.Replace(value, string.Empty);
-
-        return RxWordCountSplit.Value.Matches(value).Count;
-    }
-
-    /// <summary>
-    /// Extracts the content between the first less-than (&lt;) and greater-than (&gt;) characters if they exist.
-    /// </summary>
-    /// <param name="value">The string to extract from.</param>
-    /// <returns>The content between &lt; and &gt; characters, or the original string if no such pattern exists.</returns>
-    public static string GetValueBetweenLessAndGreaterThanCharsIfExist(
-        this string value)
-    {
-        if (string.IsNullOrEmpty(value))
-        {
-            return value;
-        }
-
-        var indexStart = value.IndexOf('<', StringComparison.Ordinal);
-        if (indexStart == -1)
-        {
-            return value;
-        }
-
-        indexStart++;
-        var indexEnd = value.IndexOf('>', StringComparison.Ordinal);
-        return indexEnd > indexStart
-            ? value.Substring(indexStart, indexEnd - indexStart)
-            : value;
-    }
-
-#if NET9_0_OR_GREATER
-    /// <summary>
-    /// Gets the content between the first less-than and greater-than characters in a span.
-    /// </summary>
-    /// <param name="value">The span to extract from.</param>
-    /// <returns>The content between &lt; and &gt; characters, or the original span.</returns>
-    public static ReadOnlySpan<char> GetValueBetweenLessAndGreaterThanCharsIfExist(
-        this ReadOnlySpan<char> value)
-    {
-        if (value.IsEmpty)
-        {
-            return value;
-        }
-
-        var indexStart = value.IndexOf('<');
-        if (indexStart == -1)
-        {
-            return value;
-        }
-
-        indexStart++;
-        var indexEnd = value.IndexOf('>');
-        return indexEnd > indexStart
-            ? value.Slice(indexStart, indexEnd - indexStart)
-            : value;
-    }
-#endif
-
-    /// <summary>
-    /// Counts the unique numeric placeholders in a string format pattern (e.g., {0}, {1}, {2}).
-    /// </summary>
-    /// <param name="value">The string format pattern to analyze.</param>
-    /// <returns>The count of unique numeric placeholders, or -1 if the string is invalid or placeholders are unbalanced.</returns>
-    public static int GetStringFormatParameterNumericCount(this string value)
-    {
-        if (string.IsNullOrEmpty(value))
-        {
-            return -1;
-        }
-
-        if (!value.IsStringFormatParametersBalanced())
-        {
-            return -1;
-        }
-
-        var parameterIds = new List<int>();
-        var sa = value.Split('{');
-
-        // ReSharper disable once LoopCanBeConvertedToQuery
-        foreach (var s in sa)
-        {
-            if (!s.Contains('}', StringComparison.Ordinal))
-            {
-                continue;
+                throw new ArgumentNullException(nameof(pattern));
             }
 
-            var sas = s.Split('}');
-
-            // ReSharper disable once InvertIf
-            if (sas.Length > 0 && int.TryParse(sas[0], NumberStyles.Any, GlobalizationConstants.EnglishCultureInfo, out var x))
+            var indexes = new List<int>();
+            var index = 0;
+            while ((index = value.IndexOf(
+                       pattern,
+                       index,
+                       ignoreCaseSensitive ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal)) != -1)
             {
-                if (!parameterIds.Contains(x))
+                if (useEndOfPatternToMatch)
                 {
-                    parameterIds.Add(x);
+                    indexes.Add(index++ + pattern.Length);
+                }
+                else
+                {
+                    indexes.Add(index++);
                 }
             }
-            else
+
+            return indexes.ToArray();
+        }
+
+        /// <summary>
+        /// Counts the number of words in the string, excluding special characters.
+        /// </summary>
+        /// <returns>The count of words in the string, or -1 if the string is <see langword="null"/> or empty.</returns>
+        public int WordCount()
+        {
+            if (string.IsNullOrEmpty(value))
             {
                 return -1;
             }
+
+            value = RxWordCountClean.Value.Replace(value, string.Empty);
+
+            return RxWordCountSplit.Value.Matches(value).Count;
         }
 
-        return parameterIds.Count;
-    }
-
-    /// <summary>
-    /// Counts the unique literal (non-numeric) placeholders in a string format pattern (e.g., {name}, {value}).
-    /// </summary>
-    /// <param name="value">The string format pattern to analyze.</param>
-    /// <returns>The count of unique literal placeholders, or -1 if the string is invalid or placeholders are unbalanced.</returns>
-    public static int GetStringFormatParameterLiteralCount(this string value)
-    {
-        if (string.IsNullOrEmpty(value))
+        /// <summary>
+        /// Extracts the content between the first less-than (&lt;) and greater-than (&gt;) characters if they exist.
+        /// </summary>
+        /// <returns>The content between &lt; and &gt; characters, or the original string if no such pattern exists.</returns>
+        public string GetValueBetweenLessAndGreaterThanCharsIfExist()
         {
-            return -1;
-        }
-
-        if (!value.IsStringFormatParametersBalanced(false))
-        {
-            return -1;
-        }
-
-        var parameterLiterals = new List<string>();
-        var sa = value.Split('{');
-
-        // ReSharper disable once NotAccessedVariable
-        // ReSharper disable once LoopCanBeConvertedToQuery
-        foreach (var s in sa)
-        {
-            if (!s.Contains('}', StringComparison.Ordinal))
+            if (string.IsNullOrEmpty(value))
             {
-                continue;
+                return value;
             }
 
-            var sas = s.Split('}');
-
-            // ReSharper disable once InvertIf
-            if (sas.Length > 0 && !int.TryParse(sas[0], NumberStyles.Any, GlobalizationConstants.EnglishCultureInfo, out _))
+            var indexStart = value.IndexOf('<', StringComparison.Ordinal);
+            if (indexStart == -1)
             {
-                if (!parameterLiterals.Contains(sas[0], StringComparer.Ordinal))
+                return value;
+            }
+
+            indexStart++;
+            var indexEnd = value.IndexOf('>', StringComparison.Ordinal);
+            return indexEnd > indexStart
+                ? value.Substring(indexStart, indexEnd - indexStart)
+                : value;
+        }
+
+        /// <summary>
+        /// Counts the unique numeric placeholders in a string format pattern (e.g., {0}, {1}, {2}).
+        /// </summary>
+        /// <returns>The count of unique numeric placeholders, or -1 if the string is invalid or placeholders are unbalanced.</returns>
+        public int GetStringFormatParameterNumericCount()
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return -1;
+            }
+
+            if (!value.IsStringFormatParametersBalanced())
+            {
+                return -1;
+            }
+
+            var parameterIds = new List<int>();
+            var sa = value.Split('{');
+
+            // ReSharper disable once LoopCanBeConvertedToQuery
+            foreach (var s in sa)
+            {
+                if (!s.Contains('}', StringComparison.Ordinal))
                 {
-                    parameterLiterals.Add(sas[0]);
+                    continue;
+                }
+
+                var sas = s.Split('}');
+
+                // ReSharper disable once InvertIf
+                if (sas.Length > 0 && int.TryParse(sas[0], NumberStyles.Any, GlobalizationConstants.EnglishCultureInfo, out var x))
+                {
+                    if (!parameterIds.Contains(x))
+                    {
+                        parameterIds.Add(x);
+                    }
+                }
+                else
+                {
+                    return -1;
+                }
+            }
+
+            return parameterIds.Count;
+        }
+
+        /// <summary>
+        /// Counts the unique literal (non-numeric) placeholders in a string format pattern (e.g., {name}, {value}).
+        /// </summary>
+        /// <returns>The count of unique literal placeholders, or -1 if the string is invalid or placeholders are unbalanced.</returns>
+        public int GetStringFormatParameterLiteralCount()
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return -1;
+            }
+
+            if (!value.IsStringFormatParametersBalanced(false))
+            {
+                return -1;
+            }
+
+            var parameterLiterals = new List<string>();
+            var sa = value.Split('{');
+
+            // ReSharper disable once NotAccessedVariable
+            // ReSharper disable once LoopCanBeConvertedToQuery
+            foreach (var s in sa)
+            {
+                if (!s.Contains('}', StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                var sas = s.Split('}');
+
+                // ReSharper disable once InvertIf
+                if (sas.Length > 0 && !int.TryParse(sas[0], NumberStyles.Any, GlobalizationConstants.EnglishCultureInfo, out _))
+                {
+                    if (!parameterLiterals.Contains(sas[0], StringComparer.Ordinal))
+                    {
+                        parameterLiterals.Add(sas[0]);
+                    }
+                }
+                else
+                {
+                    return -1;
+                }
+            }
+
+            return parameterLiterals.Count;
+        }
+
+        /// <summary>
+        /// Extracts all template placeholders from a string format pattern using curly braces notation.
+        /// </summary>
+        /// <param name="useDoubleBracket">If set to <see langword="true" />, matches double-bracket placeholders ({{placeholder}}); otherwise matches single-bracket placeholders ({placeholder}).</param>
+        /// <returns>A list of all template placeholders found in the string.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="value"/> is <see langword="null"/>.</exception>
+        public List<string> GetStringFormatParameterTemplatePlaceholders(
+            bool useDoubleBracket = true)
+        {
+            ArgumentNullException.ThrowIfNull(value);
+
+            var matches = useDoubleBracket
+                    ? RxStringFormatParameterDoubleTemplatePlaceholder.Value.Matches(value)
+                    : RxStringFormatParameterSingleTemplatePlaceholder.Value.Matches(value);
+
+            return (from Match match
+                    in matches
+                    select match.Value).ToList();
+        }
+
+        /// <summary>
+        /// Replaces template placeholders in a string with their corresponding values from a dictionary.
+        /// </summary>
+        /// <param name="replacements">A dictionary mapping placeholder names to their replacement values.</param>
+        /// <param name="useDoubleBracket">If set to <see langword="true" />, replaces double-bracket placeholders ({{placeholder}}); otherwise replaces single-bracket placeholders ({placeholder}).</param>
+        /// <param name="comparison">The string comparison method used for key matching. Defaults to <see cref="StringComparison.Ordinal"/>.</param>
+        /// <returns>The string with all matched placeholders replaced by their corresponding values.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="value"/> or <paramref name="replacements"/> is <see langword="null"/>.</exception>
+        public string SetStringFormatParameterTemplatePlaceholders(
+            IDictionary<string, string> replacements,
+            bool useDoubleBracket = true,
+            StringComparison comparison = StringComparison.Ordinal)
+        {
+            ArgumentNullException.ThrowIfNull(value);
+
+            if (replacements is null)
+            {
+                throw new ArgumentNullException(nameof(replacements));
+            }
+
+            var placeholders = value.GetStringFormatParameterTemplatePlaceholders(useDoubleBracket: useDoubleBracket);
+            if (useDoubleBracket)
+            {
+                foreach (var pair in replacements)
+                {
+                    var isPlaceholder = pair.Key.StartsWith("{{", StringComparison.Ordinal) &&
+                                        pair.Key.EndsWith("}}", StringComparison.Ordinal);
+                    var placeholder = isPlaceholder ? pair.Key : "{{" + pair.Key + "}}";
+                    var s = placeholders.Find(x => string.Equals(x, placeholder, comparison))!;
+
+                    if (!string.IsNullOrEmpty(s))
+                    {
+                        value = value.Replace(s, pair.Value, StringComparison.Ordinal);
+                    }
                 }
             }
             else
             {
-                return -1;
-            }
-        }
-
-        return parameterLiterals.Count;
-    }
-
-    /// <summary>
-    /// Extracts all template placeholders from a string format pattern using curly braces notation.
-    /// </summary>
-    /// <param name="value">The string format pattern to extract placeholders from.</param>
-    /// <param name="useDoubleBracket">If set to <see langword="true" />, matches double-bracket placeholders ({{placeholder}}); otherwise matches single-bracket placeholders ({placeholder}).</param>
-    /// <returns>A list of all template placeholders found in the string.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="value"/> is <see langword="null"/>.</exception>
-    public static List<string> GetStringFormatParameterTemplatePlaceholders(
-        this string value,
-        bool useDoubleBracket = true)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        var matches = useDoubleBracket
-                ? RxStringFormatParameterDoubleTemplatePlaceholder.Value.Matches(value)
-                : RxStringFormatParameterSingleTemplatePlaceholder.Value.Matches(value);
-
-        return (from Match match
-                in matches
-                select match.Value).ToList();
-    }
-
-    /// <summary>
-    /// Replaces template placeholders in a string with their corresponding values from a dictionary.
-    /// </summary>
-    /// <param name="value">The string containing template placeholders.</param>
-    /// <param name="replacements">A dictionary mapping placeholder names to their replacement values.</param>
-    /// <param name="useDoubleBracket">If set to <see langword="true" />, replaces double-bracket placeholders ({{placeholder}}); otherwise replaces single-bracket placeholders ({placeholder}).</param>
-    /// <param name="comparison">The string comparison method used for key matching. Defaults to <see cref="StringComparison.Ordinal"/>.</param>
-    /// <returns>The string with all matched placeholders replaced by their corresponding values.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="value"/> or <paramref name="replacements"/> is <see langword="null"/>.</exception>
-    public static string SetStringFormatParameterTemplatePlaceholders(
-        this string value,
-        IDictionary<string, string> replacements,
-        bool useDoubleBracket = true,
-        StringComparison comparison = StringComparison.Ordinal)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        if (replacements is null)
-        {
-            throw new ArgumentNullException(nameof(replacements));
-        }
-
-        var placeholders = value.GetStringFormatParameterTemplatePlaceholders(useDoubleBracket: useDoubleBracket);
-        if (useDoubleBracket)
-        {
-            foreach (var pair in replacements)
-            {
-                var isPlaceholder = pair.Key.StartsWith("{{", StringComparison.Ordinal) &&
-                                    pair.Key.EndsWith("}}", StringComparison.Ordinal);
-                var placeholder = isPlaceholder ? pair.Key : "{{" + pair.Key + "}}";
-                var s = placeholders.Find(x => string.Equals(x, placeholder, comparison))!;
-
-                if (!string.IsNullOrEmpty(s))
+                foreach (var pair in replacements)
                 {
-                    value = value.Replace(s, pair.Value, StringComparison.Ordinal);
+                    var isPlaceholder = pair.Key.StartsWith('{') &&
+                                        pair.Key.EndsWith('}');
+                    var placeholder = isPlaceholder ? pair.Key : '{' + pair.Key + '}';
+                    var s = placeholders.Find(x => string.Equals(x, placeholder, comparison))!;
+
+                    if (!string.IsNullOrEmpty(s))
+                    {
+                        value = value.Replace(s, pair.Value, StringComparison.Ordinal);
+                    }
                 }
             }
-        }
-        else
-        {
-            foreach (var pair in replacements)
-            {
-                var isPlaceholder = pair.Key.StartsWith('{') &&
-                                    pair.Key.EndsWith('}');
-                var placeholder = isPlaceholder ? pair.Key : '{' + pair.Key + '}';
-                var s = placeholders.Find(x => string.Equals(x, placeholder, comparison))!;
 
-                if (!string.IsNullOrEmpty(s))
+            return value;
+        }
+
+        /// <summary>
+        /// Determines if the provided string contains specific template patterns based on the specified TemplatePatternType.
+        /// </summary>
+        /// <param name="templatePatternType">The type of template pattern to look for. Defaults to HardBrackets.</param>
+        /// <returns>True if the string contains the specified template pattern; otherwise, false.</returns>
+        /// <exception cref="SwitchCaseDefaultException">Thrown when an undefined TemplatePatternType is provided.</exception>
+        public bool ContainsTemplatePattern(
+            TemplatePatternType templatePatternType = TemplatePatternType.HardBrackets)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return false;
+            }
+
+            return templatePatternType switch
+            {
+                TemplatePatternType.None => false,
+                TemplatePatternType.SingleHardBrackets => value.Contains('[', StringComparison.Ordinal) &&
+                                                          value.Contains(']', StringComparison.Ordinal),
+                TemplatePatternType.HardBrackets => value.Contains('[', StringComparison.Ordinal) &&
+                                                    value.Contains(']', StringComparison.Ordinal),
+                TemplatePatternType.DoubleHardBrackets => value.Contains("[[", StringComparison.Ordinal) &&
+                                                          value.Contains("]]", StringComparison.Ordinal),
+                TemplatePatternType.SingleCurlyBraces => value.Contains('{', StringComparison.Ordinal) &&
+                                                         value.Contains('}', StringComparison.Ordinal),
+                TemplatePatternType.CurlyBraces => value.Contains('{', StringComparison.Ordinal) &&
+                                                   value.Contains('}', StringComparison.Ordinal),
+                TemplatePatternType.DoubleCurlyBraces => value.Contains("{{", StringComparison.Ordinal) &&
+                                                         value.Contains("}}", StringComparison.Ordinal),
+                TemplatePatternType.All => (value.Contains('[', StringComparison.Ordinal) &&
+                                            value.Contains(']', StringComparison.Ordinal)) ||
+                                           (value.Contains('{', StringComparison.Ordinal) &&
+                                            value.Contains('}', StringComparison.Ordinal)),
+                _ => throw new SwitchCaseDefaultException(templatePatternType),
+            };
+        }
+
+        /// <summary>
+        /// Extracts template keys from the provided string based on the specified TemplatePatternType.
+        /// </summary>
+        /// <param name="templatePatternType">The type of template pattern to use for extraction. Defaults to HardBrackets.</param>
+        /// <param name="includeTemplatePattern">Indicates whether to include the template pattern in the returned keys.</param>
+        /// <returns>A list of extracted template keys. If no keys are found, an empty list is returned.</returns>
+        /// <exception cref="SwitchCaseDefaultException">Thrown when an undefined TemplatePatternType is provided.</exception>
+        [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
+        public IList<string> GetTemplateKeys(
+            TemplatePatternType templatePatternType = TemplatePatternType.HardBrackets,
+            bool includeTemplatePattern = false)
+        {
+            var result = new List<string>();
+            if (string.IsNullOrEmpty(value) ||
+                templatePatternType == TemplatePatternType.None)
+            {
+                return result;
+            }
+
+            var regexPattern = templatePatternType switch
+            {
+                TemplatePatternType.SingleHardBrackets => @"\[(.*?)\]",
+                TemplatePatternType.DoubleHardBrackets => @"\[\[(.*?)\]\]",
+                TemplatePatternType.HardBrackets => @"\[(.*?)\]",
+                TemplatePatternType.SingleCurlyBraces => @"\{(.*?)\}",
+                TemplatePatternType.DoubleCurlyBraces => @"\{\{(.*?)\}\}",
+                TemplatePatternType.CurlyBraces => @"\{(.*?)\}",
+                TemplatePatternType.All => @"\[(.*?)\]",
+                TemplatePatternType.None => throw new SwitchCaseDefaultException(templatePatternType),
+                _ => throw new SwitchCaseDefaultException(templatePatternType),
+            };
+
+            var tmpResult = new Regex(
+                regexPattern,
+                RegexOptions.Multiline | RegexOptions.ExplicitCapture,
+                TimeSpan.FromSeconds(1))
+                .Matches(value)
+                .Select(match => match.Groups[0].Value)
+                .ToList();
+
+            if (templatePatternType == TemplatePatternType.All)
+            {
+                var matches = new Regex(
+                    @"\{(.*?)\}",
+                    RegexOptions.Multiline | RegexOptions.ExplicitCapture,
+                    TimeSpan.FromSeconds(1))
+                    .Matches(value);
+
+                tmpResult.AddRange(matches.Select(match => match.Groups[0].Value));
+            }
+
+            if (includeTemplatePattern)
+            {
+                foreach (var str in tmpResult)
                 {
-                    value = value.Replace(s, pair.Value, StringComparison.Ordinal);
+                    switch (templatePatternType)
+                    {
+                        case TemplatePatternType.HardBrackets:
+                            result.Add(str.StartsWith("[[", StringComparison.Ordinal)
+                                ? str.Replace("]", "]]", StringComparison.Ordinal)
+                                : str);
+                            break;
+                        case TemplatePatternType.CurlyBraces:
+                            result.Add(str.StartsWith("{{", StringComparison.Ordinal)
+                                ? str.Replace("}", "}}", StringComparison.Ordinal)
+                                : str);
+                            break;
+                        case TemplatePatternType.All:
+                            if (str.StartsWith("[[", StringComparison.Ordinal))
+                            {
+                                result.Add(str.Replace("]", "]]", StringComparison.Ordinal));
+                            }
+                            else if (str.StartsWith("{{", StringComparison.Ordinal))
+                            {
+                                result.Add(str.Replace("}", "}}", StringComparison.Ordinal));
+                            }
+                            else
+                            {
+                                result.Add(str);
+                            }
+
+                            break;
+                        default:
+                            result.Add(str);
+                            break;
+                    }
                 }
             }
-        }
+            else
+            {
+                foreach (var str in tmpResult)
+                {
+                    switch (templatePatternType)
+                    {
+                        case TemplatePatternType.SingleHardBrackets:
+                            result.Add(str
+                                .Replace("[", string.Empty, StringComparison.Ordinal)
+                                .Replace("]", string.Empty, StringComparison.Ordinal));
+                            break;
+                        case TemplatePatternType.DoubleHardBrackets:
+                            result.Add(str
+                                .Replace("[[", string.Empty, StringComparison.Ordinal)
+                                .Replace("]]", string.Empty, StringComparison.Ordinal));
+                            break;
+                        case TemplatePatternType.SingleCurlyBraces:
+                            result.Add(str
+                                .Replace("{", string.Empty, StringComparison.Ordinal)
+                                .Replace("}", string.Empty, StringComparison.Ordinal));
+                            break;
+                        case TemplatePatternType.DoubleCurlyBraces:
+                            result.Add(str
+                                .Replace("{{", string.Empty, StringComparison.Ordinal)
+                                .Replace("}}", string.Empty, StringComparison.Ordinal));
+                            break;
+                        case TemplatePatternType.HardBrackets:
+                            result.Add(str
+                                .Replace("[[", string.Empty, StringComparison.Ordinal)
+                                .Replace("]]", string.Empty, StringComparison.Ordinal)
+                                .Replace("[", string.Empty, StringComparison.Ordinal)
+                                .Replace("]", string.Empty, StringComparison.Ordinal));
+                            break;
+                        case TemplatePatternType.CurlyBraces:
+                            result.Add(str
+                                .Replace("{{", string.Empty, StringComparison.Ordinal)
+                                .Replace("}}", string.Empty, StringComparison.Ordinal)
+                                .Replace("{", string.Empty, StringComparison.Ordinal)
+                                .Replace("}", string.Empty, StringComparison.Ordinal));
+                            break;
+                        case TemplatePatternType.All:
+                            result.Add(str
+                                .Replace("[[", string.Empty, StringComparison.Ordinal)
+                                .Replace("]]", string.Empty, StringComparison.Ordinal)
+                                .Replace("[", string.Empty, StringComparison.Ordinal)
+                                .Replace("]", string.Empty, StringComparison.Ordinal)
+                                .Replace("{{", string.Empty, StringComparison.Ordinal)
+                                .Replace("}}", string.Empty, StringComparison.Ordinal)
+                                .Replace("{", string.Empty, StringComparison.Ordinal)
+                                .Replace("}", string.Empty, StringComparison.Ordinal));
+                            break;
+                    }
+                }
+            }
 
-        return value;
-    }
-
-    /// <summary>
-    /// Determines if the provided string contains specific template patterns based on the specified TemplatePatternType.
-    /// </summary>
-    /// <param name="value">The string to check for template patterns.</param>
-    /// <param name="templatePatternType">The type of template pattern to look for. Defaults to HardBrackets.</param>
-    /// <returns>True if the string contains the specified template pattern; otherwise, false.</returns>
-    /// <exception cref="SwitchCaseDefaultException">Thrown when an undefined TemplatePatternType is provided.</exception>
-    public static bool ContainsTemplatePattern(
-        this string value,
-        TemplatePatternType templatePatternType = TemplatePatternType.HardBrackets)
-    {
-        if (string.IsNullOrEmpty(value))
-        {
-            return false;
-        }
-
-        return templatePatternType switch
-        {
-            TemplatePatternType.None => false,
-            TemplatePatternType.SingleHardBrackets => value.Contains('[', StringComparison.Ordinal) &&
-                                                      value.Contains(']', StringComparison.Ordinal),
-            TemplatePatternType.HardBrackets => value.Contains('[', StringComparison.Ordinal) &&
-                                                value.Contains(']', StringComparison.Ordinal),
-            TemplatePatternType.DoubleHardBrackets => value.Contains("[[", StringComparison.Ordinal) &&
-                                                      value.Contains("]]", StringComparison.Ordinal),
-            TemplatePatternType.SingleCurlyBraces => value.Contains('{', StringComparison.Ordinal) &&
-                                                     value.Contains('}', StringComparison.Ordinal),
-            TemplatePatternType.CurlyBraces => value.Contains('{', StringComparison.Ordinal) &&
-                                               value.Contains('}', StringComparison.Ordinal),
-            TemplatePatternType.DoubleCurlyBraces => value.Contains("{{", StringComparison.Ordinal) &&
-                                                     value.Contains("}}", StringComparison.Ordinal),
-            TemplatePatternType.All => (value.Contains('[', StringComparison.Ordinal) &&
-                                        value.Contains(']', StringComparison.Ordinal)) ||
-                                       (value.Contains('{', StringComparison.Ordinal) &&
-                                        value.Contains('}', StringComparison.Ordinal)),
-            _ => throw new SwitchCaseDefaultException(templatePatternType),
-        };
-    }
-
-    /// <summary>
-    /// Extracts template keys from the provided string based on the specified TemplatePatternType.
-    /// </summary>
-    /// <param name="value">The string to extract template keys from.</param>
-    /// <param name="templatePatternType">The type of template pattern to use for extraction. Defaults to HardBrackets.</param>
-    /// <param name="includeTemplatePattern">Indicates whether to include the template pattern in the returned keys.</param>
-    /// <returns>A list of extracted template keys. If no keys are found, an empty list is returned.</returns>
-    /// <exception cref="SwitchCaseDefaultException">Thrown when an undefined TemplatePatternType is provided.</exception>
-    [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
-    public static IList<string> GetTemplateKeys(
-        this string value,
-        TemplatePatternType templatePatternType = TemplatePatternType.HardBrackets,
-        bool includeTemplatePattern = false)
-    {
-        var result = new List<string>();
-        if (string.IsNullOrEmpty(value) ||
-            templatePatternType == TemplatePatternType.None)
-        {
             return result;
         }
 
-        var regexPattern = templatePatternType switch
+        /// <summary>
+        /// Gets unique template keys from the input string and counts their occurrences.
+        /// </summary>
+        /// <param name="templatePatternType">The type of template pattern to match.</param>
+        /// <param name="includeTemplatePattern">Determines whether to include the template pattern itself.</param>
+        /// <returns>A dictionary where keys are unique template keys, and values are the number of times each
+        /// key appears in the input string.</returns>
+        public IDictionary<string, int> GetUniqueTemplateKeysWithOccurrence(
+            TemplatePatternType templatePatternType = TemplatePatternType.HardBrackets,
+            bool includeTemplatePattern = false)
         {
-            TemplatePatternType.SingleHardBrackets => @"\[(.*?)\]",
-            TemplatePatternType.DoubleHardBrackets => @"\[\[(.*?)\]\]",
-            TemplatePatternType.HardBrackets => @"\[(.*?)\]",
-            TemplatePatternType.SingleCurlyBraces => @"\{(.*?)\}",
-            TemplatePatternType.DoubleCurlyBraces => @"\{\{(.*?)\}\}",
-            TemplatePatternType.CurlyBraces => @"\{(.*?)\}",
-            TemplatePatternType.All => @"\[(.*?)\]",
-            TemplatePatternType.None => throw new SwitchCaseDefaultException(templatePatternType),
-            _ => throw new SwitchCaseDefaultException(templatePatternType),
-        };
+            var templateKeys = value.GetTemplateKeys(
+                templatePatternType,
+                includeTemplatePattern);
 
-        var tmpResult = new Regex(
-            regexPattern,
-            RegexOptions.Multiline | RegexOptions.ExplicitCapture,
-            TimeSpan.FromSeconds(1))
-            .Matches(value)
-            .Select(match => match.Groups[0].Value)
-            .ToList();
+            var result = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
-        if (templatePatternType == TemplatePatternType.All)
-        {
-            var matches = new Regex(
-                @"\{(.*?)\}",
-                RegexOptions.Multiline | RegexOptions.ExplicitCapture,
-                TimeSpan.FromSeconds(1))
-                .Matches(value);
-
-            tmpResult.AddRange(matches.Select(match => match.Groups[0].Value));
-        }
-
-        if (includeTemplatePattern)
-        {
-            foreach (var str in tmpResult)
+            foreach (var templateKey in templateKeys)
             {
-                switch (templatePatternType)
+                if (!result.TryAdd(templateKey, 1))
                 {
-                    case TemplatePatternType.HardBrackets:
-                        result.Add(str.StartsWith("[[", StringComparison.Ordinal)
-                            ? str.Replace("]", "]]", StringComparison.Ordinal)
-                            : str);
-                        break;
-                    case TemplatePatternType.CurlyBraces:
-                        result.Add(str.StartsWith("{{", StringComparison.Ordinal)
-                            ? str.Replace("}", "}}", StringComparison.Ordinal)
-                            : str);
-                        break;
-                    case TemplatePatternType.All:
-                        if (str.StartsWith("[[", StringComparison.Ordinal))
-                        {
-                            result.Add(str.Replace("]", "]]", StringComparison.Ordinal));
-                        }
-                        else if (str.StartsWith("{{", StringComparison.Ordinal))
-                        {
-                            result.Add(str.Replace("}", "}}", StringComparison.Ordinal));
-                        }
-                        else
-                        {
-                            result.Add(str);
-                        }
-
-                        break;
-                    default:
-                        result.Add(str);
-                        break;
+                    result[templateKey]++;
                 }
             }
+
+            return result;
         }
-        else
+
+        /// <summary>
+        /// Replaces a template key in the input string with a specified template value based on the given template pattern type.
+        /// </summary>
+        /// <param name="templateKey">The template key to be replaced.</param>
+        /// <param name="templateValue">The value to replace the template key with.</param>
+        /// <param name="templatePatternType">The type of template pattern to match in the input string.</param>
+        /// <returns>The modified input string with the template key replaced by the template value.</returns>
+        public string ReplaceTemplateKeyWithValue(
+            string templateKey,
+            string templateValue,
+            TemplatePatternType templatePatternType = TemplatePatternType.HardBrackets)
         {
-            foreach (var str in tmpResult)
+            if (string.IsNullOrEmpty(value) ||
+                templatePatternType == TemplatePatternType.None)
             {
-                switch (templatePatternType)
+                return value;
+            }
+
+            switch (templatePatternType)
+            {
+                case TemplatePatternType.SingleHardBrackets:
+                    return value.Replace($"[{templateKey}]", templateValue, StringComparison.OrdinalIgnoreCase);
+                case TemplatePatternType.DoubleHardBrackets:
+                    return value.Replace($"[[{templateKey}]]", templateValue, StringComparison.OrdinalIgnoreCase);
+                case TemplatePatternType.SingleCurlyBraces:
+                    return value.Replace($"{{{templateKey}}}", templateValue, StringComparison.OrdinalIgnoreCase);
+                case TemplatePatternType.DoubleCurlyBraces:
+                    return value.Replace($"{{{{{templateKey}}}}}", templateValue, StringComparison.OrdinalIgnoreCase);
+                case TemplatePatternType.HardBrackets:
+                    value = value.Replace($"[[{templateKey}]]", templateValue, StringComparison.OrdinalIgnoreCase);
+                    return value.Replace($"[{templateKey}]", templateValue, StringComparison.OrdinalIgnoreCase);
+                case TemplatePatternType.CurlyBraces:
+                    value = value.Replace($"{{{{{templateKey}}}}}", templateValue, StringComparison.OrdinalIgnoreCase);
+                    return value.Replace($"{{{templateKey}}}", templateValue, StringComparison.OrdinalIgnoreCase);
+                case TemplatePatternType.All:
+                    value = value.Replace($"[[{templateKey}]]", templateValue, StringComparison.OrdinalIgnoreCase);
+                    value = value.Replace($"[{templateKey}]", templateValue, StringComparison.OrdinalIgnoreCase);
+                    value = value.Replace($"{{{{{templateKey}}}}}", templateValue, StringComparison.OrdinalIgnoreCase);
+                    return value.Replace($"{{{templateKey}}}", templateValue, StringComparison.OrdinalIgnoreCase);
+                default:
+                    throw new SwitchCaseDefaultException(templatePatternType);
+            }
+        }
+
+        /// <summary>
+        /// Replaces multiple template keys in the input string with their corresponding template values
+        /// based on the given template pattern type and a dictionary of key-value pairs.
+        /// </summary>
+        /// <param name="templateKeyValues">A dictionary of key-value pairs where keys are template keys
+        /// and values are the replacements for those keys.</param>
+        /// <param name="templatePatternType">The type of template pattern to match in the input string.</param>
+        /// <returns>The modified input string with template keys replaced by their corresponding template values.</returns>
+        public string ReplaceTemplateKeysWithValues(
+            IDictionary<string, string> templateKeyValues,
+            TemplatePatternType templatePatternType = TemplatePatternType.HardBrackets)
+        {
+            if (string.IsNullOrEmpty(value) ||
+                templateKeyValues is null ||
+                templatePatternType == TemplatePatternType.None)
+            {
+                return value;
+            }
+
+            foreach (var templateKeyValue in templateKeyValues)
+            {
+                value = value.ReplaceTemplateKeyWithValue(
+                    templateKeyValue.Key,
+                    templateKeyValue.Value,
+                    templatePatternType);
+            }
+
+            return value;
+        }
+
+        /// <summary>
+        /// Parses a string in ISO 8601 format to a <see cref="DateTime"/> object.
+        /// </summary>
+        /// <returns>A <see cref="DateTime"/> object representing the parsed date.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="value"/> is <see langword="null"/>.</exception>
+        /// <exception cref="FormatException">Thrown when the string is not in valid ISO 8601 format.</exception>
+        public DateTime ParseDateFromIso8601()
+        {
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
+
+            if (TryParseDateFromIso8601(value, out var dateTime))
+            {
+                return dateTime;
+            }
+
+            throw new FormatException("Invalid ISO8601 format");
+        }
+
+        /// <summary>
+        /// Attempts to parse a string in ISO 8601 format to a <see cref="DateTime"/> object.
+        /// </summary>
+        /// <param name="dateTime">When this method returns, contains the <see cref="DateTime"/> object if parsing succeeded; otherwise, the default value.</param>
+        /// <returns><see langword="true"/> if the string was successfully parsed; otherwise, <see langword="false"/>.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="value"/> is <see langword="null"/>.</exception>
+        public bool TryParseDateFromIso8601(out DateTime dateTime)
+        {
+            ArgumentNullException.ThrowIfNull(value);
+
+            return DateTime.TryParseExact(
+                value,
+                GlobalizationConstants.DateTimeIso8601,
+                GlobalizationConstants.EnglishCultureInfo,
+                DateTimeStyles.None,
+                out dateTime);
+        }
+
+        /// <summary>
+        /// Attempts to parse a string to a <see cref="DateTime"/> object using the English culture.
+        /// </summary>
+        /// <param name="dateTime">When this method returns, contains the <see cref="DateTime"/> object if parsing succeeded; otherwise, <see cref="DateTime.MinValue"/>.</param>
+        /// <returns><see langword="true"/> if the string was successfully parsed; otherwise, <see langword="false"/>.</returns>
+        public bool TryParseDate(out DateTime dateTime)
+            => TryParseDate(value, out dateTime, GlobalizationConstants.EnglishCultureInfo);
+
+        /// <summary>
+        /// Attempts to parse a string to a <see cref="DateTime"/> object using the specified culture and styles.
+        /// </summary>
+        /// <param name="dateTime">When this method returns, contains the <see cref="DateTime"/> object if parsing succeeded; otherwise, <see cref="DateTime.MinValue"/>.</param>
+        /// <param name="cultureInfo">The culture-specific format information.</param>
+        /// <param name="dateTimeStyles">The style elements that can be present in the input string. Defaults to <see cref="DateTimeStyles.None"/>.</param>
+        /// <returns><see langword="true"/> if the string was successfully parsed; otherwise, <see langword="false"/>.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="value"/> is <see langword="null"/>.</exception>
+        public bool TryParseDate(
+            out DateTime dateTime,
+            CultureInfo cultureInfo,
+            DateTimeStyles dateTimeStyles = DateTimeStyles.None)
+        {
+            ArgumentNullException.ThrowIfNull(value);
+
+            dateTime = DateTime.MinValue;
+            return !string.IsNullOrEmpty(value) &&
+                   DateTime.TryParse(value, cultureInfo, dateTimeStyles, out dateTime);
+        }
+
+        /// <summary>
+        /// Attempts to parse a string into a <see cref="Version"/> object.
+        /// Handles input with brackets or braces and varying number of version components.
+        /// </summary>
+        /// <param name="version">When this method returns, contains the <see cref="Version"/> object if parsing succeeded, or a default version if parsing failed.</param>
+        /// <returns><see langword="true" /> if the string was successfully parsed; otherwise, <see langword="false" />.</returns>
+        /// <exception cref="ArgumentNullException">Thrown if <paramref name="value"/> is <c>null</c>.</exception>
+        [SuppressMessage("Design", "CA1031:Do not catch general exception types", Justification = "OK.")]
+        public bool TryParseVersion(out Version version)
+        {
+            ArgumentNullException.ThrowIfNull(value);
+
+            version = new Version();
+
+            if (value.IndexOfAny(TrimCharsForTryParseVersion) != -1)
+            {
+                value = value
+                    .TrimStart('[').TrimEnd(']')
+                    .TrimStart('(').TrimEnd(')')
+                    .Trim(',');
+            }
+
+            var segments = value.Split('.');
+            if (segments.Length is > 4 or 0)
+            {
+                return false;
+            }
+
+            try
+            {
+                var major = segments.Length > 0 ? int.Parse(segments[0], NumberStyles.Any, GlobalizationConstants.EnglishCultureInfo) : 0;
+                var minor = segments.Length > 1 ? int.Parse(segments[1], NumberStyles.Any, GlobalizationConstants.EnglishCultureInfo) : 0;
+                var build = segments.Length > 2 ? int.Parse(segments[2], NumberStyles.Any, GlobalizationConstants.EnglishCultureInfo) : 0;
+                var revision = segments.Length > 3 ? int.Parse(segments[3], NumberStyles.Any, GlobalizationConstants.EnglishCultureInfo) : 0;
+                version = new Version(major, minor, build, revision);
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Encodes the <paramref name="value"/> to Base64 in UTF8.
+        /// </summary>
+        public string Base64Encode()
+            => value.Base64Encode(Encoding.UTF8);
+
+        /// <summary>
+        /// Encodes the <paramref name="value"/> to Base64 using the specified <paramref name="encoding"/>.
+        /// </summary>
+        /// <param name="encoding">The encoding.</param>
+        public string Base64Encode(Encoding encoding)
+        {
+            if (encoding is null)
+            {
+                throw new ArgumentNullException(nameof(encoding));
+            }
+
+            return Convert.ToBase64String(encoding.GetBytes(value));
+        }
+
+        /// <summary>
+        /// Sorts letters in the string alphabetically.
+        /// </summary>
+        /// <returns>The string sorted alphabetically.</returns>
+        public string Alphabetize()
+        {
+            if (!value.IsAlphaNumericOnly())
+            {
+                return value;
+            }
+
+            // 1.
+            // Convert to char array.
+            var charArray = value.ToCharArray();
+
+            // 2.
+            // Sort letters.
+            Array.Sort(charArray);
+
+            // 3.
+            // Return modified string.
+            return new string(charArray);
+        }
+
+        /// <summary>
+        /// Normalizes the accents.
+        /// </summary>
+        /// <returns>The string that is normalize for accent-letter.</returns>
+        public string NormalizeAccents()
+            => NormalizeAccents(value, LetterAccentType.All, decode: true, forLower: true, forUpper: true);
+
+        /// <summary>
+        /// Normalizes the accents.
+        /// </summary>
+        /// <param name="letterAccentType">Type of the letter accent.</param>
+        /// <param name="decode">if set to <see langword="true" /> [decode].</param>
+        /// <param name="forLower">if set to <see langword="true" /> [for lower].</param>
+        /// <param name="forUpper">if set to <see langword="true" /> [for upper].</param>
+        /// <returns>The string that is normalize for accent-letter.</returns>
+        [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
+        [SuppressMessage("Critical Code Smell", "S3776:Cognitive Complexity of methods should not be too high", Justification = "OK.")]
+        public string NormalizeAccents(
+            LetterAccentType letterAccentType,
+            bool decode,
+            bool forLower,
+            bool forUpper)
+        {
+            //// http://symbolcodes.tlt.psu.edu/web/codehtml.html
+            ////-------------------------------------------------------------
+            if (string.IsNullOrEmpty(value))
+            {
+                return value;
+            }
+
+            if (decode)
+            {
+                if (forLower)
                 {
-                    case TemplatePatternType.SingleHardBrackets:
-                        result.Add(str
-                            .Replace("[", string.Empty, StringComparison.Ordinal)
-                            .Replace("]", string.Empty, StringComparison.Ordinal));
-                        break;
-                    case TemplatePatternType.DoubleHardBrackets:
-                        result.Add(str
-                            .Replace("[[", string.Empty, StringComparison.Ordinal)
-                            .Replace("]]", string.Empty, StringComparison.Ordinal));
-                        break;
-                    case TemplatePatternType.SingleCurlyBraces:
-                        result.Add(str
-                            .Replace("{", string.Empty, StringComparison.Ordinal)
-                            .Replace("}", string.Empty, StringComparison.Ordinal));
-                        break;
-                    case TemplatePatternType.DoubleCurlyBraces:
-                        result.Add(str
-                            .Replace("{{", string.Empty, StringComparison.Ordinal)
-                            .Replace("}}", string.Empty, StringComparison.Ordinal));
-                        break;
-                    case TemplatePatternType.HardBrackets:
-                        result.Add(str
-                            .Replace("[[", string.Empty, StringComparison.Ordinal)
-                            .Replace("]]", string.Empty, StringComparison.Ordinal)
-                            .Replace("[", string.Empty, StringComparison.Ordinal)
-                            .Replace("]", string.Empty, StringComparison.Ordinal));
-                        break;
-                    case TemplatePatternType.CurlyBraces:
-                        result.Add(str
-                            .Replace("{{", string.Empty, StringComparison.Ordinal)
-                            .Replace("}}", string.Empty, StringComparison.Ordinal)
-                            .Replace("{", string.Empty, StringComparison.Ordinal)
-                            .Replace("}", string.Empty, StringComparison.Ordinal));
-                        break;
-                    case TemplatePatternType.All:
-                        result.Add(str
-                            .Replace("[[", string.Empty, StringComparison.Ordinal)
-                            .Replace("]]", string.Empty, StringComparison.Ordinal)
-                            .Replace("[", string.Empty, StringComparison.Ordinal)
-                            .Replace("]", string.Empty, StringComparison.Ordinal)
-                            .Replace("{{", string.Empty, StringComparison.Ordinal)
-                            .Replace("}}", string.Empty, StringComparison.Ordinal)
-                            .Replace("{", string.Empty, StringComparison.Ordinal)
-                            .Replace("}", string.Empty, StringComparison.Ordinal));
-                        break;
+                    // ReSharper disable once SwitchStatementMissingSomeCases
+                    switch (letterAccentType)
+                    {
+                        case LetterAccentType.Grave:
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode: true, forLower: true, forUpper);
+                            break;
+                        case LetterAccentType.Acute:
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode: true, forLower: true, forUpper);
+                            break;
+                        case LetterAccentType.Circumflex:
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode: true, forLower: true, forUpper);
+                            break;
+                        case LetterAccentType.Tilde:
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode: true, forLower: true, forUpper);
+                            break;
+                        case LetterAccentType.Umlaut:
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode: true, forLower: true, forUpper);
+                            break;
+                        case LetterAccentType.All:
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode: true, forLower: true, forUpper);
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode: true, forLower: true, forUpper);
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode: true, forLower: true, forUpper);
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode: true, forLower: true, forUpper);
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode: true, forLower: true, forUpper);
+                            break;
+                        default:
+                            throw new SwitchCaseDefaultException(letterAccentType);
+                    }
+                }
+
+                if (forUpper)
+                {
+                    // ReSharper disable once SwitchStatementMissingSomeCases
+                    switch (letterAccentType)
+                    {
+                        case LetterAccentType.Grave:
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode: true, forLower, forUpper: true);
+                            break;
+                        case LetterAccentType.Acute:
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode: true, forLower, forUpper: true);
+                            break;
+                        case LetterAccentType.Circumflex:
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode: true, forLower, forUpper: true);
+                            break;
+                        case LetterAccentType.Tilde:
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode: true, forLower, forUpper: true);
+                            break;
+                        case LetterAccentType.Umlaut:
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode: true, forLower, forUpper: true);
+                            break;
+                        case LetterAccentType.All:
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode: true, forLower, forUpper: true);
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode: true, forLower, forUpper: true);
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode: true, forLower, forUpper: true);
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode: true, forLower, forUpper: true);
+                            value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode: true, forLower, forUpper: true);
+                            break;
+                        default:
+                            throw new SwitchCaseDefaultException(letterAccentType);
+                    }
                 }
             }
-        }
 
-        return result;
-    }
-
-    /// <summary>
-    /// Gets unique template keys from the input string and counts their occurrences.
-    /// </summary>
-    /// <param name="value">The input string containing template keys.</param>
-    /// <param name="templatePatternType">The type of template pattern to match.</param>
-    /// <param name="includeTemplatePattern">Determines whether to include the template pattern itself.</param>
-    /// <returns>A dictionary where keys are unique template keys, and values are the number of times each
-    /// key appears in the input string.</returns>
-    public static IDictionary<string, int> GetUniqueTemplateKeysWithOccurrence(
-        this string value,
-        TemplatePatternType templatePatternType = TemplatePatternType.HardBrackets,
-        bool includeTemplatePattern = false)
-    {
-        var templateKeys = value.GetTemplateKeys(
-            templatePatternType,
-            includeTemplatePattern);
-
-        var result = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-
-        foreach (var templateKey in templateKeys)
-        {
-            if (!result.TryAdd(templateKey, 1))
-            {
-                result[templateKey]++;
-            }
-        }
-
-        return result;
-    }
-
-    /// <summary>
-    /// Replaces multiple old string values with a single new value using the specified string comparison type.
-    /// </summary>
-    /// <param name="source">The source string to perform replacements on.</param>
-    /// <param name="oldValues">An enumerable collection of strings to be replaced. Null or empty values in the collection are ignored.</param>
-    /// <param name="newValue">The string to replace all occurrences of the old values with.</param>
-    /// <param name="comparison">The string comparison type to use when finding matches. Defaults to <see cref="StringComparison.Ordinal"/>.</param>
-    /// <returns>A string with all occurrences of the old values replaced with the new value, or the original source if it is null/empty or oldValues is null.</returns>
-    public static string Replace(
-        this string source,
-        IEnumerable<string> oldValues,
-        string newValue,
-        StringComparison comparison = StringComparison.Ordinal)
-    {
-        if (string.IsNullOrEmpty(source) || oldValues is null)
-        {
-            return source;
-        }
-
-        var result = source;
-
-        foreach (var oldValue in oldValues)
-        {
-            if (!string.IsNullOrEmpty(oldValue))
-            {
-                result = result.Replace(oldValue, newValue, comparison);
-            }
-        }
-
-        return result;
-    }
-
-    /// <summary>
-    /// Replaces a template key in the input string with a specified template value based on the given template pattern type.
-    /// </summary>
-    /// <param name="value">The input string containing template keys.</param>
-    /// <param name="templateKey">The template key to be replaced.</param>
-    /// <param name="templateValue">The value to replace the template key with.</param>
-    /// <param name="templatePatternType">The type of template pattern to match in the input string.</param>
-    /// <returns>The modified input string with the template key replaced by the template value.</returns>
-    public static string ReplaceTemplateKeyWithValue(
-        this string value,
-        string templateKey,
-        string templateValue,
-        TemplatePatternType templatePatternType = TemplatePatternType.HardBrackets)
-    {
-        if (string.IsNullOrEmpty(value) ||
-            templatePatternType == TemplatePatternType.None)
-        {
-            return value;
-        }
-
-        switch (templatePatternType)
-        {
-            case TemplatePatternType.SingleHardBrackets:
-                return value.Replace($"[{templateKey}]", templateValue, StringComparison.OrdinalIgnoreCase);
-            case TemplatePatternType.DoubleHardBrackets:
-                return value.Replace($"[[{templateKey}]]", templateValue, StringComparison.OrdinalIgnoreCase);
-            case TemplatePatternType.SingleCurlyBraces:
-                return value.Replace($"{{{templateKey}}}", templateValue, StringComparison.OrdinalIgnoreCase);
-            case TemplatePatternType.DoubleCurlyBraces:
-                return value.Replace($"{{{{{templateKey}}}}}", templateValue, StringComparison.OrdinalIgnoreCase);
-            case TemplatePatternType.HardBrackets:
-                value = value.Replace($"[[{templateKey}]]", templateValue, StringComparison.OrdinalIgnoreCase);
-                return value.Replace($"[{templateKey}]", templateValue, StringComparison.OrdinalIgnoreCase);
-            case TemplatePatternType.CurlyBraces:
-                value = value.Replace($"{{{{{templateKey}}}}}", templateValue, StringComparison.OrdinalIgnoreCase);
-                return value.Replace($"{{{templateKey}}}", templateValue, StringComparison.OrdinalIgnoreCase);
-            case TemplatePatternType.All:
-                value = value.Replace($"[[{templateKey}]]", templateValue, StringComparison.OrdinalIgnoreCase);
-                value = value.Replace($"[{templateKey}]", templateValue, StringComparison.OrdinalIgnoreCase);
-                value = value.Replace($"{{{{{templateKey}}}}}", templateValue, StringComparison.OrdinalIgnoreCase);
-                return value.Replace($"{{{templateKey}}}", templateValue, StringComparison.OrdinalIgnoreCase);
-            default:
-                throw new SwitchCaseDefaultException(templatePatternType);
-        }
-    }
-
-    /// <summary>
-    /// Replaces multiple template keys in the input string with their corresponding template values
-    /// based on the given template pattern type and a dictionary of key-value pairs.
-    /// </summary>
-    /// <param name="value">The input string containing template keys.</param>
-    /// <param name="templateKeyValues">A dictionary of key-value pairs where keys are template keys
-    /// and values are the replacements for those keys.</param>
-    /// <param name="templatePatternType">The type of template pattern to match in the input string.</param>
-    /// <returns>The modified input string with template keys replaced by their corresponding template values.</returns>
-    public static string ReplaceTemplateKeysWithValues(
-        this string value,
-        IDictionary<string, string> templateKeyValues,
-        TemplatePatternType templatePatternType = TemplatePatternType.HardBrackets)
-    {
-        if (string.IsNullOrEmpty(value) ||
-            templateKeyValues is null ||
-            templatePatternType == TemplatePatternType.None)
-        {
-            return value;
-        }
-
-        foreach (var templateKeyValue in templateKeyValues)
-        {
-            value = value.ReplaceTemplateKeyWithValue(
-                templateKeyValue.Key,
-                templateKeyValue.Value,
-                templatePatternType);
-        }
-
-        return value;
-    }
-
-    /// <summary>
-    /// Parses a string in ISO 8601 format to a <see cref="DateTime"/> object.
-    /// </summary>
-    /// <param name="value">The string in ISO 8601 format to parse.</param>
-    /// <returns>A <see cref="DateTime"/> object representing the parsed date.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="value"/> is <see langword="null"/>.</exception>
-    /// <exception cref="FormatException">Thrown when the string is not in valid ISO 8601 format.</exception>
-    public static DateTime ParseDateFromIso8601(this string value)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        if (TryParseDateFromIso8601(value, out var dateTime))
-        {
-            return dateTime;
-        }
-
-        throw new FormatException("Invalid ISO8601 format");
-    }
-
-    /// <summary>
-    /// Attempts to parse a string in ISO 8601 format to a <see cref="DateTime"/> object.
-    /// </summary>
-    /// <param name="value">The string in ISO 8601 format to parse.</param>
-    /// <param name="dateTime">When this method returns, contains the <see cref="DateTime"/> object if parsing succeeded; otherwise, the default value.</param>
-    /// <returns><see langword="true"/> if the string was successfully parsed; otherwise, <see langword="false"/>.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="value"/> is <see langword="null"/>.</exception>
-    public static bool TryParseDateFromIso8601(
-        this string value,
-        out DateTime dateTime)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        return DateTime.TryParseExact(
-            value,
-            GlobalizationConstants.DateTimeIso8601,
-            GlobalizationConstants.EnglishCultureInfo,
-            DateTimeStyles.None,
-            out dateTime);
-    }
-
-    /// <summary>
-    /// Attempts to parse a string to a <see cref="DateTime"/> object using the English culture.
-    /// </summary>
-    /// <param name="value">The string to parse.</param>
-    /// <param name="dateTime">When this method returns, contains the <see cref="DateTime"/> object if parsing succeeded; otherwise, <see cref="DateTime.MinValue"/>.</param>
-    /// <returns><see langword="true"/> if the string was successfully parsed; otherwise, <see langword="false"/>.</returns>
-    public static bool TryParseDate(
-        this string value,
-        out DateTime dateTime)
-        => TryParseDate(value, out dateTime, GlobalizationConstants.EnglishCultureInfo);
-
-    /// <summary>
-    /// Attempts to parse a string to a <see cref="DateTime"/> object using the specified culture and styles.
-    /// </summary>
-    /// <param name="value">The string to parse.</param>
-    /// <param name="dateTime">When this method returns, contains the <see cref="DateTime"/> object if parsing succeeded; otherwise, <see cref="DateTime.MinValue"/>.</param>
-    /// <param name="cultureInfo">The culture-specific format information.</param>
-    /// <param name="dateTimeStyles">The style elements that can be present in the input string. Defaults to <see cref="DateTimeStyles.None"/>.</param>
-    /// <returns><see langword="true"/> if the string was successfully parsed; otherwise, <see langword="false"/>.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="value"/> is <see langword="null"/>.</exception>
-    public static bool TryParseDate(
-        this string value,
-        out DateTime dateTime,
-        CultureInfo cultureInfo,
-        DateTimeStyles dateTimeStyles = DateTimeStyles.None)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        dateTime = DateTime.MinValue;
-        return !string.IsNullOrEmpty(value) &&
-               DateTime.TryParse(value, cultureInfo, dateTimeStyles, out dateTime);
-    }
-
-    /// <summary>
-    /// Attempts to parse a string into a <see cref="Version"/> object.
-    /// Handles input with brackets or braces and varying number of version components.
-    /// </summary>
-    /// <param name="value">The version string to parse.</param>
-    /// <param name="version">When this method returns, contains the <see cref="Version"/> object if parsing succeeded, or a default version if parsing failed.</param>
-    /// <returns><see langword="true" /> if the string was successfully parsed; otherwise, <see langword="false" />.</returns>
-    /// <exception cref="ArgumentNullException">Thrown if <paramref name="value"/> is <c>null</c>.</exception>
-    [SuppressMessage("Design", "CA1031:Do not catch general exception types", Justification = "OK.")]
-    public static bool TryParseVersion(
-        this string value,
-        out Version version)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        version = new Version();
-
-        if (value.IndexOfAny(TrimCharsForTryParseVersion) != -1)
-        {
-            value = value
-                .TrimStart('[').TrimEnd(']')
-                .TrimStart('(').TrimEnd(')')
-                .Trim(',');
-        }
-
-        var segments = value.Split('.');
-        if (segments.Length is > 4 or 0)
-        {
-            return false;
-        }
-
-        try
-        {
-            var major = segments.Length > 0 ? int.Parse(segments[0], NumberStyles.Any, GlobalizationConstants.EnglishCultureInfo) : 0;
-            var minor = segments.Length > 1 ? int.Parse(segments[1], NumberStyles.Any, GlobalizationConstants.EnglishCultureInfo) : 0;
-            var build = segments.Length > 2 ? int.Parse(segments[2], NumberStyles.Any, GlobalizationConstants.EnglishCultureInfo) : 0;
-            var revision = segments.Length > 3 ? int.Parse(segments[3], NumberStyles.Any, GlobalizationConstants.EnglishCultureInfo) : 0;
-            version = new Version(major, minor, build, revision);
-            return true;
-        }
-        catch
-        {
-            return false;
-        }
-    }
-
-    /// <summary>
-    /// Encodes the <paramref name="value"/> to Base64 in UTF8.
-    /// </summary>
-    /// <param name="value">The string value to encode</param>
-    public static string Base64Encode(this string value)
-        => value.Base64Encode(Encoding.UTF8);
-
-    /// <summary>
-    /// Encodes the <paramref name="value"/> to Base64 using the specified <paramref name="encoding"/>.
-    /// </summary>
-    /// <param name="value">The string value to encode.</param>
-    /// <param name="encoding">The encoding.</param>
-    public static string Base64Encode(
-        this string value,
-        Encoding encoding)
-    {
-        if (encoding is null)
-        {
-            throw new ArgumentNullException(nameof(encoding));
-        }
-
-        return Convert.ToBase64String(encoding.GetBytes(value));
-    }
-
-    /// <summary>
-    /// Decodes the <paramref name="base64EncodedData"/> <see langword="string"/> using UTF8.
-    /// </summary>
-    /// <param name="base64EncodedData">The Base64 encoded data.</param>
-    public static string Base64Decode(this string base64EncodedData)
-        => base64EncodedData.Base64Decode(Encoding.UTF8);
-
-    /// <summary>
-    /// Decodes the <paramref name="base64EncodedData"/> using the specified <paramref name="encoding"/>
-    /// </summary>
-    /// <param name="base64EncodedData">The Base64 encoded data.</param>
-    /// <param name="encoding">The encoding.</param>
-    public static string Base64Decode(
-        this string base64EncodedData,
-        Encoding encoding)
-    {
-        if (encoding is null)
-        {
-            throw new ArgumentNullException(nameof(encoding));
-        }
-
-        return encoding.GetString(Convert.FromBase64String(base64EncodedData));
-    }
-
-    /// <summary>
-    /// Encodes a JavaScript string by escaping special characters.
-    /// </summary>
-    /// <param name="javaScript">The JavaScript string to encode.</param>
-    /// <param name="htmlEncode">If set to <see langword="true" />, also performs HTML encoding on the result.</param>
-    /// <returns>The encoded JavaScript string.</returns>
-    public static string JavaScriptEncode(
-        this string javaScript,
-        bool htmlEncode)
-    {
-        if (string.IsNullOrEmpty(javaScript))
-        {
-            return javaScript;
-        }
-
-        javaScript = javaScript
-            .Replace("'", "\x27", StringComparison.Ordinal)
-            .Replace("\"", "\x22", StringComparison.Ordinal);
-        return htmlEncode
-            ? HttpUtility.HtmlEncode(javaScript)
-            : javaScript;
-    }
-
-    /// <summary>
-    /// Decodes a JavaScript string by unescaping special characters.
-    /// </summary>
-    /// <param name="javaScript">The JavaScript string to decode.</param>
-    /// <param name="htmlDecode">If set to <see langword="true" />, also performs HTML decoding before unescaping JavaScript characters.</param>
-    /// <returns>The decoded JavaScript string.</returns>
-    public static string JavaScriptDecode(
-        this string javaScript,
-        bool htmlDecode)
-    {
-        if (string.IsNullOrEmpty(javaScript))
-        {
-            return javaScript;
-        }
-
-        if (htmlDecode)
-        {
-            javaScript = HttpUtility.HtmlDecode(javaScript);
-        }
-
-        return javaScript
-            .Replace("\x27", "'", StringComparison.Ordinal)
-            .Replace("\x22", "\"", StringComparison.Ordinal);
-    }
-
-    /// <summary>
-    /// Encodes an XML string by escaping special characters (&amp;, ', &lt;, &gt;, ").
-    /// </summary>
-    /// <param name="xml">The XML string to encode.</param>
-    /// <returns>The encoded XML string with special characters escaped.</returns>
-    public static string XmlEncode(this string xml)
-    {
-        if (string.IsNullOrEmpty(xml))
-        {
-            return xml;
-        }
-
-        return xml
-            .Replace("&", "&amp;", StringComparison.Ordinal)
-            .Replace("'", "&#39;", StringComparison.Ordinal)
-            .Replace("<", "&lt;", StringComparison.Ordinal)
-            .Replace(">", "&gt;", StringComparison.Ordinal)
-            .Replace("\"", "&quot;", StringComparison.Ordinal);
-    }
-
-    /// <summary>
-    /// Decodes an XML string by unescaping special character entities (&amp;amp;, &amp;#39;, &amp;lt;, &amp;gt;, &amp;quot;).
-    /// </summary>
-    /// <param name="xml">The XML string to decode.</param>
-    /// <returns>The decoded XML string with special character entities replaced.</returns>
-    /// <remarks>
-    /// The ampersand entity (<c>&amp;amp;</c>) is decoded last so that already-decoded content
-    /// is not re-interpreted, keeping <see cref="XmlEncode"/>/<see cref="XmlDecode"/> a faithful round-trip.
-    /// </remarks>
-    public static string XmlDecode(this string xml)
-        => string.IsNullOrEmpty(xml)
-            ? xml
-            : xml
-                .Replace("&#39;", "'", StringComparison.Ordinal)
-                .Replace("&lt;", "<", StringComparison.Ordinal)
-                .Replace("&gt;", ">", StringComparison.Ordinal)
-                .Replace("&quot;", "\"", StringComparison.Ordinal)
-                .Replace("&amp;", "&", StringComparison.Ordinal);
-
-    /// <summary>
-    /// Sorts letters in the string alphabetically.
-    /// </summary>
-    /// <param name="value">The string to work on.</param>
-    /// <returns>The string sorted alphabetically.</returns>
-    public static string Alphabetize(this string value)
-    {
-        if (!value.IsAlphaNumericOnly())
-        {
-            return value;
-        }
-
-        // 1.
-        // Convert to char array.
-        var charArray = value.ToCharArray();
-
-        // 2.
-        // Sort letters.
-        Array.Sort(charArray);
-
-        // 3.
-        // Return modified string.
-        return new string(charArray);
-    }
-
-    /// <summary>
-    /// Normalizes the accents.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    /// <returns>The string that is normalize for accent-letter.</returns>
-    public static string NormalizeAccents(this string value)
-        => NormalizeAccents(value, LetterAccentType.All, decode: true, forLower: true, forUpper: true);
-
-    /// <summary>
-    /// Normalizes the accents.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    /// <param name="letterAccentType">Type of the letter accent.</param>
-    /// <param name="decode">if set to <see langword="true" /> [decode].</param>
-    /// <param name="forLower">if set to <see langword="true" /> [for lower].</param>
-    /// <param name="forUpper">if set to <see langword="true" /> [for upper].</param>
-    /// <returns>The string that is normalize for accent-letter.</returns>
-    [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
-    [SuppressMessage("Critical Code Smell", "S3776:Cognitive Complexity of methods should not be too high", Justification = "OK.")]
-    public static string NormalizeAccents(
-        this string value,
-        LetterAccentType letterAccentType,
-        bool decode,
-        bool forLower,
-        bool forUpper)
-    {
-        //// http://symbolcodes.tlt.psu.edu/web/codehtml.html
-        ////-------------------------------------------------------------
-        if (string.IsNullOrEmpty(value))
-        {
-            return value;
-        }
-
-        if (decode)
-        {
             if (forLower)
             {
                 // ReSharper disable once SwitchStatementMissingSomeCases
                 switch (letterAccentType)
                 {
                     case LetterAccentType.Grave:
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode: true, forLower: true, forUpper);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode, forLower: true, forUpper);
                         break;
                     case LetterAccentType.Acute:
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode: true, forLower: true, forUpper);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode, forLower: true, forUpper);
                         break;
                     case LetterAccentType.Circumflex:
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode: true, forLower: true, forUpper);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode, forLower: true, forUpper);
                         break;
                     case LetterAccentType.Tilde:
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode: true, forLower: true, forUpper);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode, forLower: true, forUpper);
                         break;
                     case LetterAccentType.Umlaut:
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode: true, forLower: true, forUpper);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode, forLower: true, forUpper);
                         break;
                     case LetterAccentType.All:
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode: true, forLower: true, forUpper);
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode: true, forLower: true, forUpper);
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode: true, forLower: true, forUpper);
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode: true, forLower: true, forUpper);
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode: true, forLower: true, forUpper);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode, forLower: true, forUpper);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode, forLower: true, forUpper);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode, forLower: true, forUpper);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode, forLower: true, forUpper);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode, forLower: true, forUpper);
                         break;
                     default:
                         throw new SwitchCaseDefaultException(letterAccentType);
                 }
             }
 
+            // ReSharper disable once InvertIf
             if (forUpper)
             {
                 // ReSharper disable once SwitchStatementMissingSomeCases
                 switch (letterAccentType)
                 {
                     case LetterAccentType.Grave:
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode: true, forLower, forUpper: true);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode, forLower, forUpper: true);
                         break;
                     case LetterAccentType.Acute:
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode: true, forLower, forUpper: true);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode, forLower, forUpper: true);
                         break;
                     case LetterAccentType.Circumflex:
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode: true, forLower, forUpper: true);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode, forLower, forUpper: true);
                         break;
                     case LetterAccentType.Tilde:
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode: true, forLower, forUpper: true);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode, forLower, forUpper: true);
                         break;
                     case LetterAccentType.Umlaut:
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode: true, forLower, forUpper: true);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode, forLower, forUpper: true);
                         break;
                     case LetterAccentType.All:
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode: true, forLower, forUpper: true);
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode: true, forLower, forUpper: true);
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode: true, forLower, forUpper: true);
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode: true, forLower, forUpper: true);
-                        value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode: true, forLower, forUpper: true);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode, forLower, forUpper: true);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode, forLower, forUpper: true);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode, forLower, forUpper: true);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode, forLower, forUpper: true);
+                        value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode, forLower, forUpper: true);
                         break;
                     default:
                         throw new SwitchCaseDefaultException(letterAccentType);
                 }
             }
-        }
 
-        if (forLower)
-        {
-            // ReSharper disable once SwitchStatementMissingSomeCases
-            switch (letterAccentType)
-            {
-                case LetterAccentType.Grave:
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode, forLower: true, forUpper);
-                    break;
-                case LetterAccentType.Acute:
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode, forLower: true, forUpper);
-                    break;
-                case LetterAccentType.Circumflex:
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode, forLower: true, forUpper);
-                    break;
-                case LetterAccentType.Tilde:
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode, forLower: true, forUpper);
-                    break;
-                case LetterAccentType.Umlaut:
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode, forLower: true, forUpper);
-                    break;
-                case LetterAccentType.All:
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode, forLower: true, forUpper);
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode, forLower: true, forUpper);
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode, forLower: true, forUpper);
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode, forLower: true, forUpper);
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode, forLower: true, forUpper);
-                    break;
-                default:
-                    throw new SwitchCaseDefaultException(letterAccentType);
-            }
-        }
-
-        // ReSharper disable once InvertIf
-        if (forUpper)
-        {
-            // ReSharper disable once SwitchStatementMissingSomeCases
-            switch (letterAccentType)
-            {
-                case LetterAccentType.Grave:
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode, forLower, forUpper: true);
-                    break;
-                case LetterAccentType.Acute:
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode, forLower, forUpper: true);
-                    break;
-                case LetterAccentType.Circumflex:
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode, forLower, forUpper: true);
-                    break;
-                case LetterAccentType.Tilde:
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode, forLower, forUpper: true);
-                    break;
-                case LetterAccentType.Umlaut:
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode, forLower, forUpper: true);
-                    break;
-                case LetterAccentType.All:
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Grave, decode, forLower, forUpper: true);
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Acute, decode, forLower, forUpper: true);
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Circumflex, decode, forLower, forUpper: true);
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Tilde, decode, forLower, forUpper: true);
-                    value = NormalizeAccentsHelper(value, LetterAccentType.Umlaut, decode, forLower, forUpper: true);
-                    break;
-                default:
-                    throw new SwitchCaseDefaultException(letterAccentType);
-            }
-        }
-
-        return value;
-    }
-
-    /// <summary>
-    /// Converts a string from camel case to a string where space is inserted before each capital letter.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    /// <returns>The string with space inserted before each capital letter.</returns>
-    /// [SuppressMessage("Microsoft.Globalization", "CA1308:NormalizeStringsToUppercase", Justification = "OK.")]
-    [SuppressMessage("Microsoft.Globalization", "CA1308:NormalizeStringsToUppercase", Justification = "OK.")]
-    public static string NormalizePascalCase(this string value)
-    {
-        if (string.IsNullOrEmpty(value))
-        {
             return value;
         }
 
-        var sb = new StringBuilder();
-        for (var i = 0; i < value.Length; i++)
+        /// <summary>
+        /// Converts a string from camel case to a string where space is inserted before each capital letter.
+        /// </summary>
+        /// <returns>The string with space inserted before each capital letter.</returns>
+        /// [SuppressMessage("Microsoft.Globalization", "CA1308:NormalizeStringsToUppercase", Justification = "OK.")]
+        [SuppressMessage("Microsoft.Globalization", "CA1308:NormalizeStringsToUppercase", Justification = "OK.")]
+        public string NormalizePascalCase()
         {
-            if (i > 0 && char.IsUpper(value[i]) && !char.IsUpper(value[i - 1]))
+            if (string.IsNullOrEmpty(value))
             {
-                sb.Append(' ');
-                if (i == value.Length - 1 || char.IsUpper(value[i + 1]))
-                {
-                    sb.Append(value[i]);
-                }
-                else
-                {
-                    sb.Append(value[i]
-                        .ToString(CultureInfo.InvariantCulture)
-                        .ToLowerInvariant());
-                }
-
-                continue;
+                return value;
             }
 
-            sb.Append(value[i]);
-        }
-
-        return sb.ToString();
-    }
-
-    /// <summary>
-    /// Humanizes (make more human-readable) an identifier-style string
-    /// in either camel case or snake case. For example, CamelCase will be converted to
-    /// Camel Case and Snake_Case will be converted to Snake Case.
-    /// </summary>
-    /// <param name="value">The identifier-style string.</param>
-    /// <returns>A <see cref="string" /> humanized.</returns>
-    public static string Humanize(this string value)
-    {
-        if (string.IsNullOrEmpty(value))
-        {
-            return value;
-        }
-
-        if (value.Length <= 1)
-        {
-            return value;
-        }
-
-        if (value.Any(x => x == '_'))
-        {
-            value = RxUnderscore.Value.Replace(value, " ");
-        }
-
-        if (value.Any(char.IsDigit))
-        {
-            var chars = value.ToCharArray();
-            var lengthMinusOne = chars.Length - 1;
             var sb = new StringBuilder();
-            for (var i = 0; i < chars.Length; i++)
+            for (var i = 0; i < value.Length; i++)
             {
-                sb.Append(chars[i]);
-                if (i != lengthMinusOne && char.IsDigit(chars[i]) && !char.IsDigit(chars[i + 1]))
+                if (i > 0 && char.IsUpper(value[i]) && !char.IsUpper(value[i - 1]))
                 {
                     sb.Append(' ');
+                    if (i == value.Length - 1 || char.IsUpper(value[i + 1]))
+                    {
+                        sb.Append(value[i]);
+                    }
+                    else
+                    {
+                        sb.Append(value[i]
+                            .ToString(CultureInfo.InvariantCulture)
+                            .ToLowerInvariant());
+                    }
+
+                    continue;
                 }
+
+                sb.Append(value[i]);
             }
 
-            value = sb.ToString();
+            return sb.ToString();
         }
 
-        value = RxCamelCase.Value.Replace(value, SplitCamelCaseString.Value);
-
-        return value;
-    }
-
-    /// <summary>
-    /// Converts the string to camel case format (first letter lowercase, subsequent words capitalized).
-    /// </summary>
-    /// <param name="value">The string to convert.</param>
-    /// <returns>The string in camel case format (e.g., "helloWorld").</returns>
-    [SuppressMessage("Microsoft.Globalization", "CA1308:NormalizeStringsToUppercase", Justification = "OK.")]
-    public static string CamelCase(this string value)
-    {
-        if (string.IsNullOrEmpty(value))
+        /// <summary>
+        /// Humanizes (make more human-readable) an identifier-style string
+        /// in either camel case or snake case. For example, CamelCase will be converted to
+        /// Camel Case and Snake_Case will be converted to Snake Case.
+        /// </summary>
+        /// <returns>A <see cref="string" /> humanized.</returns>
+        public string Humanize()
         {
+            if (string.IsNullOrEmpty(value))
+            {
+                return value;
+            }
+
+            if (value.Length <= 1)
+            {
+                return value;
+            }
+
+            if (value.Any(x => x == '_'))
+            {
+                value = RxUnderscore.Value.Replace(value, " ");
+            }
+
+            if (value.Any(char.IsDigit))
+            {
+                var chars = value.ToCharArray();
+                var lengthMinusOne = chars.Length - 1;
+                var sb = new StringBuilder();
+                for (var i = 0; i < chars.Length; i++)
+                {
+                    sb.Append(chars[i]);
+                    if (i != lengthMinusOne && char.IsDigit(chars[i]) && !char.IsDigit(chars[i + 1]))
+                    {
+                        sb.Append(' ');
+                    }
+                }
+
+                value = sb.ToString();
+            }
+
+            value = RxCamelCase.Value.Replace(value, SplitCamelCaseString.Value);
+
             return value;
         }
+
+        /// <summary>
+        /// Converts the string to camel case format (first letter lowercase, subsequent words capitalized).
+        /// </summary>
+        /// <returns>The string in camel case format (e.g., "helloWorld").</returns>
+        [SuppressMessage("Microsoft.Globalization", "CA1308:NormalizeStringsToUppercase", Justification = "OK.")]
+        public string CamelCase()
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return value;
+            }
 
 #if NETSTANDARD2_0
-        return value.Length <= 1
-            ? value
-            : value
-                .Substring(0, 1)
-                .ToLowerInvariant() +
-                value.Substring(1);
+            return value.Length <= 1
+                ? value
+                : value
+                    .Substring(0, 1)
+                    .ToLowerInvariant() +
+                    value.Substring(1);
 #else
-        if (value.Length == 1)
-        {
-            return value.ToLowerInvariant();
-        }
-
-        Span<char> buffer = stackalloc char[1];
-        buffer[0] = char.ToLowerInvariant(value[0]);
-
-        return string.Concat(buffer, value.AsSpan(1));
-#endif
-    }
-
-    /// <summary>
-    /// Converts the string to Pascal case format (each word capitalized) using default separators (space, hyphen, underscore).
-    /// </summary>
-    /// <param name="value">The string to convert.</param>
-    /// <param name="removeSeparators">If set to <see langword="true" />, removes all separator characters from the result.</param>
-    /// <returns>The string in Pascal case format (e.g., "HelloWorld" or "Hello World").</returns>
-    public static string PascalCase(
-        this string value,
-        bool removeSeparators = false)
-    {
-        if (string.IsNullOrEmpty(value))
-        {
-            return value;
-        }
-
-        char[] c = { ' ', '-', '_' };
-        return PascalCase(value, c, removeSeparators);
-    }
-
-    /// <summary>
-    /// Converts the string to Pascal case format (each word capitalized) using custom separator characters.
-    /// </summary>
-    /// <param name="value">The string to convert.</param>
-    /// <param name="separators">An array of characters to use as word separators.</param>
-    /// <param name="removeSeparators">If set to <see langword="true" />, removes all separator characters from the result.</param>
-    /// <returns>The string in Pascal case format.</returns>
-    [SuppressMessage("StyleCop.CSharp.SpacingRules", "SA1011:Closing square brackets should be spaced correctly", Justification = "OK.")]
-    [SuppressMessage("Microsoft.Globalization", "CA1308:NormalizeStringsToUppercase", Justification = "OK.")]
-    [SuppressMessage("Critical Code Smell", "S3776:Cognitive Complexity of methods should not be too high", Justification = "OK.")]
-    [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
-    public static string PascalCase(
-        this string value,
-        char[]? separators,
-        bool removeSeparators = false)
-    {
-        if (string.IsNullOrEmpty(value) || separators is null)
-        {
-            return value;
-        }
-
-        if (separators.Length <= 0)
-        {
-            return value
-                       .Substring(0, 1)
-                       .ToUpperInvariant() +
-                   value
-                       .Substring(1)
-                       .ToLowerInvariant();
-        }
-
-        if (separators.Length == 1 && value.IndexOfAny(separators) == -1)
-        {
-            return value
-                       .Substring(0, 1)
-                       .ToUpperInvariant() +
-                   value
-                       .Substring(1)
-                       .ToLowerInvariant();
-        }
-
-        var strArray = value.Split(separators, StringSplitOptions.RemoveEmptyEntries);
-        for (var i = 0; i < strArray.Length; i++)
-        {
-            var tmp = strArray[i]
-                          .Substring(0, 1)
-                          .ToUpperInvariant() +
-                      strArray[i]
-                          .Substring(1)
-                          .ToLowerInvariant();
-
-            for (var j = 1; j < strArray[i].Length - 1; j++)
+            if (value.Length == 1)
             {
-                var c1 = strArray[i][j - 1];
-                var c2 = strArray[i][j];
-                var c3 = strArray[i][j + 1];
-                if (char.IsLower(c1) && char.IsUpper(c2) && char.IsLower(c3))
+                return value.ToLowerInvariant();
+            }
+
+            Span<char> buffer = stackalloc char[1];
+            buffer[0] = char.ToLowerInvariant(value[0]);
+
+            return string.Concat(buffer, value.AsSpan(1));
+#endif
+        }
+
+        /// <summary>
+        /// Converts the string to Pascal case format (each word capitalized) using default separators (space, hyphen, underscore).
+        /// </summary>
+        /// <param name="removeSeparators">If set to <see langword="true" />, removes all separator characters from the result.</param>
+        /// <returns>The string in Pascal case format (e.g., "HelloWorld" or "Hello World").</returns>
+        public string PascalCase(bool removeSeparators = false)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return value;
+            }
+
+            char[] c = { ' ', '-', '_' };
+            return PascalCase(value, c, removeSeparators);
+        }
+
+        /// <summary>
+        /// Converts the string to Pascal case format (each word capitalized) using custom separator characters.
+        /// </summary>
+        /// <param name="separators">An array of characters to use as word separators.</param>
+        /// <param name="removeSeparators">If set to <see langword="true" />, removes all separator characters from the result.</param>
+        /// <returns>The string in Pascal case format.</returns>
+        [SuppressMessage("StyleCop.CSharp.SpacingRules", "SA1011:Closing square brackets should be spaced correctly", Justification = "OK.")]
+        [SuppressMessage("Microsoft.Globalization", "CA1308:NormalizeStringsToUppercase", Justification = "OK.")]
+        [SuppressMessage("Critical Code Smell", "S3776:Cognitive Complexity of methods should not be too high", Justification = "OK.")]
+        [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
+        public string PascalCase(
+            char[]? separators,
+            bool removeSeparators = false)
+        {
+            if (string.IsNullOrEmpty(value) || separators is null)
+            {
+                return value;
+            }
+
+            if (separators.Length <= 0)
+            {
+                return value
+                           .Substring(0, 1)
+                           .ToUpperInvariant() +
+                       value
+                           .Substring(1)
+                           .ToLowerInvariant();
+            }
+
+            if (separators.Length == 1 && value.IndexOfAny(separators) == -1)
+            {
+                return value
+                           .Substring(0, 1)
+                           .ToUpperInvariant() +
+                       value
+                           .Substring(1)
+                           .ToLowerInvariant();
+            }
+
+            var strArray = value.Split(separators, StringSplitOptions.RemoveEmptyEntries);
+            for (var i = 0; i < strArray.Length; i++)
+            {
+                var tmp = strArray[i]
+                              .Substring(0, 1)
+                              .ToUpperInvariant() +
+                          strArray[i]
+                              .Substring(1)
+                              .ToLowerInvariant();
+
+                for (var j = 1; j < strArray[i].Length - 1; j++)
                 {
-                    tmp = tmp.ReplaceAt(j, c2);
+                    var c1 = strArray[i][j - 1];
+                    var c2 = strArray[i][j];
+                    var c3 = strArray[i][j + 1];
+                    if (char.IsLower(c1) && char.IsUpper(c2) && char.IsLower(c3))
+                    {
+                        tmp = tmp.ReplaceAt(j, c2);
+                    }
+                }
+
+                strArray[i] = tmp;
+            }
+
+            var sb = new StringBuilder();
+            for (var i = 0; i < strArray.Length; i++)
+            {
+                sb.Append(strArray[i]);
+                if (removeSeparators)
+                {
+                    continue;
+                }
+
+                if (i != strArray.Length - 1)
+                {
+                    sb.Append(value.AsSpan(sb.Length, 1));
                 }
             }
 
-            strArray[i] = tmp;
+            return sb.ToString();
         }
 
-        var sb = new StringBuilder();
-        for (var i = 0; i < strArray.Length; i++)
+        /// <summary>
+        /// Splits an identifier-like text into its words. A word ends at any character that is not a letter or a digit
+        /// (which is dropped), where a lower-case letter or a digit is followed by an upper-case letter ("myPet" gives
+        /// "my", "Pet"), and before the last upper-case letter of an acronym that is followed by a lower-case letter
+        /// ("XMLParser" gives "XML", "Parser").
+        /// </summary>
+        /// <returns>The words in order, as written; an empty list for <see langword="null"/> or empty text.</returns>
+        /// <example>
+        /// <code>
+        /// "getPetById".SplitIntoWords();   // ["get", "Pet", "By", "Id"]
+        /// "XMLParser.v2".SplitIntoWords(); // ["XML", "Parser", "v2"]
+        /// </code>
+        /// </example>
+        public IReadOnlyList<string> SplitIntoWords()
         {
-            sb.Append(strArray[i]);
-            if (removeSeparators)
+            var words = new List<string>();
+            if (string.IsNullOrEmpty(value))
             {
-                continue;
+                return words;
             }
 
-            if (i != strArray.Length - 1)
+            var currentWord = new StringBuilder();
+            for (var i = 0; i < value.Length; i++)
             {
-                sb.Append(value.AsSpan(sb.Length, 1));
+                var c = value[i];
+                if (!char.IsLetterOrDigit(c))
+                {
+                    AddWordIfNotEmpty(words, currentWord);
+                    continue;
+                }
+
+                if (i > 0 && char.IsUpper(c))
+                {
+                    var previous = value[i - 1];
+                    var isWordBoundary = char.IsLower(previous) ||
+                                         char.IsDigit(previous) ||
+                                         (char.IsUpper(previous) &&
+                                          i + 1 < value.Length &&
+                                          char.IsLower(value[i + 1]));
+                    if (isWordBoundary)
+                    {
+                        AddWordIfNotEmpty(words, currentWord);
+                    }
+                }
+
+                currentWord.Append(c);
             }
-        }
 
-        return sb.ToString();
-    }
-
-    /// <summary>
-    /// Splits an identifier-like text into its words. A word ends at any character that is not a letter or a digit
-    /// (which is dropped), where a lower-case letter or a digit is followed by an upper-case letter ("myPet" gives
-    /// "my", "Pet"), and before the last upper-case letter of an acronym that is followed by a lower-case letter
-    /// ("XMLParser" gives "XML", "Parser").
-    /// </summary>
-    /// <param name="value">The text to split, e.g. "myPetStore", "my-pet_store", "XMLParser" or "api31Features".</param>
-    /// <returns>The words in order, as written; an empty list for <see langword="null"/> or empty text.</returns>
-    /// <example>
-    /// <code>
-    /// "getPetById".SplitIntoWords();   // ["get", "Pet", "By", "Id"]
-    /// "XMLParser.v2".SplitIntoWords(); // ["XML", "Parser", "v2"]
-    /// </code>
-    /// </example>
-    public static IReadOnlyList<string> SplitIntoWords(this string value)
-    {
-        var words = new List<string>();
-        if (string.IsNullOrEmpty(value))
-        {
+            AddWordIfNotEmpty(words, currentWord);
             return words;
         }
 
-        var currentWord = new StringBuilder();
-        for (var i = 0; i < value.Length; i++)
+        /// <summary>
+        /// Converts an identifier-like text to the given casing style. The text is split into words with
+        /// <see cref="SplitIntoWords"/>, so any input style works ("myPetStore", "my-pet-store", "MY_PET_STORE", "my.pet store").
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Each word is re-cased as a whole, so acronyms lose their capitals: "XMLParser" becomes "XmlParser" in PascalCase.
+        /// Casing uses <see cref="InvariantCasingHelper"/>, so the result is the same on every platform.
+        /// </para>
+        /// <para>
+        /// Unlike <see cref="PascalCase(string, bool)"/> and <see cref="CamelCase(string)"/>, which only split at
+        /// separators, this method also splits at case changes, digits followed by capitals and any other non-alphanumeric
+        /// character.
+        /// </para>
+        /// </remarks>
+        /// <param name="casingStyle">The casing style to produce. <see cref="CasingStyle.None"/> returns the text unchanged.</param>
+        /// <returns>The converted text; <see langword="null"/> or empty text is returned as it is.</returns>
+        /// <exception cref="SwitchCaseDefaultException">Thrown when <paramref name="casingStyle"/> is not a defined value.</exception>
+        /// <example>
+        /// <code>
+        /// "getPetById".ToCasingStyle(CasingStyle.PascalCase);       // "GetPetById"
+        /// "XMLParser".ToCasingStyle(CasingStyle.CamelCase);         // "xmlParser"
+        /// "MyPetStore".ToCasingStyle(CasingStyle.KebabCase);        // "my-pet-store"
+        /// "my-pet-store".ToCasingStyle(CasingStyle.SnakeCase);      // "my_pet_store"
+        /// "myPetStore".ToCasingStyle(CasingStyle.UpperSnakeCase);   // "MY_PET_STORE"
+        /// </code>
+        /// </example>
+        public string ToCasingStyle(CasingStyle casingStyle)
         {
-            var c = value[i];
-            if (!char.IsLetterOrDigit(c))
+            if (string.IsNullOrEmpty(value) || casingStyle == CasingStyle.None)
             {
-                AddWordIfNotEmpty(words, currentWord);
-                continue;
+                return value;
             }
 
-            if (i > 0 && char.IsUpper(c))
+            var words = value.SplitIntoWords();
+            switch (casingStyle)
             {
-                var previous = value[i - 1];
-                var isWordBoundary = char.IsLower(previous) ||
-                                     char.IsDigit(previous) ||
-                                     (char.IsUpper(previous) &&
-                                      i + 1 < value.Length &&
-                                      char.IsLower(value[i + 1]));
-                if (isWordBoundary)
-                {
-                    AddWordIfNotEmpty(words, currentWord);
-                }
+                case CasingStyle.PascalCase:
+                    return string.Concat(words.Select(CapitalizeWord));
+                case CasingStyle.CamelCase:
+                    return string.Concat(words.Select((word, index) => index == 0
+                        ? InvariantCasingHelper.ToLower(word)
+                        : CapitalizeWord(word)));
+                case CasingStyle.KebabCase:
+                    return string.Join("-", words.Select(InvariantCasingHelper.ToLower));
+                case CasingStyle.SnakeCase:
+                    return string.Join("_", words.Select(InvariantCasingHelper.ToLower));
+                case CasingStyle.UpperSnakeCase:
+                    return string.Join("_", words.Select(InvariantCasingHelper.ToUpper));
+                default:
+                    throw new SwitchCaseDefaultException(casingStyle);
             }
-
-            currentWord.Append(c);
         }
 
-        AddWordIfNotEmpty(words, currentWord);
-        return words;
-    }
-
-    /// <summary>
-    /// Converts an identifier-like text to the given casing style. The text is split into words with
-    /// <see cref="SplitIntoWords"/>, so any input style works ("myPetStore", "my-pet-store", "MY_PET_STORE", "my.pet store").
-    /// </summary>
-    /// <remarks>
-    /// <para>
-    /// Each word is re-cased as a whole, so acronyms lose their capitals: "XMLParser" becomes "XmlParser" in PascalCase.
-    /// Casing uses <see cref="InvariantCasingHelper"/>, so the result is the same on every platform.
-    /// </para>
-    /// <para>
-    /// Unlike <see cref="PascalCase(string, bool)"/> and <see cref="CamelCase(string)"/>, which only split at
-    /// separators, this method also splits at case changes, digits followed by capitals and any other non-alphanumeric
-    /// character.
-    /// </para>
-    /// </remarks>
-    /// <param name="value">The text to convert.</param>
-    /// <param name="casingStyle">The casing style to produce. <see cref="CasingStyle.None"/> returns the text unchanged.</param>
-    /// <returns>The converted text; <see langword="null"/> or empty text is returned as it is.</returns>
-    /// <exception cref="SwitchCaseDefaultException">Thrown when <paramref name="casingStyle"/> is not a defined value.</exception>
-    /// <example>
-    /// <code>
-    /// "getPetById".ToCasingStyle(CasingStyle.PascalCase);       // "GetPetById"
-    /// "XMLParser".ToCasingStyle(CasingStyle.CamelCase);         // "xmlParser"
-    /// "MyPetStore".ToCasingStyle(CasingStyle.KebabCase);        // "my-pet-store"
-    /// "my-pet-store".ToCasingStyle(CasingStyle.SnakeCase);      // "my_pet_store"
-    /// "myPetStore".ToCasingStyle(CasingStyle.UpperSnakeCase);   // "MY_PET_STORE"
-    /// </code>
-    /// </example>
-    public static string ToCasingStyle(
-        this string value,
-        CasingStyle casingStyle)
-    {
-        if (string.IsNullOrEmpty(value) || casingStyle == CasingStyle.None)
+        /// <summary>
+        /// Ensure the newline characters are the platform dependent System.Environment.Newline.
+        /// </summary>
+        /// <remarks>
+        /// This method transform Windows, Unix, Mac newline characters to
+        /// the platform dependent System.Environment.Newline.
+        /// "\r\n" (\u000D\u000A) for Windows
+        /// "\n" (\u000A) for Unix
+        /// "\r" (\u000D) for Mac
+        /// </remarks>
+        public string EnsureEnvironmentNewLines()
         {
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
+
+            switch (Environment.NewLine)
+            {
+                case "\r\n":
+                    // Windows - Streamline to '\n' and then to '\r\n'
+                    value = value
+                        .Replace("\r\n", "\n", StringComparison.Ordinal)
+                        .Replace('\r', '\n');
+                    value = value
+                        .Replace("\n", "\r\n", StringComparison.Ordinal);
+                    break;
+                case "\n":
+                    // Unix
+                    value = value
+                        .Replace("\r\n", "\n", StringComparison.Ordinal)
+                        .Replace('\r', '\n');
+                    break;
+                case "\r":
+                    // Mac
+                    value = value
+                        .Replace("\r\n", "\r", StringComparison.Ordinal)
+                        .Replace('\n', '\r');
+                    break;
+            }
+
             return value;
         }
 
-        var words = value.SplitIntoWords();
-        switch (casingStyle)
-        {
-            case CasingStyle.PascalCase:
-                return string.Concat(words.Select(CapitalizeWord));
-            case CasingStyle.CamelCase:
-                return string.Concat(words.Select((word, index) => index == 0
-                    ? InvariantCasingHelper.ToLower(word)
-                    : CapitalizeWord(word)));
-            case CasingStyle.KebabCase:
-                return string.Join("-", words.Select(InvariantCasingHelper.ToLower));
-            case CasingStyle.SnakeCase:
-                return string.Join("_", words.Select(InvariantCasingHelper.ToLower));
-            case CasingStyle.UpperSnakeCase:
-                return string.Join("_", words.Select(InvariantCasingHelper.ToUpper));
-            default:
-                throw new SwitchCaseDefaultException(casingStyle);
-        }
-    }
-
-    /// <summary>
-    /// Ensure the newline characters are the platform dependent System.Environment.Newline.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    /// <remarks>
-    /// This method transform Windows, Unix, Mac newline characters to
-    /// the platform dependent System.Environment.Newline.
-    /// "\r\n" (\u000D\u000A) for Windows
-    /// "\n" (\u000A) for Unix
-    /// "\r" (\u000D) for Mac
-    /// </remarks>
-    public static string EnsureEnvironmentNewLines(this string value)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        switch (Environment.NewLine)
-        {
-            case "\r\n":
-                // Windows - Streamline to '\n' and then to '\r\n'
-                value = value
-                    .Replace("\r\n", "\n", StringComparison.Ordinal)
-                    .Replace('\r', '\n');
-                value = value
-                    .Replace("\n", "\r\n", StringComparison.Ordinal);
-                break;
-            case "\n":
-                // Unix
-                value = value
-                    .Replace("\r\n", "\n", StringComparison.Ordinal)
-                    .Replace('\r', '\n');
-                break;
-            case "\r":
-                // Mac
-                value = value
-                    .Replace("\r\n", "\r", StringComparison.Ordinal)
-                    .Replace('\n', '\r');
-                break;
-        }
-
-        return value;
-    }
-
-    /// <summary>
-    /// Normalizes all line endings to the current environment's newline format and splits the string into an array of lines.
-    /// </summary>
-    /// <param name="value">The string to normalize and split.</param>
-    /// <returns>An array of strings where each element represents a line from the original string, split using <see cref="Environment.NewLine"/>.</returns>
-    public static string[] EnsureEnvironmentNewLinesAndSplit(this string value)
-        => value
-            .EnsureEnvironmentNewLines()
+        /// <summary>
+        /// Normalizes all line endings to the current environment's newline format and splits the string into an array of lines.
+        /// </summary>
+        /// <returns>An array of strings where each element represents a line from the original string, split using <see cref="Environment.NewLine"/>.</returns>
+        public string[] EnsureEnvironmentNewLinesAndSplit()
+            => value
+                .EnsureEnvironmentNewLines()
 #if NETSTANDARD2_0
-            .Split(new[] { Environment.NewLine }, StringSplitOptions.None);
+                .Split(new[] { Environment.NewLine }, StringSplitOptions.None);
 #else
-            .Split(Environment.NewLine);
+                .Split(Environment.NewLine);
 #endif
 
-    /// <summary>
-    /// Ensures the first character to upper.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    public static string EnsureFirstCharacterToUpper(this string value)
-    {
-        if (value is null)
+        /// <summary>
+        /// Ensures the first character to upper.
+        /// </summary>
+        public string EnsureFirstCharacterToUpper()
         {
-            throw new ArgumentNullException(nameof(value));
-        }
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
 
-        return value.Length switch
-        {
-            0 => value,
-            1 => value.ToUpper(CultureInfo.CurrentCulture),
+            return value.Length switch
+            {
+                0 => value,
+                1 => value.ToUpper(CultureInfo.CurrentCulture),
 #if NETSTANDARD2_0
-            _ => char
-                    .ToUpper(value[0], CultureInfo.CurrentCulture)
-                    .ToString() +
-                value.Substring(1),
-#else
-            _ => string.Concat(
-                new string(char.ToUpper(value[0], CultureInfo.CurrentCulture), 1),
-                value.AsSpan(1)),
-#endif
-        };
-    }
-
-    /// <summary>
-    /// Ensures the first character to lower.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    public static string EnsureFirstCharacterToLower(this string value)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        return value.Length switch
-        {
-            0 => value,
-            1 => value.ToLower(CultureInfo.CurrentCulture),
-#if NETSTANDARD2_0
-            _ => char
-                    .ToLower(value[0], CultureInfo.CurrentCulture)
-                    .ToString() +
+                _ => char
+                        .ToUpper(value[0], CultureInfo.CurrentCulture)
+                        .ToString() +
                     value.Substring(1),
 #else
-            _ => string.Concat(
-                new string(char.ToLower(value[0], CultureInfo.CurrentCulture), 1),
-                value.AsSpan(1)),
+                _ => string.Concat(
+                    new string(char.ToUpper(value[0], CultureInfo.CurrentCulture), 1),
+                    value.AsSpan(1)),
 #endif
-        };
-    }
-
-    /// <summary>
-    /// Ensures the string-value ends with a '.'.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    public static string EnsureEndsWithDot(this string value)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
+            };
         }
 
-        return value.EndsWith('.')
-            ? value
-            : $"{value}.";
-    }
-
-    /// <summary>
-    /// Ensures the string-value ends with a ':'.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    public static string EnsureEndsWithColon(this string value)
-    {
-        if (value is null)
+        /// <summary>
+        /// Ensures the first character to lower.
+        /// </summary>
+        public string EnsureFirstCharacterToLower()
         {
-            throw new ArgumentNullException(nameof(value));
-        }
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
 
-        return value.EndsWith(':')
-            ? value
-            : $"{value}:";
-    }
-
-    /// <summary>
-    /// Ensures the singular.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    public static string EnsureSingular(this string value)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        if (value.Length < 2)
-        {
-            return value;
-        }
-
-        return value.EndsWith('s')
-            ? value.Substring(0, value.Length - 1)
-            : value;
-    }
-
-    /// <summary>
-    /// Ensures the plural.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    public static string EnsurePlural(this string value)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        if (value.Length < 2)
-        {
-            return value;
-        }
-
-        return value.EndsWith('s')
-            ? value
-            : value + "s";
-    }
-
-    /// <summary>
-    /// Ensures the first character to upper and singular.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    public static string EnsureFirstCharacterToUpperAndSingular(
-        this string value)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        return EnsureFirstCharacterToUpper(EnsureSingular(value));
-    }
-
-    /// <summary>
-    /// Ensures the first character to upper and plural.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    public static string EnsureFirstCharacterToUpperAndPlural(this string value)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        return EnsureFirstCharacterToUpper(EnsurePlural(value));
-    }
-
-    /// <summary>
-    /// Determines whether a string contains a specified value.
-    /// </summary>
-    /// <param name="value">The string to work on.</param>
-    /// <param name="containsValue">The string to compare with.</param>
-    /// <param name="ignoreCaseSensitive">if set to <see langword="true" /> ignore case sensitive.</param>
-    /// <returns>
-    ///   <see langword="true" /> if input string contains a value from specified value; otherwise, <see langword="false" />.
-    /// </returns>
-    public static bool Contains(
-        this string value,
-        string containsValue,
-        bool ignoreCaseSensitive = true)
-    {
-        if (string.IsNullOrEmpty(value) ||
-            string.IsNullOrEmpty(containsValue))
-        {
-            return false;
-        }
-
-        return value.Contains(containsValue, ignoreCaseSensitive ? StringComparison.CurrentCultureIgnoreCase : StringComparison.CurrentCulture);
-    }
-
-    /// <summary>
-    /// Determines whether a chars contains all specified values.
-    /// </summary>
-    /// <param name="value">The string to work on.</param>
-    /// <param name="containsValues">The chars to compare with.</param>
-    /// <param name="ignoreCaseSensitive">if set to <see langword="true" /> ignore case sensitive.</param>
-    /// <returns>
-    ///   <see langword="true" /> if input string contains a value from specified char-values; otherwise, <see langword="false" />.
-    /// </returns>
-    public static bool Contains(
-        this string value,
-        char[] containsValues,
-        bool ignoreCaseSensitive = true)
-    {
-        if (string.IsNullOrEmpty(value) ||
-            containsValues is null ||
-            containsValues.Length == 0)
-        {
-            return false;
-        }
-
-        return containsValues.All(x => Contains(value, x.ToString(), ignoreCaseSensitive));
-    }
-
-    /// <summary>
-    /// Determines whether a string contains all specified values.
-    /// </summary>
-    /// <param name="value">The string to work on.</param>
-    /// <param name="containsValues">The strings to compare with.</param>
-    /// <param name="ignoreCaseSensitive">if set to <see langword="true" /> ignore case sensitive.</param>
-    /// <returns>
-    ///   <see langword="true" /> if input string contains a value from specified string-values; otherwise, <see langword="false" />.
-    /// </returns>
-    public static bool Contains(
-        this string value,
-        string[] containsValues,
-        bool ignoreCaseSensitive = true)
-    {
-        if (string.IsNullOrEmpty(value) ||
-            containsValues is null ||
-            containsValues.Length == 0)
-        {
-            return false;
-        }
-
-        return containsValues.All(x => Contains(value, x, ignoreCaseSensitive));
-    }
-
-    /// <summary>
-    /// Cuts the specified value.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    /// <param name="maxLength">Length of the max.</param>
-    /// <param name="appendValue">The append value.</param>
-    /// <returns>The string that is cutoff by the max-length and appended with the appendValue.</returns>
-    public static string Cut(
-        this string value,
-        int maxLength,
-        string appendValue = "...")
-        => Truncate(value, maxLength, appendValue);
-
-    /// <summary>
-    /// Replaces at.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    /// <param name="index">The index.</param>
-    /// <param name="newChar">The new character.</param>
-    public static string ReplaceAt(
-        this string value,
-        int index,
-        char newChar)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        var chars = value.ToCharArray();
-        chars[index] = newChar;
-        return new string(chars);
-    }
-
-    /// <summary>
-    /// Returns a new string in which all occurrences of specified strings are replaced by other specified strings.
-    /// </summary>
-    /// <param name="value">The string to filter.</param>
-    /// <param name="replacements">The replacements definition.</param>
-    /// <returns>The filtered string.</returns>
-    public static string ReplaceMany(
-        this string value,
-        IDictionary<string, string> replacements)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        if (replacements is null)
-        {
-            throw new ArgumentNullException(nameof(replacements));
-        }
-
-        return replacements.Aggregate(value, (current, item) => current.Replace(item.Key, item.Value, StringComparison.Ordinal));
-    }
-
-    /// <summary>
-    /// Returns a new string in which all occurrences of specified characters are replaced by a specified character.
-    /// </summary>
-    /// <param name="value">The string to filter.</param>
-    /// <param name="chars">The characters to replace.</param>
-    /// <param name="replacement">The replacement character.</param>
-    /// <returns>The filtered string.</returns>
-    public static string ReplaceMany(
-        this string value,
-        char[] chars,
-        char replacement)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        if (chars is null)
-        {
-            throw new ArgumentNullException(nameof(chars));
-        }
-
-        return chars.Aggregate(value, (current, c) => current.Replace(c, replacement));
-    }
-
-    /// <summary>
-    /// Replace the newline characters with the newValue.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    /// <param name="newValue">The new value for NewLine.</param>
-    /// <remarks>
-    /// This method don't use the platform dependent System.Environment.Newline
-    /// but instead works for all platforms as Windows, Unix and Mac.
-    /// "\r\n" (\u000D\u000A) for Windows
-    /// "\n" (\u000A) for Unix
-    /// "\r" (\u000D) for Mac
-    /// </remarks>
-    public static string ReplaceNewLines(
-        this string value,
-        string newValue)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        return value
-            .Replace("\r\n", newValue, StringComparison.Ordinal)
-            .Replace("\n", newValue, StringComparison.Ordinal)
-            .Replace("\r", newValue, StringComparison.Ordinal);
-    }
-
-    /// <summary>
-    /// Remove the newline characters with the string.Empty.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    /// <remarks>
-    /// This method don't use the platform dependent System.Environment.Newline
-    /// but instead works for all platforms as Windows, Unix and Mac.
-    /// "\r\n" (\u000D\u000A) for Windows
-    /// "\n" (\u000A) for Unix
-    /// "\r" (\u000D) for Mac
-    /// </remarks>
-    public static string RemoveNewLines(this string value)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        return value.ReplaceNewLines(string.Empty);
-    }
-
-    /// <summary>
-    /// Remove a specified string from the string if occurs in the start of the string.
-    /// </summary>
-    /// <param name="value">The string to work on.</param>
-    /// <param name="startValue">The string to compare with.</param>
-    /// <param name="ignoreCaseSensitive">if set to <see langword="true" /> ignore case sensitive.</param>
-    /// <returns>The string that remains after a specified string are removed from the start of the current string.</returns>
-    public static string RemoveStart(
-        this string value,
-        string startValue,
-        bool ignoreCaseSensitive = true)
-    {
-        if (string.IsNullOrEmpty(value) ||
-            string.IsNullOrEmpty(startValue))
-        {
-            return string.Empty;
-        }
-
-        if (ignoreCaseSensitive && value.StartsWith(startValue, StringComparison.OrdinalIgnoreCase))
-        {
-            return value.Substring(startValue.Length);
-        }
-
-        return value.StartsWith(startValue, StringComparison.Ordinal) ? value.Substring(startValue.Length) : value;
-    }
-
-    /// <summary>
-    /// Remove a specified string from the string if occure in the end of the string.
-    /// </summary>
-    /// <param name="value">The string to work on.</param>
-    /// <param name="endValue">The string to compare with.</param>
-    /// <param name="ignoreCaseSensitive">if set to <see langword="true" /> ignore case sensitive.</param>
-    /// <returns>The string that remains after a specified string are removed from the end of the current string.</returns>
-    public static string RemoveEnd(
-        this string value,
-        string endValue,
-        bool ignoreCaseSensitive = true)
-    {
-        if (string.IsNullOrEmpty(value) ||
-            string.IsNullOrEmpty(endValue))
-        {
-            return string.Empty;
-        }
-
-        if (ignoreCaseSensitive && value.EndsWith(endValue, StringComparison.OrdinalIgnoreCase))
-        {
-            return value.Substring(0, value.Length - endValue.Length);
-        }
-
-        return value.EndsWith(endValue, StringComparison.Ordinal) ? value.Substring(0, value.Length - endValue.Length) : value;
-    }
-
-    /// <summary>
-    /// Removes the ending slash if exist.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    /// <exception cref="System.ArgumentNullException">value.</exception>
-    public static string RemoveEndingSlashIfExist(this string value)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        return value.EndsWith('/')
-            ? value.Substring(0, value.Length - 1)
-            : value;
-    }
-
-    /// <summary>
-    /// Removes the data crap.
-    /// </summary>
-    /// <param name="value">The string to work on.</param>
-    /// <returns>The string without non-printable character.</returns>
-    public static string RemoveDataCrap(this string value)
-    {
-        if (string.IsNullOrEmpty(value))
-        {
-            return value;
-        }
-
-        var sb = new StringBuilder(value);
-        sb.Replace("\u0000", " ");
-        sb.Replace("\u0001", " ");
-        sb.Replace("\u0002", " ");
-        sb.Replace("\u0003", " ");
-        sb.Replace("\u0004", " ");
-        sb.Replace("\u0005", " ");
-        sb.Replace("\u0006", " ");
-        sb.Replace("\u0007", " ");
-        sb.Replace("\u0008", " ");
-        sb.Replace("\u0009", " "); // tabulation
-        sb.Replace("\u000A", " ");
-        sb.Replace("\u000B", Environment.NewLine); // a sort of tabulation
-        sb.Replace("\u000C", " ");
-        sb.Replace("\u000D", " ");
-        sb.Replace("\u000E", " ");
-        sb.Replace("\u000F", " ");
-        sb.Replace("\u0010", " ");
-        sb.Replace("\u0011", " ");
-        sb.Replace("\u0012", " ");
-        sb.Replace("\u0013", " ");
-        sb.Replace("\u0014", " ");
-        sb.Replace("\u0015", " ");
-        sb.Replace("\u0016", " ");
-        sb.Replace("\u0017", " ");
-        sb.Replace("\u0018", " ");
-        sb.Replace("\u0019", " ");
-        sb.Replace("\u001A", " ");
-        sb.Replace("\u001B", " ");
-        sb.Replace("\u001C", " ");
-        sb.Replace("\u001D", " ");
-        sb.Replace("\u001E", " ");
-        sb.Replace("\u001F", " ");
-        return sb.ToString();
-    }
-
-    /// <summary>
-    /// Removes the non-printable character.
-    /// </summary>
-    /// <param name="value">The string to work on.</param>
-    /// <returns>The string without non-printable character.</returns>
-    public static string RemoveNonPrintableCharacter(this string value)
-    {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        var ca = value
-            .Where(c => !char.IsControl(c))
-            .ToArray();
-
-        return new string(ca);
-    }
-
-    /// <summary>
-    /// Truncates the specified maximum length.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    /// <param name="maxLength">The maximum length.</param>
-    /// <param name="appendValue">The append value.</param>
-    public static string Truncate(
-        this string value,
-        int maxLength,
-        string appendValue = "...")
-    {
-        if (string.IsNullOrEmpty(value))
-        {
-            return value;
-        }
-
-        if (value.Length > maxLength)
-        {
+            return value.Length switch
+            {
+                0 => value,
+                1 => value.ToLower(CultureInfo.CurrentCulture),
 #if NETSTANDARD2_0
-            return value.Substring(0, maxLength) + appendValue;
+                _ => char
+                        .ToLower(value[0], CultureInfo.CurrentCulture)
+                        .ToString() +
+                        value.Substring(1),
 #else
-            return string.Concat(value.AsSpan(0, maxLength), appendValue);
+                _ => string.Concat(
+                    new string(char.ToLower(value[0], CultureInfo.CurrentCulture), 1),
+                    value.AsSpan(1)),
 #endif
+            };
         }
 
-        return value;
-    }
-
-#if NET9_0_OR_GREATER
-    /// <summary>
-    /// Truncates the span to the specified maximum length.
-    /// </summary>
-    /// <param name="value">The span to truncate.</param>
-    /// <param name="maxLength">The maximum length.</param>
-    /// <returns>The truncated span, or the original if shorter than <paramref name="maxLength"/>.</returns>
-    public static ReadOnlySpan<char> Truncate(
-        this ReadOnlySpan<char> value,
-        int maxLength)
-        => value.Length > maxLength
-            ? value[..maxLength]
-            : value;
-#endif
-
-    /// <summary>
-    /// TrimSpecial removes some doubles chars and none readable chars.
-    /// </summary>
-    /// <param name="value">The string to work on.</param>
-    /// <returns>The string without none readable chars etc.</returns>
-    [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
-    public static string TrimSpecial(this string value)
-    {
-        if (string.IsNullOrEmpty(value))
+        /// <summary>
+        /// Ensures the string-value ends with a '.'.
+        /// </summary>
+        public string EnsureEndsWithDot()
         {
-            return value;
-        }
-
-        value = value.Trim();
-        while (value.Contains('\t', StringComparison.Ordinal))
-        {
-            value = value.Replace('\t', ' ');
-        }
-
-        var lengthBefore = value.Length;
-        while (value.Contains("\n ", StringComparison.Ordinal))
-        {
-            value = value.Replace("\n ", "\n", StringComparison.Ordinal);
-            if (lengthBefore == value.Length)
+            if (value is null)
             {
-                break;
+                throw new ArgumentNullException(nameof(value));
             }
 
-            lengthBefore = value.Length;
+            return value.EndsWith('.')
+                ? value
+                : $"{value}.";
         }
 
-        lengthBefore = value.Length;
-        while (value.Contains("\n\n", StringComparison.Ordinal))
+        /// <summary>
+        /// Ensures the string-value ends with a ':'.
+        /// </summary>
+        public string EnsureEndsWithColon()
         {
-            value = value.Replace("\n\n", "\n", StringComparison.Ordinal);
-            if (lengthBefore == value.Length)
+            if (value is null)
             {
-                break;
+                throw new ArgumentNullException(nameof(value));
             }
 
-            lengthBefore = value.Length;
+            return value.EndsWith(':')
+                ? value
+                : $"{value}:";
         }
 
-        lengthBefore = value.Length;
-        while (value.Contains("\r\n\r\n", StringComparison.Ordinal))
+        /// <summary>
+        /// Ensures the singular.
+        /// </summary>
+        public string EnsureSingular()
         {
-            value = value.Replace("\r\n\r\n", "\r\n", StringComparison.Ordinal);
-            if (lengthBefore == value.Length)
+            if (value is null)
             {
-                break;
+                throw new ArgumentNullException(nameof(value));
             }
 
-            lengthBefore = value.Length;
+            if (value.Length < 2)
+            {
+                return value;
+            }
+
+            return value.EndsWith('s')
+                ? value.Substring(0, value.Length - 1)
+                : value;
         }
 
-        while (value.Contains("..", StringComparison.Ordinal))
+        /// <summary>
+        /// Ensures the plural.
+        /// </summary>
+        public string EnsurePlural()
         {
-            value = value.Replace("..", ".", StringComparison.Ordinal);
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
+
+            if (value.Length < 2)
+            {
+                return value;
+            }
+
+            return value.EndsWith('s')
+                ? value
+                : value + "s";
         }
 
-        value = value.TrimExtended();
-
-        value = RemoveDataCrap(value);
-        if (string.Equals(value, "\n", StringComparison.Ordinal))
+        /// <summary>
+        /// Ensures the first character to upper and singular.
+        /// </summary>
+        public string EnsureFirstCharacterToUpperAndSingular()
         {
-            value = string.Empty;
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
+
+            return EnsureFirstCharacterToUpper(EnsureSingular(value));
         }
 
-        return value;
-    }
-
-    /// <summary>
-    /// Converts the string to the enum value with that name, or returns <paramref name="defaultValue"/> when the
-    /// string is <see langword="null"/>, blank, or not a defined value of <typeparamref name="TEnum"/>.
-    /// </summary>
-    /// <remarks>
-    /// Unlike <see cref="Enum.TryParse{TEnum}(string, bool, out TEnum)"/>, a number that is not a defined value
-    /// (e.g. "42") gives <paramref name="defaultValue"/> rather than an undefined enum value. Named combinations of a
-    /// <see cref="FlagsAttribute"/> enum, such as "Read, Write", are accepted. Leading and trailing white space is ignored.
-    /// </remarks>
-    /// <typeparam name="TEnum">The enum type.</typeparam>
-    /// <param name="value">The string to convert, e.g. a value from configuration or an external API.</param>
-    /// <param name="defaultValue">The value to return when <paramref name="value"/> cannot be converted.</param>
-    /// <param name="ignoreCase">if set to <see langword="true" />, the name is matched case-insensitively.</param>
-    /// <returns>The matching enum value, or <paramref name="defaultValue"/>.</returns>
-    public static TEnum ToEnumOrDefault<TEnum>(
-        this string? value,
-        TEnum defaultValue = default,
-        bool ignoreCase = true)
-        where TEnum : struct, Enum
-    {
-        var text = value.TrimToNull();
-        if (text is null ||
-            !Enum.TryParse<TEnum>(text, ignoreCase, out var parsed))
+        /// <summary>
+        /// Ensures the first character to upper and plural.
+        /// </summary>
+        public string EnsureFirstCharacterToUpperAndPlural()
         {
-            return defaultValue;
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
+
+            return EnsureFirstCharacterToUpper(EnsurePlural(value));
         }
 
-        if (Enum.IsDefined(typeof(TEnum), parsed))
+        /// <summary>
+        /// Determines whether a string contains a specified value.
+        /// </summary>
+        /// <param name="containsValue">The string to compare with.</param>
+        /// <param name="ignoreCaseSensitive">if set to <see langword="true" /> ignore case sensitive.</param>
+        /// <returns>
+        ///   <see langword="true" /> if input string contains a value from specified value; otherwise, <see langword="false" />.
+        /// </returns>
+        public bool Contains(
+            string containsValue,
+            bool ignoreCaseSensitive = true)
         {
-            return parsed;
+            if (string.IsNullOrEmpty(value) ||
+                string.IsNullOrEmpty(containsValue))
+            {
+                return false;
+            }
+
+            return value.Contains(containsValue, ignoreCaseSensitive ? StringComparison.CurrentCultureIgnoreCase : StringComparison.CurrentCulture);
         }
 
-        var isNumeric = char.IsDigit(text[0]) || text[0] == '-' || text[0] == '+';
-        return !isNumeric && typeof(TEnum).IsDefined(typeof(FlagsAttribute), inherit: false)
-            ? parsed
-            : defaultValue;
-    }
-
-    /// <summary>
-    /// Removes all leading and trailing white-space characters, and returns <see langword="null"/>
-    /// when nothing is left. Use it for user input such as a search or a filter, so a value of only
-    /// spaces is treated as not set rather than sent on.
-    /// </summary>
-    /// <param name="value">The value as received; may be <see langword="null"/>.</param>
-    /// <returns>
-    /// The trimmed value, or <see langword="null"/> when <paramref name="value"/> is
-    /// <see langword="null"/>, empty or consists only of white-space characters.
-    /// </returns>
-    public static string? TrimToNull(this string? value)
-        => string.IsNullOrWhiteSpace(value)
-            ? null
-            : value!.Trim();
-
-    /// <summary>
-    /// TrimExtended removes all leading and trailing white-space.
-    /// and multi-space characters from the current System.String object.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    /// <returns>
-    /// The string that remains after all white-space characters.
-    /// are removed from the start and end and multi-space characters  of the current string.
-    /// If no characters can be trimmed from the current instance, the method returns the current instance unchanged.
-    /// </returns>
-    public static string TrimExtended(this string value)
-    {
-        if (value is null)
+        /// <summary>
+        /// Determines whether a chars contains all specified values.
+        /// </summary>
+        /// <param name="containsValues">The chars to compare with.</param>
+        /// <param name="ignoreCaseSensitive">if set to <see langword="true" /> ignore case sensitive.</param>
+        /// <returns>
+        ///   <see langword="true" /> if input string contains a value from specified char-values; otherwise, <see langword="false" />.
+        /// </returns>
+        public bool Contains(
+            char[] containsValues,
+            bool ignoreCaseSensitive = true)
         {
-            throw new ArgumentNullException(nameof(value));
+            if (string.IsNullOrEmpty(value) ||
+                containsValues is null ||
+                containsValues.Length == 0)
+            {
+                return false;
+            }
+
+            return containsValues.All(x => Contains(value, x.ToString(), ignoreCaseSensitive));
         }
 
-        if (!value.Contains(' ', StringComparison.Ordinal))
+        /// <summary>
+        /// Determines whether a string contains all specified values.
+        /// </summary>
+        /// <param name="containsValues">The strings to compare with.</param>
+        /// <param name="ignoreCaseSensitive">if set to <see langword="true" /> ignore case sensitive.</param>
+        /// <returns>
+        ///   <see langword="true" /> if input string contains a value from specified string-values; otherwise, <see langword="false" />.
+        /// </returns>
+        public bool Contains(
+            string[] containsValues,
+            bool ignoreCaseSensitive = true)
         {
-            return value;
+            if (string.IsNullOrEmpty(value) ||
+                containsValues is null ||
+                containsValues.Length == 0)
+            {
+                return false;
+            }
+
+            return containsValues.All(x => Contains(value, x, ignoreCaseSensitive));
         }
 
-        var s = value.Trim();
-        while (s.Contains("  ", StringComparison.Ordinal))
+        /// <summary>
+        /// Cuts the specified value.
+        /// </summary>
+        /// <param name="maxLength">Length of the max.</param>
+        /// <param name="appendValue">The append value.</param>
+        /// <returns>The string that is cutoff by the max-length and appended with the appendValue.</returns>
+        public string Cut(
+            int maxLength,
+            string appendValue = "...")
+            => Truncate(value, maxLength, appendValue);
+
+        /// <summary>
+        /// Replaces at.
+        /// </summary>
+        /// <param name="index">The index.</param>
+        /// <param name="newChar">The new character.</param>
+        public string ReplaceAt(
+            int index,
+            char newChar)
         {
-            s = s.Replace("  ", " ", StringComparison.Ordinal);
+            ArgumentNullException.ThrowIfNull(value);
+
+            var chars = value.ToCharArray();
+            chars[index] = newChar;
+            return new string(chars);
         }
 
-        return s;
-    }
+        /// <summary>
+        /// Returns a new string in which all occurrences of specified strings are replaced by other specified strings.
+        /// </summary>
+        /// <param name="replacements">The replacements definition.</param>
+        /// <returns>The filtered string.</returns>
+        public string ReplaceMany(IDictionary<string, string> replacements)
+        {
+            ArgumentNullException.ThrowIfNull(value);
 
-    /// <summary>
-    /// Splits the specified text into r, n or rn separated lines.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    /// <returns>
-    /// An array whose elements contain the substrings from this instance
-    /// that are delimited by one or more characters in separator.
-    /// </returns>
-    public static string[] ToLines(this string value)
-        => string.IsNullOrEmpty(value)
-            ? Array.Empty<string>()
-            : RxSplitLines.Value
-                .Split(value)
-                .Where(x => !string.IsNullOrEmpty(x))
+            if (replacements is null)
+            {
+                throw new ArgumentNullException(nameof(replacements));
+            }
+
+            return replacements.Aggregate(value, (current, item) => current.Replace(item.Key, item.Value, StringComparison.Ordinal));
+        }
+
+        /// <summary>
+        /// Returns a new string in which all occurrences of specified characters are replaced by a specified character.
+        /// </summary>
+        /// <param name="chars">The characters to replace.</param>
+        /// <param name="replacement">The replacement character.</param>
+        /// <returns>The filtered string.</returns>
+        public string ReplaceMany(
+            char[] chars,
+            char replacement)
+        {
+            ArgumentNullException.ThrowIfNull(value);
+
+            if (chars is null)
+            {
+                throw new ArgumentNullException(nameof(chars));
+            }
+
+            return chars.Aggregate(value, (current, c) => current.Replace(c, replacement));
+        }
+
+        /// <summary>
+        /// Replace the newline characters with the newValue.
+        /// </summary>
+        /// <param name="newValue">The new value for NewLine.</param>
+        /// <remarks>
+        /// This method don't use the platform dependent System.Environment.Newline
+        /// but instead works for all platforms as Windows, Unix and Mac.
+        /// "\r\n" (\u000D\u000A) for Windows
+        /// "\n" (\u000A) for Unix
+        /// "\r" (\u000D) for Mac
+        /// </remarks>
+        public string ReplaceNewLines(string newValue)
+        {
+            ArgumentNullException.ThrowIfNull(value);
+
+            return value
+                .Replace("\r\n", newValue, StringComparison.Ordinal)
+                .Replace("\n", newValue, StringComparison.Ordinal)
+                .Replace("\r", newValue, StringComparison.Ordinal);
+        }
+
+        /// <summary>
+        /// Remove the newline characters with the string.Empty.
+        /// </summary>
+        /// <remarks>
+        /// This method don't use the platform dependent System.Environment.Newline
+        /// but instead works for all platforms as Windows, Unix and Mac.
+        /// "\r\n" (\u000D\u000A) for Windows
+        /// "\n" (\u000A) for Unix
+        /// "\r" (\u000D) for Mac
+        /// </remarks>
+        public string RemoveNewLines()
+        {
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
+
+            return value.ReplaceNewLines(string.Empty);
+        }
+
+        /// <summary>
+        /// Remove a specified string from the string if occurs in the start of the string.
+        /// </summary>
+        /// <param name="startValue">The string to compare with.</param>
+        /// <param name="ignoreCaseSensitive">if set to <see langword="true" /> ignore case sensitive.</param>
+        /// <returns>The string that remains after a specified string are removed from the start of the current string.</returns>
+        public string RemoveStart(
+            string startValue,
+            bool ignoreCaseSensitive = true)
+        {
+            if (string.IsNullOrEmpty(value) ||
+                string.IsNullOrEmpty(startValue))
+            {
+                return string.Empty;
+            }
+
+            if (ignoreCaseSensitive && value.StartsWith(startValue, StringComparison.OrdinalIgnoreCase))
+            {
+                return value.Substring(startValue.Length);
+            }
+
+            return value.StartsWith(startValue, StringComparison.Ordinal) ? value.Substring(startValue.Length) : value;
+        }
+
+        /// <summary>
+        /// Remove a specified string from the string if occure in the end of the string.
+        /// </summary>
+        /// <param name="endValue">The string to compare with.</param>
+        /// <param name="ignoreCaseSensitive">if set to <see langword="true" /> ignore case sensitive.</param>
+        /// <returns>The string that remains after a specified string are removed from the end of the current string.</returns>
+        public string RemoveEnd(
+            string endValue,
+            bool ignoreCaseSensitive = true)
+        {
+            if (string.IsNullOrEmpty(value) ||
+                string.IsNullOrEmpty(endValue))
+            {
+                return string.Empty;
+            }
+
+            if (ignoreCaseSensitive && value.EndsWith(endValue, StringComparison.OrdinalIgnoreCase))
+            {
+                return value.Substring(0, value.Length - endValue.Length);
+            }
+
+            return value.EndsWith(endValue, StringComparison.Ordinal) ? value.Substring(0, value.Length - endValue.Length) : value;
+        }
+
+        /// <summary>
+        /// Removes the ending slash if exist.
+        /// </summary>
+        /// <exception cref="System.ArgumentNullException">value.</exception>
+        public string RemoveEndingSlashIfExist()
+        {
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
+
+            return value.EndsWith('/')
+                ? value.Substring(0, value.Length - 1)
+                : value;
+        }
+
+        /// <summary>
+        /// Removes the data crap.
+        /// </summary>
+        /// <returns>The string without non-printable character.</returns>
+        public string RemoveDataCrap()
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return value;
+            }
+
+            var sb = new StringBuilder(value);
+            sb.Replace("\u0000", " ");
+            sb.Replace("\u0001", " ");
+            sb.Replace("\u0002", " ");
+            sb.Replace("\u0003", " ");
+            sb.Replace("\u0004", " ");
+            sb.Replace("\u0005", " ");
+            sb.Replace("\u0006", " ");
+            sb.Replace("\u0007", " ");
+            sb.Replace("\u0008", " ");
+            sb.Replace("\u0009", " "); // tabulation
+            sb.Replace("\u000A", " ");
+            sb.Replace("\u000B", Environment.NewLine); // a sort of tabulation
+            sb.Replace("\u000C", " ");
+            sb.Replace("\u000D", " ");
+            sb.Replace("\u000E", " ");
+            sb.Replace("\u000F", " ");
+            sb.Replace("\u0010", " ");
+            sb.Replace("\u0011", " ");
+            sb.Replace("\u0012", " ");
+            sb.Replace("\u0013", " ");
+            sb.Replace("\u0014", " ");
+            sb.Replace("\u0015", " ");
+            sb.Replace("\u0016", " ");
+            sb.Replace("\u0017", " ");
+            sb.Replace("\u0018", " ");
+            sb.Replace("\u0019", " ");
+            sb.Replace("\u001A", " ");
+            sb.Replace("\u001B", " ");
+            sb.Replace("\u001C", " ");
+            sb.Replace("\u001D", " ");
+            sb.Replace("\u001E", " ");
+            sb.Replace("\u001F", " ");
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Removes the non-printable character.
+        /// </summary>
+        /// <returns>The string without non-printable character.</returns>
+        public string RemoveNonPrintableCharacter()
+        {
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
+
+            var ca = value
+                .Where(c => !char.IsControl(c))
                 .ToArray();
 
-    /// <summary>
-    /// Converts to stream.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    public static Stream ToStream(this string value)
-        => new MemoryStream(Encoding.UTF8.GetBytes(value));
-
-    /// <summary>
-    /// Converts to stream from base64.
-    /// </summary>
-    /// <param name="base64Data">The base64 data.</param>
-    public static Stream? ToStreamFromBase64(this string base64Data)
-    {
-        if (string.IsNullOrEmpty(base64Data))
-        {
-            return null;
+            return new string(ca);
         }
 
-        var bytes = Convert.FromBase64String(base64Data);
-        var stream = new MemoryStream();
-        stream.Write(bytes, 0, bytes.Length);
-        stream.Seek(0, SeekOrigin.Begin);
-        return stream;
+        /// <summary>
+        /// Truncates the specified maximum length.
+        /// </summary>
+        /// <param name="maxLength">The maximum length.</param>
+        /// <param name="appendValue">The append value.</param>
+        public string Truncate(
+            int maxLength,
+            string appendValue = "...")
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return value;
+            }
+
+            if (value.Length > maxLength)
+            {
+#if NETSTANDARD2_0
+                return value.Substring(0, maxLength) + appendValue;
+#else
+                return string.Concat(value.AsSpan(0, maxLength), appendValue);
+#endif
+            }
+
+            return value;
+        }
+
+        /// <summary>
+        /// TrimSpecial removes some doubles chars and none readable chars.
+        /// </summary>
+        /// <returns>The string without none readable chars etc.</returns>
+        [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
+        public string TrimSpecial()
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return value;
+            }
+
+            value = value.Trim();
+            while (value.Contains('\t', StringComparison.Ordinal))
+            {
+                value = value.Replace('\t', ' ');
+            }
+
+            var lengthBefore = value.Length;
+            while (value.Contains("\n ", StringComparison.Ordinal))
+            {
+                value = value.Replace("\n ", "\n", StringComparison.Ordinal);
+                if (lengthBefore == value.Length)
+                {
+                    break;
+                }
+
+                lengthBefore = value.Length;
+            }
+
+            lengthBefore = value.Length;
+            while (value.Contains("\n\n", StringComparison.Ordinal))
+            {
+                value = value.Replace("\n\n", "\n", StringComparison.Ordinal);
+                if (lengthBefore == value.Length)
+                {
+                    break;
+                }
+
+                lengthBefore = value.Length;
+            }
+
+            lengthBefore = value.Length;
+            while (value.Contains("\r\n\r\n", StringComparison.Ordinal))
+            {
+                value = value.Replace("\r\n\r\n", "\r\n", StringComparison.Ordinal);
+                if (lengthBefore == value.Length)
+                {
+                    break;
+                }
+
+                lengthBefore = value.Length;
+            }
+
+            while (value.Contains("..", StringComparison.Ordinal))
+            {
+                value = value.Replace("..", ".", StringComparison.Ordinal);
+            }
+
+            value = value.TrimExtended();
+
+            value = RemoveDataCrap(value);
+            if (string.Equals(value, "\n", StringComparison.Ordinal))
+            {
+                value = string.Empty;
+            }
+
+            return value;
+        }
+
+        /// <summary>
+        /// TrimExtended removes all leading and trailing white-space.
+        /// and multi-space characters from the current System.String object.
+        /// </summary>
+        /// <returns>
+        /// The string that remains after all white-space characters.
+        /// are removed from the start and end and multi-space characters  of the current string.
+        /// If no characters can be trimmed from the current instance, the method returns the current instance unchanged.
+        /// </returns>
+        public string TrimExtended()
+        {
+            if (value is null)
+            {
+                throw new ArgumentNullException(nameof(value));
+            }
+
+            if (!value.Contains(' ', StringComparison.Ordinal))
+            {
+                return value;
+            }
+
+            var s = value.Trim();
+            while (s.Contains("  ", StringComparison.Ordinal))
+            {
+                s = s.Replace("  ", " ", StringComparison.Ordinal);
+            }
+
+            return s;
+        }
+
+        /// <summary>
+        /// Splits the specified text into r, n or rn separated lines.
+        /// </summary>
+        /// <returns>
+        /// An array whose elements contain the substrings from this instance
+        /// that are delimited by one or more characters in separator.
+        /// </returns>
+        public string[] ToLines()
+            => string.IsNullOrEmpty(value)
+                ? Array.Empty<string>()
+                : RxSplitLines.Value
+                    .Split(value)
+                    .Where(x => !string.IsNullOrEmpty(x))
+                    .ToArray();
+
+        /// <summary>
+        /// Converts to stream.
+        /// </summary>
+        public Stream ToStream()
+            => new MemoryStream(Encoding.UTF8.GetBytes(value));
+
+        public bool TryParseToHttpStatusCode(out HttpStatusCode httpStatusCode)
+            => Enum<HttpStatusCode>.TryParse(value, false, out httpStatusCode) &&
+               !NumberHelper.IsInt(httpStatusCode.ToString());
     }
 
-    public static bool TryParseToHttpStatusCode(
-        this string value,
-        out HttpStatusCode httpStatusCode)
-        => Enum<HttpStatusCode>.TryParse(value, false, out httpStatusCode) &&
-           !NumberHelper.IsInt(httpStatusCode.ToString());
+#if NET9_0_OR_GREATER
+    /// <param name="value">The span to search within.</param>
+    extension(ReadOnlySpan<char> value)
+    {
+        /// <summary>
+        /// Finds all indexes of a pattern within the span without allocating a new string.
+        /// </summary>
+        /// <param name="pattern">The pattern to search for.</param>
+        /// <param name="comparison">The string comparison type to use.</param>
+        /// <returns>An array of integers representing all start indexes where the pattern was found.</returns>
+        public int[] IndexersOf(
+            ReadOnlySpan<char> pattern,
+            StringComparison comparison = StringComparison.OrdinalIgnoreCase)
+        {
+            if (value.IsEmpty || pattern.IsEmpty)
+            {
+                return [];
+            }
+
+            var indexes = new List<int>();
+            var remaining = value;
+            var offset = 0;
+            int index;
+            while ((index = remaining.IndexOf(pattern, comparison)) != -1)
+            {
+                indexes.Add(offset + index);
+                offset += index + 1;
+                remaining = value[offset..];
+            }
+
+            return indexes.ToArray();
+        }
+    }
+#endif
 
 #if NET9_0_OR_GREATER
-    /// <summary>
-    /// Formats a string template by replacing placeholders with corresponding argument values.
-    /// </summary>
-    /// <param name="template">The format string containing placeholders.</param>
-    /// <param name="arg0">The first required argument to replace a placeholder.</param>
-    /// <param name="arg1">Optional argument for placeholder replacement.</param>
-    /// <param name="arg2">Optional argument for placeholder replacement.</param>
-    /// <param name="arg3">Optional argument for placeholder replacement.</param>
-    /// <param name="arg4">Optional argument for placeholder replacement.</param>
-    /// <param name="arg5">Optional argument for placeholder replacement.</param>
-    /// <param name="arg6">Optional argument for placeholder replacement.</param>
-    /// <param name="arg7">Optional argument for placeholder replacement.</param>
-    /// <param name="arg8">Optional argument for placeholder replacement.</param>
-    /// <param name="arg9">Optional argument for placeholder replacement.</param>
-    /// <param name="comparison">Use comparison with default <see langword="StringComparison.OrdinalIgnoreCase" /> for key matching.</param>
-    /// <param name="arg0Name">The name of <paramref name="arg0"/>, provided via <see cref="CallerArgumentExpressionAttribute"/>.</param>
-    /// <param name="arg1Name">The name of <paramref name="arg1"/> (if provided), automatically inferred.</param>
-    /// <param name="arg2Name">The name of <paramref name="arg2"/> (if provided), automatically inferred.</param>
-    /// <param name="arg3Name">The name of <paramref name="arg3"/> (if provided), automatically inferred.</param>
-    /// <param name="arg4Name">The name of <paramref name="arg4"/> (if provided), automatically inferred.</param>
-    /// <param name="arg5Name">The name of <paramref name="arg5"/> (if provided), automatically inferred.</param>
-    /// <param name="arg6Name">The name of <paramref name="arg6"/> (if provided), automatically inferred.</param>
-    /// <param name="arg7Name">The name of <paramref name="arg7"/> (if provided), automatically inferred.</param>
-    /// <param name="arg8Name">The name of <paramref name="arg8"/> (if provided), automatically inferred.</param>
-    /// <param name="arg9Name">The name of <paramref name="arg9"/> (if provided), automatically inferred.</param>
-    /// <returns>
-    /// A formatted string where placeholders in <paramref name="template"/> are replaced with corresponding argument values.
-    /// </returns>
-    /// <exception cref="ArgumentNullException">
-    /// Thrown if <paramref name="template"/> or <paramref name="arg0"/> is null.
-    /// </exception>
-    /// <exception cref="InvalidOperationException">
-    /// Thrown if the number of provided arguments does not match the number of placeholders in the template, 
-    /// or if a placeholder does not match any argument.
-    /// </exception>
-    /// <remarks>
-    /// - The method extracts placeholders from the template and ensures that the provided arguments match the placeholders.<br/>
-    /// - Named placeholders (e.g., '{argName}') and indexed placeholders (e.g., '{0}') are supported.<br/>
-    /// - Argument names are inferred using the <see cref="CallerArgumentExpressionAttribute"/> for better debugging.
-    /// </remarks>
-    [SuppressMessage("Critical Code Smell", "S3776:Cognitive Complexity of methods should not be too high", Justification = "OK.")]
-    [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
-    public static string FormatWith(
-        this string template,
-        string arg0,
-        string? arg1 = null,
-        string? arg2 = null,
-        string? arg3 = null,
-        string? arg4 = null,
-        string? arg5 = null,
-        string? arg6 = null,
-        string? arg7 = null,
-        string? arg8 = null,
-        string? arg9 = null,
-        StringComparison comparison = StringComparison.OrdinalIgnoreCase,
-        [CallerArgumentExpression("arg0")] string arg0Name = null!,
-        [CallerArgumentExpression("arg1")] string? arg1Name = null,
-        [CallerArgumentExpression("arg2")] string? arg2Name = null,
-        [CallerArgumentExpression("arg3")] string? arg3Name = null,
-        [CallerArgumentExpression("arg4")] string? arg4Name = null,
-        [CallerArgumentExpression("arg5")] string? arg5Name = null,
-        [CallerArgumentExpression("arg6")] string? arg6Name = null,
-        [CallerArgumentExpression("arg7")] string? arg7Name = null,
-        [CallerArgumentExpression("arg8")] string? arg8Name = null,
-        [CallerArgumentExpression("arg9")] string? arg9Name = null)
+    /// <param name="value">The span to extract from.</param>
+    extension(ReadOnlySpan<char> value)
     {
-        ArgumentNullException.ThrowIfNull(template);
-        ArgumentNullException.ThrowIfNull(arg0);
-
-        var usedArgsCount = 1 + new[] { arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9 }
-            .TakeWhile(x => x is not null)
-            .Count();
-
-        var placeholders = template.GetStringFormatParameterTemplatePlaceholders(useDoubleBracket: false);
-        if (usedArgsCount != placeholders.Count)
+        /// <summary>
+        /// Gets the content between the first less-than and greater-than characters in a span.
+        /// </summary>
+        /// <returns>The content between &lt; and &gt; characters, or the original span.</returns>
+        public ReadOnlySpan<char> GetValueBetweenLessAndGreaterThanCharsIfExist()
         {
-            throw new InvalidOperationException($"The template contains {placeholders.Count} placeholders, and the provided values are {usedArgsCount}");
-        }
-
-        var argValues = new[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9 };
-        var argNames = new[] { arg0Name, arg1Name, arg2Name, arg3Name, arg4Name, arg5Name, arg6Name, arg7Name, arg8Name, arg9Name };
-
-        var dictionary = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var placeholder in placeholders)
-        {
-            var key = placeholder.Trim('{', '}');
-
-            var index = Array.IndexOf(argNames, key);
-            if (index == -1)
+            if (value.IsEmpty)
             {
-                for (var i = 0; i < argNames.Length; i++)
-                {
-                    if (argNames[i] == null)
-                    {
-                        break;
-                    }
+                return value;
+            }
 
-                    if (argNames[i]!.Contains('.', StringComparison.Ordinal) &&
-                        argNames[i]!.EndsWith(key, comparison))
-                    {
-                        index = i;
-                    }
+            var indexStart = value.IndexOf('<');
+            if (indexStart == -1)
+            {
+                return value;
+            }
+
+            indexStart++;
+            var indexEnd = value.IndexOf('>');
+            return indexEnd > indexStart
+                ? value.Slice(indexStart, indexEnd - indexStart)
+                : value;
+        }
+    }
+#endif
+
+    /// <param name="source">The source string to perform replacements on.</param>
+    extension(string source)
+    {
+        /// <summary>
+        /// Replaces multiple old string values with a single new value using the specified string comparison type.
+        /// </summary>
+        /// <param name="oldValues">An enumerable collection of strings to be replaced. Null or empty values in the collection are ignored.</param>
+        /// <param name="newValue">The string to replace all occurrences of the old values with.</param>
+        /// <param name="comparison">The string comparison type to use when finding matches. Defaults to <see cref="StringComparison.Ordinal"/>.</param>
+        /// <returns>A string with all occurrences of the old values replaced with the new value, or the original source if it is null/empty or oldValues is null.</returns>
+        public string Replace(
+            IEnumerable<string> oldValues,
+            string newValue,
+            StringComparison comparison = StringComparison.Ordinal)
+        {
+            if (string.IsNullOrEmpty(source) || oldValues is null)
+            {
+                return source;
+            }
+
+            var result = source;
+
+            foreach (var oldValue in oldValues)
+            {
+                if (!string.IsNullOrEmpty(oldValue))
+                {
+                    result = result.Replace(oldValue, newValue, comparison);
                 }
             }
 
-            if (index != -1 && index < usedArgsCount)
-            {
-                dictionary.Add(key, argValues[index]!);
-            }
-            else if (int.TryParse(key, out var pos))
-            {
-                if (pos < 0 || pos >= usedArgsCount)
-                {
-                    throw new InvalidOperationException($"Placeholder index {pos} is out of range.");
-                }
+            return result;
+        }
+    }
 
-                dictionary.Add(placeholder, argValues[pos]!);
-            }
-            else
+    /// <param name="base64EncodedData">The Base64 encoded data.</param>
+    extension(string base64EncodedData)
+    {
+        /// <summary>
+        /// Decodes the <paramref name="base64EncodedData"/> <see langword="string"/> using UTF8.
+        /// </summary>
+        public string Base64Decode()
+            => base64EncodedData.Base64Decode(Encoding.UTF8);
+
+        /// <summary>
+        /// Decodes the <paramref name="base64EncodedData"/> using the specified <paramref name="encoding"/>
+        /// </summary>
+        /// <param name="encoding">The encoding.</param>
+        public string Base64Decode(Encoding encoding)
+        {
+            if (encoding is null)
             {
-                throw new InvalidOperationException($"No argument matching placeholder '{key}'.");
+                throw new ArgumentNullException(nameof(encoding));
             }
+
+            return encoding.GetString(Convert.FromBase64String(base64EncodedData));
+        }
+    }
+
+    /// <param name="javaScript">The JavaScript string to encode.</param>
+    extension(string javaScript)
+    {
+        /// <summary>
+        /// Encodes a JavaScript string by escaping special characters.
+        /// </summary>
+        /// <param name="htmlEncode">If set to <see langword="true" />, also performs HTML encoding on the result.</param>
+        /// <returns>The encoded JavaScript string.</returns>
+        public string JavaScriptEncode(bool htmlEncode)
+        {
+            if (string.IsNullOrEmpty(javaScript))
+            {
+                return javaScript;
+            }
+
+            javaScript = javaScript
+                .Replace("'", "\x27", StringComparison.Ordinal)
+                .Replace("\"", "\x22", StringComparison.Ordinal);
+            return htmlEncode
+                ? HttpUtility.HtmlEncode(javaScript)
+                : javaScript;
         }
 
-        return template.SetStringFormatParameterTemplatePlaceholders(
-            dictionary,
-            useDoubleBracket: false,
-            comparison: StringComparison.OrdinalIgnoreCase);
+        /// <summary>
+        /// Decodes a JavaScript string by unescaping special characters.
+        /// </summary>
+        /// <param name="htmlDecode">If set to <see langword="true" />, also performs HTML decoding before unescaping JavaScript characters.</param>
+        /// <returns>The decoded JavaScript string.</returns>
+        public string JavaScriptDecode(bool htmlDecode)
+        {
+            if (string.IsNullOrEmpty(javaScript))
+            {
+                return javaScript;
+            }
+
+            if (htmlDecode)
+            {
+                javaScript = HttpUtility.HtmlDecode(javaScript);
+            }
+
+            return javaScript
+                .Replace("\x27", "'", StringComparison.Ordinal)
+                .Replace("\x22", "\"", StringComparison.Ordinal);
+        }
+    }
+
+    /// <param name="xml">The XML string to encode.</param>
+    extension(string xml)
+    {
+        /// <summary>
+        /// Encodes an XML string by escaping special characters (&amp;, ', &lt;, &gt;, ").
+        /// </summary>
+        /// <returns>The encoded XML string with special characters escaped.</returns>
+        public string XmlEncode()
+        {
+            if (string.IsNullOrEmpty(xml))
+            {
+                return xml;
+            }
+
+            return xml
+                .Replace("&", "&amp;", StringComparison.Ordinal)
+                .Replace("'", "&#39;", StringComparison.Ordinal)
+                .Replace("<", "&lt;", StringComparison.Ordinal)
+                .Replace(">", "&gt;", StringComparison.Ordinal)
+                .Replace("\"", "&quot;", StringComparison.Ordinal);
+        }
+
+        /// <summary>
+        /// Decodes an XML string by unescaping special character entities (&amp;amp;, &amp;#39;, &amp;lt;, &amp;gt;, &amp;quot;).
+        /// </summary>
+        /// <returns>The decoded XML string with special character entities replaced.</returns>
+        /// <remarks>
+        /// The ampersand entity (<c>&amp;amp;</c>) is decoded last so that already-decoded content
+        /// is not re-interpreted, keeping <see cref="XmlEncode"/>/<see cref="XmlDecode"/> a faithful round-trip.
+        /// </remarks>
+        public string XmlDecode()
+            => string.IsNullOrEmpty(xml)
+                ? xml
+                : xml
+                    .Replace("&#39;", "'", StringComparison.Ordinal)
+                    .Replace("&lt;", "<", StringComparison.Ordinal)
+                    .Replace("&gt;", ">", StringComparison.Ordinal)
+                    .Replace("&quot;", "\"", StringComparison.Ordinal)
+                    .Replace("&amp;", "&", StringComparison.Ordinal);
+    }
+
+#if NET9_0_OR_GREATER
+    /// <param name="value">The span to truncate.</param>
+    extension(ReadOnlySpan<char> value)
+    {
+        /// <summary>
+        /// Truncates the span to the specified maximum length.
+        /// </summary>
+        /// <param name="maxLength">The maximum length.</param>
+        /// <returns>The truncated span, or the original if shorter than <paramref name="maxLength"/>.</returns>
+        public ReadOnlySpan<char> Truncate(int maxLength)
+            => value.Length > maxLength
+                ? value[..maxLength]
+                : value;
+    }
+#endif
+
+    /// <param name="value">The string to convert, e.g. a value from configuration or an external API.</param>
+    extension(string? value)
+    {
+        /// <summary>
+        /// Converts the string to the enum value with that name, or returns <paramref name="defaultValue"/> when the
+        /// string is <see langword="null"/>, blank, or not a defined value of <typeparamref name="TEnum"/>.
+        /// </summary>
+        /// <remarks>
+        /// Unlike <see cref="Enum.TryParse{TEnum}(string, bool, out TEnum)"/>, a number that is not a defined value
+        /// (e.g. "42") gives <paramref name="defaultValue"/> rather than an undefined enum value. Named combinations of a
+        /// <see cref="FlagsAttribute"/> enum, such as "Read, Write", are accepted. Leading and trailing white space is ignored.
+        /// </remarks>
+        /// <typeparam name="TEnum">The enum type.</typeparam>
+        /// <param name="defaultValue">The value to return when <paramref name="value"/> cannot be converted.</param>
+        /// <param name="ignoreCase">if set to <see langword="true" />, the name is matched case-insensitively.</param>
+        /// <returns>The matching enum value, or <paramref name="defaultValue"/>.</returns>
+        public TEnum ToEnumOrDefault<TEnum>(
+            TEnum defaultValue = default,
+            bool ignoreCase = true)
+            where TEnum : struct, Enum
+        {
+            var text = value.TrimToNull();
+            if (text is null ||
+                !Enum.TryParse<TEnum>(text, ignoreCase, out var parsed))
+            {
+                return defaultValue;
+            }
+
+            if (Enum.IsDefined(typeof(TEnum), parsed))
+            {
+                return parsed;
+            }
+
+            var isNumeric = char.IsDigit(text[0]) || text[0] == '-' || text[0] == '+';
+            return !isNumeric && typeof(TEnum).IsDefined(typeof(FlagsAttribute), inherit: false)
+                ? parsed
+                : defaultValue;
+        }
+
+        /// <summary>
+        /// Removes all leading and trailing white-space characters, and returns <see langword="null"/>
+        /// when nothing is left. Use it for user input such as a search or a filter, so a value of only
+        /// spaces is treated as not set rather than sent on.
+        /// </summary>
+        /// <returns>
+        /// The trimmed value, or <see langword="null"/> when <paramref name="value"/> is
+        /// <see langword="null"/>, empty or consists only of white-space characters.
+        /// </returns>
+        public string? TrimToNull()
+            => string.IsNullOrWhiteSpace(value)
+                ? null
+                : value!.Trim();
+    }
+
+    /// <param name="base64Data">The base64 data.</param>
+    extension(string base64Data)
+    {
+        /// <summary>
+        /// Converts to stream from base64.
+        /// </summary>
+        public Stream? ToStreamFromBase64()
+        {
+            if (string.IsNullOrEmpty(base64Data))
+            {
+                return null;
+            }
+
+            var bytes = Convert.FromBase64String(base64Data);
+            var stream = new MemoryStream();
+            stream.Write(bytes, 0, bytes.Length);
+            stream.Seek(0, SeekOrigin.Begin);
+            return stream;
+        }
+    }
+
+#if NET9_0_OR_GREATER
+    /// <param name="template">The format string containing placeholders.</param>
+    extension(string template)
+    {
+        /// <summary>
+        /// Formats a string template by replacing placeholders with corresponding argument values.
+        /// </summary>
+        /// <param name="arg0">The first required argument to replace a placeholder.</param>
+        /// <param name="arg1">Optional argument for placeholder replacement.</param>
+        /// <param name="arg2">Optional argument for placeholder replacement.</param>
+        /// <param name="arg3">Optional argument for placeholder replacement.</param>
+        /// <param name="arg4">Optional argument for placeholder replacement.</param>
+        /// <param name="arg5">Optional argument for placeholder replacement.</param>
+        /// <param name="arg6">Optional argument for placeholder replacement.</param>
+        /// <param name="arg7">Optional argument for placeholder replacement.</param>
+        /// <param name="arg8">Optional argument for placeholder replacement.</param>
+        /// <param name="arg9">Optional argument for placeholder replacement.</param>
+        /// <param name="comparison">Use comparison with default <see langword="StringComparison.OrdinalIgnoreCase" /> for key matching.</param>
+        /// <param name="arg0Name">The name of <paramref name="arg0"/>, provided via <see cref="CallerArgumentExpressionAttribute"/>.</param>
+        /// <param name="arg1Name">The name of <paramref name="arg1"/> (if provided), automatically inferred.</param>
+        /// <param name="arg2Name">The name of <paramref name="arg2"/> (if provided), automatically inferred.</param>
+        /// <param name="arg3Name">The name of <paramref name="arg3"/> (if provided), automatically inferred.</param>
+        /// <param name="arg4Name">The name of <paramref name="arg4"/> (if provided), automatically inferred.</param>
+        /// <param name="arg5Name">The name of <paramref name="arg5"/> (if provided), automatically inferred.</param>
+        /// <param name="arg6Name">The name of <paramref name="arg6"/> (if provided), automatically inferred.</param>
+        /// <param name="arg7Name">The name of <paramref name="arg7"/> (if provided), automatically inferred.</param>
+        /// <param name="arg8Name">The name of <paramref name="arg8"/> (if provided), automatically inferred.</param>
+        /// <param name="arg9Name">The name of <paramref name="arg9"/> (if provided), automatically inferred.</param>
+        /// <returns>
+        /// A formatted string where placeholders in <paramref name="template"/> are replaced with corresponding argument values.
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown if <paramref name="template"/> or <paramref name="arg0"/> is null.
+        /// </exception>
+        /// <exception cref="InvalidOperationException">
+        /// Thrown if the number of provided arguments does not match the number of placeholders in the template, 
+        /// or if a placeholder does not match any argument.
+        /// </exception>
+        /// <remarks>
+        /// - The method extracts placeholders from the template and ensures that the provided arguments match the placeholders.<br/>
+        /// - Named placeholders (e.g., '{argName}') and indexed placeholders (e.g., '{0}') are supported.<br/>
+        /// - Argument names are inferred using the <see cref="CallerArgumentExpressionAttribute"/> for better debugging.
+        /// </remarks>
+        [SuppressMessage("Critical Code Smell", "S3776:Cognitive Complexity of methods should not be too high", Justification = "OK.")]
+        [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
+        public string FormatWith(
+            string arg0,
+            string? arg1 = null,
+            string? arg2 = null,
+            string? arg3 = null,
+            string? arg4 = null,
+            string? arg5 = null,
+            string? arg6 = null,
+            string? arg7 = null,
+            string? arg8 = null,
+            string? arg9 = null,
+            StringComparison comparison = StringComparison.OrdinalIgnoreCase,
+            [CallerArgumentExpression("arg0")] string arg0Name = null!,
+            [CallerArgumentExpression("arg1")] string? arg1Name = null,
+            [CallerArgumentExpression("arg2")] string? arg2Name = null,
+            [CallerArgumentExpression("arg3")] string? arg3Name = null,
+            [CallerArgumentExpression("arg4")] string? arg4Name = null,
+            [CallerArgumentExpression("arg5")] string? arg5Name = null,
+            [CallerArgumentExpression("arg6")] string? arg6Name = null,
+            [CallerArgumentExpression("arg7")] string? arg7Name = null,
+            [CallerArgumentExpression("arg8")] string? arg8Name = null,
+            [CallerArgumentExpression("arg9")] string? arg9Name = null)
+        {
+            ArgumentNullException.ThrowIfNull(template);
+            ArgumentNullException.ThrowIfNull(arg0);
+
+            var usedArgsCount = 1 + new[] { arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9 }
+                .TakeWhile(x => x is not null)
+                .Count();
+
+            var placeholders = template.GetStringFormatParameterTemplatePlaceholders(useDoubleBracket: false);
+            if (usedArgsCount != placeholders.Count)
+            {
+                throw new InvalidOperationException($"The template contains {placeholders.Count} placeholders, and the provided values are {usedArgsCount}");
+            }
+
+            var argValues = new[] { arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9 };
+            var argNames = new[] { arg0Name, arg1Name, arg2Name, arg3Name, arg4Name, arg5Name, arg6Name, arg7Name, arg8Name, arg9Name };
+
+            var dictionary = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var placeholder in placeholders)
+            {
+                var key = placeholder.Trim('{', '}');
+
+                var index = Array.IndexOf(argNames, key);
+                if (index == -1)
+                {
+                    for (var i = 0; i < argNames.Length; i++)
+                    {
+                        if (argNames[i] == null)
+                        {
+                            break;
+                        }
+
+                        if (argNames[i]!.Contains('.', StringComparison.Ordinal) &&
+                            argNames[i]!.EndsWith(key, comparison))
+                        {
+                            index = i;
+                        }
+                    }
+                }
+
+                if (index != -1 && index < usedArgsCount)
+                {
+                    dictionary.Add(key, argValues[index]!);
+                }
+                else if (int.TryParse(key, out var pos))
+                {
+                    if (pos < 0 || pos >= usedArgsCount)
+                    {
+                        throw new InvalidOperationException($"Placeholder index {pos} is out of range.");
+                    }
+
+                    dictionary.Add(placeholder, argValues[pos]!);
+                }
+                else
+                {
+                    throw new InvalidOperationException($"No argument matching placeholder '{key}'.");
+                }
+            }
+
+            return template.SetStringFormatParameterTemplatePlaceholders(
+                dictionary,
+                useDoubleBracket: false,
+                comparison: StringComparison.OrdinalIgnoreCase);
+        }
     }
 #endif
 

@@ -68,7 +68,10 @@ public static class FileHelper
         DirectoryInfo path,
         string searchPattern = "*.*",
         SearchOption searchOption = SearchOption.AllDirectories)
-        => path.GetFilesForAuthorizedAccess(searchPattern, searchOption);
+    {
+        ArgumentNullException.ThrowIfNull(path);
+        return path.GetFilesForAuthorizedAccess(searchPattern, searchOption);
+    }
 
     /// <summary>
     /// Reads the entire file as UTF-8 text.
@@ -177,7 +180,10 @@ public static class FileHelper
     /// <returns>The file contents as a byte array.</returns>
     /// <exception cref="ArgumentNullException">Potentially thrown by the underlying extension method if <paramref name="fileInfo"/> is <see langword="null"/>.</exception>
     public static byte[] ReadToByteArray(FileInfo fileInfo)
-        => fileInfo.ReadToByteArray();
+    {
+        ArgumentNullException.ThrowIfNull(fileInfo);
+        return fileInfo.ReadToByteArray();
+    }
 
     /// <summary>
     /// Asynchronously reads the file into a byte array.
@@ -188,7 +194,10 @@ public static class FileHelper
     public static Task<byte[]> ReadToByteArrayAsync(
         FileInfo fileInfo,
         CancellationToken cancellationToken = default)
-        => fileInfo.ReadToByteArrayAsync(cancellationToken);
+    {
+        ArgumentNullException.ThrowIfNull(fileInfo);
+        return fileInfo.ReadToByteArrayAsync(cancellationToken);
+    }
 
     /// <summary>
     /// Reads the file into a <see cref="MemoryStream"/>.
@@ -196,7 +205,10 @@ public static class FileHelper
     /// <param name="fileInfo">The file to read.</param>
     /// <returns>A <see cref="MemoryStream"/> containing the file contents.</returns>
     public static MemoryStream ReadToMemoryStream(FileInfo fileInfo)
-        => fileInfo.ReadToMemoryStream();
+    {
+        ArgumentNullException.ThrowIfNull(fileInfo);
+        return fileInfo.ReadToMemoryStream();
+    }
 
     /// <summary>
     /// Asynchronously reads the file into a <see cref="MemoryStream"/>.
@@ -207,7 +219,10 @@ public static class FileHelper
     public static Task<MemoryStream> ReadToMemoryStreamAsync(
         FileInfo fileInfo,
         CancellationToken cancellationToken = default)
-        => fileInfo.ReadToMemoryStreamAsync(cancellationToken);
+    {
+        ArgumentNullException.ThrowIfNull(fileInfo);
+        return fileInfo.ReadToMemoryStreamAsync(cancellationToken);
+    }
 
     /// <summary>
     /// Writes <paramref name="content"/> to <paramref name="fileInfo"/> using UTF-8 encoding.

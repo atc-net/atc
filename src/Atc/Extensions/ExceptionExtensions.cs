@@ -4,153 +4,144 @@ namespace System;
 /// <summary>
 /// Extension methods for the <see cref="Exception"/> class.
 /// </summary>
+[SuppressMessage(
+    "Design",
+    "CA1034:Nested types should not be visible",
+    Justification = "False positive on C# 14 extension blocks; analyzer mistakes the extension parameter scope for a nested type.")]
 public static class ExceptionExtensions
 {
-    /// <summary>
-    /// Gets a formatted message from the exception, optionally including inner exception messages and exception names.
-    /// </summary>
     /// <param name="exception">The exception to extract the message from.</param>
-    /// <param name="includeInnerMessage">If set to <see langword="true" />, recursively includes inner exception messages separated by " # ".</param>
-    /// <param name="includeExceptionName">If set to <see langword="true" />, prefixes the message with the exception type name.</param>
-    /// <returns>A formatted string containing the exception message(s).</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="exception"/> is <see langword="null"/>.</exception>
-    public static string GetMessage(
-        this Exception exception,
-        bool includeInnerMessage = false,
-        bool includeExceptionName = false)
+    extension(Exception exception)
     {
-        if (exception is null)
+        /// <summary>
+        /// Gets a formatted message from the exception, optionally including inner exception messages and exception names.
+        /// </summary>
+        /// <param name="includeInnerMessage">If set to <see langword="true" />, recursively includes inner exception messages separated by " # ".</param>
+        /// <param name="includeExceptionName">If set to <see langword="true" />, prefixes the message with the exception type name.</param>
+        /// <returns>A formatted string containing the exception message(s).</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="exception"/> is <see langword="null"/>.</exception>
+        public string GetMessage(
+            bool includeInnerMessage = false,
+            bool includeExceptionName = false)
         {
-            throw new ArgumentNullException(nameof(exception));
-        }
+            ArgumentNullException.ThrowIfNull(exception);
 
-        if (includeInnerMessage && exception.InnerException is not null)
-        {
-            return $"{GetExceptionMessageLine(exception, includeExceptionName)} # {GetMessage(exception.InnerException, true, includeExceptionName)}";
-        }
-
-        return GetExceptionMessageLine(exception, includeExceptionName);
-    }
-
-    /// <summary>
-    /// Recursively traverses the inner exception chain and returns the message from the deepest inner exception.
-    /// </summary>
-    /// <param name="exception">The exception to traverse.</param>
-    /// <param name="includeExceptionName">If set to <see langword="true" />, prefixes the message with the exception type name.</param>
-    /// <returns>The message from the deepest inner exception, or the current exception's message if no inner exceptions exist.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="exception"/> is <see langword="null"/>.</exception>
-    public static string GetLastInnerMessage(
-        this Exception exception,
-        bool includeExceptionName = false)
-    {
-        if (exception is null)
-        {
-            throw new ArgumentNullException(nameof(exception));
-        }
-
-        if (exception.InnerException is not null && !string.IsNullOrEmpty(exception.InnerException.Message))
-        {
-            // ReSharper disable once TailRecursiveCall
-            return GetLastInnerMessage(exception.InnerException, includeExceptionName);
-        }
-
-        return includeExceptionName
-            ? GetExceptionShortName(exception)
-            : exception.Message;
-    }
-
-    /// <summary>
-    /// Flattens the specified exception and inner exception data.
-    /// </summary>
-    /// <param name="exception">The exception.</param>
-    /// <param name="message">The message.</param>
-    /// <param name="includeStackTrace">if set to <see langword="true" /> include stack trace.</param>
-    /// <returns>The flatten message.</returns>
-    public static string Flatten(
-        this Exception exception,
-        string message = "",
-        bool includeStackTrace = false)
-    {
-        if (exception is null)
-        {
-            throw new ArgumentNullException(nameof(exception));
-        }
-
-        var sb = new StringBuilder();
-        if (!string.IsNullOrEmpty(message))
-        {
-            sb.AppendLine(message);
-        }
-
-        var currentException = exception;
-        while (currentException is not null)
-        {
-            sb.AppendLine(currentException.Message);
-            if (includeStackTrace && currentException.StackTrace is not null)
+            if (includeInnerMessage && exception.InnerException is not null)
             {
-                sb.AppendLine(currentException.StackTrace);
+                return $"{GetExceptionMessageLine(exception, includeExceptionName)} # {GetMessage(exception.InnerException, true, includeExceptionName)}";
             }
 
-            currentException = currentException.InnerException;
+            return GetExceptionMessageLine(exception, includeExceptionName);
         }
 
-        return sb.ToString();
-    }
-
-    /// <summary>
-    /// Converts the exception and all its inner exceptions to an XML document representation.
-    /// </summary>
-    /// <param name="exception">The exception to convert.</param>
-    /// <returns>An <see cref="XDocument"/> containing the exception's message, stack trace, data, and inner exceptions in XML format.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="exception"/> is <see langword="null"/>.</exception>
-    public static XDocument ToXml(this Exception exception)
-    {
-        if (exception is null)
+        /// <summary>
+        /// Recursively traverses the inner exception chain and returns the message from the deepest inner exception.
+        /// </summary>
+        /// <param name="includeExceptionName">If set to <see langword="true" />, prefixes the message with the exception type name.</param>
+        /// <returns>The message from the deepest inner exception, or the current exception's message if no inner exceptions exist.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="exception"/> is <see langword="null"/>.</exception>
+        public string GetLastInnerMessage(bool includeExceptionName = false)
         {
-            throw new ArgumentNullException(nameof(exception));
+            ArgumentNullException.ThrowIfNull(exception);
+
+            if (exception.InnerException is not null && !string.IsNullOrEmpty(exception.InnerException.Message))
+            {
+                // ReSharper disable once TailRecursiveCall
+                return GetLastInnerMessage(exception.InnerException, includeExceptionName);
+            }
+
+            return includeExceptionName
+                ? GetExceptionShortName(exception)
+                : exception.Message;
         }
 
-        var root = new XElement(
-            exception
-                .GetType()
-                .ToString());
-
-        if (!string.IsNullOrEmpty(exception.Message))
+        /// <summary>
+        /// Flattens the specified exception and inner exception data.
+        /// </summary>
+        /// <param name="message">The message.</param>
+        /// <param name="includeStackTrace">if set to <see langword="true" /> include stack trace.</param>
+        /// <returns>The flatten message.</returns>
+        public string Flatten(
+            string message = "",
+            bool includeStackTrace = false)
         {
-            root.Add(new XElement("Message", exception.Message));
+            ArgumentNullException.ThrowIfNull(exception);
+
+            var sb = new StringBuilder();
+            if (!string.IsNullOrEmpty(message))
+            {
+                sb.AppendLine(message);
+            }
+
+            var currentException = exception;
+            while (currentException is not null)
+            {
+                sb.AppendLine(currentException.Message);
+                if (includeStackTrace && currentException.StackTrace is not null)
+                {
+                    sb.AppendLine(currentException.StackTrace);
+                }
+
+                currentException = currentException.InnerException;
+            }
+
+            return sb.ToString();
         }
 
-        if (exception.StackTrace is not null)
+        /// <summary>
+        /// Converts the exception and all its inner exceptions to an XML document representation.
+        /// </summary>
+        /// <returns>An <see cref="XDocument"/> containing the exception's message, stack trace, data, and inner exceptions in XML format.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="exception"/> is <see langword="null"/>.</exception>
+        public XDocument ToXml()
         {
-            var xElements = from frame
-                    in exception.StackTrace.Split('\n')
-                let trimmedFrame = frame.Trim()
-                where trimmedFrame.Length > 0
-                let prettierFrame = trimmedFrame.StartsWith("at ", StringComparison.Ordinal)
-                    ? trimmedFrame[3..].Trim()
-                    : trimmedFrame
-                select new XElement("Frame", prettierFrame);
-            root.Add(new XElement("StackTrace", xElements));
-        }
+            if (exception is null)
+            {
+                throw new ArgumentNullException(nameof(exception));
+            }
 
-        if (exception.Data.Count > 0)
-        {
-            var xElements = from entry
-                    in exception.Data.Cast<DictionaryEntry>()
-                let key = entry.Key.ToString()
-                let value = entry.Value?.ToString() ?? "null"
-                select new XElement(key, value);
-            root.Add(new XElement("Data", xElements));
-        }
+            var root = new XElement(
+                exception
+                    .GetType()
+                    .ToString());
 
-        // ReSharper disable once InvertIf
-        if (exception.InnerException is not null)
-        {
-            var xDocument = exception.InnerException.ToXml();
-            root.Add(xDocument.Root);
-        }
+            if (!string.IsNullOrEmpty(exception.Message))
+            {
+                root.Add(new XElement("Message", exception.Message));
+            }
 
-        return new XDocument(root);
+            if (exception.StackTrace is not null)
+            {
+                var xElements = from frame
+                        in exception.StackTrace.Split('\n')
+                    let trimmedFrame = frame.Trim()
+                    where trimmedFrame.Length > 0
+                    let prettierFrame = trimmedFrame.StartsWith("at ", StringComparison.Ordinal)
+                        ? trimmedFrame[3..].Trim()
+                        : trimmedFrame
+                    select new XElement("Frame", prettierFrame);
+                root.Add(new XElement("StackTrace", xElements));
+            }
+
+            if (exception.Data.Count > 0)
+            {
+                var xElements = from entry
+                        in exception.Data.Cast<DictionaryEntry>()
+                    let key = entry.Key.ToString()
+                    let value = entry.Value?.ToString() ?? "null"
+                    select new XElement(key, value);
+                root.Add(new XElement("Data", xElements));
+            }
+
+            // ReSharper disable once InvertIf
+            if (exception.InnerException is not null)
+            {
+                var xDocument = exception.InnerException.ToXml();
+                root.Add(xDocument.Root);
+            }
+
+            return new XDocument(root);
+        }
     }
 
     private static string GetExceptionMessageLine(
