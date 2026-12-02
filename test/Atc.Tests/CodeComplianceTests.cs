@@ -54,6 +54,7 @@ public class CodeComplianceTests
         typeof(LenientStringEnumMemberJsonConverter<>), // JsonConverter override methods with ref parameters
         typeof(StringEnumMemberJsonConverterFactory), // JsonConverterFactory override methods are not detected
         typeof(NumberHelper), // AST has limitations with certain out-parameter patterns; MonoReflection validates 100%
+        typeof(TimeBucketHelper), // AST cannot match the generic Fill<T> call with lambda arguments; MonoReflection validates 100%
     };
 
     public CodeComplianceTests(ITestOutputHelper testOutputHelper)
