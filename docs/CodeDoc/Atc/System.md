@@ -1492,6 +1492,17 @@ Extensions for the `System.DateTimeOffset` class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> A string representation of the DateTimeOffset using the short time pattern of the current UI culture.
+#### ToTimeZone
+>```csharp
+>DateTimeOffset ToTimeZone(this DateTimeOffset dateTimeOffset, TimeZoneInfo timeZone)
+>```
+><b>Summary:</b> Converts the instant to a time zone: the same moment, shown with the time zone's UTC offset at that moment.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeZone`&nbsp;&nbsp;-&nbsp;&nbsp;The time zone to convert to.<br />
+>
+><b>Returns:</b> The same instant, with the local date, time and UTC offset in `timeZone`.
 #### ToUnixTime
 >```csharp
 >long ToUnixTime(this DateTimeOffset dateTimeOffset)

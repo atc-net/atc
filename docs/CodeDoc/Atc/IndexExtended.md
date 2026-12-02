@@ -5542,6 +5542,7 @@
      - ToShortDateStringUsingSpecificCulture(this DateTimeOffset dateTimeOffset, CultureInfo cultureInfo)
      - ToShortTimeString(this DateTimeOffset dateTimeOffset, DateTimeFormatInfo dateTimeFormatInfo)
      - ToShortTimeStringUi(this DateTimeOffset dateTimeOffset)
+     - ToTimeZone(this DateTimeOffset dateTimeOffset, TimeZoneInfo timeZone)
      - ToUnixTime(this DateTimeOffset dateTimeOffset)
 - [DecimalExtensions](System.md#decimalextensions)
   -  Static Methods
