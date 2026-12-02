@@ -396,7 +396,7 @@ public static class DateTimeOffsetExtensions
         {
             ArgumentNullException.ThrowIfNull(timeZone);
 
-            var local = TimeZoneInfo.ConvertTime(dateTimeOffset, timeZone).DateTime;
+            var local = dateTimeOffset.ToTimeZone(timeZone).DateTime;
             var localStart = period switch
             {
                 CalendarPeriod.Day => local.Date,
@@ -422,6 +422,19 @@ public static class DateTimeOffsetExtensions
             TimeZoneInfo timeZone,
             DayOfWeek firstDayOfWeek = DayOfWeek.Monday)
             => dateTimeOffset.StartOfPeriod(period, timeZone, firstDayOfWeek).UtcTicks == dateTimeOffset.UtcTicks;
+
+        /// <summary>
+        /// Converts the instant to a time zone: the same moment, shown with the time zone's UTC offset at that moment.
+        /// </summary>
+        /// <param name="timeZone">The time zone to convert to.</param>
+        /// <returns>The same instant, with the local date, time and UTC offset in <paramref name="timeZone"/>.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="timeZone"/> is <see langword="null"/>.</exception>
+        public DateTimeOffset ToTimeZone(TimeZoneInfo timeZone)
+        {
+            ArgumentNullException.ThrowIfNull(timeZone);
+
+            return TimeZoneInfo.ConvertTime(dateTimeOffset, timeZone);
+        }
 
         /// <summary>
         /// Splits the range from this instant up to <paramref name="to"/> into consecutive periods no longer than
@@ -467,7 +480,7 @@ public static class DateTimeOffsetExtensions
         {
             ArgumentNullException.ThrowIfNull(timeZone);
 
-            return DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(dateTimeOffset, timeZone).DateTime);
+            return DateOnly.FromDateTime(dateTimeOffset.ToTimeZone(timeZone).DateTime);
         }
 #endif
     }
