@@ -22,10 +22,7 @@ public static class OpenApiPathsExtensions
         public List<KeyValuePair<string, OpenApiPathItem>> GetPathsStartingWithSegmentName(
             string segmentName)
         {
-            if (segmentName is null)
-            {
-                throw new ArgumentNullException(nameof(segmentName));
-            }
+            ArgumentNullException.ThrowIfNull(segmentName);
 
             return urlPaths
                 .Where(x => x.IsPathStartingSegmentName(segmentName))

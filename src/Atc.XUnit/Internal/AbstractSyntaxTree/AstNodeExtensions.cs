@@ -25,10 +25,7 @@ internal static class AstNodeExtensions
         {
             ArgumentNullException.ThrowIfNull(astNode);
 
-            if (type is null)
-            {
-                throw new ArgumentNullException(nameof(type));
-            }
+            ArgumentNullException.ThrowIfNull(type);
 
             return astNode.GetType() == type;
         }
@@ -37,10 +34,7 @@ internal static class AstNodeExtensions
         {
             ArgumentNullException.ThrowIfNull(astNode);
 
-            if (expressionType is null)
-            {
-                throw new ArgumentNullException(nameof(expressionType));
-            }
+            ArgumentNullException.ThrowIfNull(expressionType);
 
             if (expressionType.BaseType is null)
             {

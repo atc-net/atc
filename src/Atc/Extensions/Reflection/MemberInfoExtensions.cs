@@ -39,10 +39,7 @@ public static class MemberInfoExtensions
         /// <exception cref="ArgumentNullException">memberInfo.</exception>
         public bool HasExcludeFromCodeCoverageAttribute()
         {
-            if (memberInfo is null)
-            {
-                throw new ArgumentNullException(nameof(memberInfo));
-            }
+            ArgumentNullException.ThrowIfNull(memberInfo);
 
             return memberInfo.IsDefined(typeof(ExcludeFromCodeCoverageAttribute), inherit: false);
         }
@@ -54,10 +51,7 @@ public static class MemberInfoExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="memberInfo"/> is null.</exception>
         public bool HasCompilerGeneratedAttribute()
         {
-            if (memberInfo is null)
-            {
-                throw new ArgumentNullException(nameof(memberInfo));
-            }
+            ArgumentNullException.ThrowIfNull(memberInfo);
 
             return memberInfo.IsDefined(typeof(CompilerGeneratedAttribute), inherit: false);
         }
@@ -71,10 +65,7 @@ public static class MemberInfoExtensions
         /// <exception cref="ArgumentNullException">memberInfo.</exception>
         public bool HasIgnoreDisplayAttribute()
         {
-            if (memberInfo is null)
-            {
-                throw new ArgumentNullException(nameof(memberInfo));
-            }
+            ArgumentNullException.ThrowIfNull(memberInfo);
 
             return memberInfo.IsDefined(typeof(IgnoreDisplayAttribute), inherit: false);
         }
@@ -88,10 +79,7 @@ public static class MemberInfoExtensions
         /// <exception cref="ArgumentNullException">memberInfo.</exception>
         public bool HasRequiredAttribute()
         {
-            if (memberInfo is null)
-            {
-                throw new ArgumentNullException(nameof(memberInfo));
-            }
+            ArgumentNullException.ThrowIfNull(memberInfo);
 
             return memberInfo.IsDefined(typeof(RequiredAttribute), inherit: false);
         }
@@ -120,10 +108,7 @@ public static class MemberInfoExtensions
         [SuppressMessage("Design", "CA1024:Use properties where appropriate", Justification = "Kept as a method: it was a classic extension method, and changing it to a property would break callers.")]
         public Type GetUnderlyingType()
         {
-            if (member is null)
-            {
-                throw new ArgumentNullException(nameof(member));
-            }
+            ArgumentNullException.ThrowIfNull(member);
 
             return member.MemberType switch
             {

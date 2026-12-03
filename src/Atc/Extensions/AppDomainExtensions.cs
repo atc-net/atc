@@ -20,10 +20,7 @@ public static class AppDomainExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="appDomain"/> is null.</exception>
         public Type[] GetAllExportedTypes()
         {
-            if (appDomain is null)
-            {
-                throw new ArgumentNullException(nameof(appDomain));
-            }
+            ArgumentNullException.ThrowIfNull(appDomain);
 
             var list = new List<Type>();
             foreach (var assembly in appDomain
@@ -46,10 +43,7 @@ public static class AppDomainExtensions
         {
             ArgumentNullException.ThrowIfNull(appDomain);
 
-            if (typeName is null)
-            {
-                throw new ArgumentNullException(nameof(typeName));
-            }
+            ArgumentNullException.ThrowIfNull(typeName);
 
             // ReSharper disable once LoopCanBeConvertedToQuery
             foreach (var assembly in appDomain
@@ -79,15 +73,9 @@ public static class AppDomainExtensions
         {
             ArgumentNullException.ThrowIfNull(appDomain);
 
-            if (typeName is null)
-            {
-                throw new ArgumentNullException(nameof(typeName));
-            }
+            ArgumentNullException.ThrowIfNull(typeName);
 
-            if (propertyName is null)
-            {
-                throw new ArgumentNullException(nameof(propertyName));
-            }
+            ArgumentNullException.ThrowIfNull(propertyName);
 
             var type = GetExportedTypeByName(appDomain, typeName);
             return type?.GetProperties()
@@ -101,10 +89,7 @@ public static class AppDomainExtensions
         /// <returns>The array of <see cref="Assembly"/>.</returns>
         public Assembly[] GetCustomAssemblies()
         {
-            if (appDomain is null)
-            {
-                throw new ArgumentNullException(nameof(appDomain));
-            }
+            ArgumentNullException.ThrowIfNull(appDomain);
 
             return appDomain
                 .GetAssemblies()
@@ -125,10 +110,7 @@ public static class AppDomainExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="appDomain"/> is null.</exception>
         public AssemblyInformation[] GetAssemblyInformations()
         {
-            if (appDomain is null)
-            {
-                throw new ArgumentNullException(nameof(appDomain));
-            }
+            ArgumentNullException.ThrowIfNull(appDomain);
 
             return appDomain
                 .GetAssemblies()
@@ -145,10 +127,7 @@ public static class AppDomainExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="appDomain"/> is null.</exception>
         public AssemblyInformation[] GetAssemblyInformationsBySystem()
         {
-            if (appDomain is null)
-            {
-                throw new ArgumentNullException(nameof(appDomain));
-            }
+            ArgumentNullException.ThrowIfNull(appDomain);
 
             var sa = AssemblyHelper
                 .GetSystemName()

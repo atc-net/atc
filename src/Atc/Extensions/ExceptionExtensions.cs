@@ -95,10 +95,7 @@ public static class ExceptionExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="exception"/> is <see langword="null"/>.</exception>
         public XDocument ToXml()
         {
-            if (exception is null)
-            {
-                throw new ArgumentNullException(nameof(exception));
-            }
+            ArgumentNullException.ThrowIfNull(exception);
 
             var root = new XElement(
                 exception

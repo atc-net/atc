@@ -28,10 +28,7 @@ public static class OpenApiOperationExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="openApiOperation"/> is null.</exception>
         public string GetOperationName()
         {
-            if (openApiOperation is null)
-            {
-                throw new ArgumentNullException(nameof(openApiOperation));
-            }
+            ArgumentNullException.ThrowIfNull(openApiOperation);
 
             if (openApiOperation.OperationId is null)
             {
@@ -51,10 +48,7 @@ public static class OpenApiOperationExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="openApiOperation"/> is null.</exception>
         public OpenApiSchema? GetModelSchemaFromResponse()
         {
-            if (openApiOperation is null)
-            {
-                throw new ArgumentNullException(nameof(openApiOperation));
-            }
+            ArgumentNullException.ThrowIfNull(openApiOperation);
 
             var httpStatusCodes = openApiOperation.Responses.GetHttpStatusCodes();
             foreach (var httpStatusCode in httpStatusCodes)
@@ -80,10 +74,7 @@ public static class OpenApiOperationExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="openApiOperation"/> is null.</exception>
         public OpenApiSchema? GetModelSchemaFromRequest()
         {
-            if (openApiOperation is null)
-            {
-                throw new ArgumentNullException(nameof(openApiOperation));
-            }
+            ArgumentNullException.ThrowIfNull(openApiOperation);
 
             return openApiOperation.RequestBody?.Content?.GetSchema();
         }
@@ -95,10 +86,7 @@ public static class OpenApiOperationExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="openApiOperation"/> is null.</exception>
         public bool HasParametersOrRequestBody()
         {
-            if (openApiOperation is null)
-            {
-                throw new ArgumentNullException(nameof(openApiOperation));
-            }
+            ArgumentNullException.ThrowIfNull(openApiOperation);
 
             return openApiOperation.Parameters.Any() || openApiOperation.RequestBody is not null;
         }
@@ -110,10 +98,7 @@ public static class OpenApiOperationExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="openApiOperation"/> is null.</exception>
         public bool HasRequestBodyWithAnythingAsFormatTypeBinary()
         {
-            if (openApiOperation is null)
-            {
-                throw new ArgumentNullException(nameof(openApiOperation));
-            }
+            ArgumentNullException.ThrowIfNull(openApiOperation);
 
             var schema = openApiOperation.RequestBody?.Content?.GetSchemaByFirstMediaType();
             return schema is not null && schema.HasAnythingAsFormatTypeBinary();
@@ -129,10 +114,7 @@ public static class OpenApiOperationExtensions
         {
             ArgumentNullException.ThrowIfNull(openApiOperation);
 
-            if (schemaKey is null)
-            {
-                throw new ArgumentNullException(nameof(schemaKey));
-            }
+            ArgumentNullException.ThrowIfNull(schemaKey);
 
             // Check Responses
             if (IsOperationReferencingSchemaCheckResponses(openApiOperation, schemaKey))
@@ -238,10 +220,7 @@ public static class OpenApiOperationExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="apiOperations"/> is null.</exception>
         public bool HasDataTypeFromSystemCollectionGenericNamespace()
         {
-            if (apiOperations is null)
-            {
-                throw new ArgumentNullException(nameof(apiOperations));
-            }
+            ArgumentNullException.ThrowIfNull(apiOperations);
 
             foreach (var apiOperation in apiOperations)
             {
@@ -266,10 +245,7 @@ public static class OpenApiOperationExtensions
         OpenApiOperation openApiOperation,
         string schemaKey)
     {
-        if (openApiOperation is null)
-        {
-            throw new ArgumentNullException(nameof(openApiOperation));
-        }
+        ArgumentNullException.ThrowIfNull(openApiOperation);
 
         if (string.IsNullOrEmpty(schemaKey))
         {
@@ -316,10 +292,7 @@ public static class OpenApiOperationExtensions
         OpenApiOperation openApiOperation,
         string schemaKey)
     {
-        if (openApiOperation is null)
-        {
-            throw new ArgumentNullException(nameof(openApiOperation));
-        }
+        ArgumentNullException.ThrowIfNull(openApiOperation);
 
         if (string.IsNullOrEmpty(schemaKey))
         {

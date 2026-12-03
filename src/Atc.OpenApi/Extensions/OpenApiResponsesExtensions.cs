@@ -21,10 +21,7 @@ public static class OpenApiResponsesExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="responses"/> is null.</exception>
         public List<HttpStatusCode> GetHttpStatusCodes()
         {
-            if (responses is null)
-            {
-                throw new ArgumentNullException(nameof(responses));
-            }
+            ArgumentNullException.ThrowIfNull(responses);
 
             var result = new List<HttpStatusCode>();
             foreach (var responseKey in responses.Keys.OrderBy(x => x, StringComparer.Ordinal))
@@ -73,10 +70,7 @@ public static class OpenApiResponsesExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="responses"/> is null.</exception>
         public bool HasSchemaTypeArray()
         {
-            if (responses is null)
-            {
-                throw new ArgumentNullException(nameof(responses));
-            }
+            ArgumentNullException.ThrowIfNull(responses);
 
             foreach (var (_, value) in responses)
             {
@@ -102,10 +96,7 @@ public static class OpenApiResponsesExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="responses"/> is null.</exception>
         public bool HasSchemaHttpStatusCodeUsingSystemNet()
         {
-            if (responses is null)
-            {
-                throw new ArgumentNullException(nameof(responses));
-            }
+            ArgumentNullException.ThrowIfNull(responses);
 
             var httpStatusCodes = responses.GetHttpStatusCodes();
             foreach (var httpStatusCode in httpStatusCodes)
@@ -134,10 +125,7 @@ public static class OpenApiResponsesExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="responses"/> is null.</exception>
         public bool HasSchemaHttpStatusCodeUsingAspNetCoreHttp()
         {
-            if (responses is null)
-            {
-                throw new ArgumentNullException(nameof(responses));
-            }
+            ArgumentNullException.ThrowIfNull(responses);
 
             var httpStatusCodes = responses.GetHttpStatusCodes();
             foreach (var httpStatusCode in httpStatusCodes)

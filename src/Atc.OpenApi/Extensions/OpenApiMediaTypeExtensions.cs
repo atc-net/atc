@@ -37,10 +37,7 @@ public static class OpenApiMediaTypeExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="content"/> is null.</exception>
         public OpenApiSchema? GetSchemaByFirstMediaType()
         {
-            if (content is null)
-            {
-                throw new ArgumentNullException(nameof(content));
-            }
+            ArgumentNullException.ThrowIfNull(content);
 
             var (key, value) = content.FirstOrDefault();
             return key is null

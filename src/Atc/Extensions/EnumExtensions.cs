@@ -309,10 +309,7 @@ public static class EnumExtensions
     {
         ArgumentNullException.ThrowIfNull(enumeration);
 
-        if (expression is null)
-        {
-            throw new ArgumentNullException(nameof(expression));
-        }
+        ArgumentNullException.ThrowIfNull(expression);
 
         var cacheKey = (enumeration.GetType(), enumeration.ToString(), typeof(T));
         var attribute = (T?)AttributeCache.GetOrAdd(cacheKey, _ =>

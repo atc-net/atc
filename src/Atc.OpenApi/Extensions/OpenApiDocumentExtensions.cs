@@ -25,10 +25,7 @@ public static class OpenApiDocumentExtensions
         {
             ArgumentNullException.ThrowIfNull(document);
 
-            if (basePathSegmentName is null)
-            {
-                throw new ArgumentNullException(nameof(basePathSegmentName));
-            }
+            ArgumentNullException.ThrowIfNull(basePathSegmentName);
 
             var startName = basePathSegmentName.EnsureSingular();
             return document.Paths

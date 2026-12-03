@@ -35,10 +35,7 @@ public static class ServiceCollectionExtensions
         public void AddConsoleLogging(
             ConsoleLoggerConfiguration consoleLoggerConfiguration)
         {
-            if (consoleLoggerConfiguration is null)
-            {
-                throw new ArgumentNullException(nameof(consoleLoggerConfiguration));
-            }
+            ArgumentNullException.ThrowIfNull(consoleLoggerConfiguration);
 
             serviceCollection.AddLogging(logger =>
             {

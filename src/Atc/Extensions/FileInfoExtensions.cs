@@ -22,10 +22,7 @@ public static class FileInfoExtensions
         /// <exception cref="FileNotFoundException">Thrown when the file does not exist.</exception>
         public byte[] ReadToByteArray()
         {
-            if (fileInfo is null)
-            {
-                throw new ArgumentNullException(nameof(fileInfo));
-            }
+            ArgumentNullException.ThrowIfNull(fileInfo);
 
             if (!fileInfo.Exists)
             {
@@ -70,10 +67,7 @@ public static class FileInfoExtensions
         /// <exception cref="FileNotFoundException">Thrown when the file does not exist.</exception>
         public MemoryStream ReadToMemoryStream()
         {
-            if (fileInfo is null)
-            {
-                throw new ArgumentNullException(nameof(fileInfo));
-            }
+            ArgumentNullException.ThrowIfNull(fileInfo);
 
             if (!fileInfo.Exists)
             {

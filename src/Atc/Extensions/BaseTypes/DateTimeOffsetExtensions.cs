@@ -101,10 +101,7 @@ public static class DateTimeOffsetExtensions
         /// </returns>
         public string ToLongDateString(DateTimeFormatInfo dateTimeFormatInfo)
         {
-            if (dateTimeFormatInfo == null)
-            {
-                throw new ArgumentNullException(nameof(dateTimeFormatInfo));
-            }
+            ArgumentNullException.ThrowIfNull(dateTimeFormatInfo);
 
             return dateTimeOffset.ToString(
                 dateTimeFormatInfo.LongDatePattern,
@@ -128,10 +125,7 @@ public static class DateTimeOffsetExtensions
         /// </returns>
         public string ToLongTimeString(DateTimeFormatInfo dateTimeFormatInfo)
         {
-            if (dateTimeFormatInfo == null)
-            {
-                throw new ArgumentNullException(nameof(dateTimeFormatInfo));
-            }
+            ArgumentNullException.ThrowIfNull(dateTimeFormatInfo);
 
             return dateTimeOffset.ToString(
                 dateTimeFormatInfo.LongTimePattern,
@@ -168,10 +162,7 @@ public static class DateTimeOffsetExtensions
         /// </returns>
         public string ToShortDateString(DateTimeFormatInfo dateTimeFormatInfo)
         {
-            if (dateTimeFormatInfo == null)
-            {
-                throw new ArgumentNullException(nameof(dateTimeFormatInfo));
-            }
+            ArgumentNullException.ThrowIfNull(dateTimeFormatInfo);
 
             return dateTimeOffset.ToString(
                 dateTimeFormatInfo.ShortDatePattern,
@@ -195,10 +186,7 @@ public static class DateTimeOffsetExtensions
         /// </returns>
         public string ToShortTimeString(DateTimeFormatInfo dateTimeFormatInfo)
         {
-            if (dateTimeFormatInfo == null)
-            {
-                throw new ArgumentNullException(nameof(dateTimeFormatInfo));
-            }
+            ArgumentNullException.ThrowIfNull(dateTimeFormatInfo);
 
             return dateTimeOffset.ToString(
                 dateTimeFormatInfo.ShortTimePattern,

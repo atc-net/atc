@@ -37,20 +37,14 @@ public static class ObjectExtensions
 
         public string GetTypeName()
         {
-            if (source is null)
-            {
-                throw new ArgumentNullException(nameof(source));
-            }
+            ArgumentNullException.ThrowIfNull(source);
 
             return source.GetType().Name;
         }
 
         public string GetTypeFullName()
         {
-            if (source is null)
-            {
-                throw new ArgumentNullException(nameof(source));
-            }
+            ArgumentNullException.ThrowIfNull(source);
 
             return source.GetType().FullName!;
         }
@@ -108,7 +102,7 @@ public static class ObjectExtensions
     extension<T>(T source)
     {
         /// <summary>
-        /// Determines whether two objects have the same values, comparing their public properties recursively
+        /// Determines whether two objects have the same values, comparing their public properties and fields recursively
         /// rather than by reference or by the type's own <see cref="object.Equals(object)"/>.
         /// </summary>
         /// <remarks>
@@ -118,7 +112,8 @@ public static class ObjectExtensions
         /// entity whose <c>Equals</c> compares only its id still shows a changed name. Lists and arrays are compared
         /// item by item in order, sets regardless of order, and dictionaries by key. Files and directories are compared
         /// by full path. Objects of different runtime types are not equivalent. Reference cycles are safe; span
-        /// properties are skipped.
+        /// properties are skipped. A property whose getter throws is a difference only when the other object's getter
+        /// does not throw the same type of exception.
         /// </para>
         /// <para>
         /// An excluded name skips that property at every depth (e.g. <c>"ETag"</c>); a dotted path skips one

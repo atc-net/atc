@@ -92,10 +92,7 @@ public static class TaskExtensions
         /// <exception cref="ArgumentNullException">Thrown if the task is null.</exception>
         public void Forget()
         {
-            if (task is null)
-            {
-                throw new ArgumentNullException(nameof(task));
-            }
+            ArgumentNullException.ThrowIfNull(task);
 
             if (!task.IsCompleted || task.IsFaulted)
             {

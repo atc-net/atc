@@ -38,10 +38,7 @@ public static class JsonSerializerOptionsExtensions
         {
             ArgumentNullException.ThrowIfNull(source);
 
-            if (target is null)
-            {
-                throw new ArgumentNullException(nameof(target));
-            }
+            ArgumentNullException.ThrowIfNull(target);
 
             if (target.IsReadOnly)
             {

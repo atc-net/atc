@@ -253,10 +253,7 @@ public static class DirectoryInfoExtensions
         {
             ArgumentNullException.ThrowIfNull(directoryInfo);
 
-            if (file is null)
-            {
-                throw new ArgumentNullException(nameof(file));
-            }
+            ArgumentNullException.ThrowIfNull(file);
 
             if (file.Contains('/', StringComparison.Ordinal) ||
                 file.Contains('\\', StringComparison.Ordinal))

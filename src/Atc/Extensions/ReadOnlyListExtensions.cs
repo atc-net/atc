@@ -12,20 +12,14 @@ public static class ReadOnlyListExtensions
     {
         public IEnumerable<IEnumerable<string>> GetUniqueCombinations()
         {
-            if (list is null)
-            {
-                throw new ArgumentNullException(nameof(list));
-            }
+            ArgumentNullException.ThrowIfNull(list);
 
             return GetPowerSet(list).Where(subset => subset.Any());
         }
 
         public IEnumerable<string> GetUniqueCombinationsAsCommaSeparated()
         {
-            if (list is null)
-            {
-                throw new ArgumentNullException(nameof(list));
-            }
+            ArgumentNullException.ThrowIfNull(list);
 
             return GetPowerSet(list)
                 .Select(subset => string.Join(",", subset.ToArray()))
@@ -38,10 +32,7 @@ public static class ReadOnlyListExtensions
     {
         public IEnumerable<IEnumerable<T>> GetPowerSet()
         {
-            if (list is null)
-            {
-                throw new ArgumentNullException(nameof(list));
-            }
+            ArgumentNullException.ThrowIfNull(list);
 
             if (list.Count >= 31)
             {

@@ -23,10 +23,7 @@ public static class OpenApiPathItemExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="segmentName"/> is null.</exception>
         public bool IsPathStartingSegmentName(string segmentName)
         {
-            if (segmentName is null)
-            {
-                throw new ArgumentNullException(nameof(segmentName));
-            }
+            ArgumentNullException.ThrowIfNull(segmentName);
 
             var sa = urlPath.Key.Split('/', StringSplitOptions.RemoveEmptyEntries);
             if (string.IsNullOrEmpty(segmentName) && sa.Length == 0)
@@ -56,10 +53,7 @@ public static class OpenApiPathItemExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="openApiPathItem"/> is null.</exception>
         public bool HasParameters()
         {
-            if (openApiPathItem is null)
-            {
-                throw new ArgumentNullException(nameof(openApiPathItem));
-            }
+            ArgumentNullException.ThrowIfNull(openApiPathItem);
 
             return openApiPathItem.Parameters.Any();
         }
