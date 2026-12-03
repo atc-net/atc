@@ -437,6 +437,74 @@ public static class DateTimeOffsetExtensions
         }
 
         /// <summary>
+        /// Adds an ISO 8601 duration, <paramref name="count"/> times: the years and months first, then the days,
+        /// then the time part.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The duration is multiplied before it is added, so <c>start.Add(P1M, 3)</c> from 31 January gives 30 April
+        /// (in a leap year or not); adding <c>P1M</c> three times in a row would give 28 or 29 April. Use the count to
+        /// step through a series, such as the start of each interval in a report.
+        /// </para>
+        /// <para>
+        /// Without <paramref name="timeZone"/>, days are added in the value's own UTC offset, so a day is always 24 hours.
+        /// With it, years, months and days move the local date in that zone and keep the local time of day, also across
+        /// a daylight-saving change; a time that falls in the spring-forward gap moves forward. The time part is then
+        /// added as elapsed time. The result has the zone's UTC offset.
+        /// </para>
+        /// </remarks>
+        /// <param name="duration">The duration to add; a negative duration goes back in time.</param>
+        /// <param name="count">How many times to add the duration; 0 returns the value unchanged and a negative count subtracts.</param>
+        /// <param name="timeZone">The time zone whose calendar days count, or <see langword="null"/> to use the value's own offset.</param>
+        /// <returns>The resulting instant.</returns>
+        /// <exception cref="OverflowException">The duration multiplied by <paramref name="count"/> is too large.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">The result is before <see cref="DateTimeOffset.MinValue"/> or after <see cref="DateTimeOffset.MaxValue"/>.</exception>
+        public DateTimeOffset Add(
+            Iso8601Duration duration,
+            int count = 1,
+            TimeZoneInfo? timeZone = null)
+        {
+            var total = duration.Multiply(count);
+            if (total.IsZero)
+            {
+                return timeZone is null
+                    ? dateTimeOffset
+                    : TimeZoneInfo.ConvertTime(dateTimeOffset, timeZone);
+            }
+
+            var sign = total.IsNegative ? -1 : 1;
+            var months = sign * (((long)total.Years * 12) + total.Months);
+            if (months is > 120_000 or < -120_000)
+            {
+                throw new ArgumentOutOfRangeException(nameof(duration), "The result is outside the range of DateTimeOffset.");
+            }
+
+            DateTimeOffset result;
+            if (timeZone is null)
+            {
+                result = dateTimeOffset
+                    .AddMonths((int)months)
+                    .AddDays(sign * total.Days);
+            }
+            else
+            {
+                var local = TimeZoneInfo.ConvertTime(dateTimeOffset, timeZone).DateTime
+                    .AddMonths((int)months)
+                    .AddDays(sign * total.Days);
+                result = timeZone.ToDateTimeOffset(local);
+            }
+
+            if (total.Time != TimeSpan.Zero)
+            {
+                result = result.Add(sign > 0 ? total.Time : total.Time.Negate());
+            }
+
+            return timeZone is null
+                ? result
+                : TimeZoneInfo.ConvertTime(result, timeZone);
+        }
+
+        /// <summary>
         /// Splits the range from this instant up to <paramref name="to"/> into consecutive periods no longer than
         /// <paramref name="maxLength"/>, for example to stay within an API's maximum request period.
         /// </summary>
