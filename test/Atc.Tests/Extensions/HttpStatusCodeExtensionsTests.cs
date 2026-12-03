@@ -159,4 +159,26 @@ public class HttpStatusCodeExtensionsTests
         bool expected,
         HttpStatusCode httpStatusCode)
         => Assert.Equal(expected, httpStatusCode.IsClientOrServerError());
+
+    [Theory]
+    [InlineData(true, HttpStatusCode.RequestTimeout)]
+    [InlineData(true, (HttpStatusCode)429)]
+    [InlineData(true, HttpStatusCode.InternalServerError)]
+    [InlineData(true, HttpStatusCode.BadGateway)]
+    [InlineData(true, HttpStatusCode.ServiceUnavailable)]
+    [InlineData(true, HttpStatusCode.GatewayTimeout)]
+    [InlineData(false, HttpStatusCode.OK)]
+    [InlineData(false, HttpStatusCode.BadRequest)]
+    [InlineData(false, HttpStatusCode.NotFound)]
+    [InlineData(false, HttpStatusCode.NotImplemented)]
+    public void IsTransient(
+        bool expected,
+        HttpStatusCode httpStatusCode)
+    {
+        // Act
+        var actual = httpStatusCode.IsTransient();
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
 }

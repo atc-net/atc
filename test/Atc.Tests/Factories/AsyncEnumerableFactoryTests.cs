@@ -316,4 +316,141 @@ public class AsyncEnumerableFactoryTests
             }
         });
     }
+
+    [Fact]
+    public async Task FromPages_YieldsTheItemsOfEveryPage()
+    {
+        // Arrange
+        var pages = new[] { new[] { 1, 2 }, new[] { 3, 4 }, new[] { 5 } };
+
+        // Act
+        var actual = await AsyncEnumerableFactory
+            .FromPages(
+                (pageNumber, _) => Task.FromResult(pages[pageNumber]),
+                page => page,
+                (_, pageNumber) => pageNumber + 1 < pages.Length)
+            .ToListAsync();
+
+        // Assert
+        Assert.Equal([1, 2, 3, 4, 5], actual);
+    }
+
+    [Fact]
+    public async Task FromPages_FirstPage_IsWhereNumberingStarts()
+    {
+        // Arrange
+        var requested = new List<int>();
+
+        // Act
+        var actual = await AsyncEnumerableFactory
+            .FromPages(
+                (pageNumber, _) =>
+                {
+                    requested.Add(pageNumber);
+                    return Task.FromResult(new[] { pageNumber * 10 });
+                },
+                page => page,
+                (_, pageNumber) => pageNumber < 3,
+                firstPage: 1)
+            .ToListAsync();
+
+        // Assert
+        Assert.Equal([1, 2, 3], requested);
+        Assert.Equal([10, 20, 30], actual);
+    }
+
+    [Fact]
+    public async Task FromPages_FetchesPagesOnlyWhenNeeded()
+    {
+        // Arrange
+        var fetches = 0;
+        var items = AsyncEnumerableFactory.FromPages(
+            (pageNumber, _) =>
+            {
+                fetches++;
+                return Task.FromResult(new[] { pageNumber });
+            },
+            page => page,
+            (_, _) => true);
+
+        // Act
+        await using var enumerator = items.GetAsyncEnumerator();
+        await enumerator.MoveNextAsync();
+
+        // Assert
+        Assert.Equal(1, fetches);
+    }
+
+    [Fact]
+    public void FromPages_NullArguments_Throw()
+    {
+        Assert.Throws<ArgumentNullException>(() => AsyncEnumerableFactory.FromPages<int[], int>(null!, page => page, (_, _) => false));
+        Assert.Throws<ArgumentNullException>(() => AsyncEnumerableFactory.FromPages<int[], int>((_, _) => Task.FromResult(Array.Empty<int>()), null!, (_, _) => false));
+        Assert.Throws<ArgumentNullException>(() => AsyncEnumerableFactory.FromPages<int[], int>((_, _) => Task.FromResult(Array.Empty<int>()), page => page, null!));
+    }
+
+    [Fact]
+    public async Task FromContinuationPages_FollowsTheTokensUntilThereIsNone()
+    {
+        // Arrange
+        var pages = new Dictionary<string, (int[] Items, string? Next)>(StringComparer.Ordinal)
+        {
+            [string.Empty] = ([1, 2], "b"),
+            ["b"] = ([3], "c"),
+            ["c"] = ([4, 5], null),
+        };
+        var requested = new List<string?>();
+
+        // Act
+        var actual = await AsyncEnumerableFactory
+            .FromContinuationPages(
+                (token, _) =>
+                {
+                    requested.Add(token);
+                    return Task.FromResult(pages[token ?? string.Empty]);
+                },
+                page => page.Items,
+                page => page.Next)
+            .ToListAsync();
+
+        // Assert
+        Assert.Equal([1, 2, 3, 4, 5], actual);
+        Assert.Equal([null, "b", "c"], requested);
+    }
+
+    [Fact]
+    public async Task FromContinuationPages_EmptyToken_EndsPaging()
+    {
+        // Act
+        var actual = await AsyncEnumerableFactory
+            .FromContinuationPages(
+                (_, _) => Task.FromResult(new[] { 1 }),
+                page => page,
+                _ => string.Empty)
+            .ToListAsync();
+
+        // Assert
+        Assert.Equal([1], actual);
+    }
+
+    [Fact]
+    public Task FromContinuationPages_SameTokenAgain_Throws()
+    {
+        // Arrange
+        var items = AsyncEnumerableFactory.FromContinuationPages(
+            (_, _) => Task.FromResult(new[] { 1 }),
+            page => page,
+            _ => "same");
+
+        // Act & Assert
+        return Assert.ThrowsAsync<InvalidOperationException>(async () => await items.ToListAsync());
+    }
+
+    [Fact]
+    public void FromContinuationPages_NullArguments_Throw()
+    {
+        Assert.Throws<ArgumentNullException>(() => AsyncEnumerableFactory.FromContinuationPages<int[], int>(null!, page => page, _ => null));
+        Assert.Throws<ArgumentNullException>(() => AsyncEnumerableFactory.FromContinuationPages<int[], int>((_, _) => Task.FromResult(Array.Empty<int>()), null!, _ => null));
+        Assert.Throws<ArgumentNullException>(() => AsyncEnumerableFactory.FromContinuationPages<int[], int>((_, _) => Task.FromResult(Array.Empty<int>()), page => page, null!));
+    }
 }

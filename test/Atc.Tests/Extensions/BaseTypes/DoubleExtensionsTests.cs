@@ -350,4 +350,34 @@ public class DoubleExtensionsTests
         // Assert
         Assert.Equal(expected, actual);
     }
+
+    [Theory]
+    [InlineData(true, 1.0, 1.0, 0.0)]
+    [InlineData(true, 1.0, 1.000001, 0.00001)]
+    [InlineData(true, 1.0, 1.5, 0.5)]
+    [InlineData(false, 1.0, 1.0002, 0.0001)]
+    [InlineData(false, -1.0, 1.0, 1.0)]
+    [InlineData(false, 1.0, 1.000000001, 0.0)]
+    [InlineData(true, double.PositiveInfinity, double.PositiveInfinity, 0.0)]
+    public void AreClose_WithTolerance(
+        bool expected,
+        double value1,
+        double value2,
+        double tolerance)
+    {
+        // Act
+        var actual = value1.AreClose(value2, tolerance);
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
+
+    [Theory]
+    [InlineData(-0.1)]
+    [InlineData(double.NaN)]
+    public void AreClose_WithInvalidTolerance_Throws(double tolerance)
+    {
+        // Act & Assert
+        Assert.Throws<ArgumentOutOfRangeException>(() => 1.0.AreClose(1.0, tolerance));
+    }
 }

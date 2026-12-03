@@ -38,6 +38,7 @@ public class CodeComplianceTests
         typeof(NetworkInformationHelper), // AST/MonoReflection limitations with async methods and default CancellationToken parameters
         typeof(JsonSerializerHelper), // AST/MonoReflection limitations with generic async methods and default CancellationToken parameters
         typeof(System.IO.StreamExtensions), // AST/MonoReflection limitations with async extension methods and default CancellationToken parameters
+        typeof(System.Threading.SemaphoreSlimExtensions), // MonoReflection cannot see calls made inside async test methods
         typeof(ByteExtensions),
         typeof(EnumerableExtensions),
         typeof(StringCaseFormatter), // AST has limitations with IFormatProvider/ICustomFormatter interface method detection

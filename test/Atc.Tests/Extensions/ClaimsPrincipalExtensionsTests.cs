@@ -82,4 +82,66 @@ public class ClaimsPrincipalExtensionsTests
     private static ClaimsPrincipal Principal(
         params (string Type, string Value)[] claims)
         => new(new ClaimsIdentity(claims.Select(c => new Claim(c.Type, c.Value))));
+
+    [Fact]
+    public void GetIdentity_ShortOidClaim_IsRead()
+    {
+        // Arrange
+        var principal = new ClaimsPrincipal(new ClaimsIdentity([new Claim("oid", "short-oid")]));
+
+        // Act
+        var actual = principal.GetIdentity();
+
+        // Assert
+        Assert.Equal("short-oid", actual);
+    }
+
+    [Fact]
+    public void GetIdentity_BothClaims_PrefersTheLongClaim()
+    {
+        // Arrange
+        var principal = new ClaimsPrincipal(new ClaimsIdentity(
+        [
+            new Claim("oid", "short-oid"),
+            new Claim("http://schemas.microsoft.com/identity/claims/objectidentifier", "long-oid"),
+        ]));
+
+        // Act
+        var actual = principal.GetIdentity();
+
+        // Assert
+        Assert.Equal("long-oid", actual);
+    }
+
+    [Fact]
+    public void GetObjectId_GuidClaim_ReturnsTheGuid()
+    {
+        // Arrange
+        var objectId = Guid.NewGuid();
+        var principal = new ClaimsPrincipal(new ClaimsIdentity([new Claim("oid", objectId.ToString())]));
+
+        // Act
+        var actual = principal.GetObjectId();
+
+        // Assert
+        Assert.Equal(objectId, actual);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("not-a-guid")]
+    public void GetObjectId_MissingOrNotAGuid_ReturnsNull(string? claimValue)
+    {
+        // Arrange
+        var claims = claimValue is null
+            ? Array.Empty<Claim>()
+            : [new Claim("oid", claimValue)];
+        var principal = new ClaimsPrincipal(new ClaimsIdentity(claims));
+
+        // Act
+        var actual = principal.GetObjectId();
+
+        // Assert
+        Assert.Null(actual);
+    }
 }
