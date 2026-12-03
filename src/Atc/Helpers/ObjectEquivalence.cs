@@ -11,7 +11,7 @@ internal static class ObjectEquivalence
     /// </summary>
     public const int MaxDepth = 64;
 
-    private static readonly ConcurrentDictionary<Type, PropertyInfo[]> PropertyCache = new();
+    private static readonly ConcurrentDictionary<Type, Member[]> MemberCache = new();
 
     public static List<string> GetDifferences(
         object? first,
@@ -117,17 +117,28 @@ internal static class ObjectEquivalence
         string path,
         Context context)
     {
-        foreach (var property in GetProperties(type))
+        foreach (var member in GetMembers(type))
         {
             var propertyPath = path.Length == 0
-                ? property.Name
-                : path + "." + property.Name;
-            if (context.IsExcluded(property.Name, propertyPath))
+                ? member.Name
+                : path + "." + member.Name;
+            if (context.IsExcluded(member.Name, propertyPath))
             {
                 continue;
             }
 
-            Compare(property.GetValue(first), property.GetValue(second), propertyPath, context);
+            var firstRead = member.TryGetValue(first, out var firstValue, out var firstError);
+            var secondRead = member.TryGetValue(second, out var secondValue, out var secondError);
+            if (firstRead && secondRead)
+            {
+                Compare(firstValue, secondValue, propertyPath, context);
+            }
+            else if (firstRead || secondRead || firstError!.GetType() != secondError!.GetType())
+            {
+                // A getter that throws on one side only, or throws different exceptions, is a difference.
+                context.Add(propertyPath);
+            }
+
             if (context.IsDone)
             {
                 return;
@@ -230,15 +241,15 @@ internal static class ObjectEquivalence
            typeof(Delegate).IsAssignableFrom(type) ||
            (string.Equals(type.Namespace, "System", StringComparison.Ordinal) &&
             typeof(IEquatable<>).MakeGenericType(type).IsAssignableFrom(type)) ||
-           (!typeof(IEnumerable).IsAssignableFrom(type) && GetProperties(type).Length == 0);
+           (!typeof(IEnumerable).IsAssignableFrom(type) && GetMembers(type).Length == 0);
 
     private static bool IsSet(Type type)
         => Array.Exists(
             type.GetInterfaces(),
             x => x.IsGenericType && x.GetGenericTypeDefinition() == typeof(ISet<>));
 
-    private static PropertyInfo[] GetProperties(Type type)
-        => PropertyCache.GetOrAdd(
+    private static Member[] GetMembers(Type type)
+        => MemberCache.GetOrAdd(
             type,
             x => x
                 .GetProperties(BindingFlags.Public | BindingFlags.Instance)
@@ -246,6 +257,9 @@ internal static class ObjectEquivalence
                             p.GetIndexParameters().Length == 0 &&
                             !IsByRefLike(p.PropertyType))
                 .OrderBy(p => p.MetadataToken)
+                .Cast<MemberInfo>()
+                .Concat(x.GetFields(BindingFlags.Public | BindingFlags.Instance).OrderBy(f => f.MetadataToken))
+                .Select(m => new Member(m))
                 .ToArray());
 
     private static bool IsByRefLike(Type type)
@@ -255,6 +269,48 @@ internal static class ObjectEquivalence
         => type.GetCustomAttributes(inherit: false)
             .Any(x => string.Equals(x.GetType().FullName, "System.Runtime.CompilerServices.IsByRefLikeAttribute", StringComparison.Ordinal));
 #endif
+
+    private sealed class Member
+    {
+        private readonly PropertyInfo? property;
+        private readonly FieldInfo? field;
+
+        public Member(MemberInfo member)
+        {
+            Name = member.Name;
+            property = member as PropertyInfo;
+            field = member as FieldInfo;
+        }
+
+        public string Name { get; }
+
+        public bool TryGetValue(
+            object instance,
+            out object? value,
+            out Exception? error)
+        {
+            if (field is not null)
+            {
+                value = field.GetValue(instance);
+                error = null;
+                return true;
+            }
+
+            try
+            {
+                value = property!.GetValue(instance);
+                error = null;
+                return true;
+            }
+            catch (TargetInvocationException ex)
+            {
+                // A getter that throws, such as Stream.ReadTimeout on a stream without timeouts.
+                value = null;
+                error = ex.InnerException ?? ex;
+                return false;
+            }
+        }
+    }
 
     private sealed class Context
     {
