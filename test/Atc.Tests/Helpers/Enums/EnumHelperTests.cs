@@ -304,6 +304,95 @@ public class EnumHelperTests
         actual[ByteBackedTest.TwoHundred].Should().Be(200);
     }
 
+    [Fact]
+    public void GetNameDifferences_DifferentNames_ListsTheNamesOnEachSide()
+    {
+        // Act
+        var actual = EnumHelper.GetNameDifferences<TestPetTypeA, TestPetTypeB>();
+
+        // Assert
+        Assert.True(actual.HasDifferences);
+        Assert.Equal(["None"], actual.OnlyInSource);
+        Assert.Equal(["Unknown"], actual.OnlyInTarget);
+        Assert.Equal("Only in TestPetTypeA: None. Only in TestPetTypeB: Unknown.", actual.ToString());
+    }
+
+    [Fact]
+    public void GetNameDifferences_SameNamesInAnotherOrder_HasNoDifferences()
+    {
+        // Act
+        var actual = EnumHelper.GetNameDifferences<TestPetTypeB, PetTypeWithOtherValues>();
+
+        // Assert
+        Assert.False(actual.HasDifferences);
+        Assert.Empty(actual.OnlyInSource);
+        Assert.Empty(actual.OnlyInTarget);
+        Assert.Equal("TestPetTypeB and PetTypeWithOtherValues have the same names.", actual.ToString());
+    }
+
+    [Fact]
+    public void GetNameDifferences_OneSideHasMore_ListsOnlyThatSide()
+    {
+        // Act
+        var actual = EnumHelper.GetNameDifferences<TestPetTypeA, PetTypeWithBird>();
+
+        // Assert
+        Assert.Empty(actual.OnlyInSource);
+        Assert.Equal(["Bird"], actual.OnlyInTarget);
+        Assert.Equal("Only in PetTypeWithBird: Bird.", actual.ToString());
+    }
+
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public void GetNameDifferences_IgnoreCase(
+        bool ignoreCase,
+        bool expectedHasDifferences)
+    {
+        // Act
+        var actual = EnumHelper.GetNameDifferences<TestPetTypeA, PetTypeUpperCase>(ignoreCase);
+
+        // Assert
+        Assert.Equal(expectedHasDifferences, actual.HasDifferences);
+    }
+
+    [Fact]
+    public void GetNameDifferences_MatchesMapTo()
+    {
+        // Arrange
+        var differences = EnumHelper.GetNameDifferences<TestPetTypeA, TestPetTypeB>();
+
+        // Act & Assert
+        foreach (var value in Enum.GetValues<TestPetTypeA>())
+        {
+            var mapsToTarget = value.TryMapTo<TestPetTypeB>(out _);
+            Assert.Equal(!differences.OnlyInSource.Contains(value.ToString(), StringComparer.Ordinal), mapsToTarget);
+        }
+    }
+
+    private enum PetTypeWithOtherValues
+    {
+        Cat = 10,
+        Unknown = 20,
+        Dog = 30,
+    }
+
+    private enum PetTypeWithBird
+    {
+        None,
+        Cat,
+        Dog,
+        Bird,
+    }
+
+    [SuppressMessage("Naming", "CA1712:Do not prefix enum values with type name", Justification = "Test fixture for case-insensitive name matching.")]
+    private enum PetTypeUpperCase
+    {
+        NONE,
+        CAT,
+        DOG,
+    }
+
     [SuppressMessage("Minor Code Smell", "S4022:Enumerations should have \"Int32\" storage", Justification = "Test fixture verifying non-int underlying-type support.")]
     private enum ByteBackedTest : byte
     {
