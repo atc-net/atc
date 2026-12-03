@@ -37,10 +37,15 @@ public static class IPAddressExtensions
         }
 
         /// <summary>
-        /// Determines whether the address belongs to another machine outside the local network: it is not unspecified
-        /// (<c>0.0.0.0</c>, <c>::</c>), loopback, link-local (<c>169.254.0.0/16</c>, <c>fe80::/10</c>), private (see
-        /// <see cref="IsPrivate"/>) or carrier-grade NAT shared space (<c>100.64.0.0/10</c>).
+        /// Determines whether the address belongs to a single machine outside the local network.
         /// </summary>
+        /// <remarks>
+        /// These are not remote: the "this network" range <c>0.0.0.0/8</c> and <c>::</c>, loopback, link-local
+        /// (<c>169.254.0.0/16</c>, <c>fe80::/10</c>), private (see <see cref="IsPrivate"/>), carrier-grade NAT
+        /// shared space (<c>100.64.0.0/10</c>), multicast (<c>224.0.0.0/4</c>, <c>ff00::/8</c>), the reserved range
+        /// <c>240.0.0.0/4</c> including the broadcast address <c>255.255.255.255</c>, and IPv6 site-local
+        /// <c>fec0::/10</c>.
+        /// </remarks>
         /// <returns><see langword="true"/> if the address is remote; otherwise, <see langword="false"/>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="address"/> is <see langword="null"/>.</exception>
         public bool IsRemoteAddress()
@@ -56,13 +61,16 @@ public static class IPAddressExtensions
             if (normalized.AddressFamily == AddressFamily.InterNetwork)
             {
                 var bytes = normalized.GetAddressBytes();
-                return !normalized.Equals(IPAddress.Any) &&
+                return bytes[0] != 0 &&
+                       bytes[0] < 224 &&
                        !(bytes[0] == 169 && bytes[1] == 254) &&
                        !(bytes[0] == 100 && (bytes[1] & 0xC0) == 64);
             }
 
             return !normalized.Equals(IPAddress.IPv6Any) &&
-                   !normalized.IsIPv6LinkLocal;
+                   !normalized.IsIPv6LinkLocal &&
+                   !normalized.IsIPv6SiteLocal &&
+                   !normalized.IsIPv6Multicast;
         }
     }
 
