@@ -519,6 +519,24 @@ DayOfWeek b = "Funday".ToEnumOrDefault(DayOfWeek.Sunday);  // DayOfWeek.Sunday (
 DayOfWeek c = "42".ToEnumOrDefault(DayOfWeek.Sunday);      // DayOfWeek.Sunday (undefined number)
 ```
 
+### Guarding `MapTo()` with `EnumHelper.GetNameDifferences<TSource, TTarget>()`
+
+`MapTo` maps enums by name, so a value added to one enum and not the other only fails at run time.
+A unit test catches it at build time:
+
+```csharp
+[Fact]
+public void PetType_And_ApiPetType_HaveTheSameNames()
+{
+    var differences = EnumHelper.GetNameDifferences<PetType, ApiPetType>();
+    Assert.False(differences.HasDifferences, differences.ToString());
+    // fails with e.g. "Only in PetType: Bird. Only in ApiPetType: Unknown."
+}
+
+// When the target may have extra values, check one direction only:
+Assert.Empty(EnumHelper.GetNameDifferences<PetType, ApiPetType>().OnlyInSource);
+```
+
 ## Claims Extension Examples
 
 ### Using `GetDisplayName()`, `GetUsername()`, `GetEmail()` and `GetAppId()`
