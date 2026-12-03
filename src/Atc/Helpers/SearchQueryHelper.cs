@@ -77,6 +77,89 @@ public static class SearchQueryHelper
         return terms;
     }
 
+    /// <summary>
+    /// Cleans up a single-value search filter: trims it, drops the wildcard characters users often type at either end
+    /// (<c>*pump*</c> becomes <c>pump</c>), and folds runs of white space into single spaces.
+    /// </summary>
+    /// <param name="filter">The filter as typed; may be <see langword="null"/>.</param>
+    /// <param name="wildcard">The wildcard character to drop at either end.</param>
+    /// <returns>The cleaned filter, or <see langword="null"/> when nothing is left.</returns>
+    public static string? NormalizeFilter(
+        string? filter,
+        char wildcard = '*')
+    {
+        if (filter is null)
+        {
+            return null;
+        }
+
+        var trimmed = filter.Trim().Trim(wildcard).Trim();
+        if (trimmed.Length == 0)
+        {
+            return null;
+        }
+
+        var sb = new StringBuilder(trimmed.Length);
+        var previousWasSpace = false;
+        foreach (var c in trimmed)
+        {
+            if (char.IsWhiteSpace(c))
+            {
+                if (!previousWasSpace)
+                {
+                    sb.Append(' ');
+                }
+
+                previousWasSpace = true;
+            }
+            else
+            {
+                sb.Append(c);
+                previousWasSpace = false;
+            }
+        }
+
+        return sb.ToString();
+    }
+
+    /// <summary>
+    /// Normalizes a single-value search filter (see <see cref="NormalizeFilter"/>) and finds what it holds: nothing,
+    /// an identifier (GUID), a number or other text, so a query can match it against the right columns.
+    /// </summary>
+    /// <param name="filter">The filter as typed; may be <see langword="null"/>.</param>
+    /// <param name="formatProvider">
+    /// How numbers are written: the user's culture for a filter typed in a user interface, so <c>1,5</c> reads as one
+    /// and a half in Danish, or <see cref="CultureInfo.InvariantCulture"/> for a filter from an API.
+    /// </param>
+    /// <param name="wildcard">The wildcard character to drop at either end.</param>
+    /// <returns>The classified filter.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="formatProvider"/> is <see langword="null"/>.</exception>
+    public static SearchFilter ParseFilter(
+        string? filter,
+        IFormatProvider formatProvider,
+        char wildcard = '*')
+    {
+        ArgumentNullException.ThrowIfNull(formatProvider);
+
+        var text = NormalizeFilter(filter, wildcard);
+        if (text is null)
+        {
+            return new SearchFilter(SearchFilterType.None, Text: null);
+        }
+
+        if (Guid.TryParse(text, out var guid))
+        {
+            return new SearchFilter(SearchFilterType.Identifier, text, Identifier: guid);
+        }
+
+        if (decimal.TryParse(text, NumberStyles.Number, formatProvider, out var number))
+        {
+            return new SearchFilter(SearchFilterType.Number, text, Number: number);
+        }
+
+        return new SearchFilter(SearchFilterType.Text, text);
+    }
+
     private static bool IsWordBreak(
         char c,
         SearchQueryOptions options)
