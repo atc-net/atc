@@ -1705,6 +1705,18 @@ Extensions for the `System.Double` class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value2`&nbsp;&nbsp;-&nbsp;&nbsp;The second value to compare.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the values are within a calculated tolerance of each other; otherwise, <see langword="false" />.
+#### AreClose
+>```csharp
+>bool AreClose(this double value1, double value2, double tolerance)
+>```
+><b>Summary:</b> Determines whether two double values differ by at most `tolerance`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value1`&nbsp;&nbsp;-&nbsp;&nbsp;The first value to compare.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value2`&nbsp;&nbsp;-&nbsp;&nbsp;The second value to compare.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`tolerance`&nbsp;&nbsp;-&nbsp;&nbsp;The largest difference still treated as equal, in the values' own unit.<br />
+>
+><b>Returns:</b> <see langword="true" /> if the values are equal or differ by at most `tolerance`; otherwise, <see langword="false" />.
 #### CountDecimalPoints
 >```csharp
 >int CountDecimalPoints(this double value)
@@ -2364,6 +2376,16 @@ Extension methods for the `System.Exception` class.
 
 ### Static Methods
 
+#### FindInnerException
+>```csharp
+>TException FindInnerException(this Exception exception)
+>```
+><b>Summary:</b> Finds the first exception of type `TException` in the exception's chain: the exception itself, its `System.Exception.InnerException`, that exception's inner exception, and so on, including every inner exception of an `System.AggregateException`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`exception`&nbsp;&nbsp;-&nbsp;&nbsp;The exception to extract the message from.<br />
+>
+><b>Returns:</b> The first matching exception, searching depth first; or <see langword="null" /> if there is none.
 #### Flatten
 >```csharp
 >string Flatten(this Exception exception, string message = , bool includeStackTrace = False)
@@ -2399,6 +2421,28 @@ Extension methods for the `System.Exception` class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`includeExceptionName`&nbsp;&nbsp;-&nbsp;&nbsp;If set to , prefixes the message with the exception type name.<br />
 >
 ><b>Returns:</b> A formatted string containing the exception message(s).
+#### HasInnerException
+>```csharp
+>bool HasInnerException(this Exception exception)
+>```
+><b>Summary:</b> Determines whether the exception's chain contains an exception of type `TException`, searched as `System.ExceptionExtensions.FindInnerException``1(System.Exception)` does.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`exception`&nbsp;&nbsp;-&nbsp;&nbsp;The exception to extract the message from.<br />
+>
+><b>Returns:</b> <see langword="true" /> if the exception or one of its inner exceptions is a `TException`; otherwise, <see langword="false" />.
+#### IsTransientNetworkError
+>```csharp
+>bool IsTransientNetworkError(this Exception exception)
+>```
+><b>Summary:</b> Determines whether the exception reports a temporary network failure, so the same operation may succeed if it is tried again: a `System.Net.Sockets.SocketException`, a `System.TimeoutException`, an I/O failure on a stream, or an `System.Net.Http.HttpRequestException` without a status code or with a transient one (see `System.Net.HttpStatusCodeExtensions.IsTransient(System.Net.HttpStatusCode)`), anywhere in the exception's chain.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`exception`&nbsp;&nbsp;-&nbsp;&nbsp;The exception to extract the message from.<br />
+>
+><b>Returns:</b> <see langword="true" /> if retrying may succeed; otherwise, <see langword="false" />.
+>
+><b>Remarks:</b> File-system errors such as `System.IO.FileNotFoundException` and `System.IO.DirectoryNotFoundException` are not transient. A `System.Threading.Tasks.TaskCanceledException` is not either, because it usually means the caller cancelled; an `System.Net.Http.HttpClient` timeout carries a `System.TimeoutException` as its inner exception.
 #### ToXml
 >```csharp
 >XDocument ToXml(this Exception exception)
@@ -2836,6 +2880,30 @@ Extensions for the string class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCaseSensitive`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  ignore case sensitive.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if input string contains a value from specified string-values; otherwise, <see langword="false" />.
+#### ContainsAll
+>```csharp
+>bool ContainsAll(this string value, IEnumerable<string> values, StringComparison comparison = Ordinal)
+>```
+><b>Summary:</b> Determines whether the string contains every one of `values`, for example to match a list item against all the words typed in a search box.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`values`&nbsp;&nbsp;-&nbsp;&nbsp;The texts to look for;  entries are ignored.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`comparison`&nbsp;&nbsp;-&nbsp;&nbsp;How to compare; ordinal by default.<br />
+>
+><b>Returns:</b> <see langword="true" /> if the string contains all of the values, or there are no values; otherwise, <see langword="false" />, always when the string is <see langword="null" />.
+#### ContainsAny
+>```csharp
+>bool ContainsAny(this string value, IEnumerable<string> values, StringComparison comparison = Ordinal)
+>```
+><b>Summary:</b> Determines whether the string contains at least one of `values`, for example to filter a list by the words typed in a search box.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`values`&nbsp;&nbsp;-&nbsp;&nbsp;The texts to look for;  entries are ignored.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`comparison`&nbsp;&nbsp;-&nbsp;&nbsp;How to compare; ordinal by default.<br />
+>
+><b>Returns:</b> <see langword="true" /> if the string contains any of the values; otherwise, <see langword="false" />, also when the string is <see langword="null" /> or there are no values.
 #### ContainsTemplatePattern
 >```csharp
 >bool ContainsTemplatePattern(this string value, TemplatePatternType templatePatternType = HardBrackets)
@@ -2976,6 +3044,30 @@ Extensions for the string class.
 ><b>Returns:</b> A formatted string where placeholders in `template` are replaced with corresponding argument values.
 >
 ><b>Remarks:</b> - The method extracts placeholders from the template and ensures that the provided arguments match the placeholders.<br /> - Named placeholders (e.g., '{argName}') and indexed placeholders (e.g., '{0}') are supported.<br /> - Argument names are inferred using the `System.Runtime.CompilerServices.CallerArgumentExpressionAttribute` for better debugging.
+#### GetAfter
+>```csharp
+>string GetAfter(this string value, string marker, StringComparison comparison = Ordinal)
+>```
+><b>Summary:</b> Gets the text after the first `marker`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`marker`&nbsp;&nbsp;-&nbsp;&nbsp;The text to look for.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`comparison`&nbsp;&nbsp;-&nbsp;&nbsp;How to match the marker; ordinal by default.<br />
+>
+><b>Returns:</b> The text after the marker, which may be empty; or <see langword="null" /> when the marker is missing.
+#### GetBefore
+>```csharp
+>string GetBefore(this string value, string marker, StringComparison comparison = Ordinal)
+>```
+><b>Summary:</b> Gets the text before the first `marker`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`marker`&nbsp;&nbsp;-&nbsp;&nbsp;The text to look for.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`comparison`&nbsp;&nbsp;-&nbsp;&nbsp;How to match the marker; ordinal by default.<br />
+>
+><b>Returns:</b> The text before the marker, which may be empty; or <see langword="null" /> when the marker is missing.
 #### GetStringFormatParameterLiteralCount
 >```csharp
 >int GetStringFormatParameterLiteralCount(this string value)
@@ -3175,6 +3267,18 @@ Extensions for the string class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`removeSeparators`&nbsp;&nbsp;-&nbsp;&nbsp;If set to , removes all separator characters from the result.<br />
 >
 ><b>Returns:</b> The string in Pascal case format.
+#### RemoveAnsiEscapeSequences
+>```csharp
+>string RemoveAnsiEscapeSequences(this string value)
+>```
+><b>Summary:</b> Removes ANSI escape sequences, such as colour codes, from text captured from a terminal, a process or an SSH session.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>
+><b>Returns:</b> The text without escape sequences.
+>
+><b>Remarks:</b> Removes control sequences (`ESC [` … such as `ESC [32m`), operating-system commands (`ESC ]` … ended by `BEL` or `ESC \`, such as a window title) and other escapes such as `ESC ( B` (character set) and `ESC 7` / `ESC 8` (save and restore the cursor).
 #### RemoveDataCrap
 >```csharp
 >string RemoveDataCrap(this string value)
@@ -3462,6 +3566,32 @@ Extensions for the string class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxLength`&nbsp;&nbsp;-&nbsp;&nbsp;The maximum length.<br />
 >
 ><b>Returns:</b> The truncated span, or the original if shorter than `maxLength`.
+#### TruncateAt
+>```csharp
+>string TruncateAt(this string value, string marker, StringComparison comparison = Ordinal)
+>```
+><b>Summary:</b> Cuts the string off at the first `marker`, for example to drop a signature or a footer; the string is returned whole when the marker is missing.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`marker`&nbsp;&nbsp;-&nbsp;&nbsp;The text to cut at; it is not part of the result.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`comparison`&nbsp;&nbsp;-&nbsp;&nbsp;How to match the marker; ordinal by default.<br />
+>
+><b>Returns:</b> The text before the marker, or `value` when the marker is missing.
+#### TryGetBetween
+>```csharp
+>bool TryGetBetween(this string value, string startMarker, string endMarker, out string result, StringComparison comparison = Ordinal)
+>```
+><b>Summary:</b> Gets the text between the first `startMarker` and the first `endMarker` after it, for example a value in the output of a command or a log line.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`startMarker`&nbsp;&nbsp;-&nbsp;&nbsp;The text just before the wanted text.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`endMarker`&nbsp;&nbsp;-&nbsp;&nbsp;The text just after the wanted text.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`result`&nbsp;&nbsp;-&nbsp;&nbsp;The text between the markers, which may be empty;  when a marker is missing.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`comparison`&nbsp;&nbsp;-&nbsp;&nbsp;How to match the markers; ordinal by default.<br />
+>
+><b>Returns:</b> <see langword="true" /> if both markers were found; otherwise, <see langword="false" />.
 #### TryParseDate
 >```csharp
 >bool TryParseDate(this string value, out DateTime dateTime)
@@ -3497,6 +3627,20 @@ Extensions for the string class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the  object if parsing succeeded; otherwise, the default value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the string was successfully parsed; otherwise, <see langword="false" />.
+#### TryParseKeyValue
+>```csharp
+>bool TryParseKeyValue(this string value, char separator, out string key, out string itemValue, bool allowEmptyValue = False)
+>```
+><b>Summary:</b> Splits `key:value` style text on the first `separator` only, so the value may contain the separator too, as in `updated:2025-01-01T10:00`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`separator`&nbsp;&nbsp;-&nbsp;&nbsp;The character between the key and the value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The text before the separator;  when parsing fails.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`itemValue`&nbsp;&nbsp;-&nbsp;&nbsp;The text after the separator;  when parsing fails.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`allowEmptyValue`&nbsp;&nbsp;-&nbsp;&nbsp;if set to , text that ends with the separator gives an empty value instead of failing.<br />
+>
+><b>Returns:</b> <see langword="true" /> if the text has a separator with a non-empty key before it (and a non-empty value after it, unless `allowEmptyValue` is set); otherwise, <see langword="false" />, also for <see langword="null" />.
 #### TryParseToHttpStatusCode
 >```csharp
 >bool TryParseToHttpStatusCode(this string value, out HttpStatusCode httpStatusCode)
@@ -4423,6 +4567,41 @@ The exception that is thrown when actual type differs from expected type.
 >public class UnexpectedTypeException : Exception, ISerializable
 >```
 
+
+<br />
+
+## UriExtensions
+Extensions for the `System.Uri` class.
+
+>```csharp
+>public static class UriExtensions
+>```
+
+### Static Methods
+
+#### WithQueryString
+>```csharp
+>Uri WithQueryString(this Uri uri, string name, string value)
+>```
+><b>Summary:</b> Returns a copy of the URI with a query parameter added, keeping any query and fragment it already has.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`uri`&nbsp;&nbsp;-&nbsp;&nbsp;The URI to add query parameters to; absolute or relative.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`name`&nbsp;&nbsp;-&nbsp;&nbsp;The parameter name.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The parameter value; when , nothing is added.<br />
+>
+><b>Returns:</b> The URI with the parameter added, absolute or relative like `uri`.
+#### WithQueryString
+>```csharp
+>Uri WithQueryString(this Uri uri, IEnumerable<KeyValuePair<string, string>> parameters)
+>```
+><b>Summary:</b> Returns a copy of the URI with query parameters added, keeping any query and fragment it already has. Names and values are URI-escaped.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`uri`&nbsp;&nbsp;-&nbsp;&nbsp;The URI to add query parameters to; absolute or relative.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`parameters`&nbsp;&nbsp;-&nbsp;&nbsp;The parameters to add, in order; those with a  value are skipped.<br />
+>
+><b>Returns:</b> The URI with the parameters added, absolute or relative like `uri`.
 
 <br />
 

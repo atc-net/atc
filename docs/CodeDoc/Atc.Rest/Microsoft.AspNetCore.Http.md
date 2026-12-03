@@ -157,6 +157,8 @@ Extension methods for `Microsoft.AspNetCore.Http.HttpRequest` to retrieve raw re
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`request`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP request instance.<br />
 >
 ><b>Returns:</b> A task representing the asynchronous operation, containing the request body as a byte array.
+>
+><b>Remarks:</b> The body is buffered and read from the start, so this also works after model binding has read it, and the stream is rewound afterwards so later readers start from the beginning too.
 #### GetRawBodyStringAsync
 >```csharp
 >Task<string> GetRawBodyStringAsync(this HttpRequest request, Encoding encoding = null)
@@ -168,6 +170,8 @@ Extension methods for `Microsoft.AspNetCore.Http.HttpRequest` to retrieve raw re
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`encoding`&nbsp;&nbsp;-&nbsp;&nbsp;The encoding to use for reading the stream. Defaults to UTF8 if not specified.<br />
 >
 ><b>Returns:</b> A task representing the asynchronous operation, containing the request body as a string.
+>
+><b>Remarks:</b> The body is buffered and read from the start, so this also works after model binding has read it, and the stream is rewound afterwards so later readers start from the beginning too.
 
 <br />
 

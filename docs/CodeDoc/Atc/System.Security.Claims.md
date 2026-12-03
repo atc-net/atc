@@ -50,12 +50,22 @@ Provides extension methods for the `System.Security.Claims.ClaimsPrincipal` clas
 >```csharp
 >string GetIdentity(this ClaimsPrincipal principal)
 >```
-><b>Summary:</b> Retrieves the object identifier claim value from the claims principal, typically used for Azure AD authentication.
+><b>Summary:</b> Retrieves the user's object identifier, typically from a Microsoft Entra ID token: the `http://schemas.microsoft.com/identity/claims/objectidentifier` claim, falling back to the short `oid` claim that a token keeps when inbound claim mapping is turned off.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`principal`&nbsp;&nbsp;-&nbsp;&nbsp;The claims principal to extract the identity from.<br />
 >
-><b>Returns:</b> The object identifier claim value if found; otherwise, <see langword="null" />.
+><b>Returns:</b> The object identifier if found and not empty; otherwise, <see langword="null" />.
+#### GetObjectId
+>```csharp
+>Guid? GetObjectId(this ClaimsPrincipal principal)
+>```
+><b>Summary:</b> Retrieves the user's object identifier as a `System.Guid`, read as `System.Security.Claims.ClaimsPrincipalExtensions.GetIdentity(System.Security.Claims.ClaimsPrincipal)` does.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`principal`&nbsp;&nbsp;-&nbsp;&nbsp;The claims principal to extract the identity from.<br />
+>
+><b>Returns:</b> The object identifier, or <see langword="null" /> when the claim is missing or not a GUID.
 #### GetUsername
 >```csharp
 >string GetUsername(this ClaimsPrincipal principal)
