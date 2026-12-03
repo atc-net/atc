@@ -2460,14 +2460,14 @@ Extension methods for the `System.Exception` class.
 >```csharp
 >bool IsTransientNetworkError(this Exception exception)
 >```
-><b>Summary:</b> Determines whether the exception reports a temporary network failure, so the same operation may succeed if it is tried again: a `System.Net.Sockets.SocketException`, a `System.TimeoutException`, an I/O failure on a stream, or an `System.Net.Http.HttpRequestException` without a status code or with a transient one (see `System.Net.HttpStatusCodeExtensions.IsTransient(System.Net.HttpStatusCode)`), anywhere in the exception's chain.
+><b>Summary:</b> Determines whether the exception reports a temporary network failure, so the same operation may succeed if it is tried again: a `System.Net.Sockets.SocketException` or a `System.TimeoutException` anywhere in the exception's chain, a response that ended early, or an `System.Net.Http.HttpRequestException` for a failed connection or a transient status code (see `System.Net.HttpStatusCodeExtensions.IsTransient(System.Net.HttpStatusCode)`).
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`exception`&nbsp;&nbsp;-&nbsp;&nbsp;The exception to extract the message from.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if retrying may succeed; otherwise, <see langword="false" />.
 >
-><b>Remarks:</b> File-system errors such as `System.IO.FileNotFoundException` and `System.IO.DirectoryNotFoundException` are not transient. A `System.Threading.Tasks.TaskCanceledException` is not either, because it usually means the caller cancelled; an `System.Net.Http.HttpClient` timeout carries a `System.TimeoutException` as its inner exception.
+><b>Remarks:</b> Not transient: a non-transient status code such as 404 or 401, a TLS or certificate failure (an `System.Security.Authentication.AuthenticationException` in the chain), an invalid response, and other I/O errors such as a full disk or `System.IO.FileNotFoundException`. A `System.Threading.Tasks.TaskCanceledException` is not either, because it usually means the caller cancelled; an `System.Net.Http.HttpClient` timeout carries a `System.TimeoutException` as its inner exception.<br>The status code of an `System.Net.Http.HttpRequestException` is read on every runtime that has it, including when this library's .NET Standard build runs on .NET 8 or 9. On .NET Framework, where it does not exist, an `System.Net.Http.HttpRequestException` counts as transient only when it wraps another exception, as a failed connection does and a failed status check does not.
 #### ToXml
 >```csharp
 >XDocument ToXml(this Exception exception)

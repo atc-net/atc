@@ -158,7 +158,7 @@ Extension methods for `Microsoft.AspNetCore.Http.HttpRequest` to retrieve raw re
 >
 ><b>Returns:</b> A task representing the asynchronous operation, containing the request body as a byte array.
 >
-><b>Remarks:</b> The body is buffered and read from the start, so this also works after model binding has read it, and the stream is rewound afterwards so later readers start from the beginning too.
+><b>Remarks:</b> The body is buffered and read from the start, and the stream is rewound afterwards so later readers (such as model binding) start from the beginning too. To read the body after model binding has read it, buffering must have been turned on before binding, e.g. with `request.EnableBuffering()` in a middleware: a server request body can only be read once, so an unbuffered body that has already been read cannot be read again.
 #### GetRawBodyStringAsync
 >```csharp
 >Task<string> GetRawBodyStringAsync(this HttpRequest request, Encoding encoding = null)
@@ -171,7 +171,7 @@ Extension methods for `Microsoft.AspNetCore.Http.HttpRequest` to retrieve raw re
 >
 ><b>Returns:</b> A task representing the asynchronous operation, containing the request body as a string.
 >
-><b>Remarks:</b> The body is buffered and read from the start, so this also works after model binding has read it, and the stream is rewound afterwards so later readers start from the beginning too.
+><b>Remarks:</b> The body is buffered and read from the start, and the stream is rewound afterwards so later readers (such as model binding) start from the beginning too. To read the body after model binding has read it, buffering must have been turned on before binding, e.g. with `request.EnableBuffering()` in a middleware: a server request body can only be read once, so an unbuffered body that has already been read cannot be read again.
 
 <br />
 
