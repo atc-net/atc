@@ -274,6 +274,22 @@ public static class AsyncEnumerableFactory
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
+#if NET
+        yield return await task.WaitAsync(cancellationToken).ConfigureAwait(false);
+#else
+        if (!task.IsCompleted && cancellationToken.CanBeCanceled)
+        {
+            var cancelled = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            using (cancellationToken.Register(() => cancelled.TrySetResult(true)))
+            {
+                if (await Task.WhenAny(task, cancelled.Task).ConfigureAwait(false) != task)
+                {
+                    throw new OperationCanceledException(cancellationToken);
+                }
+            }
+        }
+
         yield return await task.ConfigureAwait(false);
+#endif
     }
 }
