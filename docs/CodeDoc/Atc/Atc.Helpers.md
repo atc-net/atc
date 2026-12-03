@@ -223,6 +223,81 @@ The AssemblyHelper module contains procedures used to preform assembly operation
 
 <br />
 
+## BooleanExpressionEvaluator
+Evaluates boolean expressions over named true/false values, such as `(DoorOpen AND NOT Armed) OR Alarm XOR Test`, for rules that users or configuration write.
+><b>Remarks:</b> The operators are `NOT`, `AND`, `XOR` and `OR`, in that order of precedence (so `A OR B AND C` means `A OR (B AND C)`), written in any case and grouped with parentheses. Operators of the same precedence are applied left to right.<br>An identifier is a run of letters, digits and the characters `_ - . :`, so names such as `door_1`, `sensor.temperature` and GUIDs work as they are. An identifier cannot be one of the operator words.<br>A malformed expression never throws: it gives `Atc.BooleanExpressionResult.Invalid`. So does an identifier the resolver does not know, wherever it is in the expression, so a misspelt name is always caught.
+
+>```csharp
+>public static class BooleanExpressionEvaluator
+>```
+
+### Static Fields
+
+#### DefaultMaxDepth
+>```csharp
+>int DefaultMaxDepth
+>```
+><b>Summary:</b> The parenthesis nesting depth allowed by default.
+#### MaxAllowedDepth
+>```csharp
+>int MaxAllowedDepth
+>```
+><b>Summary:</b> The largest nesting depth a caller may allow; deeper nesting could exhaust the stack.
+### Static Methods
+
+#### Evaluate
+>```csharp
+>BooleanExpressionResult Evaluate(string expression, Func<string, bool?> resolveIdentifier, int maxDepth = 32)
+>```
+><b>Summary:</b> Evaluates the expression, asking `resolveIdentifier` for the value of each identifier.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`expression`&nbsp;&nbsp;-&nbsp;&nbsp;The expression, such as A AND (B OR NOT C).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`resolveIdentifier`&nbsp;&nbsp;-&nbsp;&nbsp;
+            Returns the value of an identifier, or  when the identifier is unknown.
+            It is called once for each distinct identifier, in order of first appearance.
+            <br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxDepth`&nbsp;&nbsp;-&nbsp;&nbsp;The deepest nesting of parentheses allowed, from 0 to .<br />
+>
+><b>Returns:</b> `Atc.BooleanExpressionResult.True` or `Atc.BooleanExpressionResult.False`; or `Atc.BooleanExpressionResult.Invalid` when the expression is malformed or names an unknown identifier.
+#### Evaluate
+>```csharp
+>BooleanExpressionResult Evaluate(string expression, IEnumerable<string> trueIdentifiers, IEqualityComparer<string> comparer = null)
+>```
+><b>Summary:</b> Evaluates the expression with the identifiers in `trueIdentifiers` as true and every other identifier as false; for example the conditions that are currently breached.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`expression`&nbsp;&nbsp;-&nbsp;&nbsp;The expression, such as A AND (B OR NOT C).<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`trueIdentifiers`&nbsp;&nbsp;-&nbsp;&nbsp;The identifiers that are true.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`comparer`&nbsp;&nbsp;-&nbsp;&nbsp;How to match identifiers;  by default.<br />
+>
+><b>Returns:</b> `Atc.BooleanExpressionResult.True` or `Atc.BooleanExpressionResult.False`; or `Atc.BooleanExpressionResult.Invalid` when the expression is malformed.
+#### IsValid
+>```csharp
+>bool IsValid(string expression, int maxDepth = 32)
+>```
+><b>Summary:</b> Determines whether the expression is well formed, without evaluating it.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`expression`&nbsp;&nbsp;-&nbsp;&nbsp;The expression to check.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxDepth`&nbsp;&nbsp;-&nbsp;&nbsp;The deepest nesting of parentheses allowed, from 0 to .<br />
+>
+><b>Returns:</b> <see langword="true" /> if the expression can be evaluated; otherwise, <see langword="false" />, also for <see langword="null" /> or blank text.
+#### TryGetIdentifiers
+>```csharp
+>bool TryGetIdentifiers(string expression, out IReadOnlyList`1 identifiers, int maxDepth = 32)
+>```
+><b>Summary:</b> Gets the distinct identifiers in a well-formed expression, in order of first appearance; for example to check that every condition a rule names exists.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`expression`&nbsp;&nbsp;-&nbsp;&nbsp;The expression.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`identifiers`&nbsp;&nbsp;-&nbsp;&nbsp;The identifiers; empty when the expression is not well formed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxDepth`&nbsp;&nbsp;-&nbsp;&nbsp;The deepest nesting of parentheses allowed, from 0 to .<br />
+>
+><b>Returns:</b> <see langword="true" /> if the expression is well formed; otherwise, <see langword="false" />.
+
+<br />
+
 ## ByteHelper
 ByteHelper.
 

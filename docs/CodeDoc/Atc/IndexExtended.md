@@ -10,6 +10,7 @@
 - [ArrowDirectionType](Atc.md#arrowdirectiontype)
 - [ArticleNumberType](Atc.md#articlenumbertype)
 - [AtcAssemblyTypeInitializer](Atc.md#atcassemblytypeinitializer)
+- [BooleanExpressionResult](Atc.md#booleanexpressionresult)
 - [BooleanOperatorType](Atc.md#booleanoperatortype)
 - [ByteArrayEqualityComparer](Atc.md#bytearrayequalitycomparer)
   -  Methods
@@ -4365,6 +4366,39 @@
      - ShortDatePattern
   -  Methods
      - ToString()
+- [FileRetentionFailure](Atc.Data.Models.md#fileretentionfailure)
+  -  Properties
+     - Exception
+     - File
+  -  Methods
+     - <Clone>$()
+     - Deconstruct(out FileInfo File, out Exception Exception)
+     - Equals(FileRetentionFailure other)
+     - Equals(object obj)
+     - GetHashCode()
+     - ToString()
+- [FileRetentionPolicy](Atc.Data.Models.md#fileretentionpolicy)
+  -  Properties
+     - DryRun
+     - GroupBy
+     - KeepAtLeast
+     - KeepNewest
+     - MaxAge
+     - Recursive
+     - SearchPattern
+- [FileRetentionResult](Atc.Data.Models.md#fileretentionresult)
+  -  Properties
+     - Deleted
+     - Failed
+     - IsDryRun
+     - Kept
+  -  Methods
+     - <Clone>$()
+     - Deconstruct(out IReadOnlyList`1 Deleted, out IReadOnlyList`1 Kept, out IReadOnlyList`1 Failed, out bool IsDryRun)
+     - Equals(FileRetentionResult other)
+     - Equals(object obj)
+     - GetHashCode()
+     - ToString()
 - [HttpClientRequestResult&lt;TData&gt;](Atc.Data.Models.md#httpclientrequestresult&lt;tdata&gt;)
   -  Properties
      - CommunicationSucceeded
@@ -4475,6 +4509,15 @@
      - GetSystemVersion(int fieldCount)
      - Load(FileInfo assemblyFile)
      - ReadAsBytes(FileInfo assemblyFile)
+- [BooleanExpressionEvaluator](Atc.Helpers.md#booleanexpressionevaluator)
+  -  Static Fields
+     - int DefaultMaxDepth
+     - int MaxAllowedDepth
+  -  Static Methods
+     - Evaluate(string expression, Func&lt;string, bool?&gt; resolveIdentifier, int maxDepth = 32)
+     - Evaluate(string expression, IEnumerable&lt;string&gt; trueIdentifiers, IEqualityComparer&lt;string&gt; comparer = null)
+     - IsValid(string expression, int maxDepth = 32)
+     - TryGetIdentifiers(string expression, out IReadOnlyList`1 identifiers, int maxDepth = 32)
 - [ByteHelper](Atc.Helpers.md#bytehelper)
   -  Static Methods
      - ConvertToFourBytes(int value)
@@ -5345,6 +5388,27 @@
      - GetHashCode()
      - ToString()
      - ToStringShort()
+- [Iso8601Duration](Atc.Structs.md#iso8601duration)
+  -  Static Properties
+     - Zero
+  -  Static Methods
+     - FromTimeSpan(TimeSpan value)
+     - Parse(string value)
+     - TryParse(string value, out Iso8601Duration result)
+  -  Properties
+     - Days
+     - HasYearsOrMonths
+     - IsNegative
+     - IsZero
+     - Months
+     - Time
+     - Years
+  -  Methods
+     - Equals(Iso8601Duration other)
+     - Equals(object obj)
+     - GetHashCode()
+     - ToString()
+     - TryGetTimeSpan(out TimeSpan value)
 
 ## [Atc.Units.DigitalInformation](Atc.Units.DigitalInformation.md)
 
@@ -5522,6 +5586,7 @@
      - ToShortTimeStringUsingSpecificCulture(this DateTime dateTime, CultureInfo cultureInfo)
 - [DateTimeOffsetExtensions](System.md#datetimeoffsetextensions)
   -  Static Methods
+     - Add(this DateTimeOffset dateTimeOffset, Iso8601Duration duration, int count = 1, TimeZoneInfo timeZone = null)
      - CeilingTo(this DateTimeOffset dateTimeOffset, TimeSpan interval)
      - DateTimeDiff(this DateTimeOffset startDate, DateTimeOffset endDate, DateTimeDiffCompareType howToCompare)
      - EndOfDay(this DateTimeOffset dateTimeOffset)
@@ -5680,9 +5745,11 @@
 - [ObjectExtensions](System.md#objectextensions)
   -  Static Methods
      - Clone(this T source, CloneStrategyType strategy = Json)
+     - GetChangedPropertyNames(this T source, T other, IEnumerable&lt;string&gt; excludePropertyNames = null)
      - GetPropertyValue(this object source, string propertyName)
      - GetTypeFullName(this object source)
      - GetTypeName(this object source)
+     - IsEquivalentTo(this T source, T other, IEnumerable&lt;string&gt; excludePropertyNames = null)
      - ToStringNormalized(this object value)
      - ToStringTrimmed(this object source)
 - [PermissionException](System.md#permissionexception)
@@ -5979,6 +6046,7 @@
 
 - [DirectoryInfoExtensions](System.IO.md#directoryinfoextensions)
   -  Static Methods
+     - ApplyRetention(this DirectoryInfo directoryInfo, FileRetentionPolicy policy, CancellationToken cancellationToken = null)
      - CombineFileInfo(this DirectoryInfo directoryInfo, string[] paths)
      - GetByteSize(this DirectoryInfo directoryInfo, string searchPattern = *.*, SearchOption searchOption = AllDirectories)
      - GetFileInfo(this DirectoryInfo directoryInfo, string file)

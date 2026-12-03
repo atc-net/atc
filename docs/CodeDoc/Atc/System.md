@@ -1072,6 +1072,21 @@ Extensions for the `System.DateTimeOffset` class.
 
 ### Static Methods
 
+#### Add
+>```csharp
+>DateTimeOffset Add(this DateTimeOffset dateTimeOffset, Iso8601Duration duration, int count = 1, TimeZoneInfo timeZone = null)
+>```
+><b>Summary:</b> Adds an ISO 8601 duration, `count` times: the years and months first, then the days, then the time part.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTimeOffset`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`duration`&nbsp;&nbsp;-&nbsp;&nbsp;The duration to add; a negative duration goes back in time.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`count`&nbsp;&nbsp;-&nbsp;&nbsp;How many times to add the duration; 0 returns the value unchanged and a negative count subtracts.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeZone`&nbsp;&nbsp;-&nbsp;&nbsp;The time zone whose calendar days count, or  to use the value's own offset.<br />
+>
+><b>Returns:</b> The resulting instant.
+>
+><b>Remarks:</b> The duration is multiplied before it is added, so `start.Add(P1M, 3)` from 31 January gives 30 April (in a leap year or not); adding `P1M` three times in a row would give 28 or 29 April. Use the count to step through a series, such as the start of each interval in a report.<br>Without `timeZone`, days are added in the value's own UTC offset, so a day is always 24 hours. With it, years, months and days move the local date in that zone and keep the local time of day, also across a daylight-saving change; a time that falls in the spring-forward gap moves forward. The time part is then added as elapsed time. The result has the zone's UTC offset.
 #### CeilingTo
 >```csharp
 >DateTimeOffset CeilingTo(this DateTimeOffset dateTimeOffset, TimeSpan interval)
@@ -2734,6 +2749,27 @@ Extensions for the `System.Object` class.
 >```csharp
 >T Clone(this T source, CloneStrategyType strategy = Json)
 >```
+><b>Summary:</b> Creates a copy of the object.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The object to clone or compare.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`strategy`&nbsp;&nbsp;-&nbsp;&nbsp;How to copy;  serializes and deserializes the object.<br />
+>
+><b>Returns:</b> The copy.
+#### GetChangedPropertyNames
+>```csharp
+>IReadOnlyList<string> GetChangedPropertyNames(this T source, T other, IEnumerable<string> excludePropertyNames = null)
+>```
+><b>Summary:</b> Gets the paths of the properties whose values differ between two objects, compared as `System.ObjectExtensions.IsEquivalentTo``1(``0,``0,System.Collections.Generic.IEnumerable{System.String})` compares them; for example to log what an update changed.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The object to clone or compare.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The object to compare with, typically the newer version.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excludePropertyNames`&nbsp;&nbsp;-&nbsp;&nbsp;Property names or paths to leave out of the comparison, such as ["ETag", "Address.Modified"];  compares every property.<br />
+>
+><b>Returns:</b> The paths of the differing properties, in declaration order; empty when the objects are equivalent.
+>
+><b>Remarks:</b> A nested property is written as a path, such as `Address.City`; a list item by its index, such as `Lines[2].Quantity`; and a dictionary entry by its key, such as `Settings[Theme]`. A list or set whose item count differs, or a set with an item the other lacks, is reported as a whole.
 #### GetPropertyValue
 >```csharp
 >object GetPropertyValue(this object source, string propertyName)
@@ -2746,6 +2782,20 @@ Extensions for the `System.Object` class.
 >```csharp
 >string GetTypeName(this object source)
 >```
+#### IsEquivalentTo
+>```csharp
+>bool IsEquivalentTo(this T source, T other, IEnumerable<string> excludePropertyNames = null)
+>```
+><b>Summary:</b> Determines whether two objects have the same values, comparing their public properties recursively rather than by reference or by the type's own `System.Object.Equals(System.Object)`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The object to clone or compare.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The object to compare with.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excludePropertyNames`&nbsp;&nbsp;-&nbsp;&nbsp;Property names or paths to leave out of the comparison, such as ["ETag", "Address.Modified"];  compares every property.<br />
+>
+><b>Returns:</b> <see langword="true" /> if no compared property differs, or both objects are <see langword="null" />; otherwise, <see langword="false" />.
+>
+><b>Remarks:</b> Simple values (numbers, strings, enums, dates, `System.Guid` and other `System` value types) are compared with `System.Object.Equals(System.Object)`. Other objects are compared property by property, so an entity whose `Equals` compares only its id still shows a changed name. Lists and arrays are compared item by item in order, sets regardless of order, and dictionaries by key. Files and directories are compared by full path. Objects of different runtime types are not equivalent. Reference cycles are safe; span properties are skipped.<br>An excluded name skips that property at every depth (e.g. `"ETag"`); a dotted path skips one property (e.g. `"Address.Modified"`).
 #### ToStringNormalized
 >```csharp
 >string ToStringNormalized(this object value)
