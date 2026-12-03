@@ -90,6 +90,12 @@ public static class X509CertificateHelper
         var keyUsages = options.IsCertificateAuthority
             ? options.KeyUsages | X509KeyUsageFlags.KeyCertSign | X509KeyUsageFlags.CrlSign
             : options.KeyUsages;
+        if (options.KeyType == CertificateKeyType.Ecdsa)
+        {
+            // An EC key cannot encrypt, so RFC 5480 does not allow these usages; strict validators reject them.
+            keyUsages &= ~(X509KeyUsageFlags.KeyEncipherment | X509KeyUsageFlags.DataEncipherment);
+        }
+
         request.CertificateExtensions.Add(new X509KeyUsageExtension(keyUsages, critical: true));
 
         if (options.EnhancedKeyUsageOids.Count > 0)
