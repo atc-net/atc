@@ -5,7 +5,7 @@ namespace Atc.XUnit;
 /// </summary>
 public static class AssemblyLocalizationResourcesHelper
 {
-    private static readonly Lazy<Regex> ArgIndexCaptureRegex = new(() => new Regex(@"\{(\d+)", RegexOptions.Multiline, TimeSpan.FromMilliseconds(10)));
+    private static readonly Lazy<Regex> ArgIndexCaptureRegex = new(() => new Regex(@"\{(\d+)", RegexOptions.Multiline, TimeSpan.FromSeconds(1)));
 
     /// <summary>
     /// Collects missing translations across specified cultures for all resource managers in an assembly.
