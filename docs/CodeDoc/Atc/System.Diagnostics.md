@@ -7,6 +7,52 @@
 
 <br />
 
+## ActivityExtensions
+Extensions for `System.Diagnostics.Activity`, the .NET type behind an OpenTelemetry span.
+
+>```csharp
+>public static class ActivityExtensions
+>```
+
+### Static Methods
+
+#### AddLinkIfNotNull
+>```csharp
+>Activity AddLinkIfNotNull(this Activity activity, ActivityContext? context)
+>```
+><b>Summary:</b> Links the activity to another trace, such as the one that sent a queued message, when there is one.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`activity`&nbsp;&nbsp;-&nbsp;&nbsp;The activity to change; use activity?.SetError(...) when it may be .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`context`&nbsp;&nbsp;-&nbsp;&nbsp;The context to link to;  or the default context adds nothing.<br />
+>
+><b>Returns:</b> The activity, so calls can be chained.
+#### SetError
+>```csharp
+>Activity SetError(this Activity activity, Exception exception, string description = null)
+>```
+><b>Summary:</b> Marks the activity as failed and records the exception on it as an `exception` event, with its type, message and stack trace, as OpenTelemetry expects.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`activity`&nbsp;&nbsp;-&nbsp;&nbsp;The activity to change; use activity?.SetError(...) when it may be .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`exception`&nbsp;&nbsp;-&nbsp;&nbsp;The exception that ended the operation.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`description`&nbsp;&nbsp;-&nbsp;&nbsp;The status description; the exception's message by default.<br />
+>
+><b>Returns:</b> The activity, so calls can be chained.
+#### SetError
+>```csharp
+>Activity SetError(this Activity activity, string description)
+>```
+><b>Summary:</b> Marks the activity as failed without an exception, for example when a call returned an error result.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`activity`&nbsp;&nbsp;-&nbsp;&nbsp;The activity to change; use activity?.SetError(...) when it may be .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`description`&nbsp;&nbsp;-&nbsp;&nbsp;What went wrong.<br />
+>
+><b>Returns:</b> The activity, so calls can be chained.
+
+<br />
+
 ## ProcessExtensions
 Extension methods for `System.Diagnostics.Process` that add async-friendly waiting and cross-platform process-tree termination.
 

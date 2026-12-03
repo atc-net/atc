@@ -61,6 +61,7 @@ Organized by category:
 - `ILogger` extensions for structured logging
 - `LogKeyValueItem` for key-value pair logging
 - `LogItemFactory` for creating log items
+- `FileLoggerProvider` and `builder.AddFile(file)` for a simple append-only log file
 
 ### Math & Geometry (Math/)
 
@@ -165,6 +166,15 @@ This helper method ask a external internet service (ipify.org), to get the exter
 
 ```csharp
 IPAddress? ipAddress = NetworkInformationHelper.GetPublicIpAddress()
+```
+
+### Telling local addresses from remote ones
+
+```csharp
+IPAddress.Parse("192.168.1.10").IsPrivate();        // true (also 10/8, 172.16/12 and IPv6 fc00::/7)
+IPAddress.Parse("8.8.8.8").IsRemoteAddress();       // true: not loopback, private, link-local or CGNAT
+"localhost".IsRemoteHost();                         // false
+"api.example.com".IsRemoteHost();                   // true (no DNS lookup is made)
 ```
 
 ## String Extension Examples
@@ -295,6 +305,50 @@ new Uri("https://example.com/items?sort=name#top").WithQueryString("page", "2");
 
 var html = typeof(Program).Assembly.ReadManifestResourceAsString("Templates.Mail.html");
     // a missing name throws with the list of resources the assembly does have
+```
+
+### Spacing out retries with `RetryDelaySchedule`
+
+```csharp
+var schedule = new RetryDelaySchedule([TimeSpan.FromSeconds(10), TimeSpan.FromMinutes(1), TimeSpan.FromMinutes(10)]);
+schedule.GetDelay(1);                       // 10 seconds after the first failure
+schedule.GetDelay(7);                       // 10 minutes: the last delay repeats
+schedule.GetNextAttemptAt(2, failedAt);     // failedAt + 1 minute
+
+var exponential = RetryDelaySchedule.Exponential(TimeSpan.FromSeconds(1), count: 10, maxDelay: TimeSpan.FromMinutes(1));
+```
+
+### Waiting for a job with `PollingHelper.PollUntilAsync()`
+
+```csharp
+var result = await PollingHelper.PollUntilAsync(
+    ct => client.GetJobAsync(jobId, ct),
+    job => job.Status is JobStatus.Succeeded or JobStatus.Failed,
+    interval: TimeSpan.FromSeconds(5),
+    timeout: TimeSpan.FromMinutes(10),
+    progress: new Progress<Job>(job => logger.LogInformation("Job is {Status}", job.Status)),
+    cancellationToken: ct);
+
+if (result.IsTimedOut)
+{
+    // result.Value is the last job state, after result.Attempts calls and result.Elapsed
+}
+```
+
+On .NET 10 an overload takes a `TimeProvider`, so tests can drive the waits with a fake clock.
+
+### Keeping a slow lookup fresh with `RefreshingSnapshot<T>` (.NET 10)
+
+```csharp
+// Only the first call waits. An expired value is still returned at once while one reload runs
+// in the background; a failed reload keeps the old value, logs a warning and retries after 30 seconds.
+using var prices = new RefreshingSnapshot<PriceList>(
+    ct => client.GetPriceListAsync(ct),
+    timeToLive: TimeSpan.FromMinutes(5),
+    logger: logger);
+
+var priceList = await prices.GetAsync(ct);
+prices.Invalidate(); // reload on the next call, e.g. after an update message
 ```
 
 ## Durations, comparison and rules
@@ -438,6 +492,104 @@ if (result.IsSuccessful)
 }
 ```
 
+### Is the tool already running?
+
+```csharp
+var exe = new FileInfo(@"C:\Tools\Importer\Importer.exe");
+if (ProcessHelper.IsRunning(exe))
+{
+    return; // matched on the full path, not just the name
+}
+```
+
+### Downloading and unpacking with progress
+
+```csharp
+var progress = new Progress<double>(percent => bar.Value = percent); // 0 to 100
+
+// Written to "package.zip.partial" first, so a failed download never leaves a half file behind
+await httpClient.DownloadToFileAsync(new Uri("https://example.com/package.zip"), zipFile, progress, ct);
+
+// Empties the folder first, then extracts; optionally deletes the archive afterwards
+await ZipHelper.ExtractToCleanDirectoryAsync(zipFile, installFolder, deleteZipAfter: true, ct);
+
+// Any stream copy can report progress too
+await source.CopyToAsync(destination, totalBytes: response.Content.Headers.ContentLength, progress);
+```
+
+## Security and hashing
+
+### Checking a webhook signature with `HmacSignatureHelper`
+
+```csharp
+// Header "X-Hub-Signature-256: sha256=5c1f..." over the raw request body; compared in constant time
+var isValid = HmacSignatureHelper.IsValidHexSignature(
+    HmacAlgorithm.Sha256,
+    request.Headers["X-Hub-Signature-256"],
+    rawBody,
+    webhookSecret,
+    prefix: "sha256=");
+
+var signature = HmacSignatureHelper.ComputeHexSignature(HmacAlgorithm.Sha256, payload, secret); // lower-case hex
+```
+
+### Using `ToSha256Hex()` and `ToSha256()`
+
+```csharp
+"abc".ToSha256Hex();          // "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+fileBytes.ToSha256();         // the 32-byte hash
+```
+
+### Creating a self-signed certificate (.NET 10)
+
+```csharp
+var options = new SelfSignedCertificateOptions("CN=my-service")
+{
+    Validity = TimeSpan.FromDays(90),
+};
+options.DnsNames.Add("localhost");
+options.IPAddresses.Add(IPAddress.Loopback);
+
+using var certificate = X509CertificateHelper.CreateSelfSigned(options);
+
+var keyPem = certificate.ExportPrivateKeyPem();   // with the built-in certificate.ExportCertificatePem()
+await certificate.ExportToFilesAsync(
+    folder,
+    "my-service",
+    CertificateExportFormats.Pem | CertificateExportFormats.PrivateKeyPem | CertificateExportFormats.Pfx,
+    pfxPassword: "secret");
+```
+
+## Metrics and tracing (.NET 10)
+
+### Timing an operation with `MeasureDuration()`
+
+```csharp
+private static readonly Histogram<double> ImportDuration =
+    Meter.CreateHistogram<double>("import.duration", unit: "s");
+
+using var scope = ImportDuration.MeasureDuration(new KeyValuePair<string, object?>("source", "erp"));
+try
+{
+    await ImportAsync(ct);
+    scope.SetTag("outcome", "ok");
+}
+catch (Exception ex)
+{
+    scope.SetError(ex); // sets the error.type tag
+    throw;
+}
+// The elapsed seconds are recorded with the tags when the scope is disposed
+```
+
+### Marking an `Activity` as failed
+
+```csharp
+activity?.SetError(ex);                          // Error status plus an "exception" event
+activity?.SetError("Upstream returned 503");    // Error status only
+activity?.AddLinkIfNotNull(message.ParentContext); // link to the sender's trace, when there is one
+```
+
 ## Geometry examples
 
 New angle and geometry helpers use the mathematical convention: 0 degrees points along +x and angles increase counter-clockwise. (`CartesianHelper.ComputeCoordinateFromPolar` is older and uses a clock-face convention; see its documentation.)
@@ -542,6 +694,15 @@ var terms = SearchQueryHelper.Parse("\"Main Street 8\" Springfield 5b1eba26-8b25
 var options = new SearchQueryOptions { WordSeparators = [';'], DetectGuids = false };
 var custom = SearchQueryHelper.Parse("alpha;beta", options);
 // [ (Word, "alpha"), (Word, "beta") ]
+```
+
+### Using `ParseFilter()` for a single-value filter
+
+```csharp
+SearchQueryHelper.NormalizeFilter("  *pump*  ");                          // "pump"
+SearchQueryHelper.ParseFilter("1,5", new CultureInfo("da-DK"));           // (Number, "1,5", Number: 1.5)
+SearchQueryHelper.ParseFilter("5b1eba26-8b25-f111-8341-7c1e52fbbe51", CultureInfo.InvariantCulture); // Identifier
+SearchQueryHelper.ParseFilter("*", CultureInfo.InvariantCulture);         // None
 ```
 
 ## Enum Extension Examples
@@ -715,6 +876,16 @@ foreach (var (periodFrom, periodTo) in from.SplitIntoPeriods(to, TimeSpan.FromDa
 }
 ```
 
+### Validating an optional from/to pair
+
+```csharp
+// Both or neither, from not after to, and at most 31 days apart
+if (!DateTimeOffsetHelper.TryValidateRange(query.From, query.To, TimeSpan.FromDays(31), out var error))
+{
+    return Results.BadRequest(error);
+}
+```
+
 ## JSON Serialization Examples
 
 ### Using `JsonSerializerOptionsFactory`
@@ -738,6 +909,25 @@ var obj = JsonSerializer.Deserialize<MyType>(json, options);
 // ASP.NET Core minimal APIs: copy every setting and converter, not just a few.
 services.Configure<Microsoft.AspNetCore.Http.Json.JsonOptions>(
     o => JsonSerializerOptionsFactory.Create().CopyTo(o.SerializerOptions));
+```
+
+### Keeping embedded JSON as JSON with `RawJsonStringJsonConverter`
+
+```csharp
+public sealed class StoredMessage
+{
+    [JsonConverter(typeof(RawJsonStringJsonConverter))]
+    public string Payload { get; set; } = "{\"id\":1}";
+}
+
+// {"Payload":{"id":1}} instead of {"Payload":"{\"id\":1}"}; other text is written as a normal string
+```
+
+### Copying between look-alike types with `MapViaJson<T>()`
+
+```csharp
+// A DTO defined again in another assembly, matched by JSON property names
+var contract = internalModel.MapViaJson<PublicContract>(options);
 ```
 
 ### Using `StringEnumMemberJsonConverterFactory` for strict and lenient enums

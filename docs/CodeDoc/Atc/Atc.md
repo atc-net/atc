@@ -261,6 +261,43 @@ Provides a description attribute that generates documentation text listing valid
 
 <br />
 
+## CertificateExportFormats
+The files to write when exporting a certificate; combine values to write several.
+
+>```csharp
+>public enum CertificateExportFormats
+>```
+
+
+| Value | Name | Description | Summary | 
+| --- | --- | --- | --- | 
+| 0 | None | None | No files. | 
+| 1 | Der | Der | The certificate in binary DER form, as `&lt;name&gt;.cer`. | 
+| 2 | Pem | Pem | The certificate as PEM text, as `&lt;name&gt;.pem`. | 
+| 4 | PrivateKeyPem | Private Key Pem | The private key as unencrypted PKCS#8 PEM text, as `&lt;name&gt;.key`; keep this file secret. | 
+| 8 | Pfx | Pfx | The certificate with its private key as a PKCS#12 file, as `&lt;name&gt;.pfx`, protected by the password given. | 
+
+
+
+<br />
+
+## CertificateKeyType
+The kind of key pair for a certificate made by `Atc.Helpers.X509CertificateHelper`.
+
+>```csharp
+>public enum CertificateKeyType
+>```
+
+
+| Value | Name | Description | Summary | 
+| --- | --- | --- | --- | 
+| 0 | Rsa | Rsa | An RSA key; the key size is in bits, 2048 or more. | 
+| 1 | Ecdsa | Ecdsa | An elliptic-curve (ECDSA) key; the key size picks the NIST curve: 256, 384 or 521. | 
+
+
+
+<br />
+
 ## CloneStrategyType
 Defines different strategies for cloning objects.
 
@@ -851,6 +888,25 @@ Represents an x- and y-coordinate point in 2-D grid.
 ><b>Summary:</b> Returns a short string representation of the grid cell in the format "x, y".
 >
 ><b>Returns:</b> A comma-separated string containing the X and Y coordinates.
+
+<br />
+
+## HmacAlgorithm
+The hash function of an HMAC signature, for `Atc.Helpers.HmacSignatureHelper`.
+
+>```csharp
+>public enum HmacAlgorithm
+>```
+
+
+| Value | Name | Description | Summary | 
+| --- | --- | --- | --- | 
+| 0 | Sha256 | Sha256 | HMAC-SHA256, the most common choice for webhook signatures. | 
+| 1 | Sha384 | Sha384 | HMAC-SHA384. | 
+| 2 | Sha512 | Sha512 | HMAC-SHA512. | 
+| 3 | Sha1 | Sha1 | HMAC-SHA1, still used by some older webhook senders; prefer SHA-256 for anything new. | 
+
+
 
 <br />
 
@@ -1552,6 +1608,25 @@ Represents an x-, y-, and z-coordinate point in 3-D space.
 ><b>Summary:</b> Returns a short string representation of the point in the format "x, y, z".
 >
 ><b>Returns:</b> A comma-separated string containing the X, Y, and Z coordinates.
+
+<br />
+
+## SearchFilterType
+What a single-value search filter holds, as found by `Atc.Helpers.SearchQueryHelper.ParseFilter(System.String,System.IFormatProvider,System.Char)`.
+
+>```csharp
+>public enum SearchFilterType
+>```
+
+
+| Value | Name | Description | Summary | 
+| --- | --- | --- | --- | 
+| 0 | None | None | No filter: the value was missing, blank or only wildcards. | 
+| 1 | Identifier | Identifier | A GUID, typically matched as an exact identifier. | 
+| 2 | Number | Number | A number, typically matched against numeric columns as well as text. | 
+| 3 | Text | Text | Any other text. | 
+
+
 
 <br />
 

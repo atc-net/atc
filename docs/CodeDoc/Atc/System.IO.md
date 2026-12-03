@@ -209,6 +209,24 @@ Extensions for the `System.IO.Stream` class.
 
 ### Static Methods
 
+#### CopyToAsync
+>```csharp
+>Task<long> CopyToAsync(this Stream stream, Stream destination, long? totalBytes, IProgress<double> progress, int bufferSize = 81920, CancellationToken cancellationToken = null)
+>```
+><b>Summary:</b> Copies the stream to another stream and reports how far it has got, for example to show a progress bar for a download or an upload.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stream`&nbsp;&nbsp;-&nbsp;&nbsp;The source stream to copy from. The stream position will be reset to 0 before copying.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`destination`&nbsp;&nbsp;-&nbsp;&nbsp;The stream to copy to.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`totalBytes`&nbsp;&nbsp;-&nbsp;&nbsp;
+            The number of bytes expected, such as an HTTP Content-Length; when  or not
+            positive, the source length is used if it can seek, and otherwise no progress is reported until the end.
+            <br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`progress`&nbsp;&nbsp;-&nbsp;&nbsp;Receives the percentage copied, from 0 to 100; 100 is always reported at the end.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`bufferSize`&nbsp;&nbsp;-&nbsp;&nbsp;The size of each read, in bytes.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;Stops the copy.<br />
+>
+><b>Returns:</b> The number of bytes copied.
 #### CopyToStream
 >```csharp
 >Stream CopyToStream(this Stream stream, int bufferSize = 4096)

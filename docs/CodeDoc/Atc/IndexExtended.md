@@ -24,6 +24,8 @@
      - Default
      - Description
      - Prefix
+- [CertificateExportFormats](Atc.md#certificateexportformats)
+- [CertificateKeyType](Atc.md#certificatekeytype)
 - [CloneStrategyType](Atc.md#clonestrategytype)
 - [CollectionActionType](Atc.md#collectionactiontype)
 - [ConsoleExitStatusCodes](Atc.md#consoleexitstatuscodes)
@@ -76,6 +78,7 @@
      - GetHashCode()
      - ToString()
      - ToStringShort()
+- [HmacAlgorithm](Atc.md#hmacalgorithm)
 - [IdentityRoleType](Atc.md#identityroletype)
 - [IgnoreDisplayAttribute](Atc.md#ignoredisplayattribute)
 - [InsertRemoveType](Atc.md#insertremovetype)
@@ -160,6 +163,7 @@
      - ToPoint2D()
      - ToString()
      - ToStringShort()
+- [SearchFilterType](Atc.md#searchfiltertype)
 - [SearchTermType](Atc.md#searchtermtype)
 - [SortDirectionType](Atc.md#sortdirectiontype)
 - [StringCaseFormatter](Atc.md#stringcaseformatter)
@@ -4332,6 +4336,14 @@
      - CreateWarning(string key, string value)
      - CreateWarning(string key, string value, string description)
      - CreateWarning(string message)
+- [RefreshingSnapshot&lt;T&gt;](Atc.Data.md#refreshingsnapshot&lt;t&gt;)
+  -  Properties
+     - HasValue
+     - LastRefreshed
+  -  Methods
+     - Dispose()
+     - GetAsync(CancellationToken cancellationToken = null)
+     - Invalidate()
 
 ## [Atc.Data.Models](Atc.Data.Models.md)
 
@@ -4468,6 +4480,20 @@
      - ToString()
      - ToString(string format, IFormatProvider formatProvider)
      - ToVersion()
+
+## [Atc.Diagnostics](Atc.Diagnostics.md)
+
+- [DurationScope](Atc.Diagnostics.md#durationscope)
+  -  Static Fields
+     - string ErrorTypeTagName
+  -  Properties
+     - Elapsed
+     - IsRecorded
+  -  Methods
+     - Dispose()
+     - SetError(Exception exception)
+     - SetError(string errorType)
+     - SetTag(string name, object value)
 
 ## [Atc.Factories](Atc.Factories.md)
 
@@ -4609,6 +4635,7 @@
      - TryParseShortTimeUsingSpecificCultureUtc(string value, CultureInfo cultureInfo, out DateTime result)
      - TryParseUi(string value, out DateTime result)
      - TryParseUsingSpecificCulture(string value, CultureInfo cultureInfo, out DateTime result)
+     - TryValidateRange(DateTime? from, DateTime? to, TimeSpan? maxWindow, out string errorMessage)
 - [DateTimeOffsetHelper](Atc.Helpers.md#datetimeoffsethelper)
   -  Static Methods
      - TryParseShortDateUi(string value, out DateTime result)
@@ -4619,6 +4646,7 @@
      - TryParseShortTimeUsingSpecificCultureUtc(string value, CultureInfo cultureInfo, out DateTime result)
      - TryParseUi(string value, out DateTime result)
      - TryParseUsingSpecificCulture(string value, CultureInfo cultureInfo, out DateTime result)
+     - TryValidateRange(DateTimeOffset? from, DateTimeOffset? to, TimeSpan? maxWindow, out string errorMessage)
 - [DayOfWeekHelper](Atc.Helpers.md#dayofweekhelper)
   -  Static Methods
      - GetDescription(DayOfWeek dayOfWeek, CultureInfo culture = null)
@@ -4731,6 +4759,12 @@
 - [GuidHelper](Atc.Helpers.md#guidhelper)
   -  Static Methods
      - CreateDeterministic(string[] components)
+- [HmacSignatureHelper](Atc.Helpers.md#hmacsignaturehelper)
+  -  Static Methods
+     - ComputeHexSignature(HmacAlgorithm algorithm, byte[] payload, byte[] key)
+     - ComputeHexSignature(HmacAlgorithm algorithm, string payload, string key)
+     - IsValidHexSignature(HmacAlgorithm algorithm, string signature, byte[] payload, byte[] key, string prefix = null)
+     - IsValidHexSignature(HmacAlgorithm algorithm, string signature, string payload, string key, string prefix = null)
 - [InternetBrowserHelper](Atc.Helpers.md#internetbrowserhelper)
   -  Static Methods
      - CloseMainWindowOnAllRunningInternetBrowsers()
@@ -4855,6 +4889,24 @@
      - TryParseToFloat(string value, bool useUiCulture, out float result)
      - TryParseToFloat(string value, out float result)
      - TryParseToInt(string value, out int result)
+- [PollResult&lt;T&gt;](Atc.Helpers.md#pollresult&lt;t&gt;)
+  -  Properties
+     - Attempts
+     - Elapsed
+     - IsCompleted
+     - IsTimedOut
+     - Value
+  -  Methods
+     - <Clone>$()
+     - Deconstruct(out bool IsCompleted, out T Value, out int Attempts, out TimeSpan Elapsed)
+     - Equals(PollResult&lt;T&gt; other)
+     - Equals(object obj)
+     - GetHashCode()
+     - ToString()
+- [PollingHelper](Atc.Helpers.md#pollinghelper)
+  -  Static Methods
+     - PollUntilAsync(Func&lt;CancellationToken, Task&lt;T&gt;&gt; fetch, Func&lt;T, bool&gt; isTerminal, TimeSpan interval, TimeSpan timeout, IProgress&lt;T&gt; progress = null, CancellationToken cancellationToken = null)
+     - PollUntilAsync(Func&lt;CancellationToken, Task&lt;T&gt;&gt; fetch, Func&lt;T, bool&gt; isTerminal, TimeSpan interval, TimeSpan timeout, TimeProvider timeProvider, IProgress&lt;T&gt; progress = null, CancellationToken cancellationToken = null)
 - [ProcessExecutionResult](Atc.Helpers.md#processexecutionresult)
   -  Properties
      - ExitCode
@@ -4885,6 +4937,8 @@
      - ExecuteWithSeparateOutput(DirectoryInfo workingDirectory, FileInfo fileInfo, string arguments, bool runAsAdministrator = False, ushort timeoutInSec = 30, CancellationToken cancellationToken = null)
      - ExecuteWithSeparateOutput(FileInfo fileInfo, string arguments, bool runAsAdministrator = False, ushort timeoutInSec = 30, CancellationToken cancellationToken = null)
      - FindExecutableInPath(string executableName)
+     - GetRunningProcesses(FileInfo fileInfo)
+     - IsRunning(FileInfo fileInfo)
      - KillById(int processId, int timeoutInSec = 30)
      - KillByName(string processName, bool allowMultiKill = True, int timeoutInSec = 30)
      - KillEntryCaller(int timeoutInSec = 30)
@@ -4902,9 +4956,34 @@
      - GetLcidFromRegionInfo(RegionInfo regionInfo)
      - GetRegionInfoByIsoAlpha3(string isoAlpha3Code)
      - GetRegionInfoByLcid(int lcid)
+- [RetryDelaySchedule](Atc.Helpers.md#retrydelayschedule)
+  -  Static Methods
+     - Exponential(TimeSpan initialDelay, int count, double factor = 2, TimeSpan? maxDelay = null)
+  -  Properties
+     - Delays
+     - MaxDelay
+  -  Methods
+     - GetDelay(int attempt)
+     - GetNextAttemptAt(int attempt, DateTimeOffset failedAt)
+     - GetNextAttemptAt(int attempt, TimeProvider timeProvider)
+- [SearchFilter](Atc.Helpers.md#searchfilter)
+  -  Properties
+     - Identifier
+     - Number
+     - Text
+     - Type
+  -  Methods
+     - <Clone>$()
+     - Deconstruct(out SearchFilterType Type, out string Text, out Guid? Identifier, out decimal? Number)
+     - Equals(SearchFilter other)
+     - Equals(object obj)
+     - GetHashCode()
+     - ToString()
 - [SearchQueryHelper](Atc.Helpers.md#searchqueryhelper)
   -  Static Methods
+     - NormalizeFilter(string filter, char wildcard = *)
      - Parse(string search, SearchQueryOptions options = null)
+     - ParseFilter(string filter, IFormatProvider formatProvider, char wildcard = *)
 - [SearchQueryOptions](Atc.Helpers.md#searchqueryoptions)
   -  Properties
      - DetectGuids
@@ -4921,6 +5000,22 @@
      - Equals(object obj)
      - GetHashCode()
      - ToString()
+- [SelfSignedCertificateOptions](Atc.Helpers.md#selfsignedcertificateoptions)
+  -  Static Fields
+     - string ClientAuthenticationOid
+     - string ServerAuthenticationOid
+  -  Properties
+     - DnsNames
+     - EnhancedKeyUsageOids
+     - HashAlgorithm
+     - IPAddresses
+     - IsCertificateAuthority
+     - KeySize
+     - KeyType
+     - KeyUsages
+     - NotBefore
+     - SubjectName
+     - Validity
 - [SimpleTypeHelper](Atc.Helpers.md#simpletypehelper)
   -  Static Fields
      - Dictionary&lt;Type, string&gt; BeautifySimpleTypeArrayLookup
@@ -4969,6 +5064,25 @@
      - IsDefault(Version sourceVersion, Version destinationVersion)
      - IsSourceNewerThanDestination(Version sourceVersion, Version destinationVersion)
      - IsSourceNewerThanDestination(string sourceVersion, string destinationVersion)
+- [X509CertificateHelper](Atc.Helpers.md#x509certificatehelper)
+  -  Static Methods
+     - CreateSelfSigned(SelfSignedCertificateOptions options, TimeProvider timeProvider = null)
+- [ZipHelper](Atc.Helpers.md#ziphelper)
+  -  Static Methods
+     - ExtractToCleanDirectoryAsync(FileInfo zipFile, DirectoryInfo targetDirectory, bool deleteZipAfter = False, CancellationToken cancellationToken = null)
+
+## [Atc.Logging](Atc.Logging.md)
+
+- [FileLoggerProvider](Atc.Logging.md#fileloggerprovider)
+  -  Properties
+     - File
+     - MinimumLevel
+  -  Methods
+     - CreateLogger(string categoryName)
+     - Dispose()
+- [LoggingBuilderExtensions](Atc.Logging.md#loggingbuilderextensions)
+  -  Static Methods
+     - AddFile(this ILoggingBuilder builder, FileInfo file, LogLevel minimumLevel = Information)
 
 ## [Atc.Math](Atc.Math.md)
 
@@ -5344,6 +5458,10 @@
      - CanConvert(Type typeToConvert)
      - Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
      - Write(Utf8JsonWriter writer, object value, JsonSerializerOptions options)
+- [RawJsonStringJsonConverter](Atc.Serialization.JsonConverters.md#rawjsonstringjsonconverter)
+  -  Methods
+     - Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+     - Write(Utf8JsonWriter writer, string value, JsonSerializerOptions options)
 - [StringEnumMemberJsonConverterFactory](Atc.Serialization.JsonConverters.md#stringenummemberjsonconverterfactory)
   -  Methods
      - CanConvert(Type typeToConvert)
@@ -5521,6 +5639,7 @@
      - TakeRemainingBytes(this byte[] value, int startPosition = 0)
      - ToHex(this byte[] value, string separator = null, bool showHexSign = False)
      - ToHexWithPrefix(this byte[] value)
+     - ToSha256(this byte[] value)
 - [ByteSizeExtensions](System.md#bytesizeextensions)
   -  Static Methods
      - Bytes(this decimal value)
@@ -5750,6 +5869,7 @@
      - GetTypeFullName(this object source)
      - GetTypeName(this object source)
      - IsEquivalentTo(this T source, T other, IEnumerable&lt;string&gt; excludePropertyNames = null)
+     - MapViaJson(this object source, JsonSerializerOptions options = null)
      - ToStringNormalized(this object value)
      - ToStringTrimmed(this object source)
 - [PermissionException](System.md#permissionexception)
@@ -5818,6 +5938,7 @@
      - ToCasingStyle(this string value, CasingStyle casingStyle)
      - ToEnumOrDefault(this string value, TEnum defaultValue = null, bool ignoreCase = True)
      - ToLines(this string value)
+     - ToSha256Hex(this string value, Encoding encoding = null, bool lowerCase = True)
      - ToStream(this string value)
      - ToStreamFromBase64(this string base64Data)
      - TrimExtended(this string value)
@@ -5866,6 +5987,7 @@
      - IsNumericOnly(this string value)
      - IsPersonCprNumber(this string cprNumber)
      - IsPort(this string value)
+     - IsRemoteHost(this string value)
      - IsSentence(this string value)
      - IsStringFormatParametersBalanced(this string value, bool isNumeric = True)
      - IsTrue(this string value)
@@ -6034,6 +6156,11 @@
 
 ## [System.Diagnostics](System.Diagnostics.md)
 
+- [ActivityExtensions](System.Diagnostics.md#activityextensions)
+  -  Static Methods
+     - AddLinkIfNotNull(this Activity activity, ActivityContext? context)
+     - SetError(this Activity activity, Exception exception, string description = null)
+     - SetError(this Activity activity, string description)
 - [ProcessExtensions](System.Diagnostics.md#processextensions)
   -  Static Methods
      - KillTree(this Process process)
@@ -6041,6 +6168,13 @@
      - KillTreeAsync(this Process process, CancellationToken cancellationToken = null)
      - KillTreeAsync(this Process process, TimeSpan timeout, CancellationToken cancellationToken = null)
      - WaitForExitAsync(this Process process, CancellationToken cancellationToken = null)
+
+## [System.Diagnostics.Metrics](System.Diagnostics.Metrics.md)
+
+- [HistogramExtensions](System.Diagnostics.Metrics.md#histogramextensions)
+  -  Static Methods
+     - MeasureDuration(this Histogram&lt;double&gt; histogram, ReadOnlySpan&lt;KeyValuePair&lt;string, object&gt;&gt; tags)
+     - MeasureDuration(this Histogram&lt;double&gt; histogram, TimeProvider timeProvider, ReadOnlySpan&lt;KeyValuePair&lt;string, object&gt;&gt; tags)
 
 ## [System.IO](System.IO.md)
 
@@ -6066,6 +6200,7 @@
      - ToString(this MemoryStream stream, Encoding encoding = null)
 - [StreamExtensions](System.IO.md#streamextensions)
   -  Static Methods
+     - CopyToAsync(this Stream stream, Stream destination, long? totalBytes, IProgress&lt;double&gt; progress, int bufferSize = 81920, CancellationToken cancellationToken = null)
      - CopyToStream(this Stream stream, int bufferSize = 4096)
      - CopyToStreamAsync(this Stream stream, int bufferSize = 4096, CancellationToken cancellationToken = null)
      - ToBytes(this Stream stream)
@@ -6087,6 +6222,16 @@
      - ToEnumName(this HttpStatusCode httpStatusCode)
      - ToNormalizedString(this HttpStatusCode httpStatusCode)
      - ToStatusCodesConstant(this HttpStatusCode httpStatusCode)
+- [IPAddressExtensions](System.Net.md#ipaddressextensions)
+  -  Static Methods
+     - IsPrivate(this IPAddress address)
+     - IsRemoteAddress(this IPAddress address)
+
+## [System.Net.Http](System.Net.Http.md)
+
+- [HttpClientExtensions](System.Net.Http.md#httpclientextensions)
+  -  Static Methods
+     - DownloadToFileAsync(this HttpClient httpClient, Uri requestUri, FileInfo file, IProgress&lt;double&gt; progress = null, CancellationToken cancellationToken = null)
 
 ## [System.Reflection](System.Reflection.md)
 
@@ -6147,6 +6292,8 @@
 
 - [X509Certificate2Extensions](System.Security.Cryptography.X509Certificates.md#x509certificate2extensions)
   -  Static Methods
+     - ExportPrivateKeyPem(this X509Certificate2 certificate)
+     - ExportToFilesAsync(this X509Certificate2 certificate, DirectoryInfo directory, string fileName, CertificateExportFormats formats, string pfxPassword = null, CancellationToken cancellationToken = null)
      - GetNameIdentifier(this X509Certificate2 certificate)
      - IsValid(this X509Certificate2 certificate)
 
