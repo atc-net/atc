@@ -16,6 +16,20 @@ Provides extension methods for the DirectoryInfo class.
 
 ### Static Methods
 
+#### ApplyRetention
+>```csharp
+>FileRetentionResult ApplyRetention(this DirectoryInfo directoryInfo, FileRetentionPolicy policy, CancellationToken cancellationToken = null)
+>```
+><b>Summary:</b> Deletes the files that a retention policy does not keep, such as all but the 10 newest logs, or exports older than 30 days. Set `Atc.Data.Models.FileRetentionPolicy.DryRun` to see what would be deleted first.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directoryInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The base directory information.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`policy`&nbsp;&nbsp;-&nbsp;&nbsp;Which files to keep and which to delete.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;The cancellation token.<br />
+>
+><b>Returns:</b> The files deleted, kept and failed.
+>
+><b>Remarks:</b> A file that cannot be deleted, for example because it is in use, is reported in `Atc.Data.Models.FileRetentionResult.Failed` and the sweep goes on. Cancelling stops before the next deletion; files already deleted stay deleted.
 #### CombineFileInfo
 >```csharp
 >FileInfo CombineFileInfo(this DirectoryInfo directoryInfo, string[] paths)

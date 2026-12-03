@@ -158,6 +158,160 @@ Represents culture information including country, language, currency, and format
 
 <br />
 
+## FileRetentionFailure
+A file that `DirectoryInfo.ApplyRetention` could not delete, for example because it was in use.
+
+>```csharp
+>public class FileRetentionFailure : IEquatable<FileRetentionFailure>
+>```
+
+### Properties
+
+#### Exception
+>```csharp
+>Exception
+>```
+><b>Summary:</b> The `System.IO.IOException` or `System.UnauthorizedAccessException` that the deletion threw.
+#### File
+>```csharp
+>File
+>```
+><b>Summary:</b> The file.
+### Methods
+
+#### <Clone>$
+>```csharp
+>FileRetentionFailure <Clone>$()
+>```
+#### Deconstruct
+>```csharp
+>void Deconstruct(out FileInfo File, out Exception Exception)
+>```
+#### Equals
+>```csharp
+>bool Equals(object obj)
+>```
+#### Equals
+>```csharp
+>bool Equals(FileRetentionFailure other)
+>```
+#### GetHashCode
+>```csharp
+>int GetHashCode()
+>```
+#### ToString
+>```csharp
+>string ToString()
+>```
+
+<br />
+
+## FileRetentionPolicy
+Which files `DirectoryInfo.ApplyRetention` deletes, for example old log files or exports.
+><b>Remarks:</b> Files are ranked per group from newest to oldest by `System.IO.FileSystemInfo.LastWriteTimeUtc`. A file is deleted when it is beyond the `Atc.Data.Models.FileRetentionPolicy.KeepNewest` newest of its group, or older than `Atc.Data.Models.FileRetentionPolicy.MaxAge`, unless it is one of the `Atc.Data.Models.FileRetentionPolicy.KeepAtLeast` newest of its group. At least one of `Atc.Data.Models.FileRetentionPolicy.KeepNewest` and `Atc.Data.Models.FileRetentionPolicy.MaxAge` must be set.
+
+>```csharp
+>public class FileRetentionPolicy
+>```
+
+### Properties
+
+#### DryRun
+>```csharp
+>DryRun
+>```
+><b>Summary:</b> Gets a value indicating whether to only report which files would be deleted, without deleting them.
+#### GroupBy
+>```csharp
+>GroupBy
+>```
+><b>Summary:</b> Gets a function that puts files in groups that are ranked separately, such as one group per log name (`f =&gt; f.Name.Split('_')[0]`) or per directory (`f =&gt; f.DirectoryName`). <see langword="null" /> ranks all matching files together.
+#### KeepAtLeast
+>```csharp
+>KeepAtLeast
+>```
+><b>Summary:</b> Gets the number of newest files in each group that are never deleted, even when they are older than `Atc.Data.Models.FileRetentionPolicy.MaxAge`; for example 1 to always keep the latest log. 0 by default.
+#### KeepNewest
+>```csharp
+>KeepNewest
+>```
+><b>Summary:</b> Gets the number of newest files to keep in each group; older files are deleted. <see langword="null" /> keeps any number.
+#### MaxAge
+>```csharp
+>MaxAge
+>```
+><b>Summary:</b> Gets the age after which a file is deleted, measured from its last write. <see langword="null" /> keeps files of any age.
+#### Recursive
+>```csharp
+>Recursive
+>```
+><b>Summary:</b> Gets a value indicating whether files in subdirectories are included. Empty directories are not removed.
+#### SearchPattern
+>```csharp
+>SearchPattern
+>```
+><b>Summary:</b> Gets the pattern of the files the policy applies to, such as `*.log`; `*` by default.
+
+<br />
+
+## FileRetentionResult
+The outcome of `DirectoryInfo.ApplyRetention`.
+
+>```csharp
+>public class FileRetentionResult : IEquatable<FileRetentionResult>
+>```
+
+### Properties
+
+#### Deleted
+>```csharp
+>Deleted
+>```
+><b>Summary:</b> The files deleted, newest first per group; in a dry run, the files that would be deleted.
+#### Failed
+>```csharp
+>Failed
+>```
+><b>Summary:</b> The files that should have been deleted but could not be; empty in a dry run.
+#### IsDryRun
+>```csharp
+>IsDryRun
+>```
+><b>Summary:</b> Whether this was a dry run, so nothing was deleted.
+#### Kept
+>```csharp
+>Kept
+>```
+><b>Summary:</b> The files the policy keeps, newest first per group.
+### Methods
+
+#### <Clone>$
+>```csharp
+>FileRetentionResult <Clone>$()
+>```
+#### Deconstruct
+>```csharp
+>void Deconstruct(out IReadOnlyList`1 Deleted, out IReadOnlyList`1 Kept, out IReadOnlyList`1 Failed, out bool IsDryRun)
+>```
+#### Equals
+>```csharp
+>bool Equals(object obj)
+>```
+#### Equals
+>```csharp
+>bool Equals(FileRetentionResult other)
+>```
+#### GetHashCode
+>```csharp
+>int GetHashCode()
+>```
+#### ToString
+>```csharp
+>string ToString()
+>```
+
+<br />
+
 ## HttpClientRequestResult&lt;TData&gt;
 Represents the result of an HTTP client request, including status, data, and error information.
 

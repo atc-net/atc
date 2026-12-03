@@ -88,6 +88,24 @@ Represents different types of product identification numbers and barcodes used i
 
 <br />
 
+## BooleanExpressionResult
+The outcome of evaluating a boolean expression with `Atc.Helpers.BooleanExpressionEvaluator`.
+
+>```csharp
+>public enum BooleanExpressionResult
+>```
+
+
+| Value | Name | Description | Summary | 
+| --- | --- | --- | --- | 
+| 0 | Invalid | Invalid | The expression could not be evaluated: it is malformed, nested too deeply, or names an unknown identifier. | 
+| 1 | False | False | The expression evaluated to false. | 
+| 2 | True | True | The expression evaluated to true. | 
+
+
+
+<br />
+
 ## BooleanOperatorType
 Represents boolean operators commonly used in search queries and logical expressions.
 

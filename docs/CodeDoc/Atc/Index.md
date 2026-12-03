@@ -10,6 +10,7 @@
 - [ArrowDirectionType](Atc.md#arrowdirectiontype)
 - [ArticleNumberType](Atc.md#articlenumbertype)
 - [AtcAssemblyTypeInitializer](Atc.md#atcassemblytypeinitializer)
+- [BooleanExpressionResult](Atc.md#booleanexpressionresult)
 - [BooleanOperatorType](Atc.md#booleanoperatortype)
 - [ByteArrayEqualityComparer](Atc.md#bytearrayequalitycomparer)
 - [CalendarPeriod](Atc.md#calendarperiod)
@@ -70,6 +71,9 @@
 
 - [AssemblyInformation](Atc.Data.Models.md#assemblyinformation)
 - [Culture](Atc.Data.Models.md#culture)
+- [FileRetentionFailure](Atc.Data.Models.md#fileretentionfailure)
+- [FileRetentionPolicy](Atc.Data.Models.md#fileretentionpolicy)
+- [FileRetentionResult](Atc.Data.Models.md#fileretentionresult)
 - [HttpClientRequestResult&lt;TData&gt;](Atc.Data.Models.md#httpclientrequestresult&lt;tdata&gt;)
 - [IdValueItem](Atc.Data.Models.md#idvalueitem)
 - [KeyValueItem](Atc.Data.Models.md#keyvalueitem)
@@ -88,6 +92,7 @@
 
 - [ArticleNumberHelper](Atc.Helpers.md#articlenumberhelper)
 - [AssemblyHelper](Atc.Helpers.md#assemblyhelper)
+- [BooleanExpressionEvaluator](Atc.Helpers.md#booleanexpressionevaluator)
 - [ByteHelper](Atc.Helpers.md#bytehelper)
 - [CSharpKeywordHelper](Atc.Helpers.md#csharpkeywordhelper)
 - [CSharpTypeHelper](Atc.Helpers.md#csharptypehelper)
@@ -199,6 +204,7 @@
 ## [Atc.Structs](Atc.Structs.md)
 
 - [CartesianCoordinate](Atc.Structs.md#cartesiancoordinate)
+- [Iso8601Duration](Atc.Structs.md#iso8601duration)
 
 ## [Atc.Units.DigitalInformation](Atc.Units.DigitalInformation.md)
 
