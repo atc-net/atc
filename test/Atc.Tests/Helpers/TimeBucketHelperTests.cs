@@ -38,6 +38,17 @@ public class TimeBucketHelperTests
     }
 
     [Fact]
+    public void GetBucketSize_MaximumWindow_DoesNotOverflow()
+    {
+        // Act
+        var actual = TimeBucketHelper.GetBucketSize(TimeSpan.MaxValue, maxBuckets: 1);
+
+        // Assert
+        Assert.True(actual > TimeSpan.Zero);
+        Assert.Equal(0, actual.Ticks % TimeSpan.FromDays(7).Ticks);
+    }
+
+    [Fact]
     public void GetBucketSize_InvalidArguments_Throw()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => TimeBucketHelper.GetBucketSize(TimeSpan.Zero));

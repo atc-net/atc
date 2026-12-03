@@ -299,6 +299,28 @@ public class AsyncEnumerableFactoryTests
     }
 
     [Fact]
+    public async Task FromTask_CancelledWhileWaiting_StopsWaiting()
+    {
+        // Arrange
+        var neverCompletes = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously).Task;
+        using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(50));
+
+        // Act
+        var enumerate = Task.Run(
+            async () =>
+            {
+                await foreach (var item in AsyncEnumerableFactory.FromTask(neverCompletes).WithCancellation(cts.Token))
+                {
+                    Assert.Fail($"Unexpected item {item}.");
+                }
+            },
+            TestContext.Current.CancellationToken);
+
+        // Assert
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => enumerate.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken));
+    }
+
+    [Fact]
     public async Task FromTask_Cancelled_ThrowsOperationCanceledException()
     {
         // Arrange
