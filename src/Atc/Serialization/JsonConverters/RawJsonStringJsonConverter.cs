@@ -6,8 +6,16 @@ namespace Atc.Serialization.JsonConverters;
 /// is written as a normal JSON string.
 /// </summary>
 /// <remarks>
+/// <para>
 /// Reading takes a JSON string as its text, and any other JSON value (object, array, number, boolean) as its raw
-/// JSON text, so a value written by this converter reads back as the same JSON.
+/// JSON text. An object or array therefore round-trips as the same JSON.
+/// </para>
+/// <para>
+/// Only objects and arrays are written raw. A number or boolean that was read as text (<c>5</c> becomes
+/// <c>"5"</c>) is written back as a JSON string, and a JSON string whose text is a valid object or array is written
+/// back as that object or array. This is what lets a payload that was stored as an escaped string be written as
+/// JSON.
+/// </para>
 /// </remarks>
 /// <example>
 /// <code>
