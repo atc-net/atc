@@ -142,7 +142,101 @@ public static class ExceptionExtensions
 
             return new XDocument(root);
         }
+
+        /// <summary>
+        /// Finds the first exception of type <typeparamref name="TException"/> in the exception's chain:
+        /// the exception itself, its <see cref="Exception.InnerException"/>, that exception's inner exception,
+        /// and so on, including every inner exception of an <see cref="AggregateException"/>.
+        /// </summary>
+        /// <typeparam name="TException">The exception type to look for; derived types match too.</typeparam>
+        /// <returns>The first matching exception, searching depth first; or <see langword="null"/> if there is none.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="exception"/> is <see langword="null"/>.</exception>
+        public TException? FindInnerException<TException>()
+            where TException : Exception
+        {
+            ArgumentNullException.ThrowIfNull(exception);
+
+            return (TException?)FindInChain(exception, x => x is TException);
+        }
+
+        /// <summary>
+        /// Determines whether the exception's chain contains an exception of type <typeparamref name="TException"/>,
+        /// searched as <see cref="FindInnerException{TException}(Exception)"/> does.
+        /// </summary>
+        /// <typeparam name="TException">The exception type to look for; derived types match too.</typeparam>
+        /// <returns><see langword="true"/> if the exception or one of its inner exceptions is a <typeparamref name="TException"/>; otherwise, <see langword="false"/>.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="exception"/> is <see langword="null"/>.</exception>
+        public bool HasInnerException<TException>()
+            where TException : Exception
+            => exception.FindInnerException<TException>() is not null;
+
+        /// <summary>
+        /// Determines whether the exception reports a temporary network failure, so the same operation may succeed
+        /// if it is tried again: a <see cref="System.Net.Sockets.SocketException"/>, a <see cref="TimeoutException"/>,
+        /// an I/O failure on a stream, or an <see cref="HttpRequestException"/> without a status code or with a
+        /// transient one (see <see cref="HttpStatusCodeExtensions.IsTransient(HttpStatusCode)"/>), anywhere in the
+        /// exception's chain.
+        /// </summary>
+        /// <remarks>
+        /// File-system errors such as <see cref="FileNotFoundException"/> and <see cref="DirectoryNotFoundException"/>
+        /// are not transient. A <see cref="TaskCanceledException"/> is not either, because it usually means the caller
+        /// cancelled; an <see cref="HttpClient"/> timeout carries a <see cref="TimeoutException"/> as its inner exception.
+        /// </remarks>
+        /// <returns><see langword="true"/> if retrying may succeed; otherwise, <see langword="false"/>.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="exception"/> is <see langword="null"/>.</exception>
+        public bool IsTransientNetworkError()
+        {
+            ArgumentNullException.ThrowIfNull(exception);
+
+            return FindInChain(exception, IsTransientNetworkException) is not null;
+        }
     }
+
+    private static Exception? FindInChain(
+        Exception exception,
+        Func<Exception, bool> predicate)
+    {
+        var pending = new Stack<Exception>();
+        pending.Push(exception);
+        while (pending.Count > 0)
+        {
+            var current = pending.Pop();
+            if (predicate(current))
+            {
+                return current;
+            }
+
+            if (current is AggregateException aggregateException)
+            {
+                for (var i = aggregateException.InnerExceptions.Count - 1; i >= 0; i--)
+                {
+                    pending.Push(aggregateException.InnerExceptions[i]);
+                }
+            }
+            else if (current.InnerException is not null)
+            {
+                pending.Push(current.InnerException);
+            }
+        }
+
+        return null;
+    }
+
+    private static bool IsTransientNetworkException(Exception exception)
+        => exception switch
+        {
+            System.Net.Sockets.SocketException => true,
+            TimeoutException => true,
+            FileNotFoundException or DirectoryNotFoundException or PathTooLongException or DriveNotFoundException => false,
+            IOException => true,
+#if NET
+            HttpRequestException httpRequestException => httpRequestException.StatusCode is null ||
+                                                         httpRequestException.StatusCode.Value.IsTransient(),
+#else
+            HttpRequestException => true,
+#endif
+            _ => false,
+        };
 
     private static string GetExceptionMessageLine(
         Exception exception,

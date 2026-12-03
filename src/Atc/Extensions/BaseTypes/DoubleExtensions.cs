@@ -104,6 +104,26 @@ public static class DoubleExtensions
         }
 
         /// <summary>
+        /// Determines whether two double values differ by at most <paramref name="tolerance"/>.
+        /// </summary>
+        /// <param name="value2">The second value to compare.</param>
+        /// <param name="tolerance">The largest difference still treated as equal, in the values' own unit.</param>
+        /// <returns><see langword="true"/> if the values are equal or differ by at most <paramref name="tolerance"/>; otherwise, <see langword="false"/>.</returns>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="tolerance"/> is negative or not a number.</exception>
+        public bool AreClose(
+            double value2,
+            double tolerance)
+        {
+            if (double.IsNaN(tolerance) || tolerance < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(tolerance), tolerance, "The tolerance must be zero or greater.");
+            }
+
+            return value1.CompareTo(value2) == 0 ||
+                   Math.Abs(value1 - value2) <= tolerance;
+        }
+
+        /// <summary>
         /// Determines whether the first value is greater than or approximately equal to the second value.
         /// </summary>
         /// <param name="value2">The second value to compare.</param>

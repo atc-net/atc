@@ -117,5 +117,14 @@ public static class HttpStatusCodeExtensions
         /// <returns><see langword="true"/> if the status code is between 400-599; otherwise, <see langword="false"/>.</returns>
         public bool IsClientOrServerError()
             => httpStatusCode.IsClientError() || httpStatusCode.IsServerError();
+
+        /// <summary>
+        /// Determines whether the HTTP status code reports a temporary failure, so the same request may succeed
+        /// if it is sent again later: 408 Request Timeout, 429 Too Many Requests, 500 Internal Server Error,
+        /// 502 Bad Gateway, 503 Service Unavailable or 504 Gateway Timeout.
+        /// </summary>
+        /// <returns><see langword="true"/> if retrying the request may succeed; otherwise, <see langword="false"/>.</returns>
+        public bool IsTransient()
+            => (int)httpStatusCode is 408 or 429 or 500 or 502 or 503 or 504;
     }
 }
