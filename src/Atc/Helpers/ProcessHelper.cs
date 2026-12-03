@@ -711,6 +711,68 @@ public static class ProcessHelper
     }
 
     /// <summary>
+    /// Determines whether a process started from the given executable file is running.
+    /// </summary>
+    /// <param name="fileInfo">The executable file.</param>
+    /// <returns><see langword="true"/> if at least one such process is running; otherwise, <see langword="false"/>.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="fileInfo"/> is <see langword="null"/>.</exception>
+    public static bool IsRunning(FileInfo fileInfo)
+    {
+        var processes = GetRunningProcesses(fileInfo);
+        foreach (var process in processes)
+        {
+            process.Dispose();
+        }
+
+        return processes.Count > 0;
+    }
+
+    /// <summary>
+    /// Gets the running processes that were started from the given executable file.
+    /// </summary>
+    /// <remarks>
+    /// Processes are matched by name first, then by the full path of their main module. Processes whose path cannot be
+    /// read, for example ones owned by another user, are left out. The caller owns the returned processes and should
+    /// dispose them.
+    /// </remarks>
+    /// <param name="fileInfo">The executable file.</param>
+    /// <returns>The matching processes; empty when none is running.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="fileInfo"/> is <see langword="null"/>.</exception>
+    [SuppressMessage("Microsoft.Design", "CA1031:Do not catch general exception types", Justification = "A process may exit or deny access while it is inspected.")]
+    public static IReadOnlyList<Process> GetRunningProcesses(FileInfo fileInfo)
+    {
+        ArgumentNullException.ThrowIfNull(fileInfo);
+
+        var comparison = Path.DirectorySeparatorChar == '\\'
+            ? StringComparison.OrdinalIgnoreCase
+            : StringComparison.Ordinal;
+        var result = new List<Process>();
+        foreach (var process in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(fileInfo.Name)))
+        {
+            var isMatch = false;
+            try
+            {
+                isMatch = string.Equals(process.MainModule?.FileName, fileInfo.FullName, comparison);
+            }
+            catch (Exception)
+            {
+                // The process has exited, or its modules cannot be read.
+            }
+
+            if (isMatch)
+            {
+                result.Add(process);
+            }
+            else
+            {
+                process.Dispose();
+            }
+        }
+
+        return result;
+    }
+
+    /// <summary>
     /// Terminates the entry assembly's process (the current application).
     /// </summary>
     /// <param name="timeoutInSec">The maximum time in seconds to wait for the process to terminate. Default is 30 seconds.</param>

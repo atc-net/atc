@@ -14,6 +14,76 @@ public static class StreamExtensions
     extension(Stream stream)
     {
         /// <summary>
+        /// Copies the stream to another stream and reports how far it has got, for example to show a progress bar for
+        /// a download or an upload.
+        /// </summary>
+        /// <param name="destination">The stream to copy to.</param>
+        /// <param name="totalBytes">
+        /// The number of bytes expected, such as an HTTP <c>Content-Length</c>; when <see langword="null"/> or not
+        /// positive, the source length is used if it can seek, and otherwise no progress is reported until the end.
+        /// </param>
+        /// <param name="progress">Receives the percentage copied, from 0 to 100; 100 is always reported at the end.</param>
+        /// <param name="bufferSize">The size of each read, in bytes.</param>
+        /// <param name="cancellationToken">Stops the copy.</param>
+        /// <returns>The number of bytes copied.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="stream"/> or <paramref name="destination"/> is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="bufferSize"/> is not positive.</exception>
+        public async Task<long> CopyToAsync(
+            Stream destination,
+            long? totalBytes,
+            IProgress<double>? progress,
+            int bufferSize = 81920,
+            CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(stream);
+            ArgumentNullException.ThrowIfNull(destination);
+            if (bufferSize <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(bufferSize), bufferSize, "The buffer size must be positive.");
+            }
+
+            var total = totalBytes is > 0
+                ? totalBytes.Value
+                : stream.CanSeek ? stream.Length - stream.Position : 0;
+            var buffer = new byte[bufferSize];
+            long copied = 0;
+            var lastPercent = -1d;
+            while (true)
+            {
+#if NET
+                var read = await stream.ReadAsync(buffer.AsMemory(), cancellationToken).ConfigureAwait(false);
+                if (read == 0)
+                {
+                    break;
+                }
+
+                await destination.WriteAsync(buffer.AsMemory(0, read), cancellationToken).ConfigureAwait(false);
+#else
+                var read = await stream.ReadAsync(buffer, 0, buffer.Length, cancellationToken).ConfigureAwait(false);
+                if (read == 0)
+                {
+                    break;
+                }
+
+                await destination.WriteAsync(buffer, 0, read, cancellationToken).ConfigureAwait(false);
+#endif
+                copied += read;
+                if (progress is not null && total > 0)
+                {
+                    var percent = System.Math.Min(100d, System.Math.Round(copied * 100d / total, 1));
+                    if (percent > lastPercent && percent < 100)
+                    {
+                        lastPercent = percent;
+                        progress.Report(percent);
+                    }
+                }
+            }
+
+            progress?.Report(100);
+            return copied;
+        }
+
+        /// <summary>
         /// Copies the contents of the stream to a new <see cref="MemoryStream"/>.
         /// </summary>
         /// <param name="bufferSize">The size of the buffer used for copying. Defaults to 4096 bytes.</param>
