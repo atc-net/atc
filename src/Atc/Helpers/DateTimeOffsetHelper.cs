@@ -286,4 +286,33 @@ public static class DateTimeOffsetHelper
         result = res;
         return true;
     }
+
+    /// <summary>
+    /// Checks an optional <c>from</c>/<c>to</c> pair, such as the query parameters of a search: both or neither must be
+    /// given, <paramref name="from"/> must not be after <paramref name="to"/>, and the span between them must not be
+    /// longer than <paramref name="maxWindow"/>.
+    /// </summary>
+    /// <param name="from">The start of the range, or <see langword="null"/>.</param>
+    /// <param name="to">The end of the range, or <see langword="null"/>.</param>
+    /// <param name="maxWindow">The longest allowed span; no limit when <see langword="null"/>.</param>
+    /// <param name="errorMessage">When this method returns <see langword="false"/>, what is wrong; otherwise, <see langword="null"/>.</param>
+    /// <returns><see langword="true"/> if the range is valid or both ends are missing; otherwise, <see langword="false"/>.</returns>
+    public static bool TryValidateRange(
+        DateTimeOffset? from,
+        DateTimeOffset? to,
+        TimeSpan? maxWindow,
+        out string? errorMessage)
+    {
+        errorMessage = (from, to) switch
+        {
+            (null, null) => null,
+            (null, _) => "'from' is required when 'to' is given.",
+            (_, null) => "'to' is required when 'from' is given.",
+            ({ } start, { } end) when start > end => "'from' must not be after 'to'.",
+            ({ } start, { } end) when maxWindow is { } max && end - start > max => $"The range must not be longer than {max}.",
+            _ => null,
+        };
+
+        return errorMessage is null;
+    }
 }

@@ -529,6 +529,47 @@ public static class StringHasIsExtensions
                value.IsIPv6Address();
 
         /// <summary>
+        /// Determines whether the value names another machine: an IP address that is remote (see
+        /// <see cref="System.Net.IPAddressExtensions"/>), or a host name other than <c>localhost</c>.
+        /// </summary>
+        /// <remarks>
+        /// No DNS lookup is made, so any valid host name other than <c>localhost</c> (or a name under
+        /// <c>.localhost</c>) counts as remote. IPv6 addresses may be written in square brackets.
+        /// </remarks>
+        /// <returns>
+        /// <see langword="true"/> if the value is a remote IP address or a host name other than <c>localhost</c>;
+        /// otherwise, <see langword="false"/>, also when it is empty or not a valid address or host name.
+        /// </returns>
+        public bool IsRemoteHost()
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return false;
+            }
+
+            var host = value.Trim();
+            if (host.Length > 2 && host[0] == '[' && host[host.Length - 1] == ']')
+            {
+                host = host.Substring(1, host.Length - 2);
+            }
+
+            if (host.IsIPAddress() &&
+                IPAddress.TryParse(host, out var address))
+            {
+                return address.IsRemoteAddress();
+            }
+
+            if (!host.IsHostName())
+            {
+                return false;
+            }
+
+            var name = host.TrimEnd('.');
+            return !name.Equals("localhost", StringComparison.OrdinalIgnoreCase) &&
+                   !name.EndsWith(".localhost", StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>
         /// Determines whether the specified value is a valid TCP/UDP port number.
         /// </summary>
         /// <returns>
