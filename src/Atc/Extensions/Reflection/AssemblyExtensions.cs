@@ -23,10 +23,7 @@ public static class AssemblyExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="assembly"/> is null.</exception>
         public Version GetFileVersion()
         {
-            if (assembly is null)
-            {
-                throw new ArgumentNullException(nameof(assembly));
-            }
+            ArgumentNullException.ThrowIfNull(assembly);
 
             var location = assembly.Location;
             if (!string.IsNullOrEmpty(location))
@@ -53,10 +50,7 @@ public static class AssemblyExtensions
         /// <returns><see langword="true" /> if assembly is a debug compilation, <see langword="false" /> if the assembly is a release compilation.</returns>
         public bool IsDebugBuild()
         {
-            if (assembly is null)
-            {
-                throw new ArgumentNullException(nameof(assembly));
-            }
+            ArgumentNullException.ThrowIfNull(assembly);
 
             return assembly
                 .GetCustomAttributes(false)
@@ -75,10 +69,7 @@ public static class AssemblyExtensions
         {
             ArgumentNullException.ThrowIfNull(assembly);
 
-            if (typeName is null)
-            {
-                throw new ArgumentNullException(nameof(typeName));
-            }
+            ArgumentNullException.ThrowIfNull(typeName);
 
             return assembly
                 .GetExportedTypes()
@@ -92,10 +83,7 @@ public static class AssemblyExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="assembly"/> is null.</exception>
         public string GetBeautifiedName()
         {
-            if (assembly is null)
-            {
-                throw new ArgumentNullException(nameof(assembly));
-            }
+            ArgumentNullException.ThrowIfNull(assembly);
 
             return assembly.GetName().Name!.Replace(".", " ", StringComparison.Ordinal);
         }
@@ -110,10 +98,7 @@ public static class AssemblyExtensions
         {
             ArgumentNullException.ThrowIfNull(assembly);
 
-            if (type is null)
-            {
-                throw new ArgumentNullException(nameof(type));
-            }
+            ArgumentNullException.ThrowIfNull(type);
 
             Type[] types;
 
@@ -143,10 +128,7 @@ public static class AssemblyExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="assembly"/> is null.</exception>
         public ResourceManager[] GetResourceManagers()
         {
-            if (assembly is null)
-            {
-                throw new ArgumentNullException(nameof(assembly));
-            }
+            ArgumentNullException.ThrowIfNull(assembly);
 
             var resourceTypes = assembly.GetTypes();
             var resourceManagers = new List<ResourceManager>();

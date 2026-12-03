@@ -21,10 +21,7 @@ public static class LoggerExtensions
         {
             ArgumentNullException.ThrowIfNull(logger);
 
-            if (logKeyValueItem is null)
-            {
-                throw new ArgumentNullException(nameof(logKeyValueItem));
-            }
+            ArgumentNullException.ThrowIfNull(logKeyValueItem);
 
             var message = logKeyValueItem.GetLogMessage(includeKey, includeDescription);
 
@@ -68,10 +65,7 @@ public static class LoggerExtensions
         {
             ArgumentNullException.ThrowIfNull(logger);
 
-            if (logKeyValueItems is null)
-            {
-                throw new ArgumentNullException(nameof(logKeyValueItems));
-            }
+            ArgumentNullException.ThrowIfNull(logKeyValueItems);
 
             foreach (var item in logKeyValueItems)
             {

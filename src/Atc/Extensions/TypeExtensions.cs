@@ -24,10 +24,7 @@ public static class TypeExtensions
         /// <exception cref="ArgumentNullException">type.</exception>
         public bool HasValidationAttributes()
         {
-            if (type is null)
-            {
-                throw new ArgumentNullException(nameof(type));
-            }
+            ArgumentNullException.ThrowIfNull(type);
 
             return
                 type.IsInheritedFrom(typeof(DataTypeAttribute)) ||
@@ -42,10 +39,7 @@ public static class TypeExtensions
         /// </returns>
         public bool IsDelegate()
         {
-            if (type is null)
-            {
-                throw new ArgumentNullException(nameof(type));
-            }
+            ArgumentNullException.ThrowIfNull(type);
 
             return type.IsSubclassOf(typeof(Delegate)) || type == typeof(Delegate);
         }
@@ -59,10 +53,7 @@ public static class TypeExtensions
         /// <exception cref="ArgumentNullException">type.</exception>
         public bool IsNullable()
         {
-            if (type is null)
-            {
-                throw new ArgumentNullException(nameof(type));
-            }
+            ArgumentNullException.ThrowIfNull(type);
 
             if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>))
             {
@@ -87,10 +78,7 @@ public static class TypeExtensions
         /// <exception cref="ArgumentNullException">type.</exception>
         public bool IsSimple()
         {
-            if (type is null)
-            {
-                throw new ArgumentNullException(nameof(type));
-            }
+            ArgumentNullException.ThrowIfNull(type);
 
             while (true)
             {
@@ -116,10 +104,7 @@ public static class TypeExtensions
         {
             ArgumentNullException.ThrowIfNull(type);
 
-            if (inheritType is null)
-            {
-                throw new ArgumentNullException(nameof(inheritType));
-            }
+            ArgumentNullException.ThrowIfNull(inheritType);
 
             if (type.BaseType is null)
             {
@@ -172,15 +157,9 @@ public static class TypeExtensions
         {
             ArgumentNullException.ThrowIfNull(type);
 
-            if (inheritType is null)
-            {
-                throw new ArgumentNullException(nameof(inheritType));
-            }
+            ArgumentNullException.ThrowIfNull(inheritType);
 
-            if (argumentType is null)
-            {
-                throw new ArgumentNullException(nameof(argumentType));
-            }
+            ArgumentNullException.ThrowIfNull(argumentType);
 
             if (type.BaseType is null)
             {
@@ -221,10 +200,7 @@ public static class TypeExtensions
 
         public Type GetNonNullableType()
         {
-            if (type is null)
-            {
-                throw new ArgumentNullException(nameof(type));
-            }
+            ArgumentNullException.ThrowIfNull(type);
 
             return Nullable.GetUnderlyingType(type) ?? type;
         }
@@ -250,10 +226,7 @@ public static class TypeExtensions
         [SuppressMessage("Major Code Smell", "S3358:Ternary operators should not be nested", Justification = "OK.")]
         public Type[]? GetBaseTypeGenericArgumentTypes()
         {
-            if (type is null)
-            {
-                throw new ArgumentNullException(nameof(type));
-            }
+            ArgumentNullException.ThrowIfNull(type);
 
             return type.BaseType is null
                 ? null
@@ -334,10 +307,7 @@ public static class TypeExtensions
         /// <remarks>Uses: BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly.</remarks>
         public MethodInfo[] GetPublicDeclaredOnlyMethods()
         {
-            if (type is null)
-            {
-                throw new ArgumentNullException(nameof(type));
-            }
+            ArgumentNullException.ThrowIfNull(type);
 
             return type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly);
         }
@@ -349,10 +319,7 @@ public static class TypeExtensions
         [SuppressMessage("Major Code Smell", "S3011:Reflection should not be used to increase accessibility of classes, methods, or fields", Justification = "OK.")]
         public MethodInfo[] GetPrivateDeclaredOnlyMethods()
         {
-            if (type is null)
-            {
-                throw new ArgumentNullException(nameof(type));
-            }
+            ArgumentNullException.ThrowIfNull(type);
 
             return type.GetMethods(BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly);
         }
@@ -378,10 +345,7 @@ public static class TypeExtensions
         /// <remarks>Uses: BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static.</remarks>
         public PropertyInfo[] GetPublicProperties()
         {
-            if (type is null)
-            {
-                throw new ArgumentNullException(nameof(type));
-            }
+            ArgumentNullException.ThrowIfNull(type);
 
             return type.GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static);
         }
@@ -393,10 +357,7 @@ public static class TypeExtensions
         /// <remarks>Uses: BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly.</remarks>
         public PropertyInfo[] GetPublicDeclaredOnlyProperties()
         {
-            if (type is null)
-            {
-                throw new ArgumentNullException(nameof(type));
-            }
+            ArgumentNullException.ThrowIfNull(type);
 
             return type.GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly);
         }
@@ -424,10 +385,7 @@ public static class TypeExtensions
         [SuppressMessage("Major Code Smell", "S3011:Reflection should not be used to increase accessibility of classes, methods, or fields", Justification = "OK.")]
         public PropertyInfo[] GetPrivateDeclaredOnlyProperties()
         {
-            if (type is null)
-            {
-                throw new ArgumentNullException(nameof(type));
-            }
+            ArgumentNullException.ThrowIfNull(type);
 
             return type.GetProperties(BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly);
         }
@@ -593,10 +551,7 @@ public static class TypeExtensions
 
         private Type GetIEnumerableType()
         {
-            if (type is null)
-            {
-                throw new ArgumentNullException(nameof(type));
-            }
+            ArgumentNullException.ThrowIfNull(type);
 
             if (!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(IEnumerable<>))
             {

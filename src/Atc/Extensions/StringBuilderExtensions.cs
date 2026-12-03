@@ -24,15 +24,9 @@ public static class StringBuilderExtensions
         {
             ArgumentNullException.ThrowIfNull(sb);
 
-            if (format is null)
-            {
-                throw new ArgumentNullException(nameof(format));
-            }
+            ArgumentNullException.ThrowIfNull(format);
 
-            if (args is null)
-            {
-                throw new ArgumentNullException(nameof(args));
-            }
+            ArgumentNullException.ThrowIfNull(args);
 
             sb.Append(string.Format(GlobalizationConstants.EnglishCultureInfo, format, args));
         }
@@ -53,10 +47,7 @@ public static class StringBuilderExtensions
                 throw new ArgumentOutOfRangeException(nameof(indentSpaces));
             }
 
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             sb.Append(' ', indentSpaces);
             sb.Append(value);
@@ -73,15 +64,9 @@ public static class StringBuilderExtensions
         {
             ArgumentNullException.ThrowIfNull(sb);
 
-            if (format is null)
-            {
-                throw new ArgumentNullException(nameof(format));
-            }
+            ArgumentNullException.ThrowIfNull(format);
 
-            if (args is null)
-            {
-                throw new ArgumentNullException(nameof(args));
-            }
+            ArgumentNullException.ThrowIfNull(args);
 
             sb.AppendLine(string.Format(GlobalizationConstants.EnglishCultureInfo, format, args));
         }
@@ -102,10 +87,7 @@ public static class StringBuilderExtensions
                 throw new ArgumentOutOfRangeException(nameof(indentSpaces));
             }
 
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             sb.Append(' ', indentSpaces);
             sb.AppendLine(value);

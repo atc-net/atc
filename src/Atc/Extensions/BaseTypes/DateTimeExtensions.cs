@@ -140,10 +140,7 @@ public static class DateTimeExtensions
         public string ToLongDateStringUsingSpecificCulture(
             CultureInfo cultureInfo)
         {
-            if (cultureInfo is null)
-            {
-                throw new ArgumentNullException(nameof(cultureInfo));
-            }
+            ArgumentNullException.ThrowIfNull(cultureInfo);
 
             return dateTime.ToLongDateString(cultureInfo.DateTimeFormat);
         }
@@ -158,10 +155,7 @@ public static class DateTimeExtensions
         /// </returns>
         public string ToLongDateString(DateTimeFormatInfo dateTimeFormatInfo)
         {
-            if (dateTimeFormatInfo == null)
-            {
-                throw new ArgumentNullException(nameof(dateTimeFormatInfo));
-            }
+            ArgumentNullException.ThrowIfNull(dateTimeFormatInfo);
 
             return dateTime.ToString(
                 dateTimeFormatInfo.LongDatePattern,
@@ -185,10 +179,7 @@ public static class DateTimeExtensions
         public string ToLongTimeStringUsingSpecificCulture(
             CultureInfo cultureInfo)
         {
-            if (cultureInfo is null)
-            {
-                throw new ArgumentNullException(nameof(cultureInfo));
-            }
+            ArgumentNullException.ThrowIfNull(cultureInfo);
 
             return dateTime.ToLongTimeString(cultureInfo.DateTimeFormat);
         }
@@ -202,10 +193,7 @@ public static class DateTimeExtensions
         /// </returns>
         public string ToLongTimeString(DateTimeFormatInfo dateTimeFormatInfo)
         {
-            if (dateTimeFormatInfo == null)
-            {
-                throw new ArgumentNullException(nameof(dateTimeFormatInfo));
-            }
+            ArgumentNullException.ThrowIfNull(dateTimeFormatInfo);
 
             return dateTime.ToString(
                 dateTimeFormatInfo.LongTimePattern,
@@ -229,10 +217,7 @@ public static class DateTimeExtensions
         public string ToShortDateStringUsingSpecificCulture(
             CultureInfo cultureInfo)
         {
-            if (cultureInfo is null)
-            {
-                throw new ArgumentNullException(nameof(cultureInfo));
-            }
+            ArgumentNullException.ThrowIfNull(cultureInfo);
 
             return dateTime.ToShortDateString(cultureInfo.DateTimeFormat);
         }
@@ -246,10 +231,7 @@ public static class DateTimeExtensions
         /// </returns>
         public string ToShortDateString(DateTimeFormatInfo dateTimeFormatInfo)
         {
-            if (dateTimeFormatInfo == null)
-            {
-                throw new ArgumentNullException(nameof(dateTimeFormatInfo));
-            }
+            ArgumentNullException.ThrowIfNull(dateTimeFormatInfo);
 
             return dateTime.ToString(
                 dateTimeFormatInfo.ShortDatePattern,
@@ -273,10 +255,7 @@ public static class DateTimeExtensions
         public string ToShortTimeStringUsingSpecificCulture(
             CultureInfo cultureInfo)
         {
-            if (cultureInfo is null)
-            {
-                throw new ArgumentNullException(nameof(cultureInfo));
-            }
+            ArgumentNullException.ThrowIfNull(cultureInfo);
 
             return dateTime.ToShortTimeString(cultureInfo.DateTimeFormat);
         }
@@ -290,10 +269,7 @@ public static class DateTimeExtensions
         /// </returns>
         public string ToShortTimeString(DateTimeFormatInfo dateTimeFormatInfo)
         {
-            if (dateTimeFormatInfo == null)
-            {
-                throw new ArgumentNullException(nameof(dateTimeFormatInfo));
-            }
+            ArgumentNullException.ThrowIfNull(dateTimeFormatInfo);
 
             return dateTime.ToString(
                 dateTimeFormatInfo.ShortTimePattern,

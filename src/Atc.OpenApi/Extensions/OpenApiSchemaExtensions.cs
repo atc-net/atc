@@ -35,10 +35,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schemas"/> is null.</exception>
         public bool HasDataTypeList()
         {
-            if (schemas is null)
-            {
-                throw new ArgumentNullException(nameof(schemas));
-            }
+            ArgumentNullException.ThrowIfNull(schemas);
 
             return schemas.Any(x => x.IsTypeArray());
         }
@@ -65,10 +62,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schemas"/> is null.</exception>
         public bool HasFormatTypeUuid()
         {
-            if (schemas is null)
-            {
-                throw new ArgumentNullException(nameof(schemas));
-            }
+            ArgumentNullException.ThrowIfNull(schemas);
 
             return schemas.Any(x => x.IsFormatTypeUuid());
         }
@@ -80,10 +74,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schemas"/> is null.</exception>
         public bool HasFormatTypeDate()
         {
-            if (schemas is null)
-            {
-                throw new ArgumentNullException(nameof(schemas));
-            }
+            ArgumentNullException.ThrowIfNull(schemas);
 
             return schemas.Any(x => x.IsFormatTypeDate());
         }
@@ -95,10 +86,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schemas"/> is null.</exception>
         public bool HasFormatTypeTime()
         {
-            if (schemas is null)
-            {
-                throw new ArgumentNullException(nameof(schemas));
-            }
+            ArgumentNullException.ThrowIfNull(schemas);
 
             return schemas.Any(x => x.IsFormatTypeTime());
         }
@@ -110,10 +98,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schemas"/> is null.</exception>
         public bool HasFormatTypeTimestamp()
         {
-            if (schemas is null)
-            {
-                throw new ArgumentNullException(nameof(schemas));
-            }
+            ArgumentNullException.ThrowIfNull(schemas);
 
             return schemas.Any(x => x.IsFormatTypeTimestamp());
         }
@@ -125,10 +110,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schemas"/> is null.</exception>
         public bool HasFormatTypeDateTime()
         {
-            if (schemas is null)
-            {
-                throw new ArgumentNullException(nameof(schemas));
-            }
+            ArgumentNullException.ThrowIfNull(schemas);
 
             return schemas.Any(x => x.IsFormatTypeDateTime());
         }
@@ -140,10 +122,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schemas"/> is null.</exception>
         public bool HasFormatTypeByte()
         {
-            if (schemas is null)
-            {
-                throw new ArgumentNullException(nameof(schemas));
-            }
+            ArgumentNullException.ThrowIfNull(schemas);
 
             return schemas.Any(x => x.IsFormatTypeByte());
         }
@@ -155,10 +134,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schemas"/> is null.</exception>
         public bool HasFormatTypeInt32()
         {
-            if (schemas is null)
-            {
-                throw new ArgumentNullException(nameof(schemas));
-            }
+            ArgumentNullException.ThrowIfNull(schemas);
 
             return schemas.Any(x => x.IsFormatTypeInt32());
         }
@@ -170,10 +146,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schemas"/> is null.</exception>
         public bool HasFormatTypeInt64()
         {
-            if (schemas is null)
-            {
-                throw new ArgumentNullException(nameof(schemas));
-            }
+            ArgumentNullException.ThrowIfNull(schemas);
 
             return schemas.Any(x => x.IsFormatTypeInt64());
         }
@@ -185,10 +158,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schemas"/> is null.</exception>
         public bool HasFormatTypeEmail()
         {
-            if (schemas is null)
-            {
-                throw new ArgumentNullException(nameof(schemas));
-            }
+            ArgumentNullException.ThrowIfNull(schemas);
 
             return schemas.Any(x => x.IsFormatTypeEmail());
         }
@@ -200,10 +170,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schemas"/> is null.</exception>
         public bool HasFormatTypeUri()
         {
-            if (schemas is null)
-            {
-                throw new ArgumentNullException(nameof(schemas));
-            }
+            ArgumentNullException.ThrowIfNull(schemas);
 
             return schemas.Any(x => x.IsFormatTypeUri());
         }
@@ -216,10 +183,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schemas"/> is null.</exception>
         public bool HasFormatTypeFromSystemNamespace()
         {
-            if (schemas is null)
-            {
-                throw new ArgumentNullException(nameof(schemas));
-            }
+            ArgumentNullException.ThrowIfNull(schemas);
 
             return schemas.Any(x => x.HasFormatTypeFromSystemNamespace());
         }
@@ -232,10 +196,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schemas"/> is null.</exception>
         public bool HasFormatTypeFromDataAnnotationsNamespace()
         {
-            if (schemas is null)
-            {
-                throw new ArgumentNullException(nameof(schemas));
-            }
+            ArgumentNullException.ThrowIfNull(schemas);
 
             return schemas.Any(x => x.HasFormatTypeFromDataAnnotationsNamespace());
         }
@@ -248,10 +209,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schemas"/> is null.</exception>
         public bool HasFormatTypeFromAspNetCoreHttpNamespace()
         {
-            if (schemas is null)
-            {
-                throw new ArgumentNullException(nameof(schemas));
-            }
+            ArgumentNullException.ThrowIfNull(schemas);
 
             return schemas.Any(x => x.HasFormatTypeFromAspNetCoreHttpNamespace());
         }
@@ -283,10 +241,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool HasFormatTypeFromSystemNamespace()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return HasFormatTypeFromSystemNamespaceCore(schema, CreateVisitedSet());
         }
@@ -299,10 +254,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool HasFormatTypeFromDataAnnotationsNamespace()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.IsFormatTypeEmail() ||
                    schema.IsFormatTypeUri() ||
@@ -317,10 +269,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool HasFormatType()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return !string.IsNullOrEmpty(schema.Format);
         }
@@ -334,10 +283,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="modelName"/> is null.</exception>
         public bool HasModelNameOrAnyPropertiesWithModelName(string modelName)
         {
-            if (modelName is null)
-            {
-                throw new ArgumentNullException(nameof(modelName));
-            }
+            ArgumentNullException.ThrowIfNull(modelName);
 
             ArgumentNullException.ThrowIfNull(schema);
 
@@ -352,10 +298,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool HasItemsWithSimpleDataType()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.Items is not null && schema.Items.IsSimpleDataType();
         }
@@ -368,10 +311,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool HasArrayItemsWithSimpleDataType()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.IsTypeArray() && schema.HasItemsWithSimpleDataType();
         }
@@ -384,10 +324,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool HasPaginationItemsWithSimpleDataType()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             if (!schema.IsTypePagination())
             {
@@ -409,10 +346,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool HasItemsWithFormatTypeBinary()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.Items is not null && schema.Items.IsFormatTypeBinary();
         }
@@ -425,10 +359,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool HasAnyProperties()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             if (schema.OneOf is not null &&
                 schema.OneOf.Count == 1 &&
@@ -448,10 +379,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool HasAnyPropertiesWithFormatTypeBinary()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             if (!schema.HasAnyProperties())
             {
@@ -477,10 +405,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool HasAnyPropertiesAsArrayWithFormatTypeBinary()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             if (schema.Items is null && schema.HasAnyProperties())
             {
@@ -509,10 +434,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool HasAnythingAsFormatTypeBinary()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return
                 schema.IsFormatTypeBinary() ||
@@ -540,10 +462,7 @@ public static class OpenApiSchemaExtensions
         public bool HasAnyPropertiesFormatTypeFromSystemNamespace(
             IDictionary<string, OpenApiSchema> componentSchemas)
         {
-            if (componentSchemas is null)
-            {
-                throw new ArgumentNullException(nameof(componentSchemas));
-            }
+            ArgumentNullException.ThrowIfNull(componentSchemas);
 
             ArgumentNullException.ThrowIfNull(schema);
 
@@ -560,10 +479,7 @@ public static class OpenApiSchemaExtensions
         public bool HasAnyPropertiesFormatTypeFromSystemCollectionGenericNamespace(
             IDictionary<string, OpenApiSchema> componentSchemas)
         {
-            if (componentSchemas is null)
-            {
-                throw new ArgumentNullException(nameof(componentSchemas));
-            }
+            ArgumentNullException.ThrowIfNull(componentSchemas);
 
             ArgumentNullException.ThrowIfNull(schema);
 
@@ -578,10 +494,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool HasFormatTypeFromAspNetCoreHttpNamespace()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.IsFormatTypeBinary() || schema.HasItemsWithFormatTypeBinary();
         }
@@ -593,10 +506,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsTypeArray()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return !string.IsNullOrEmpty(schema.Type) && schema.Type.Equals(OpenApiDataTypeConstants.Array, StringComparison.OrdinalIgnoreCase);
         }
@@ -609,10 +519,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsTypePagination()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.AllOf.Count == 2 &&
                    (NameConstants.Pagination.Equals(schema.AllOf[0].Reference?.Id, StringComparison.OrdinalIgnoreCase) ||
@@ -626,10 +533,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsTypeArrayOrPagination()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.IsTypeArray() || schema.IsTypePagination();
         }
@@ -641,10 +545,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsFormatTypeUuid()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.HasFormatType() && schema.Format.Equals(OpenApiFormatTypeConstants.Uuid, StringComparison.OrdinalIgnoreCase);
         }
@@ -656,10 +557,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsFormatTypeDate()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.HasFormatType() && schema.Format.Equals(OpenApiFormatTypeConstants.Date, StringComparison.OrdinalIgnoreCase);
         }
@@ -671,10 +569,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsFormatTypeTime()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.HasFormatType() && schema.Format.Equals(OpenApiFormatTypeConstants.Time, StringComparison.OrdinalIgnoreCase);
         }
@@ -686,10 +581,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsFormatTypeTimestamp()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.HasFormatType() && schema.Format.Equals(OpenApiFormatTypeConstants.Timestamp, StringComparison.OrdinalIgnoreCase);
         }
@@ -701,10 +593,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsFormatTypeDateTime()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.HasFormatType() && schema.Format.Equals(OpenApiFormatTypeConstants.DateTime, StringComparison.OrdinalIgnoreCase);
         }
@@ -716,10 +605,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsFormatTypeByte()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.HasFormatType() && schema.Format.Equals(OpenApiFormatTypeConstants.Byte, StringComparison.OrdinalIgnoreCase);
         }
@@ -732,10 +618,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsFormatTypeBinary()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.HasFormatType() && schema.Format.Equals(OpenApiFormatTypeConstants.Binary, StringComparison.OrdinalIgnoreCase);
         }
@@ -747,10 +630,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsFormatTypeInt32()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.HasFormatType() && schema.Format.Equals(OpenApiFormatTypeConstants.Int32, StringComparison.OrdinalIgnoreCase);
         }
@@ -762,10 +642,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsFormatTypeInt64()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.HasFormatType() && schema.Format.Equals(OpenApiFormatTypeConstants.Int64, StringComparison.OrdinalIgnoreCase);
         }
@@ -777,10 +654,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsFormatTypeEmail()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.HasFormatType() && schema.Format.Equals(OpenApiFormatTypeConstants.Email, StringComparison.OrdinalIgnoreCase);
         }
@@ -792,10 +666,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsFormatTypeUri()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.HasFormatType() && schema.Format.Equals(OpenApiFormatTypeConstants.Uri, StringComparison.OrdinalIgnoreCase);
         }
@@ -807,10 +678,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsRuleValidationString()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.MinLength is not null ||
                    schema.MaxLength is not null;
@@ -823,10 +691,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsRuleValidationNumber()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.Minimum is not null ||
                    schema.Maximum is not null;
@@ -840,10 +705,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsSimpleDataType()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             if (schema.Type is null)
             {
@@ -872,10 +734,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsObjectReferenceTypeDeclared()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.Reference is not null;
         }
@@ -887,10 +746,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsArrayReferenceTypeDeclared()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.IsTypeArray() &&
                    schema.Items?.Reference is not null;
@@ -903,10 +759,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsSchemaEnum()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.Enum is not null && schema.Enum.Any();
         }
@@ -918,10 +771,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public bool IsSchemaEnumOrPropertyEnum()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             return schema.IsSchemaEnum() ||
                    (schema.Properties.Any(x => x.Value.Enum.Any()) && schema.Properties.Count == 1);
@@ -939,10 +789,7 @@ public static class OpenApiSchemaExtensions
         {
             ArgumentNullException.ThrowIfNull(schema);
 
-            if (openApiComponents is null)
-            {
-                throw new ArgumentNullException(nameof(openApiComponents));
-            }
+            ArgumentNullException.ThrowIfNull(openApiComponents);
 
             var referencedSchemaSet = new List<Tuple<string, string>>();
 
@@ -1053,10 +900,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public string? GetModelType()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             if (schema.AllOf.Count == 2 &&
                 (NameConstants.Pagination.Equals(schema.AllOf[0].Reference?.Id, StringComparison.OrdinalIgnoreCase) ||
@@ -1086,10 +930,7 @@ public static class OpenApiSchemaExtensions
         [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
         public string GetDataType()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             var dataType = schema.Type;
 
@@ -1192,10 +1033,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public string GetSimpleDataTypeFromArray()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             if (!schema.IsTypeArray() ||
                 !schema.HasItemsWithSimpleDataType())
@@ -1214,10 +1052,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="schema"/> is null.</exception>
         public string GetSimpleDataTypeFromPagination()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             if (!schema.IsTypePagination())
             {
@@ -1240,10 +1075,7 @@ public static class OpenApiSchemaExtensions
         {
             ArgumentNullException.ThrowIfNull(schema);
 
-            if (propertyKey is null)
-            {
-                throw new ArgumentNullException(nameof(propertyKey));
-            }
+            ArgumentNullException.ThrowIfNull(propertyKey);
 
             foreach (var property in schema.Properties)
             {
@@ -1268,10 +1100,7 @@ public static class OpenApiSchemaExtensions
         /// </exception>
         public Tuple<string, OpenApiSchema> GetEnumSchema()
         {
-            if (schema is null)
-            {
-                throw new ArgumentNullException(nameof(schema));
-            }
+            ArgumentNullException.ThrowIfNull(schema);
 
             if (schema.Enum is not null && schema.Enum.Any())
             {
@@ -1327,10 +1156,7 @@ public static class OpenApiSchemaExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="apiSchema"/> is null.</exception>
         public string ExtractPropertyNameWhenHasAnyPropertiesOfArrayWithFormatTypeBinary()
         {
-            if (apiSchema is null)
-            {
-                throw new ArgumentNullException(nameof(apiSchema));
-            }
+            ArgumentNullException.ThrowIfNull(apiSchema);
 
             foreach (var (key, value) in apiSchema.Properties)
             {
@@ -1368,10 +1194,7 @@ public static class OpenApiSchemaExtensions
         OpenApiSchema schema,
         HashSet<OpenApiSchema> visited)
     {
-        if (schema is null)
-        {
-            throw new ArgumentNullException(nameof(schema));
-        }
+        ArgumentNullException.ThrowIfNull(schema);
 
         if (!visited.Add(schema))
         {

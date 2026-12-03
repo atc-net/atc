@@ -20,10 +20,7 @@ public static class PropertyInfoExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="propertyInfo"/> is null.</exception>
         public string BeautifyName()
         {
-            if (propertyInfo is null)
-            {
-                throw new ArgumentNullException(nameof(propertyInfo));
-            }
+            ArgumentNullException.ThrowIfNull(propertyInfo);
 
             var underlyingType = Nullable.GetUnderlyingType(propertyInfo.PropertyType)!;
             if (underlyingType is not null)
@@ -53,10 +50,7 @@ public static class PropertyInfoExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="propertyInfo"/> is null.</exception>
         public string GetName()
         {
-            if (propertyInfo is null)
-            {
-                throw new ArgumentNullException(nameof(propertyInfo));
-            }
+            ArgumentNullException.ThrowIfNull(propertyInfo);
 
             var attributeValue = GetAttributeValue<DisplayNameAttribute, string>(propertyInfo, arg => arg.DisplayName);
             if (string.IsNullOrEmpty(attributeValue))
@@ -118,10 +112,7 @@ public static class PropertyInfoExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="propertyInfo"/> is null.</exception>
         public bool IsNullable()
         {
-            if (propertyInfo is null)
-            {
-                throw new ArgumentNullException(nameof(propertyInfo));
-            }
+            ArgumentNullException.ThrowIfNull(propertyInfo);
 
             return Nullable.GetUnderlyingType(propertyInfo.PropertyType) is not null;
         }

@@ -81,10 +81,7 @@ public static class StringExtensions
         {
             ArgumentNullException.ThrowIfNull(value);
 
-            if (pattern is null)
-            {
-                throw new ArgumentNullException(nameof(pattern));
-            }
+            ArgumentNullException.ThrowIfNull(pattern);
 
             var indexes = new List<int>();
             var index = 0;
@@ -274,10 +271,7 @@ public static class StringExtensions
         {
             ArgumentNullException.ThrowIfNull(value);
 
-            if (replacements is null)
-            {
-                throw new ArgumentNullException(nameof(replacements));
-            }
+            ArgumentNullException.ThrowIfNull(replacements);
 
             var placeholders = value.GetStringFormatParameterTemplatePlaceholders(useDoubleBracket: useDoubleBracket);
             if (useDoubleBracket)
@@ -607,10 +601,7 @@ public static class StringExtensions
         /// <exception cref="FormatException">Thrown when the string is not in valid ISO 8601 format.</exception>
         public DateTime ParseDateFromIso8601()
         {
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             if (TryParseDateFromIso8601(value, out var dateTime))
             {
@@ -721,10 +712,7 @@ public static class StringExtensions
         /// <param name="encoding">The encoding.</param>
         public string Base64Encode(Encoding encoding)
         {
-            if (encoding is null)
-            {
-                throw new ArgumentNullException(nameof(encoding));
-            }
+            ArgumentNullException.ThrowIfNull(encoding);
 
             return Convert.ToBase64String(encoding.GetBytes(value));
         }
@@ -1249,10 +1237,7 @@ public static class StringExtensions
         /// </remarks>
         public string EnsureEnvironmentNewLines()
         {
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             switch (Environment.NewLine)
             {
@@ -1299,10 +1284,7 @@ public static class StringExtensions
         /// </summary>
         public string EnsureFirstCharacterToUpper()
         {
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             return value.Length switch
             {
@@ -1326,10 +1308,7 @@ public static class StringExtensions
         /// </summary>
         public string EnsureFirstCharacterToLower()
         {
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             return value.Length switch
             {
@@ -1353,10 +1332,7 @@ public static class StringExtensions
         /// </summary>
         public string EnsureEndsWithDot()
         {
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             return value.EndsWith('.')
                 ? value
@@ -1368,10 +1344,7 @@ public static class StringExtensions
         /// </summary>
         public string EnsureEndsWithColon()
         {
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             return value.EndsWith(':')
                 ? value
@@ -1383,10 +1356,7 @@ public static class StringExtensions
         /// </summary>
         public string EnsureSingular()
         {
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             if (value.Length < 2)
             {
@@ -1403,10 +1373,7 @@ public static class StringExtensions
         /// </summary>
         public string EnsurePlural()
         {
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             if (value.Length < 2)
             {
@@ -1423,10 +1390,7 @@ public static class StringExtensions
         /// </summary>
         public string EnsureFirstCharacterToUpperAndSingular()
         {
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             return EnsureFirstCharacterToUpper(EnsureSingular(value));
         }
@@ -1436,10 +1400,7 @@ public static class StringExtensions
         /// </summary>
         public string EnsureFirstCharacterToUpperAndPlural()
         {
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             return EnsureFirstCharacterToUpper(EnsurePlural(value));
         }
@@ -1545,10 +1506,7 @@ public static class StringExtensions
         {
             ArgumentNullException.ThrowIfNull(value);
 
-            if (replacements is null)
-            {
-                throw new ArgumentNullException(nameof(replacements));
-            }
+            ArgumentNullException.ThrowIfNull(replacements);
 
             return replacements.Aggregate(value, (current, item) => current.Replace(item.Key, item.Value, StringComparison.Ordinal));
         }
@@ -1565,10 +1523,7 @@ public static class StringExtensions
         {
             ArgumentNullException.ThrowIfNull(value);
 
-            if (chars is null)
-            {
-                throw new ArgumentNullException(nameof(chars));
-            }
+            ArgumentNullException.ThrowIfNull(chars);
 
             return chars.Aggregate(value, (current, c) => current.Replace(c, replacement));
         }
@@ -1606,10 +1561,7 @@ public static class StringExtensions
         /// </remarks>
         public string RemoveNewLines()
         {
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             return value.ReplaceNewLines(string.Empty);
         }
@@ -1668,10 +1620,7 @@ public static class StringExtensions
         /// <exception cref="System.ArgumentNullException">value.</exception>
         public string RemoveEndingSlashIfExist()
         {
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             return value.EndsWith('/')
                 ? value.Substring(0, value.Length - 1)
@@ -1731,10 +1680,7 @@ public static class StringExtensions
         /// <returns>The string without non-printable character.</returns>
         public string RemoveNonPrintableCharacter()
         {
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             var ca = value
                 .Where(c => !char.IsControl(c))
@@ -1850,10 +1796,7 @@ public static class StringExtensions
         /// </returns>
         public string TrimExtended()
         {
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             if (!value.Contains(' ', StringComparison.Ordinal))
             {
@@ -2137,10 +2080,7 @@ public static class StringExtensions
         /// <param name="encoding">The encoding.</param>
         public string Base64Decode(Encoding encoding)
         {
-            if (encoding is null)
-            {
-                throw new ArgumentNullException(nameof(encoding));
-            }
+            ArgumentNullException.ThrowIfNull(encoding);
 
             return encoding.GetString(Convert.FromBase64String(base64EncodedData));
         }

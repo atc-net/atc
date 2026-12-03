@@ -20,10 +20,7 @@ public static class OpenApiParameterExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameters"/> is null.</exception>
         public bool HasFormatTypeUuid()
         {
-            if (parameters is null)
-            {
-                throw new ArgumentNullException(nameof(parameters));
-            }
+            ArgumentNullException.ThrowIfNull(parameters);
 
             return parameters.Any(x => x.Schema.IsFormatTypeUuid());
         }
@@ -35,10 +32,7 @@ public static class OpenApiParameterExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameters"/> is null.</exception>
         public bool HasFormatTypeByte()
         {
-            if (parameters is null)
-            {
-                throw new ArgumentNullException(nameof(parameters));
-            }
+            ArgumentNullException.ThrowIfNull(parameters);
 
             return parameters.Any(x => x.Schema.IsFormatTypeByte());
         }
@@ -50,10 +44,7 @@ public static class OpenApiParameterExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameters"/> is null.</exception>
         public bool HasFormatTypeDate()
         {
-            if (parameters is null)
-            {
-                throw new ArgumentNullException(nameof(parameters));
-            }
+            ArgumentNullException.ThrowIfNull(parameters);
 
             return parameters.Any(x => x.Schema.IsFormatTypeDate());
         }
@@ -65,10 +56,7 @@ public static class OpenApiParameterExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameters"/> is null.</exception>
         public bool HasFormatTypeDateTime()
         {
-            if (parameters is null)
-            {
-                throw new ArgumentNullException(nameof(parameters));
-            }
+            ArgumentNullException.ThrowIfNull(parameters);
 
             return parameters.Any(x => x.Schema.IsFormatTypeDateTime());
         }
@@ -80,10 +68,7 @@ public static class OpenApiParameterExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameters"/> is null.</exception>
         public bool HasFormatTypeTime()
         {
-            if (parameters is null)
-            {
-                throw new ArgumentNullException(nameof(parameters));
-            }
+            ArgumentNullException.ThrowIfNull(parameters);
 
             return parameters.Any(x => x.Schema.IsFormatTypeTime());
         }
@@ -95,10 +80,7 @@ public static class OpenApiParameterExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameters"/> is null.</exception>
         public bool HasFormatTypeTimestamp()
         {
-            if (parameters is null)
-            {
-                throw new ArgumentNullException(nameof(parameters));
-            }
+            ArgumentNullException.ThrowIfNull(parameters);
 
             return parameters.Any(x => x.Schema.IsFormatTypeTimestamp());
         }
@@ -110,10 +92,7 @@ public static class OpenApiParameterExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameters"/> is null.</exception>
         public bool HasFormatTypeInt32()
         {
-            if (parameters is null)
-            {
-                throw new ArgumentNullException(nameof(parameters));
-            }
+            ArgumentNullException.ThrowIfNull(parameters);
 
             return parameters.Any(x => x.Schema.IsFormatTypeInt32());
         }
@@ -125,10 +104,7 @@ public static class OpenApiParameterExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameters"/> is null.</exception>
         public bool HasFormatTypeInt64()
         {
-            if (parameters is null)
-            {
-                throw new ArgumentNullException(nameof(parameters));
-            }
+            ArgumentNullException.ThrowIfNull(parameters);
 
             return parameters.Any(x => x.Schema.IsFormatTypeInt64());
         }
@@ -140,10 +116,7 @@ public static class OpenApiParameterExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameters"/> is null.</exception>
         public bool HasFormatTypeEmail()
         {
-            if (parameters is null)
-            {
-                throw new ArgumentNullException(nameof(parameters));
-            }
+            ArgumentNullException.ThrowIfNull(parameters);
 
             return parameters.Any(x => x.Schema.IsFormatTypeEmail());
         }
@@ -155,10 +128,7 @@ public static class OpenApiParameterExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameters"/> is null.</exception>
         public bool HasFormatTypeUri()
         {
-            if (parameters is null)
-            {
-                throw new ArgumentNullException(nameof(parameters));
-            }
+            ArgumentNullException.ThrowIfNull(parameters);
 
             return parameters.Any(x => x.Schema.IsFormatTypeUri());
         }
@@ -171,10 +141,7 @@ public static class OpenApiParameterExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameters"/> is null.</exception>
         public bool HasFormatTypeFromSystemNamespace()
         {
-            if (parameters is null)
-            {
-                throw new ArgumentNullException(nameof(parameters));
-            }
+            ArgumentNullException.ThrowIfNull(parameters);
 
             return parameters.HasFormatTypeUuid() ||
                    parameters.HasFormatTypeDate() ||
@@ -200,10 +167,7 @@ public static class OpenApiParameterExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameters"/> is null.</exception>
         public List<OpenApiParameter> GetAllFromRoute()
         {
-            if (parameters is null)
-            {
-                throw new ArgumentNullException(nameof(parameters));
-            }
+            ArgumentNullException.ThrowIfNull(parameters);
 
             return parameters
                 .Where(x => x.In == ParameterLocation.Path)
@@ -217,10 +181,7 @@ public static class OpenApiParameterExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameters"/> is null.</exception>
         public List<OpenApiParameter> GetAllFromHeader()
         {
-            if (parameters is null)
-            {
-                throw new ArgumentNullException(nameof(parameters));
-            }
+            ArgumentNullException.ThrowIfNull(parameters);
 
             return parameters
                 .Where(x => x.In == ParameterLocation.Header)
@@ -234,10 +195,7 @@ public static class OpenApiParameterExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="parameters"/> is null.</exception>
         public List<OpenApiParameter> GetAllFromQuery()
         {
-            if (parameters is null)
-            {
-                throw new ArgumentNullException(nameof(parameters));
-            }
+            ArgumentNullException.ThrowIfNull(parameters);
 
             return parameters
                 .Where(x => x.In == ParameterLocation.Query)

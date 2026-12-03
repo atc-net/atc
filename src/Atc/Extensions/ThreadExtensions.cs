@@ -22,10 +22,7 @@ public static class ThreadExtensions
         {
             ArgumentNullException.ThrowIfNull(thread);
 
-            if (cultureInfo is null)
-            {
-                throw new ArgumentNullException(nameof(cultureInfo));
-            }
+            ArgumentNullException.ThrowIfNull(cultureInfo);
 
             thread.CurrentCulture = cultureInfo;
             thread.CurrentUICulture = cultureInfo;

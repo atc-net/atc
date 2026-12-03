@@ -47,15 +47,9 @@ public static class DataTableExtensions
         {
             ArgumentNullException.ThrowIfNull(dataTable);
 
-            if (filterExpression is null)
-            {
-                throw new ArgumentNullException(nameof(filterExpression));
-            }
+            ArgumentNullException.ThrowIfNull(filterExpression);
 
-            if (sortExpression is null)
-            {
-                throw new ArgumentNullException(nameof(sortExpression));
-            }
+            ArgumentNullException.ThrowIfNull(sortExpression);
 
             var draFiltered = dataTable.Select(filterExpression, sortExpression);
             var dtFiltered = dataTable.Clone();
@@ -110,10 +104,7 @@ public static class DataTableExtensions
         /// <returns>The list of T.</returns>
         public List<T> ToCollection<T>()
         {
-            if (dataTable is null)
-            {
-                throw new ArgumentNullException(nameof(dataTable));
-            }
+            ArgumentNullException.ThrowIfNull(dataTable);
 
             var list = new List<T>();
             var typeClass = typeof(T);
@@ -145,10 +136,7 @@ public static class DataTableExtensions
         /// </summary>
         public XPathNodeIterator? ToXPathNodeIterator()
         {
-            if (dataTable is null)
-            {
-                throw new ArgumentNullException(nameof(dataTable));
-            }
+            ArgumentNullException.ThrowIfNull(dataTable);
 
             var xmlDocument = new XmlDocument();
             using (var ds = new DataSet("DataSet"))

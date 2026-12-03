@@ -22,10 +22,7 @@ public static class MethodInfoExtensions
         /// <exception cref="ArgumentNullException">methodInfo.</exception>
         public bool IsOverride()
         {
-            if (methodInfo is null)
-            {
-                throw new ArgumentNullException(nameof(methodInfo));
-            }
+            ArgumentNullException.ThrowIfNull(methodInfo);
 
             return methodInfo.GetBaseDefinition().DeclaringType != methodInfo.DeclaringType;
         }
@@ -39,10 +36,7 @@ public static class MethodInfoExtensions
         /// <exception cref="ArgumentNullException">methodInfo.</exception>
         public bool HasDeclaringTypeValidationAttributes()
         {
-            if (methodInfo is null)
-            {
-                throw new ArgumentNullException(nameof(methodInfo));
-            }
+            ArgumentNullException.ThrowIfNull(methodInfo);
 
             if (methodInfo.DeclaringType is null)
             {
@@ -63,10 +57,7 @@ public static class MethodInfoExtensions
         /// <exception cref="ArgumentNullException">methodInfo.</exception>
         public bool HasGenericParameters()
         {
-            if (methodInfo is null)
-            {
-                throw new ArgumentNullException(nameof(methodInfo));
-            }
+            ArgumentNullException.ThrowIfNull(methodInfo);
 
             return methodInfo
                 .GetParameters()

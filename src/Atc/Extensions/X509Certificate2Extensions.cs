@@ -102,10 +102,7 @@ public static class X509Certificate2Extensions
         /// </returns>
         public string GetNameIdentifier()
         {
-            if (certificate is null)
-            {
-                throw new ArgumentNullException(nameof(certificate));
-            }
+            ArgumentNullException.ThrowIfNull(certificate);
 
             if (!string.IsNullOrEmpty(certificate.FriendlyName))
             {
@@ -134,10 +131,7 @@ public static class X509Certificate2Extensions
         /// </returns>
         public bool IsValid()
         {
-            if (certificate is null)
-            {
-                throw new ArgumentNullException(nameof(certificate));
-            }
+            ArgumentNullException.ThrowIfNull(certificate);
 
             return !certificate.Archived &&
                    DateTime.Now < certificate.NotAfter &&

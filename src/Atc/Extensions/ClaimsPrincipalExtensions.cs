@@ -24,10 +24,7 @@ public static class ClaimsPrincipalExtensions
         [SuppressMessage("Encryption of Sensitive Data", "S5332:Using clear-text protocols is security-sensitive", Justification = "OK.")]
         public string? GetIdentity()
         {
-            if (principal is null)
-            {
-                throw new ArgumentNullException(nameof(principal));
-            }
+            ArgumentNullException.ThrowIfNull(principal);
 
             return FirstValue(principal, "http://schemas.microsoft.com/identity/claims/objectidentifier") ??
                    FirstValue(principal, "oid");
@@ -50,10 +47,7 @@ public static class ClaimsPrincipalExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="principal"/> is <see langword="null"/>.</exception>
         public string? GetDisplayName()
         {
-            if (principal is null)
-            {
-                throw new ArgumentNullException(nameof(principal));
-            }
+            ArgumentNullException.ThrowIfNull(principal);
 
             return FirstValue(principal, "name");
         }
@@ -66,10 +60,7 @@ public static class ClaimsPrincipalExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="principal"/> is <see langword="null"/>.</exception>
         public string? GetUsername()
         {
-            if (principal is null)
-            {
-                throw new ArgumentNullException(nameof(principal));
-            }
+            ArgumentNullException.ThrowIfNull(principal);
 
             return FirstValue(principal, ClaimTypes.Name) ??
                    FirstValue(principal, "preferred_username");
@@ -83,10 +74,7 @@ public static class ClaimsPrincipalExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="principal"/> is <see langword="null"/>.</exception>
         public string? GetEmail()
         {
-            if (principal is null)
-            {
-                throw new ArgumentNullException(nameof(principal));
-            }
+            ArgumentNullException.ThrowIfNull(principal);
 
             var email = FirstValue(principal, ClaimTypes.Email) ??
                         FirstValue(principal, "email");
@@ -109,10 +97,7 @@ public static class ClaimsPrincipalExtensions
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="principal"/> is <see langword="null"/>.</exception>
         public string? GetAppId()
         {
-            if (principal is null)
-            {
-                throw new ArgumentNullException(nameof(principal));
-            }
+            ArgumentNullException.ThrowIfNull(principal);
 
             return FirstValue(principal, "azp") ??
                    FirstValue(principal, "appid");
