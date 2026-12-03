@@ -191,6 +191,23 @@ public static class ByteExtensions
         /// </example>
         public string ToHexWithPrefix()
             => ToHex(value, separator: ", ", showHexSign: true);
+
+        /// <summary>
+        /// Computes the SHA-256 hash of the bytes, for example to fingerprint a file or detect a changed payload.
+        /// </summary>
+        /// <returns>The 32-byte hash.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="value"/> is <see langword="null"/>.</exception>
+        public byte[] ToSha256()
+        {
+            ArgumentNullException.ThrowIfNull(value);
+
+#if NET
+            return SHA256.HashData(value);
+#else
+            using var sha256 = SHA256.Create();
+            return sha256.ComputeHash(value);
+#endif
+        }
     }
 
     /// <param name="source">The source byte sequence to split.</param>
