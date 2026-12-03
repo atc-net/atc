@@ -297,6 +297,53 @@ var html = typeof(Program).Assembly.ReadManifestResourceAsString("Templates.Mail
     // a missing name throws with the list of resources the assembly does have
 ```
 
+## Durations, comparison and rules
+
+### Using `Iso8601Duration` for calendar durations
+
+```csharp
+var month = Iso8601Duration.Parse("P1M");        // also P1Y, P2W, P1DT12H, PT15M, PT1.5H, -P1D
+var start = new DateTimeOffset(2025, 1, 31, 0, 0, 0, TimeSpan.FromHours(1));
+
+start.Add(month);                                 // 2025-02-28
+start.Add(month, 3);                              // 2025-04-30 - multiplied first, not clamped three times
+
+// Step through local midnights in a time zone, across daylight-saving changes
+var copenhagen = TimeZoneInfo.FindSystemTimeZoneById("Europe/Copenhagen");
+var monthStarts = Enumerable.Range(0, 12).Select(i => start.Add(month, i, copenhagen));
+
+Iso8601Duration.Parse("PT90M").ToString();        // "PT1H30M"
+Iso8601Duration.Parse("PT15M").TryGetTimeSpan(out var timeout);  // true, 00:15:00
+```
+
+### Using `IsEquivalentTo()` and `GetChangedPropertyNames()`
+
+```csharp
+// Compares public properties recursively: lists in order, sets in any order, dictionaries by key.
+if (!stored.IsEquivalentTo(incoming, ["ETag", "Modified"]))
+{
+    var changed = stored.GetChangedPropertyNames(incoming, ["ETag", "Modified"]);
+    // e.g. ["Status", "Address.City", "Lines[2].Quantity", "Settings[Theme]"]
+    logger.LogInformation("Order {Id} changed: {Changed}", stored.Id, string.Join(", ", changed));
+}
+```
+
+### Using `BooleanExpressionEvaluator` for user-written rules
+
+```csharp
+// NOT binds tightest, then AND, then XOR, then OR.
+var result = BooleanExpressionEvaluator.Evaluate(
+    "(DoorOpen AND NOT Armed) OR Alarm",
+    trueIdentifiers: ["DoorOpen"]);                        // BooleanExpressionResult.True
+
+BooleanExpressionEvaluator.Evaluate("A AND", ["A"]);       // Invalid - never throws
+BooleanExpressionEvaluator.IsValid("A OR (B XOR C)");      // true
+BooleanExpressionEvaluator.TryGetIdentifiers("A OR B", out var names);  // ["A", "B"]
+
+// With a resolver, an unknown identifier gives Invalid, so a misspelt name is caught
+BooleanExpressionEvaluator.Evaluate(rule, name => states.TryGetValue(name, out var on) ? on : null);
+```
+
 ## Code generation helpers
 
 ### Using `CSharpKeywordHelper` and `UniqueNameHelper`
@@ -330,6 +377,22 @@ HttpStatusCode.NotFound.ToEnumName();    // "NotFound"
 ```
 
 ## File and process helpers
+
+### Using `ApplyRetention()` to clean up old files
+
+```csharp
+var result = new DirectoryInfo(logFolder).ApplyRetention(new FileRetentionPolicy
+{
+    SearchPattern = "*.log",
+    KeepNewest = 10,                       // per group
+    MaxAge = TimeSpan.FromDays(30),
+    KeepAtLeast = 1,                       // never delete the latest, however old
+    GroupBy = f => f.Name.Split('_')[0],   // e.g. api_2025-01-01.log, worker_2025-01-01.log
+    DryRun = true,                         // only report what would be deleted
+});
+
+// result.Deleted, result.Kept, and result.Failed (files in use, with the exception)
+```
 
 ### Using `FileSystemTransaction` to undo a half-done operation
 
