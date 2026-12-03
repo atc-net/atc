@@ -282,4 +282,96 @@ public class ExceptionExtensionsTests
         // Assert
         Assert.Equal(expected.EnsureEnvironmentNewLines(), actual.ToStringNormalized());
     }
+
+    [Fact]
+    public void FindInnerException_FindsTheExceptionItself()
+    {
+        // Arrange
+        var exception = new InvalidOperationException("outer");
+
+        // Act
+        var actual = exception.FindInnerException<InvalidOperationException>();
+
+        // Assert
+        Assert.Same(exception, actual);
+    }
+
+    [Fact]
+    public void FindInnerException_FindsANestedException()
+    {
+        // Arrange
+        var socketException = new System.Net.Sockets.SocketException();
+        var exception = new InvalidOperationException("outer", new IOException("middle", socketException));
+
+        // Act
+        var actual = exception.FindInnerException<System.Net.Sockets.SocketException>();
+
+        // Assert
+        Assert.Same(socketException, actual);
+    }
+
+    [Fact]
+    public void FindInnerException_SearchesAllInnerExceptionsOfAnAggregate()
+    {
+        // Arrange
+        var timeoutException = new TimeoutException("second");
+        var exception = new AggregateException(new InvalidOperationException("first"), timeoutException);
+
+        // Act
+        var actual = exception.FindInnerException<TimeoutException>();
+
+        // Assert
+        Assert.Same(timeoutException, actual);
+    }
+
+    [Fact]
+    public void FindInnerException_NoMatch_ReturnsNull()
+    {
+        // Arrange
+        var exception = new InvalidOperationException("outer", new ArgumentException("inner"));
+
+        // Act & Assert
+        Assert.Null(exception.FindInnerException<TimeoutException>());
+    }
+
+    [Fact]
+    public void HasInnerException()
+    {
+        // Arrange
+        var exception = new InvalidOperationException("outer", new ArgumentNullException("inner"));
+
+        // Act & Assert
+        Assert.True(exception.HasInnerException<ArgumentException>());
+        Assert.False(exception.HasInnerException<TimeoutException>());
+    }
+
+    [Theory]
+    [MemberData(nameof(TransientNetworkErrors))]
+    public void IsTransientNetworkError(
+        bool expected,
+        Exception exception)
+    {
+        // Act
+        var actual = exception.IsTransientNetworkError();
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
+
+    public static TheoryData<bool, Exception> TransientNetworkErrors()
+        => new()
+        {
+            { true, new System.Net.Sockets.SocketException() },
+            { true, new TimeoutException() },
+            { true, new IOException("The connection was reset.") },
+            { true, new HttpRequestException("No status code.") },
+            { true, new HttpRequestException("Unavailable.", null, HttpStatusCode.ServiceUnavailable) },
+            { true, new TaskCanceledException("Timed out.", new TimeoutException()) },
+            { true, new InvalidOperationException("outer", new HttpRequestException("inner", new System.Net.Sockets.SocketException())) },
+            { false, new HttpRequestException("Not found.", null, HttpStatusCode.NotFound) },
+            { false, new FileNotFoundException() },
+            { false, new DirectoryNotFoundException() },
+            { false, new TaskCanceledException() },
+            { false, new InvalidOperationException() },
+        };
 }

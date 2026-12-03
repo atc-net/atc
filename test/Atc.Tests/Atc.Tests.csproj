@@ -12,4 +12,9 @@
     <ProjectReference Include="..\..\src\Atc\Atc.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="XUnitTestData\EmbeddedText.txt" />
+    <EmbeddedResource Include="XUnitTestData\Other\EmbeddedText.txt" />
+  </ItemGroup>
+
 </Project>

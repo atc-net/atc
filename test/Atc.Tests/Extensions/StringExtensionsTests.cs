@@ -1315,4 +1315,165 @@ public class StringExtensionsTests
         Assert.Equal(expectedResult, result);
         Assert.Equal(expectedStatusCode, httpStatusCode);
     }
+
+    [Theory]
+    [InlineData(true, "ok", "Status: [ok] done", "[", "]")]
+    [InlineData(true, "", "Status: [] done", "[", "]")]
+    [InlineData(true, "first", "<first> <second>", "<", ">")]
+    [InlineData(false, null, "Status: [ok done", "[", "]")]
+    [InlineData(false, null, "Status: ok] done", "[", "]")]
+    [InlineData(false, null, "Status: ok done", "BEGIN", "END")]
+    public void TryGetBetween(
+        bool expected,
+        string? expectedResult,
+        string input,
+        string startMarker,
+        string endMarker)
+    {
+        // Act
+        var actual = input.TryGetBetween(startMarker, endMarker, out var result);
+
+        // Assert
+        Assert.Equal(expected, actual);
+        Assert.Equal(expectedResult, result);
+    }
+
+    [Fact]
+    public void TryGetBetween_WithComparison()
+    {
+        // Act
+        var actual = "value BEGIN x end".TryGetBetween("begin", "END", out var result, StringComparison.OrdinalIgnoreCase);
+
+        // Assert
+        Assert.True(actual);
+        Assert.Equal(" x ", result);
+    }
+
+    [Theory]
+    [InlineData("key", "key=value=more", "=")]
+    [InlineData("", "=value", "=")]
+    [InlineData(null, "no marker", "=")]
+    public void GetBefore(
+        string? expected,
+        string input,
+        string marker)
+    {
+        // Act
+        var actual = input.GetBefore(marker);
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
+
+    [Theory]
+    [InlineData("value=more", "key=value=more", "=")]
+    [InlineData("", "key=", "=")]
+    [InlineData(null, "no marker", "=")]
+    public void GetAfter(
+        string? expected,
+        string input,
+        string marker)
+    {
+        // Act
+        var actual = input.GetAfter(marker);
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
+
+    [Theory]
+    [InlineData("Hello", "Hello\n-- \nSignature", "\n-- ")]
+    [InlineData("No marker here", "No marker here", "\n-- ")]
+    public void TruncateAt(
+        string expected,
+        string input,
+        string marker)
+    {
+        // Act
+        var actual = input.TruncateAt(marker);
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
+
+    [Theory]
+    [InlineData("plain text", "plain text")]
+    [InlineData("green and plain", "\u001b[32mgreen\u001b[0m and plain")]
+    [InlineData("bold red", "\u001b[1;31mbold red\u001b[m")]
+    [InlineData("cursor moved", "\u001b[2Kcursor\u001b[10;20H moved")]
+    [InlineData("after title", "\u001b]0;Window title\u0007after title")]
+    [InlineData("after title", "\u001b]0;Window title\u001b\\after title")]
+    [InlineData("reset", "\u001bcreset")]
+    [InlineData("text", "\u001b(B\u001b[mtext")]
+    [InlineData("x", "\u001b7x\u001b8")]
+    public void RemoveAnsiEscapeSequences(
+        string expected,
+        string input)
+    {
+        // Act
+        var actual = input.RemoveAnsiEscapeSequences();
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
+
+    [Theory]
+    [InlineData(true, "status", "online", "status:online", false)]
+    [InlineData(true, "updated", "2025-01-01T10:00", "updated:2025-01-01T10:00", false)]
+    [InlineData(false, null, null, "status:", false)]
+    [InlineData(true, "status", "", "status:", true)]
+    [InlineData(false, null, null, ":online", false)]
+    [InlineData(false, null, null, "no separator", false)]
+    [InlineData(false, null, null, null, false)]
+    public void TryParseKeyValue(
+        bool expected,
+        string? expectedKey,
+        string? expectedValue,
+        string? input,
+        bool allowEmptyValue)
+    {
+        // Act
+        var actual = input.TryParseKeyValue(':', out var key, out var value, allowEmptyValue);
+
+        // Assert
+        Assert.Equal(expected, actual);
+        Assert.Equal(expectedKey, key);
+        Assert.Equal(expectedValue, value);
+    }
+
+    [Theory]
+    [InlineData(true, "Main Street 8", new[] { "street", "road" }, StringComparison.OrdinalIgnoreCase)]
+    [InlineData(false, "Main Street 8", new[] { "street", "road" }, StringComparison.Ordinal)]
+    [InlineData(false, "Main Street 8", new string[0], StringComparison.Ordinal)]
+    [InlineData(false, null, new[] { "street" }, StringComparison.OrdinalIgnoreCase)]
+    public void ContainsAny(
+        bool expected,
+        string? input,
+        string[] values,
+        StringComparison comparison)
+    {
+        // Act
+        var actual = input.ContainsAny(values, comparison);
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
+
+    [Theory]
+    [InlineData(true, "Main Street 8", new[] { "main", "8" }, StringComparison.OrdinalIgnoreCase)]
+    [InlineData(false, "Main Street 8", new[] { "main", "9" }, StringComparison.OrdinalIgnoreCase)]
+    [InlineData(true, "Main Street 8", new string[0], StringComparison.Ordinal)]
+    [InlineData(false, null, new string[0], StringComparison.Ordinal)]
+    public void ContainsAll(
+        bool expected,
+        string? input,
+        string[] values,
+        StringComparison comparison)
+    {
+        // Act
+        var actual = input.ContainsAll(values, comparison);
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
 }
