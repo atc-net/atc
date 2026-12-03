@@ -7,6 +7,41 @@
 
 <br />
 
+## SemaphoreSlimExtensions
+Extensions for the `System.Threading.SemaphoreSlim` class.
+
+>```csharp
+>public static class SemaphoreSlimExtensions
+>```
+
+### Static Methods
+
+#### LockAsync
+>```csharp
+>Task<IDisposable> LockAsync(this SemaphoreSlim semaphore, CancellationToken cancellationToken = null)
+>```
+><b>Summary:</b> Waits to enter the semaphore and returns a lock that releases it when disposed, so the release cannot be forgotten: `using (await semaphore.LockAsync()) { … }`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`semaphore`&nbsp;&nbsp;-&nbsp;&nbsp;The semaphore to enter, typically created with a count of 1 to act as an async lock.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;The cancellation token.<br />
+>
+><b>Returns:</b> The lock; disposing it releases the semaphore once.
+#### TryLockAsync
+>```csharp
+>Task<IDisposable> TryLockAsync(this SemaphoreSlim semaphore, TimeSpan timeout, CancellationToken cancellationToken = null)
+>```
+><b>Summary:</b> Tries to enter the semaphore within `timeout`, for example to report "busy" instead of waiting, and returns a lock that releases it when disposed.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`semaphore`&nbsp;&nbsp;-&nbsp;&nbsp;The semaphore to enter, typically created with a count of 1 to act as an async lock.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeout`&nbsp;&nbsp;-&nbsp;&nbsp;How long to wait;  to try once without waiting.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;The cancellation token.<br />
+>
+><b>Returns:</b> The lock, whose disposal releases the semaphore once; or <see langword="null" /> when the timeout passed first.
+
+<br />
+
 ## ThreadExtensions
 Extensions for the `System.Threading.Thread` class.
 

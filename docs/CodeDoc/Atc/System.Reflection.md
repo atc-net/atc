@@ -47,6 +47,19 @@ Extensions for the `System.Reflection.Assembly` class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to query.<br />
 >
 ><b>Returns:</b> The file version, or 1.0.0.0 if the version cannot be determined.
+#### GetRequiredManifestResourceStream
+>```csharp
+>Stream GetRequiredManifestResourceStream(this Assembly assembly, string resourceName)
+>```
+><b>Summary:</b> Opens an embedded resource, and throws an exception that lists the resources the assembly does have when it is missing, so a misspelt name is easy to fix.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to query.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`resourceName`&nbsp;&nbsp;-&nbsp;&nbsp;The full or partial manifest resource name.<br />
+>
+><b>Returns:</b> A stream with the resource's content; the caller disposes it.
+>
+><b>Remarks:</b> `resourceName` is the full manifest name, such as `MyApp.Resources.Template.html`, or its end after a dot, such as `Template.html` or `Resources.Template.html`, when exactly one resource ends that way.
 #### GetResourceManagers
 >```csharp
 >ResourceManager[] GetResourceManagers(this Assembly assembly)
@@ -78,6 +91,31 @@ Extensions for the `System.Reflection.Assembly` class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to query.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if assembly is a debug compilation, <see langword="false" /> if the assembly is a release compilation.
+#### ReadManifestResourceAsString
+>```csharp
+>string ReadManifestResourceAsString(this Assembly assembly, string resourceName, Encoding encoding = null)
+>```
+><b>Summary:</b> Reads an embedded resource as text, found as `System.Reflection.AssemblyExtensions.GetRequiredManifestResourceStream(System.Reflection.Assembly,System.String)` finds it.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to query.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`resourceName`&nbsp;&nbsp;-&nbsp;&nbsp;The full or partial manifest resource name.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`encoding`&nbsp;&nbsp;-&nbsp;&nbsp;The text encoding; UTF-8 by default. A byte order mark in the resource takes precedence.<br />
+>
+><b>Returns:</b> The resource's content as text.
+#### ReadManifestResourceAsStringAsync
+>```csharp
+>Task<string> ReadManifestResourceAsStringAsync(this Assembly assembly, string resourceName, Encoding encoding = null, CancellationToken cancellationToken = null)
+>```
+><b>Summary:</b> Reads an embedded resource as text, found as `System.Reflection.AssemblyExtensions.GetRequiredManifestResourceStream(System.Reflection.Assembly,System.String)` finds it.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`assembly`&nbsp;&nbsp;-&nbsp;&nbsp;The assembly to query.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`resourceName`&nbsp;&nbsp;-&nbsp;&nbsp;The full or partial manifest resource name.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`encoding`&nbsp;&nbsp;-&nbsp;&nbsp;The text encoding; UTF-8 by default. A byte order mark in the resource takes precedence.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;The cancellation token.<br />
+>
+><b>Returns:</b> The resource's content as text.
 
 <br />
 

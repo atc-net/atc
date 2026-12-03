@@ -76,6 +76,16 @@ Provides extension methods for the `System.Net.HttpStatusCode` enumeration.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to convert.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the status code is between 200-299; otherwise, <see langword="false" />.
+#### IsTransient
+>```csharp
+>bool IsTransient(this HttpStatusCode httpStatusCode)
+>```
+><b>Summary:</b> Determines whether the HTTP status code reports a temporary failure, so the same request may succeed if it is sent again later: 408 Request Timeout, 429 Too Many Requests, 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable or 504 Gateway Timeout.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`httpStatusCode`&nbsp;&nbsp;-&nbsp;&nbsp;The HTTP status code to convert.<br />
+>
+><b>Returns:</b> <see langword="true" /> if retrying the request may succeed; otherwise, <see langword="false" />.
 #### ToEnumName
 >```csharp
 >string ToEnumName(this HttpStatusCode httpStatusCode)

@@ -4440,9 +4440,11 @@
 - [AsyncEnumerableFactory](Atc.Factories.md#asyncenumerablefactory)
   -  Static Methods
      - Empty()
+     - FromContinuationPages(Func&lt;string, CancellationToken, Task&lt;TPage&gt;&gt; fetchPage, Func&lt;TPage, IEnumerable&lt;TItem&gt;&gt; getItems, Func&lt;TPage, string&gt; getContinuationToken, CancellationToken cancellationToken = null)
      - FromEnumerable(IEnumerable&lt;T&gt; source, CancellationToken cancellationToken = null)
      - FromException(Exception exception)
      - FromItems(T[] items, CancellationToken cancellationToken = null)
+     - FromPages(Func&lt;int, CancellationToken, Task&lt;TPage&gt;&gt; fetchPage, Func&lt;TPage, IEnumerable&lt;TItem&gt;&gt; getItems, Func&lt;TPage, int, bool&gt; hasNextPage, int firstPage = 0, CancellationToken cancellationToken = null)
      - FromSingleItem(T item, CancellationToken cancellationToken = null)
      - FromTask(Task&lt;T&gt; task, CancellationToken cancellationToken = null)
 
@@ -5323,6 +5325,7 @@
   -  Methods
      - Deconstruct(out double Latitude, out double Longitude)
      - Equals(CartesianCoordinate other)
+     - Equals(CartesianCoordinate other, double tolerance)
      - Equals(object obj)
      - GetHashCode()
      - ToString()
@@ -5564,6 +5567,7 @@
      - double DoubleEpsilon
   -  Static Methods
      - AreClose(this double value1, double value2)
+     - AreClose(this double value1, double value2, double tolerance)
      - CountDecimalPoints(this double value)
      - CurrencyRounding(this double value)
      - CurrencyRounding(this double value, int digits)
@@ -5626,9 +5630,12 @@
      - TryMapTo(this Enum source, out TTarget result)
 - [ExceptionExtensions](System.md#exceptionextensions)
   -  Static Methods
+     - FindInnerException(this Exception exception)
      - Flatten(this Exception exception, string message = , bool includeStackTrace = False)
      - GetLastInnerMessage(this Exception exception, bool includeExceptionName = False)
      - GetMessage(this Exception exception, bool includeInnerMessage = False, bool includeExceptionName = False)
+     - HasInnerException(this Exception exception)
+     - IsTransientNetworkError(this Exception exception)
      - ToXml(this Exception exception)
 - [GuidExtensions](System.md#guidextensions)
   -  Static Methods
@@ -5675,6 +5682,8 @@
      - Contains(this string value, char[] containsValues, bool ignoreCaseSensitive = True)
      - Contains(this string value, string containsValue, bool ignoreCaseSensitive = True)
      - Contains(this string value, string[] containsValues, bool ignoreCaseSensitive = True)
+     - ContainsAll(this string value, IEnumerable&lt;string&gt; values, StringComparison comparison = Ordinal)
+     - ContainsAny(this string value, IEnumerable&lt;string&gt; values, StringComparison comparison = Ordinal)
      - ContainsTemplatePattern(this string value, TemplatePatternType templatePatternType = HardBrackets)
      - Cut(this string value, int maxLength, string appendValue = ...)
      - EnsureEndsWithColon(this string value)
@@ -5688,6 +5697,8 @@
      - EnsurePlural(this string value)
      - EnsureSingular(this string value)
      - FormatWith(this string template, string arg0, string arg1 = null, string arg2 = null, string arg3 = null, string arg4 = null, string arg5 = null, string arg6 = null, string arg7 = null, string arg8 = null, string arg9 = null, StringComparison comparison = OrdinalIgnoreCase, string arg0Name = null, string arg1Name = null, string arg2Name = null, string arg3Name = null, string arg4Name = null, string arg5Name = null, string arg6Name = null, string arg7Name = null, string arg8Name = null, string arg9Name = null)
+     - GetAfter(this string value, string marker, StringComparison comparison = Ordinal)
+     - GetBefore(this string value, string marker, StringComparison comparison = Ordinal)
      - GetStringFormatParameterLiteralCount(this string value)
      - GetStringFormatParameterNumericCount(this string value)
      - GetStringFormatParameterTemplatePlaceholders(this string value, bool useDoubleBracket = True)
@@ -5706,6 +5717,7 @@
      - ParseDateFromIso8601(this string value)
      - PascalCase(this string value, bool removeSeparators = False)
      - PascalCase(this string value, char[] separators, bool removeSeparators = False)
+     - RemoveAnsiEscapeSequences(this string value)
      - RemoveDataCrap(this string value)
      - RemoveEnd(this string value, string endValue, bool ignoreCaseSensitive = True)
      - RemoveEndingSlashIfExist(this string value)
@@ -5731,9 +5743,12 @@
      - TrimToNull(this string value)
      - Truncate(this ReadOnlySpan&lt;char&gt; value, int maxLength)
      - Truncate(this string value, int maxLength, string appendValue = ...)
+     - TruncateAt(this string value, string marker, StringComparison comparison = Ordinal)
+     - TryGetBetween(this string value, string startMarker, string endMarker, out string result, StringComparison comparison = Ordinal)
      - TryParseDate(this string value, out DateTime dateTime)
      - TryParseDate(this string value, out DateTime dateTime, CultureInfo cultureInfo, DateTimeStyles dateTimeStyles = None)
      - TryParseDateFromIso8601(this string value, out DateTime dateTime)
+     - TryParseKeyValue(this string value, char separator, out string key, out string itemValue, bool allowEmptyValue = False)
      - TryParseToHttpStatusCode(this string value, out HttpStatusCode httpStatusCode)
      - TryParseVersion(this string value, out Version version)
      - WordCount(this string value)
@@ -5832,6 +5847,10 @@
      - TryGetAttribute(this Type type)
      - TryGetEnumType(this Type type, out Type enumType)
 - [UnexpectedTypeException](System.md#unexpectedtypeexception)
+- [UriExtensions](System.md#uriextensions)
+  -  Static Methods
+     - WithQueryString(this Uri uri, IEnumerable&lt;KeyValuePair&lt;string, string&gt;&gt; parameters)
+     - WithQueryString(this Uri uri, string name, string value)
 - [UserNotFoundException](System.md#usernotfoundexception)
 - [VersionExtensions](System.md#versionextensions)
   -  Static Methods
@@ -5981,6 +6000,7 @@
      - IsRedirect(this HttpStatusCode httpStatusCode)
      - IsServerError(this HttpStatusCode httpStatusCode)
      - IsSuccessful(this HttpStatusCode httpStatusCode)
+     - IsTransient(this HttpStatusCode httpStatusCode)
      - ToEnumName(this HttpStatusCode httpStatusCode)
      - ToNormalizedString(this HttpStatusCode httpStatusCode)
      - ToStatusCodesConstant(this HttpStatusCode httpStatusCode)
@@ -5992,9 +6012,12 @@
      - GetBeautifiedName(this Assembly assembly)
      - GetExportedTypeByName(this Assembly assembly, string typeName)
      - GetFileVersion(this Assembly assembly)
+     - GetRequiredManifestResourceStream(this Assembly assembly, string resourceName)
      - GetResourceManagers(this Assembly assembly)
      - GetTypesInheritingFromType(this Assembly assembly, Type type)
      - IsDebugBuild(this Assembly assembly)
+     - ReadManifestResourceAsString(this Assembly assembly, string resourceName, Encoding encoding = null)
+     - ReadManifestResourceAsStringAsync(this Assembly assembly, string resourceName, Encoding encoding = null, CancellationToken cancellationToken = null)
 - [ConstructorInfoExtensions](System.Reflection.md#constructorinfoextensions)
   -  Static Methods
      - BeautifyName(this ConstructorInfo constructorInfo, bool useFullName = False, bool useHtmlFormat = False)
@@ -6034,6 +6057,7 @@
      - GetDisplayName(this ClaimsPrincipal principal)
      - GetEmail(this ClaimsPrincipal principal)
      - GetIdentity(this ClaimsPrincipal principal)
+     - GetObjectId(this ClaimsPrincipal principal)
      - GetUsername(this ClaimsPrincipal principal)
 
 ## [System.Security.Cryptography.X509Certificates](System.Security.Cryptography.X509Certificates.md)
@@ -6062,6 +6086,10 @@
 
 ## [System.Threading](System.Threading.md)
 
+- [SemaphoreSlimExtensions](System.Threading.md#semaphoreslimextensions)
+  -  Static Methods
+     - LockAsync(this SemaphoreSlim semaphore, CancellationToken cancellationToken = null)
+     - TryLockAsync(this SemaphoreSlim semaphore, TimeSpan timeout, CancellationToken cancellationToken = null)
 - [ThreadExtensions](System.Threading.md#threadextensions)
   -  Static Methods
      - SetCulture(this Thread thread, CultureInfo cultureInfo)

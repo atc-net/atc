@@ -47,6 +47,19 @@ Represents an latitude- and longitude-coordinate.
 ><b>Returns:</b> <see langword="true" /> if the latitude and longitude values are approximately equal; otherwise, <see langword="false" />.
 #### Equals
 >```csharp
+>bool Equals(CartesianCoordinate other, double tolerance)
+>```
+><b>Summary:</b> Determines whether the specified `Atc.Structs.CartesianCoordinate` is within an absolute tolerance of the current instance, for example to treat positions a few metres apart as the same place.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`other`&nbsp;&nbsp;-&nbsp;&nbsp;The coordinate to compare with the current instance.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`tolerance`&nbsp;&nbsp;-&nbsp;&nbsp;The largest difference in latitude and in longitude still treated as equal, in degrees.<br />
+>
+><b>Returns:</b> <see langword="true" /> if both the latitude and the longitude differ by at most `tolerance`; otherwise, <see langword="false" />.
+>
+><b>Remarks:</b> The tolerance is in degrees: 0.00001 degrees is about 1.1 metres of latitude.
+#### Equals
+>```csharp
 >bool Equals(object obj)
 >```
 ><b>Summary:</b> Determines whether the specified `Atc.Structs.CartesianCoordinate` is equal to the current instance using approximate floating-point comparison.
@@ -59,6 +72,11 @@ Represents an latitude- and longitude-coordinate.
 >```csharp
 >int GetHashCode()
 >```
+><b>Summary:</b> Returns a hash code built from the exact latitude and longitude.
+>
+><b>Returns:</b> A hash code for the coordinate.
+>
+><b>Remarks:</b> `Atc.Structs.CartesianCoordinate.Equals(Atc.Structs.CartesianCoordinate)` treats values within a tiny tolerance as equal, and no hash code can follow a tolerance exactly: two coordinates that are equal without being identical can get different hash codes. Round the values before using coordinates as dictionary keys or in a hash set.
 #### ToString
 >```csharp
 >string ToString()
