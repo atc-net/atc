@@ -13,6 +13,28 @@ public static class ObjectExtensions
     /// <param name="source">The object to convert. Can be <see langword="null"/>.</param>
     extension(object source)
     {
+        /// <summary>
+        /// Copies the object into another type with the same shape by serializing it to JSON and reading that back as
+        /// <typeparamref name="TTarget"/>, for example a DTO defined again in another assembly.
+        /// </summary>
+        /// <remarks>
+        /// Properties are matched by their JSON names; properties the target does not have are dropped, and target
+        /// properties missing from the source keep their defaults.
+        /// </remarks>
+        /// <typeparam name="TTarget">The type to copy into.</typeparam>
+        /// <param name="options">The serializer options for both directions; the defaults when <see langword="null"/>.</param>
+        /// <returns>The copy.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="source"/> is <see langword="null"/>.</exception>
+        /// <exception cref="JsonException">The JSON of the source cannot be read as <typeparamref name="TTarget"/>.</exception>
+        public TTarget MapViaJson<TTarget>(
+            JsonSerializerOptions? options = null)
+        {
+            ArgumentNullException.ThrowIfNull(source);
+
+            var json = JsonSerializer.Serialize(source, source.GetType(), options);
+            return JsonSerializer.Deserialize<TTarget>(json, options)!;
+        }
+
         public string GetTypeName()
         {
             if (source is null)
