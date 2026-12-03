@@ -176,6 +176,12 @@ public sealed class RefreshingSnapshot<T> : IDisposable
             if (disposed)
             {
                 load = null;
+                if (hasValue)
+                {
+                    // A background reload that started just before Dispose: nobody waits for it, so it must not fault.
+                    return value;
+                }
+
                 throw new ObjectDisposedException(GetType().FullName);
             }
 
@@ -199,26 +205,54 @@ public sealed class RefreshingSnapshot<T> : IDisposable
         }
         catch (Exception ex)
         {
-            T previous;
-            lock (sync)
+            if (TryKeepPreviousValue(ex, out var previous))
             {
-                load = null;
-                if (!hasValue)
+                return previous;
+            }
+
+            throw;
+        }
+    }
+
+    /// <summary>
+    /// Handles a failed load: keeps the current value when there is one, so a background reload never faults.
+    /// </summary>
+    /// <returns><see langword="false"/> when there is no value yet, so the first load's waiters see the failure.</returns>
+    private bool TryKeepPreviousValue(
+        Exception exception,
+        out T previous)
+    {
+        lock (sync)
+        {
+            load = null;
+            if (disposed)
+            {
+                // Cancelled by Dispose: not a failure worth a warning.
+                if (hasValue)
                 {
-                    throw;
+                    previous = value;
+                    return true;
                 }
 
-                nextAttemptAt = timeProvider.GetUtcNow() + retryAfterFailure;
-                previous = value;
+                throw new ObjectDisposedException(GetType().FullName, exception);
             }
 
-            if (logger is not null)
+            if (!hasValue)
             {
-                LogRefreshFailed(logger, ex);
+                previous = default!;
+                return false;
             }
 
-            return previous;
+            nextAttemptAt = timeProvider.GetUtcNow() + retryAfterFailure;
+            previous = value;
         }
+
+        if (logger is not null)
+        {
+            LogRefreshFailed(logger, exception);
+        }
+
+        return true;
     }
 }
 #endif
