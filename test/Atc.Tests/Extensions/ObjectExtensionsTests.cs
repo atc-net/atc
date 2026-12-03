@@ -545,4 +545,80 @@ public class ObjectExtensionsTests
         string Name,
         IList<string>? Tags,
         string OnlyInTarget = "default");
+
+    [Fact]
+    public void IsEquivalentTo_TypeWithPublicFields_ComparesTheFields()
+    {
+        // Arrange
+        var first = new FieldPoint { X = 1, Y = 2 };
+        var same = new FieldPoint { X = 1, Y = 2 };
+        var other = new FieldPoint { X = 1, Y = 3 };
+
+        // Act & Assert
+        Assert.True(first.IsEquivalentTo(same));
+        Assert.False(first.IsEquivalentTo(other));
+        Assert.Equal(["Y"], first.GetChangedPropertyNames(other));
+    }
+
+    [Fact]
+    public void GetChangedPropertyNames_PropertiesAndFields_PropertiesFirst()
+    {
+        // Arrange
+        var first = new MixedMembers { Name = "a", Count = 1 };
+        var second = new MixedMembers { Name = "b", Count = 2 };
+
+        // Act
+        var actual = first.GetChangedPropertyNames(second);
+
+        // Assert
+        Assert.Equal(["Name", "Count"], actual);
+    }
+
+    [Fact]
+    public void IsEquivalentTo_GetterThatThrows_DoesNotThrow()
+    {
+        // Arrange
+        using var firstStream = new MemoryStream([1, 2, 3]);
+        using var secondStream = new MemoryStream([1, 2, 3]);
+        var first = new ThrowingGetter { Name = "a", Fail = true };
+        var bothFail = new ThrowingGetter { Name = "a", Fail = true };
+        var oneFails = new ThrowingGetter { Name = "a", Fail = false };
+
+        // Act & Assert
+        Assert.True(firstStream.IsEquivalentTo(secondStream));
+        Assert.True(first.IsEquivalentTo(bothFail));
+        Assert.Equal(["Fail", "Value"], first.GetChangedPropertyNames(oneFails));
+    }
+
+    [SuppressMessage("Design", "CA1051:Do not declare visible instance fields", Justification = "The test needs public fields.")]
+    [SuppressMessage("Major Code Smell", "S1104:Fields should not have public accessibility", Justification = "The test needs public fields.")]
+    [SuppressMessage("StyleCop.CSharp.MaintainabilityRules", "SA1401:Fields should be private", Justification = "The test needs public fields.")]
+    private sealed class FieldPoint
+    {
+        public int X;
+        public int Y;
+    }
+
+    [SuppressMessage("Design", "CA1051:Do not declare visible instance fields", Justification = "The test needs public fields.")]
+    [SuppressMessage("Major Code Smell", "S1104:Fields should not have public accessibility", Justification = "The test needs public fields.")]
+    [SuppressMessage("StyleCop.CSharp.MaintainabilityRules", "SA1401:Fields should be private", Justification = "The test needs public fields.")]
+    private sealed class MixedMembers
+    {
+        public int Count;
+
+        public string Name { get; set; } = string.Empty;
+    }
+
+    [SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed", Justification = "Read by the comparison through reflection.")]
+    private sealed class ThrowingGetter
+    {
+        public string Name { get; set; } = string.Empty;
+
+        public bool Fail { get; set; }
+
+        public int Value
+            => Fail
+                ? throw new InvalidOperationException("Not available.")
+                : 1;
+    }
 }

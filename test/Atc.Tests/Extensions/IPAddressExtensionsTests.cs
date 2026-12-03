@@ -39,6 +39,15 @@ public class IPAddressExtensionsTests
     [InlineData(true, "100.128.0.1")]
     [InlineData(false, "fe80::1")]
     [InlineData(false, "fc00::1")]
+    [InlineData(false, "0.1.2.3")]
+    [InlineData(false, "224.0.0.1")]
+    [InlineData(false, "239.255.255.250")]
+    [InlineData(false, "240.0.0.1")]
+    [InlineData(false, "255.255.255.255")]
+    [InlineData(false, "::ffff:255.255.255.255")]
+    [InlineData(false, "ff02::1")]
+    [InlineData(false, "fec0::1")]
+    [InlineData(true, "223.255.255.254")]
     public void IsRemoteAddress(
         bool expected,
         string address)
