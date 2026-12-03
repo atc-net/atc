@@ -14,9 +14,11 @@ public static class ClaimsPrincipalExtensions
     extension(ClaimsPrincipal principal)
     {
         /// <summary>
-        /// Retrieves the object identifier claim value from the claims principal, typically used for Azure AD authentication.
+        /// Retrieves the user's object identifier, typically from a Microsoft Entra ID token: the
+        /// <c>http://schemas.microsoft.com/identity/claims/objectidentifier</c> claim, falling back to the
+        /// short <c>oid</c> claim that a token keeps when inbound claim mapping is turned off.
         /// </summary>
-        /// <returns>The object identifier claim value if found; otherwise, <see langword="null"/>.</returns>
+        /// <returns>The object identifier if found and not empty; otherwise, <see langword="null"/>.</returns>
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="principal"/> is <see langword="null"/>.</exception>
         [SuppressMessage("Minor Code Smell", "S4834:Controlling permissions is security-sensitive", Justification = "OK.")]
         [SuppressMessage("Encryption of Sensitive Data", "S5332:Using clear-text protocols is security-sensitive", Justification = "OK.")]
@@ -27,9 +29,19 @@ public static class ClaimsPrincipalExtensions
                 throw new ArgumentNullException(nameof(principal));
             }
 
-            var identity = principal.FindFirst("http://schemas.microsoft.com/identity/claims/objectidentifier");
-            return identity?.Value;
+            return FirstValue(principal, "http://schemas.microsoft.com/identity/claims/objectidentifier") ??
+                   FirstValue(principal, "oid");
         }
+
+        /// <summary>
+        /// Retrieves the user's object identifier as a <see cref="Guid"/>, read as <see cref="GetIdentity(ClaimsPrincipal)"/> does.
+        /// </summary>
+        /// <returns>The object identifier, or <see langword="null"/> when the claim is missing or not a GUID.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="principal"/> is <see langword="null"/>.</exception>
+        public Guid? GetObjectId()
+            => Guid.TryParse(principal.GetIdentity(), out var objectId)
+                ? objectId
+                : null;
 
         /// <summary>
         /// Retrieves the display name of the user from the <c>name</c> claim, e.g. "Jane Doe" in a Microsoft Entra ID token.
