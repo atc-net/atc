@@ -4603,7 +4603,22 @@
      - GetIndividualValuesFromEnum(bool includeDefault = True)
      - GetIndividualValuesFromFlagEnum(bool includeDefault = True)
      - GetName(Enum enumeration)
+     - GetNameDifferences(bool ignoreCase = True)
      - GetValueFromDescription(string description)
+- [EnumNameDifferences](Atc.Helpers.md#enumnamedifferences)
+  -  Properties
+     - HasDifferences
+     - OnlyInSource
+     - OnlyInTarget
+     - SourceType
+     - TargetType
+  -  Methods
+     - <Clone>$()
+     - Deconstruct(out Type SourceType, out Type TargetType, out IReadOnlyList`1 OnlyInSource, out IReadOnlyList`1 OnlyInTarget)
+     - Equals(EnumNameDifferences other)
+     - Equals(object obj)
+     - GetHashCode()
+     - ToString()
 - [FileHelper](Atc.Helpers.md#filehelper)
   -  Static Fields
      - string[] LineBreaks

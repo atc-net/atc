@@ -1398,6 +1398,27 @@ Enumeration Helper: EnumHelper.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`enumeration`&nbsp;&nbsp;-&nbsp;&nbsp;The enumeration.<br />
+#### GetNameDifferences
+>```csharp
+>EnumNameDifferences GetNameDifferences(bool ignoreCase = True)
+>```
+><b>Summary:</b> Finds the names that two enum types do not share. Use it in a unit test as a safety net for name-based mapping with `MapTo`, so adding a value to one enum and not the other fails the build instead of throwing at run time.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCase`&nbsp;&nbsp;-&nbsp;&nbsp;if set to , names that differ only in case match, as in MapTo.<br />
+>
+><b>Returns:</b> The names found in only one of the two enums; both lists are empty when the names match.
+>
+><b>Remarks:</b> Only names are compared, not numeric values. Leave `ignoreCase` set to match how `MapTo` compares names.
+>
+><b>Code example:</b>
+>```csharp
+> var differences = EnumHelper.GetNameDifferences<PetType, ApiPetType>();
+> Assert.False(differences.HasDifferences, differences.ToString());
+>
+> // When the target may have extra values, check one direction only:
+> Assert.Empty(differences.OnlyInSource);
+>```
 #### GetValueFromDescription
 >```csharp
 >T GetValueFromDescription(string description)
@@ -1408,6 +1429,72 @@ Enumeration Helper: EnumHelper.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`description`&nbsp;&nbsp;-&nbsp;&nbsp;The description.<br />
 >
 ><b>Returns:</b> The associated enumeration value.
+
+<br />
+
+## EnumNameDifferences
+The names that two enum types do not share, as found by `Atc.Helpers.EnumHelper.GetNameDifferences``2(System.Boolean)`.
+
+>```csharp
+>public class EnumNameDifferences : IEquatable<EnumNameDifferences>
+>```
+
+### Properties
+
+#### HasDifferences
+>```csharp
+>HasDifferences
+>```
+><b>Summary:</b> Gets a value indicating whether either enum has a name the other lacks.
+#### OnlyInSource
+>```csharp
+>OnlyInSource
+>```
+><b>Summary:</b> The names of `SourceType` with no match in `TargetType`, in declaration order: the values that `MapTo` cannot map from source to target.
+#### OnlyInTarget
+>```csharp
+>OnlyInTarget
+>```
+><b>Summary:</b> The names of `TargetType` with no match in `SourceType`, in declaration order: the values that `MapTo` cannot map back from target to source.
+#### SourceType
+>```csharp
+>SourceType
+>```
+><b>Summary:</b> The first enum type, typically the one values are mapped from.
+#### TargetType
+>```csharp
+>TargetType
+>```
+><b>Summary:</b> The second enum type, typically the one values are mapped to.
+### Methods
+
+#### <Clone>$
+>```csharp
+>EnumNameDifferences <Clone>$()
+>```
+#### Deconstruct
+>```csharp
+>void Deconstruct(out Type SourceType, out Type TargetType, out IReadOnlyList`1 OnlyInSource, out IReadOnlyList`1 OnlyInTarget)
+>```
+#### Equals
+>```csharp
+>bool Equals(object obj)
+>```
+#### Equals
+>```csharp
+>bool Equals(EnumNameDifferences other)
+>```
+#### GetHashCode
+>```csharp
+>int GetHashCode()
+>```
+#### ToString
+>```csharp
+>string ToString()
+>```
+><b>Summary:</b> Describes the differences, for use as an assertion message.
+>
+><b>Returns:</b> For example "Only in PetType: None. Only in ApiPetType: Unknown.", or a sentence saying the names match.
 
 <br />
 

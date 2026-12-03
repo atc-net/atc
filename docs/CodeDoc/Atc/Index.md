@@ -102,6 +102,7 @@
 - [DirectoryInfoHelper](Atc.Helpers.md#directoryinfohelper)
 - [DropDownFirstItemTypeHelper](Atc.Helpers.md#dropdownfirstitemtypehelper)
 - [EnumHelper](Atc.Helpers.md#enumhelper)
+- [EnumNameDifferences](Atc.Helpers.md#enumnamedifferences)
 - [FileHelper](Atc.Helpers.md#filehelper)
 - [FileHelper&lt;T&gt;](Atc.Helpers.md#filehelper&lt;t&gt;)
 - [FileSystemTransaction](Atc.Helpers.md#filesystemtransaction)
