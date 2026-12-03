@@ -17,54 +17,62 @@ public static class HttpRequestExExtensions
         /// Retrieves the raw body as a string from the Request.Body stream.
         /// </summary>
         /// <remarks>
-        /// The body is buffered and read from the start, so this also works after model binding has read it,
-        /// and the stream is rewound afterwards so later readers start from the beginning too.
+        /// The body is buffered and read from the start, and the stream is rewound afterwards so later readers
+        /// (such as model binding) start from the beginning too. To read the body after model binding has read it,
+        /// buffering must have been turned on before binding, e.g. with <c>request.EnableBuffering()</c> in a
+        /// middleware: a server request body can only be read once, so an unbuffered body that has already been
+        /// read cannot be read again.
         /// </remarks>
         /// <param name="encoding">The encoding to use for reading the stream. Defaults to UTF8 if not specified.</param>
         /// <returns>A task representing the asynchronous operation, containing the request body as a string.</returns>
+        /// <exception cref="InvalidOperationException">
+        /// The body was read before buffering was turned on, so fewer bytes are left than the request's Content-Length.
+        /// </exception>
         public async Task<string> GetRawBodyStringAsync(
             Encoding? encoding = null)
         {
             ArgumentNullException.ThrowIfNull(request);
 
-            encoding ??= Encoding.UTF8;
-
-            // Allow the body to be read more than once so downstream model binding still works,
-            // and start from the beginning in case model binding has already read it.
-            request.EnableBuffering();
-            request.Body.Position = 0;
-
-            string body;
-            using (var reader = new StreamReader(request.Body, encoding, leaveOpen: true))
-            {
-                body = await reader.ReadToEndAsync();
-            }
-
-            // Rewind so subsequent reads (e.g. model binding) start from the beginning.
-            request.Body.Position = 0;
-
-            return body;
+            var bytes = await request.GetRawBodyBytesAsync();
+            using var stream = new MemoryStream(bytes, writable: false);
+            using var reader = new StreamReader(stream, encoding ?? Encoding.UTF8);
+            return await reader.ReadToEndAsync();
         }
 
         /// <summary>
         /// Retrieves the raw body as a byte array from the Request.Body stream.
         /// </summary>
         /// <remarks>
-        /// The body is buffered and read from the start, so this also works after model binding has read it,
-        /// and the stream is rewound afterwards so later readers start from the beginning too.
+        /// The body is buffered and read from the start, and the stream is rewound afterwards so later readers
+        /// (such as model binding) start from the beginning too. To read the body after model binding has read it,
+        /// buffering must have been turned on before binding, e.g. with <c>request.EnableBuffering()</c> in a
+        /// middleware: a server request body can only be read once, so an unbuffered body that has already been
+        /// read cannot be read again.
         /// </remarks>
         /// <returns>A task representing the asynchronous operation, containing the request body as a byte array.</returns>
+        /// <exception cref="InvalidOperationException">
+        /// The body was read before buffering was turned on, so fewer bytes are left than the request's Content-Length.
+        /// </exception>
         public async Task<byte[]> GetRawBodyBytesAsync()
         {
             ArgumentNullException.ThrowIfNull(request);
 
+            var wasBuffered = request.Body.CanSeek;
             request.EnableBuffering();
             request.Body.Position = 0;
 
             using var ms = new MemoryStream(2048);
-            await request.Body.CopyToAsync(ms);
-
+            await request.Body.CopyToAsync(ms, request.HttpContext.RequestAborted);
             request.Body.Position = 0;
+
+            if (!wasBuffered &&
+                request.ContentLength is { } contentLength &&
+                ms.Length < contentLength)
+            {
+                throw new InvalidOperationException(
+                    $"The request body was read before buffering was turned on: {ms.Length} of {contentLength} bytes are left. Call request.EnableBuffering() before model binding, e.g. in a middleware.");
+            }
+
             return ms.ToArray();
         }
     }
