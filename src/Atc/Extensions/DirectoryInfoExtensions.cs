@@ -266,5 +266,100 @@ public static class DirectoryInfoExtensions
 
             return new FileInfo(Path.Combine(directoryInfo.FullName, file));
         }
+
+        /// <summary>
+        /// Deletes the files that a retention policy does not keep, such as all but the 10 newest logs, or exports
+        /// older than 30 days. Set <see cref="FileRetentionPolicy.DryRun"/> to see what would be deleted first.
+        /// </summary>
+        /// <remarks>
+        /// A file that cannot be deleted, for example because it is in use, is reported in
+        /// <see cref="FileRetentionResult.Failed"/> and the sweep goes on. Cancelling stops before the next deletion;
+        /// files already deleted stay deleted.
+        /// </remarks>
+        /// <param name="policy">Which files to keep and which to delete.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The files deleted, kept and failed.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="directoryInfo"/> or <paramref name="policy"/> is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentException">
+        /// Neither <see cref="FileRetentionPolicy.KeepNewest"/> nor <see cref="FileRetentionPolicy.MaxAge"/> is set,
+        /// a count or age is negative, or the search pattern is empty.
+        /// </exception>
+        /// <exception cref="DirectoryNotFoundException">The directory does not exist.</exception>
+        /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was cancelled.</exception>
+        public FileRetentionResult ApplyRetention(
+            FileRetentionPolicy policy,
+            CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(directoryInfo);
+            ArgumentNullException.ThrowIfNull(policy);
+            ValidateRetentionPolicy(policy);
+
+            var now = DateTime.UtcNow;
+            var deleted = new List<FileInfo>();
+            var kept = new List<FileInfo>();
+            var failed = new List<FileRetentionFailure>();
+            var groups = directoryInfo
+                .EnumerateFiles(policy.SearchPattern, policy.Recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly)
+                .GroupBy(x => policy.GroupBy?.Invoke(x) ?? string.Empty, StringComparer.Ordinal);
+
+            foreach (var group in groups)
+            {
+                var rank = 0;
+                foreach (var file in group
+                             .OrderByDescending(x => x.LastWriteTimeUtc)
+                             .ThenByDescending(x => x.FullName, StringComparer.Ordinal))
+                {
+                    var delete = rank >= policy.KeepAtLeast &&
+                                 ((policy.KeepNewest.HasValue && rank >= policy.KeepNewest.Value) ||
+                                  (policy.MaxAge.HasValue && now - file.LastWriteTimeUtc > policy.MaxAge.Value));
+                    rank++;
+
+                    if (!delete)
+                    {
+                        kept.Add(file);
+                        continue;
+                    }
+
+                    cancellationToken.ThrowIfCancellationRequested();
+                    if (policy.DryRun)
+                    {
+                        deleted.Add(file);
+                        continue;
+                    }
+
+                    try
+                    {
+                        file.Delete();
+                        deleted.Add(file);
+                    }
+                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                    {
+                        failed.Add(new FileRetentionFailure(file, ex));
+                    }
+                }
+            }
+
+            return new FileRetentionResult(deleted, kept, failed, policy.DryRun);
+        }
+    }
+
+    private static void ValidateRetentionPolicy(FileRetentionPolicy policy)
+    {
+        if (string.IsNullOrEmpty(policy.SearchPattern))
+        {
+            throw new ArgumentException("The search pattern must not be empty.", nameof(policy));
+        }
+
+        if (policy.KeepNewest is null && policy.MaxAge is null)
+        {
+            throw new ArgumentException("Set KeepNewest, MaxAge or both; otherwise the policy keeps every file.", nameof(policy));
+        }
+
+        if (policy.KeepNewest < 0 ||
+            policy.KeepAtLeast < 0 ||
+            policy.MaxAge < TimeSpan.Zero)
+        {
+            throw new ArgumentException("KeepNewest, KeepAtLeast and MaxAge must not be negative.", nameof(policy));
+        }
     }
 }
