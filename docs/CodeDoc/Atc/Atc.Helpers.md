@@ -1100,6 +1100,19 @@ DateTimeHelper.
             <br />
 >
 ><b>Returns:</b> <see langword="true" /> if the parsing was successful; otherwise, <see langword="false" />.
+#### TryValidateRange
+>```csharp
+>bool TryValidateRange(DateTime? from, DateTime? to, TimeSpan? maxWindow, out string errorMessage)
+>```
+><b>Summary:</b> Checks an optional `from`/`to` pair, such as the query parameters of a search: both or neither must be given, `from` must not be after `to`, and the span between them must not be longer than `maxWindow`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`from`&nbsp;&nbsp;-&nbsp;&nbsp;The start of the range, or .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`to`&nbsp;&nbsp;-&nbsp;&nbsp;The end of the range, or .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxWindow`&nbsp;&nbsp;-&nbsp;&nbsp;The longest allowed span; no limit when .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`errorMessage`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns , what is wrong; otherwise, .<br />
+>
+><b>Returns:</b> <see langword="true" /> if the range is valid or both ends are missing; otherwise, <see langword="false" />.
 
 <br />
 
@@ -1228,6 +1241,19 @@ DateTimeOffsetHelper.
             <br />
 >
 ><b>Returns:</b> <see langword="true" /> if the parsing was successful; otherwise, <see langword="false" />.
+#### TryValidateRange
+>```csharp
+>bool TryValidateRange(DateTimeOffset? from, DateTimeOffset? to, TimeSpan? maxWindow, out string errorMessage)
+>```
+><b>Summary:</b> Checks an optional `from`/`to` pair, such as the query parameters of a search: both or neither must be given, `from` must not be after `to`, and the span between them must not be longer than `maxWindow`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`from`&nbsp;&nbsp;-&nbsp;&nbsp;The start of the range, or .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`to`&nbsp;&nbsp;-&nbsp;&nbsp;The end of the range, or .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxWindow`&nbsp;&nbsp;-&nbsp;&nbsp;The longest allowed span; no limit when .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`errorMessage`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns , what is wrong; otherwise, .<br />
+>
+><b>Returns:</b> <see langword="true" /> if the range is valid or both ends are missing; otherwise, <see langword="false" />.
 
 <br />
 
@@ -2248,6 +2274,71 @@ Helper methods for creating `System.Guid` values.
 >var id = GuidHelper.CreateDeterministic("device", "123");
 >// Always 9174bb27-8d27-375a-3046-9518b6264ddc
 >```
+
+<br />
+
+## HmacSignatureHelper
+Computes and checks HMAC signatures written as hex, such as the signature header of a webhook (for example `X-Hub-Signature-256: sha256=5c1f...`).
+><b>Remarks:</b> Checking compares in constant time, so the time taken does not reveal how much of a forged signature was right.
+
+>```csharp
+>public static class HmacSignatureHelper
+>```
+
+### Static Methods
+
+#### ComputeHexSignature
+>```csharp
+>string ComputeHexSignature(HmacAlgorithm algorithm, byte[] payload, byte[] key)
+>```
+><b>Summary:</b> Computes the HMAC of `payload` with `key`, as lower-case hex.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`algorithm`&nbsp;&nbsp;-&nbsp;&nbsp;The hash function.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`payload`&nbsp;&nbsp;-&nbsp;&nbsp;The signed bytes, such as the raw request body.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The shared secret.<br />
+>
+><b>Returns:</b> The signature as lower-case hex, without a prefix.
+#### ComputeHexSignature
+>```csharp
+>string ComputeHexSignature(HmacAlgorithm algorithm, string payload, string key)
+>```
+><b>Summary:</b> Computes the HMAC of a text payload with a text key, both encoded as UTF-8, as lower-case hex.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`algorithm`&nbsp;&nbsp;-&nbsp;&nbsp;The hash function.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`payload`&nbsp;&nbsp;-&nbsp;&nbsp;The signed text, such as the raw request body.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The shared secret.<br />
+>
+><b>Returns:</b> The signature as lower-case hex, without a prefix.
+#### IsValidHexSignature
+>```csharp
+>bool IsValidHexSignature(HmacAlgorithm algorithm, string signature, byte[] payload, byte[] key, string prefix = null)
+>```
+><b>Summary:</b> Checks a hex signature against the HMAC of `payload` with `key`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`algorithm`&nbsp;&nbsp;-&nbsp;&nbsp;The hash function.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`signature`&nbsp;&nbsp;-&nbsp;&nbsp;The received signature, in upper- or lower-case hex, with  in front when one is given.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`payload`&nbsp;&nbsp;-&nbsp;&nbsp;The signed bytes exactly as received, such as the raw request body.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The shared secret.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`prefix`&nbsp;&nbsp;-&nbsp;&nbsp;Text in front of the hex that must be present, such as "sha256="; matched case-insensitively.<br />
+>
+><b>Returns:</b> <see langword="true" /> if the signature matches; otherwise, <see langword="false" />, also when it is missing, lacks the prefix, or is not valid hex.
+#### IsValidHexSignature
+>```csharp
+>bool IsValidHexSignature(HmacAlgorithm algorithm, string signature, string payload, string key, string prefix = null)
+>```
+><b>Summary:</b> Checks a hex signature against the HMAC of a text payload with a text key, both encoded as UTF-8.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`algorithm`&nbsp;&nbsp;-&nbsp;&nbsp;The hash function.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`signature`&nbsp;&nbsp;-&nbsp;&nbsp;The received signature, in upper- or lower-case hex, with  in front when one is given.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`payload`&nbsp;&nbsp;-&nbsp;&nbsp;The signed text exactly as received, such as the raw request body.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`key`&nbsp;&nbsp;-&nbsp;&nbsp;The shared secret.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`prefix`&nbsp;&nbsp;-&nbsp;&nbsp;Text in front of the hex that must be present, such as "sha256="; matched case-insensitively.<br />
+>
+><b>Returns:</b> <see langword="true" /> if the signature matches; otherwise, <see langword="false" />, also when it is missing, lacks the prefix, or is not valid hex.
 
 <br />
 
@@ -3372,6 +3463,116 @@ Provides utility methods for parsing and validating numeric string values across
 
 <br />
 
+## PollResult&lt;T&gt;
+The outcome of `Atc.Helpers.PollingHelper.PollUntilAsync``1(System.Func{System.Threading.CancellationToken,System.Threading.Tasks.Task{``0}},System.Func{``0,System.Boolean},System.TimeSpan,System.TimeSpan,System.IProgress{``0},System.Threading.CancellationToken)`.
+
+>```csharp
+>public class PollResult&lt;T&gt; : IEquatable<PollResult<T>>
+>```
+
+### Properties
+
+#### Attempts
+>```csharp
+>Attempts
+>```
+><b>Summary:</b> How many times the value was fetched.
+#### Elapsed
+>```csharp
+>Elapsed
+>```
+><b>Summary:</b> How long the polling took.
+#### IsCompleted
+>```csharp
+>IsCompleted
+>```
+><b>Summary:</b> <see langword="true" /> if the last value was final; <see langword="false" /> if the timeout passed first.
+#### IsTimedOut
+>```csharp
+>IsTimedOut
+>```
+><b>Summary:</b> Gets a value indicating whether the timeout passed before the value became final.
+#### Value
+>```csharp
+>Value
+>```
+><b>Summary:</b> The last value fetched: the final value, or the latest one seen before the timeout.
+### Methods
+
+#### <Clone>$
+>```csharp
+>PollResult<T> <Clone>$()
+>```
+#### Deconstruct
+>```csharp
+>void Deconstruct(out bool IsCompleted, out T Value, out int Attempts, out TimeSpan Elapsed)
+>```
+#### Equals
+>```csharp
+>bool Equals(object obj)
+>```
+#### Equals
+>```csharp
+>bool Equals(PollResult<T> other)
+>```
+#### GetHashCode
+>```csharp
+>int GetHashCode()
+>```
+#### ToString
+>```csharp
+>string ToString()
+>```
+
+<br />
+
+## PollingHelper
+Polls an operation until it reports a final state, for example a long-running job, an export or a device command that is started with one call and checked with another.
+
+>```csharp
+>public static class PollingHelper
+>```
+
+### Static Methods
+
+#### PollUntilAsync
+>```csharp
+>Task<PollResult<T>> PollUntilAsync(Func<CancellationToken, Task<T>> fetch, Func<T, bool> isTerminal, TimeSpan interval, TimeSpan timeout, IProgress<T> progress = null, CancellationToken cancellationToken = null)
+>```
+><b>Summary:</b> Calls `fetch` until `isTerminal` accepts the value or `timeout` passes, waiting `interval` between calls.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fetch`&nbsp;&nbsp;-&nbsp;&nbsp;Fetches the current value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`isTerminal`&nbsp;&nbsp;-&nbsp;&nbsp;Returns  when the value is final, such as Succeeded or Failed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`interval`&nbsp;&nbsp;-&nbsp;&nbsp;How long to wait between calls; zero or more.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeout`&nbsp;&nbsp;-&nbsp;&nbsp;How long to poll in total, or  to poll until the value is final.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`progress`&nbsp;&nbsp;-&nbsp;&nbsp;Receives every fetched value, final or not; for example to show the progress of a job.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;The cancellation token.<br />
+>
+><b>Returns:</b> The last value and whether it was final; see `Atc.Helpers.PollResult`1`.
+>
+><b>Remarks:</b> The first call is made at once. When the timeout is near, the last wait is shortened so that one final call is made at the deadline. An exception from `fetch` ends the polling and is passed on; combine it with a retry policy if failed calls should be retried.
+#### PollUntilAsync
+>```csharp
+>Task<PollResult<T>> PollUntilAsync(Func<CancellationToken, Task<T>> fetch, Func<T, bool> isTerminal, TimeSpan interval, TimeSpan timeout, TimeProvider timeProvider, IProgress<T> progress = null, CancellationToken cancellationToken = null)
+>```
+><b>Summary:</b> Calls `fetch` until `isTerminal` accepts the value or `timeout` passes, waiting `interval` between calls, measured with `timeProvider` so tests can control the clock.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fetch`&nbsp;&nbsp;-&nbsp;&nbsp;Fetches the current value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`isTerminal`&nbsp;&nbsp;-&nbsp;&nbsp;Returns  when the value is final, such as Succeeded or Failed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`interval`&nbsp;&nbsp;-&nbsp;&nbsp;How long to wait between calls; zero or more.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeout`&nbsp;&nbsp;-&nbsp;&nbsp;How long to poll in total, or  to poll until the value is final.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeProvider`&nbsp;&nbsp;-&nbsp;&nbsp;The clock used for waiting and for measuring the timeout.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`progress`&nbsp;&nbsp;-&nbsp;&nbsp;Receives every fetched value, final or not.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;The cancellation token.<br />
+>
+><b>Returns:</b> The last value and whether it was final; see `Atc.Helpers.PollResult`1`.
+>
+><b>Remarks:</b> The first call is made at once. When the timeout is near, the last wait is shortened so that one final call is made at the deadline. An exception from `fetch` ends the polling and is passed on.
+
+<br />
+
 ## ProcessExecutionResult
 Represents the result of a process execution, including success status, output, and timeout information.
 
@@ -3629,6 +3830,28 @@ Provides utility methods for executing external processes, managing process life
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`executableName`&nbsp;&nbsp;-&nbsp;&nbsp;The executable's name (e.g. git), or a rooted path.<br />
 >
 ><b>Returns:</b> The executable file; for a rooted path the file itself when it exists. <see langword="null" /> when it is not found.
+#### GetRunningProcesses
+>```csharp
+>IReadOnlyList<Process> GetRunningProcesses(FileInfo fileInfo)
+>```
+><b>Summary:</b> Gets the running processes that were started from the given executable file.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The executable file.<br />
+>
+><b>Returns:</b> The matching processes; empty when none is running.
+>
+><b>Remarks:</b> Processes are matched by name first, then by the full path of their main module. Processes whose path cannot be read, for example ones owned by another user, are left out. The caller owns the returned processes and should dispose them.
+#### IsRunning
+>```csharp
+>bool IsRunning(FileInfo fileInfo)
+>```
+><b>Summary:</b> Determines whether a process started from the given executable file is running.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileInfo`&nbsp;&nbsp;-&nbsp;&nbsp;The executable file.<br />
+>
+><b>Returns:</b> <see langword="true" /> if at least one such process is running; otherwise, <see langword="false" />.
 #### KillById
 >```csharp
 >ValueTuple<bool, string> KillById(int processId, int timeoutInSec = 30)
@@ -3781,6 +4004,144 @@ RegionInfoHelper.
 
 <br />
 
+## RetryDelaySchedule
+Says how long to wait before each retry of a failed operation, for example a message that could not be delivered.
+><b>Remarks:</b> Attempts are counted from 1: `Atc.Helpers.RetryDelaySchedule.GetDelay(System.Int32)` with 1 gives the wait after the first failure. Past the end of the list the last delay is used again, and every delay is capped by `Atc.Helpers.RetryDelaySchedule.MaxDelay`.
+<b>Code example:</b>
+>```csharp
+> var schedule = new RetryDelaySchedule([TimeSpan.FromSeconds(10), TimeSpan.FromMinutes(1), TimeSpan.FromMinutes(10)]);
+> schedule.GetDelay(1); // 10 seconds
+> schedule.GetDelay(5); // 10 minutes
+>
+> var exponential = RetryDelaySchedule.Exponential(TimeSpan.FromSeconds(1), count: 10, maxDelay: TimeSpan.FromMinutes(1));
+>```
+
+>```csharp
+>public class RetryDelaySchedule
+>```
+
+### Static Methods
+
+#### Exponential
+>```csharp
+>RetryDelaySchedule Exponential(TimeSpan initialDelay, int count, double factor = 2, TimeSpan? maxDelay = null)
+>```
+><b>Summary:</b> Creates a schedule whose delays grow by `factor` each time: `initialDelay`, `initialDelay` x factor, x factor², and so on.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`initialDelay`&nbsp;&nbsp;-&nbsp;&nbsp;The wait after the first failure.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`count`&nbsp;&nbsp;-&nbsp;&nbsp;How many different delays to make; later attempts reuse the last one.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`factor`&nbsp;&nbsp;-&nbsp;&nbsp;How much each delay grows; 2 doubles it.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`maxDelay`&nbsp;&nbsp;-&nbsp;&nbsp;The longest wait; no cap when .<br />
+>
+><b>Returns:</b> The schedule.
+### Properties
+
+#### Delays
+>```csharp
+>Delays
+>```
+><b>Summary:</b> Gets the wait before each retry, in order.
+#### MaxDelay
+>```csharp
+>MaxDelay
+>```
+><b>Summary:</b> Gets the longest wait, or <see langword="null" /> when there is no cap.
+### Methods
+
+#### GetDelay
+>```csharp
+>TimeSpan GetDelay(int attempt)
+>```
+><b>Summary:</b> Gets the wait after the given failed attempt.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attempt`&nbsp;&nbsp;-&nbsp;&nbsp;How many attempts have failed so far, from 1.<br />
+>
+><b>Returns:</b> The wait before the next attempt.
+#### GetNextAttemptAt
+>```csharp
+>DateTimeOffset GetNextAttemptAt(int attempt, DateTimeOffset failedAt)
+>```
+><b>Summary:</b> Gets when to make the next attempt, counted from when the given attempt failed.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attempt`&nbsp;&nbsp;-&nbsp;&nbsp;How many attempts have failed so far, from 1.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`failedAt`&nbsp;&nbsp;-&nbsp;&nbsp;When the last attempt failed.<br />
+>
+><b>Returns:</b> When to try again.
+#### GetNextAttemptAt
+>```csharp
+>DateTimeOffset GetNextAttemptAt(int attempt, TimeProvider timeProvider)
+>```
+><b>Summary:</b> Gets when to make the next attempt, counted from now on the given clock.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`attempt`&nbsp;&nbsp;-&nbsp;&nbsp;How many attempts have failed so far, from 1.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeProvider`&nbsp;&nbsp;-&nbsp;&nbsp;The clock; a fake clock in tests.<br />
+>
+><b>Returns:</b> When to try again.
+
+<br />
+
+## SearchFilter
+A single-value search filter, normalized and classified by `Atc.Helpers.SearchQueryHelper.ParseFilter(System.String,System.IFormatProvider,System.Char)`.
+
+>```csharp
+>public class SearchFilter : IEquatable<SearchFilter>
+>```
+
+### Properties
+
+#### Identifier
+>```csharp
+>Identifier
+>```
+><b>Summary:</b> The GUID when `Type` is `Atc.SearchFilterType.Identifier`; otherwise, <see langword="null" />.
+#### Number
+>```csharp
+>Number
+>```
+><b>Summary:</b> The number when `Type` is `Atc.SearchFilterType.Number`; otherwise, <see langword="null" />.
+#### Text
+>```csharp
+>Text
+>```
+><b>Summary:</b> The normalized filter text; <see langword="null" /> when `Type` is `Atc.SearchFilterType.None`.
+#### Type
+>```csharp
+>Type
+>```
+><b>Summary:</b> What the filter holds.
+### Methods
+
+#### <Clone>$
+>```csharp
+>SearchFilter <Clone>$()
+>```
+#### Deconstruct
+>```csharp
+>void Deconstruct(out SearchFilterType Type, out string Text, out Guid? Identifier, out decimal? Number)
+>```
+#### Equals
+>```csharp
+>bool Equals(object obj)
+>```
+#### Equals
+>```csharp
+>bool Equals(SearchFilter other)
+>```
+#### GetHashCode
+>```csharp
+>int GetHashCode()
+>```
+#### ToString
+>```csharp
+>string ToString()
+>```
+
+<br />
+
 ## SearchQueryHelper
 Splits a free-text search, as a user types it into a search box, into terms that a list or a database query can match against.
 ><b>Remarks:</b> The rules:<br><list type="bullet"> <item> <description>The search is trimmed; a blank search has no terms.</description> </item> <item> <description>Outside quotes, the text splits into words on white space and `Atc.Helpers.SearchQueryOptions.WordSeparators`.</description> </item> <item> <description>Text in double quotes is one phrase; an unclosed quote runs to the end, so a half-typed phrase still works. Inside a phrase, white space and `Atc.Helpers.SearchQueryOptions.PhraseSeparators` fold into single spaces.</description> </item> <item> <description>A full GUID, quoted or not, is a `Atc.SearchTermType.Identifier` term (unless `Atc.Helpers.SearchQueryOptions.DetectGuids` is off); part of a GUID is an ordinary word.</description> </item> </list> The helper only parses; how terms match is up to the caller. A common choice is that every term must match: a word anywhere in a text, a phrase as whole words of one text, and a GUID as an exact identifier.
@@ -3791,6 +4152,17 @@ Splits a free-text search, as a user types it into a search box, into terms that
 
 ### Static Methods
 
+#### NormalizeFilter
+>```csharp
+>string NormalizeFilter(string filter, char wildcard = *)
+>```
+><b>Summary:</b> Cleans up a single-value search filter: trims it, drops the wildcard characters users often type at either end (`*pump*` becomes `pump`), and folds runs of white space into single spaces.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`filter`&nbsp;&nbsp;-&nbsp;&nbsp;The filter as typed; may be .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`wildcard`&nbsp;&nbsp;-&nbsp;&nbsp;The wildcard character to drop at either end.<br />
+>
+><b>Returns:</b> The cleaned filter, or <see langword="null" /> when nothing is left.
 #### Parse
 >```csharp
 >IReadOnlyList<SearchTerm> Parse(string search, SearchQueryOptions options = null)
@@ -3808,6 +4180,21 @@ Splits a free-text search, as a user types it into a search box, into terms that
 >SearchQueryHelper.Parse("\"Main Street 8\" Springfield");
 >// [ Phrase "Main Street 8", Word "Springfield" ]
 >```
+#### ParseFilter
+>```csharp
+>SearchFilter ParseFilter(string filter, IFormatProvider formatProvider, char wildcard = *)
+>```
+><b>Summary:</b> Normalizes a single-value search filter (see `Atc.Helpers.SearchQueryHelper.NormalizeFilter(System.String,System.Char)`) and finds what it holds: nothing, an identifier (GUID), a number or other text, so a query can match it against the right columns.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`filter`&nbsp;&nbsp;-&nbsp;&nbsp;The filter as typed; may be .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`formatProvider`&nbsp;&nbsp;-&nbsp;&nbsp;
+            How numbers are written: the user's culture for a filter typed in a user interface, so 1,5 reads as one
+            and a half in Danish, or  for a filter from an API.
+            <br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`wildcard`&nbsp;&nbsp;-&nbsp;&nbsp;The wildcard character to drop at either end.<br />
+>
+><b>Returns:</b> The classified filter.
 
 <br />
 
@@ -3883,6 +4270,86 @@ Represents one term of a free-text search, as parsed by `Atc.Helpers.SearchQuery
 >```csharp
 >string ToString()
 >```
+
+<br />
+
+## SelfSignedCertificateOptions
+What to put in a self-signed certificate made by `Atc.Helpers.X509CertificateHelper.CreateSelfSigned(Atc.Helpers.SelfSignedCertificateOptions,System.TimeProvider)`.
+><b>Remarks:</b> The defaults make a one-year TLS certificate with a 2048-bit RSA key, usable for both server and client authentication.
+
+>```csharp
+>public class SelfSignedCertificateOptions
+>```
+
+### Static Fields
+
+#### ClientAuthenticationOid
+>```csharp
+>string ClientAuthenticationOid
+>```
+><b>Summary:</b> The object identifier of the client authentication extended key usage (TLS client).
+#### ServerAuthenticationOid
+>```csharp
+>string ServerAuthenticationOid
+>```
+><b>Summary:</b> The object identifier of the server authentication extended key usage (TLS server).
+### Properties
+
+#### DnsNames
+>```csharp
+>DnsNames
+>```
+><b>Summary:</b> Gets the DNS names to put in the subject alternative name extension, such as `localhost`.
+#### EnhancedKeyUsageOids
+>```csharp
+>EnhancedKeyUsageOids
+>```
+><b>Summary:</b> Gets the object identifiers of the extended key usages; server and client authentication by default. Clear the list to leave the extension out.
+#### HashAlgorithm
+>```csharp
+>HashAlgorithm
+>```
+><b>Summary:</b> Gets or sets the hash algorithm of the signature; SHA-256 by default.
+#### IPAddresses
+>```csharp
+>IPAddresses
+>```
+><b>Summary:</b> Gets the IP addresses to put in the subject alternative name extension.
+#### IsCertificateAuthority
+>```csharp
+>IsCertificateAuthority
+>```
+><b>Summary:</b> Gets or sets a value indicating whether the certificate is a certificate authority that may sign others.
+#### KeySize
+>```csharp
+>KeySize
+>```
+><b>Summary:</b> Gets or sets the key size in bits: 2048 or more for RSA (2048 by default); 256, 384 or 521 for ECDSA.
+#### KeyType
+>```csharp
+>KeyType
+>```
+><b>Summary:</b> Gets or sets the kind of key pair; `Atc.CertificateKeyType.Rsa` by default.
+#### KeyUsages
+>```csharp
+>KeyUsages
+>```
+><b>Summary:</b> Gets or sets what the key may be used for; digital signatures and key encipherment by default.
+#### NotBefore
+>```csharp
+>NotBefore
+>```
+><b>Summary:</b> Gets or sets when the certificate becomes valid; five minutes before it is made when <see langword="null" />, to allow for clock differences.
+#### SubjectName
+>```csharp
+>SubjectName
+>```
+><b>Summary:</b> Gets the distinguished name of the subject, such as `CN=my-service`.
+#### Validity
+>```csharp
+>Validity
+>```
+><b>Summary:</b> Gets or sets how long the certificate is valid, counted from `Atc.Helpers.SelfSignedCertificateOptions.NotBefore`; one year by default.
 
 <br />
 
@@ -4276,4 +4743,56 @@ Provides utility methods for comparing and handling version strings and Version 
 ><b>Returns:</b> True if the source version is newer than the destination version; otherwise, false.
 >
 ><b>Remarks:</b> If either Version object is null, or if they are equal, the method returns false.
+
+<br />
+
+## X509CertificateHelper
+Creates X.509 certificates, such as a self-signed certificate for local TLS or for client authentication between services in a test environment.
+
+>```csharp
+>public static class X509CertificateHelper
+>```
+
+### Static Methods
+
+#### CreateSelfSigned
+>```csharp
+>X509Certificate2 CreateSelfSigned(SelfSignedCertificateOptions options, TimeProvider timeProvider = null)
+>```
+><b>Summary:</b> Creates a self-signed certificate with a new key pair.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`options`&nbsp;&nbsp;-&nbsp;&nbsp;What to put in the certificate.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeProvider`&nbsp;&nbsp;-&nbsp;&nbsp;The clock for the default start of validity;  when .<br />
+>
+><b>Returns:</b> The certificate, with its private key.
+>
+><b>Remarks:</b> The certificate carries basic constraints, key usage, extended key usage (unless the list is empty), subject alternative names (when any are given), and subject and authority key identifiers. Export it with `ExportCertificatePem()`, `ExportPrivateKeyPem()` or `ExportToFilesAsync(...)`.
+
+<br />
+
+## ZipHelper
+Helpers for zip archives.
+
+>```csharp
+>public static class ZipHelper
+>```
+
+### Static Methods
+
+#### ExtractToCleanDirectoryAsync
+>```csharp
+>Task ExtractToCleanDirectoryAsync(FileInfo zipFile, DirectoryInfo targetDirectory, bool deleteZipAfter = False, CancellationToken cancellationToken = null)
+>```
+><b>Summary:</b> Extracts a zip archive into a folder that holds nothing else afterwards: anything already in the folder is deleted first, for example an older version of an unpacked package.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`zipFile`&nbsp;&nbsp;-&nbsp;&nbsp;The zip archive.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`targetDirectory`&nbsp;&nbsp;-&nbsp;&nbsp;The folder to extract into; created if missing.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`deleteZipAfter`&nbsp;&nbsp;-&nbsp;&nbsp;Whether to delete the archive once it has been extracted.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;Stops the extraction.<br />
+>
+><b>Returns:</b> A task that completes when the archive has been extracted.
+>
+><b>Remarks:</b> Entries whose path would land outside the folder are refused by the framework, which throws an `System.IO.IOException`.
 <hr /><div style='text-align: right'><i>Generated by MarkdownCodeDoc version 1.2</i></div>

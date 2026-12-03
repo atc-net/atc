@@ -16,6 +16,31 @@ Provides extension methods for the X509Certificate2 class.
 
 ### Static Methods
 
+#### ExportPrivateKeyPem
+>```csharp
+>string ExportPrivateKeyPem(this X509Certificate2 certificate)
+>```
+><b>Summary:</b> Exports the private key of the certificate as unencrypted PKCS#8 PEM text (`-----BEGIN PRIVATE KEY-----`), to go with `ExportCertificatePem()`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`certificate`&nbsp;&nbsp;-&nbsp;&nbsp;The X509Certificate2 object.<br />
+>
+><b>Returns:</b> The private key as PEM text.
+#### ExportToFilesAsync
+>```csharp
+>Task<IReadOnlyList<FileInfo>> ExportToFilesAsync(this X509Certificate2 certificate, DirectoryInfo directory, string fileName, CertificateExportFormats formats, string pfxPassword = null, CancellationToken cancellationToken = null)
+>```
+><b>Summary:</b> Writes the certificate, and optionally its private key, to files in a folder, named `fileName` plus the extension of each format (`.cer`, `.pem`, `.key`, `.pfx`). Existing files are replaced.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`certificate`&nbsp;&nbsp;-&nbsp;&nbsp;The X509Certificate2 object.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`directory`&nbsp;&nbsp;-&nbsp;&nbsp;The folder to write to; created if needed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fileName`&nbsp;&nbsp;-&nbsp;&nbsp;The file name without extension, such as my-service.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`formats`&nbsp;&nbsp;-&nbsp;&nbsp;Which files to write.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`pfxPassword`&nbsp;&nbsp;-&nbsp;&nbsp;The password of the .pfx file; none when .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`cancellationToken`&nbsp;&nbsp;-&nbsp;&nbsp;Stops the writing.<br />
+>
+><b>Returns:</b> The files written, in the order of `Atc.CertificateExportFormats`.
 #### GetNameIdentifier
 >```csharp
 >string GetNameIdentifier(this X509Certificate2 certificate)

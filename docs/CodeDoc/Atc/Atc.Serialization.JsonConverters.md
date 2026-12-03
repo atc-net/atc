@@ -224,6 +224,37 @@ JSON converter that converts numeric values to string representation and vice ve
 
 <br />
 
+## RawJsonStringJsonConverter
+JSON converter for a `System.String` property that holds a JSON document of its own, such as a stored message payload: a JSON object or array is written as JSON rather than as an escaped string, and any other text is written as a normal JSON string.
+><b>Remarks:</b> Reading takes a JSON string as its text, and any other JSON value (object, array, number, boolean) as its raw JSON text, so a value written by this converter reads back as the same JSON.
+<b>Code example:</b>
+>```csharp
+> public sealed class Message
+> {
+>     [JsonConverter(typeof(RawJsonStringJsonConverter))]
+>     public string Payload { get; set; } = "{\"id\":1}";
+> }
+>
+> // Serializes to {"Payload":{"id":1}} instead of {"Payload":"{\"id\":1}"}
+>```
+
+>```csharp
+>public class RawJsonStringJsonConverter : JsonConverter<string>
+>```
+
+### Methods
+
+#### Read
+>```csharp
+>string Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+>```
+#### Write
+>```csharp
+>void Write(Utf8JsonWriter writer, string value, JsonSerializerOptions options)
+>```
+
+<br />
+
 ## StringEnumMemberJsonConverterFactory
 Converter factory that handles every enum and nullable enum with the string-enum-member converters: a non-nullable enum is strict (`Atc.Serialization.JsonConverters.StringEnumMemberJsonConverter`1`), and a nullable enum is lenient (`Atc.Serialization.JsonConverters.LenientStringEnumMemberJsonConverter`1`) unless turned off.
 ><b>Remarks:</b> Lenient nullable enums suit clients of third-party APIs that may add enum values: declare the properties that can receive new values as nullable, and an unknown value becomes <see langword="null" /> instead of failing the whole response.

@@ -445,6 +445,16 @@ Extensions for the byte class.
 >string hex = ToHexWithPrefix(exampleBytes);
 >Console.WriteLine(hex); // Outputs: 0x1A, 0x2B, 0x3C
 >```
+#### ToSha256
+>```csharp
+>byte[] ToSha256(this byte[] value)
+>```
+><b>Summary:</b> Computes the SHA-256 hash of the bytes, for example to fingerprint a file or detect a changed payload.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The source byte array.<br />
+>
+><b>Returns:</b> The 32-byte hash.
 
 <br />
 
@@ -2796,6 +2806,19 @@ Extensions for the `System.Object` class.
 ><b>Returns:</b> <see langword="true" /> if no compared property differs, or both objects are <see langword="null" />; otherwise, <see langword="false" />.
 >
 ><b>Remarks:</b> Simple values (numbers, strings, enums, dates, `System.Guid` and other `System` value types) are compared with `System.Object.Equals(System.Object)`. Other objects are compared property by property, so an entity whose `Equals` compares only its id still shows a changed name. Lists and arrays are compared item by item in order, sets regardless of order, and dictionaries by key. Files and directories are compared by full path. Objects of different runtime types are not equivalent. Reference cycles are safe; span properties are skipped.<br>An excluded name skips that property at every depth (e.g. `"ETag"`); a dotted path skips one property (e.g. `"Address.Modified"`).
+#### MapViaJson
+>```csharp
+>TTarget MapViaJson(this object source, JsonSerializerOptions options = null)
+>```
+><b>Summary:</b> Copies the object into another type with the same shape by serializing it to JSON and reading that back as `TTarget`, for example a DTO defined again in another assembly.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The object to convert. Can be .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`options`&nbsp;&nbsp;-&nbsp;&nbsp;The serializer options for both directions; the defaults when .<br />
+>
+><b>Returns:</b> The copy.
+>
+><b>Remarks:</b> Properties are matched by their JSON names; properties the target does not have are dropped, and target properties missing from the source keep their defaults.
 #### ToStringNormalized
 >```csharp
 >string ToStringNormalized(this object value)
@@ -3549,6 +3572,20 @@ Extensions for the string class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >
 ><b>Returns:</b> An array whose elements contain the substrings from this instance that are delimited by one or more characters in separator.
+#### ToSha256Hex
+>```csharp
+>string ToSha256Hex(this string value, Encoding encoding = null, bool lowerCase = True)
+>```
+><b>Summary:</b> Computes the SHA-256 hash of the text as hex, for example as a cache key or to detect a changed value.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`encoding`&nbsp;&nbsp;-&nbsp;&nbsp;How to turn the text into bytes; UTF-8 by default.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`lowerCase`&nbsp;&nbsp;-&nbsp;&nbsp;if set to , the hex is lower case (the default); otherwise upper case.<br />
+>
+><b>Returns:</b> The 64-character hex hash.
+>
+><b>Remarks:</b> Not for passwords: use a slow, salted password hash for those.
 #### ToStream
 >```csharp
 >Stream ToStream(this string value)
@@ -4045,6 +4082,18 @@ StringHasIsExtensions.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the value parses to an integer in the range 1–65535; otherwise, <see langword="false" />.
+#### IsRemoteHost
+>```csharp
+>bool IsRemoteHost(this string value)
+>```
+><b>Summary:</b> Determines whether the value names another machine: an IP address that is remote (see `System.Net.IPAddressExtensions`), or a host name other than `localhost`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The value.<br />
+>
+><b>Returns:</b> <see langword="true" /> if the value is a remote IP address or a host name other than `localhost`; otherwise, <see langword="false" />, also when it is empty or not a valid address or host name.
+>
+><b>Remarks:</b> No DNS lookup is made, so any valid host name other than `localhost` (or a name under `.localhost`) counts as remote. IPv6 addresses may be written in square brackets.
 #### IsSentence
 >```csharp
 >bool IsSentence(this string value)
