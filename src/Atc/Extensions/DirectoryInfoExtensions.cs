@@ -295,8 +295,7 @@ public static class DirectoryInfoExtensions
             var deleted = new List<FileInfo>();
             var kept = new List<FileInfo>();
             var failed = new List<FileRetentionFailure>();
-            var groups = directoryInfo
-                .EnumerateFiles(policy.SearchPattern, policy.Recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly)
+            var groups = EnumerateRetentionFiles(directoryInfo, policy)
                 .GroupBy(x => policy.GroupBy?.Invoke(x) ?? string.Empty, StringComparer.Ordinal);
 
             foreach (var group in groups)
@@ -338,6 +337,31 @@ public static class DirectoryInfoExtensions
 
             return new FileRetentionResult(deleted, kept, failed, policy.DryRun);
         }
+    }
+
+    private static IEnumerable<FileInfo> EnumerateRetentionFiles(
+        DirectoryInfo directoryInfo,
+        FileRetentionPolicy policy)
+    {
+        var files = directoryInfo.EnumerateFiles(
+            policy.SearchPattern,
+            policy.Recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly);
+#if NET
+        return files;
+#else
+        // On .NET Framework the pattern also matches 8.3 short names, so "*.log" would match "app.logold"
+        // (short name APP~1.LOG). Check the long name too, so only files the pattern names are deleted.
+        if (policy.SearchPattern is "*" or "*.*")
+        {
+            return files;
+        }
+
+        var pattern = new Regex(
+            "^" + Regex.Escape(policy.SearchPattern).Replace("\\*", ".*").Replace("\\?", ".?") + "$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
+            TimeSpan.FromSeconds(1));
+        return files.Where(x => pattern.IsMatch(x.Name));
+#endif
     }
 
     private static void ValidateRetentionPolicy(FileRetentionPolicy policy)
