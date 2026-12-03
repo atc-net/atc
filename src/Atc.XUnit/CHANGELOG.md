@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.2](https://github.com/atc-net/atc/compare/Atc.XUnit@v4.0.1...Atc.XUnit@v4.0.2) (2026-12-03)
+
+
+### Bug fixes
+
+* **atc-xunit:** raise the regex timeout that made localization checks flaky ([a842423](https://github.com/atc-net/atc/commit/a842423df9914404247e6de52b07580d3473d1a3))
+
 ## [4.0.1](https://github.com/atc-net/atc/compare/Atc.XUnit@v4.0.0...Atc.XUnit@v4.0.1) (2026-11-28)
 
 

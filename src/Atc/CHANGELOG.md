@@ -1,5 +1,40 @@
 # Changelog
 
+## [4.3.0](https://github.com/atc-net/atc/compare/Atc@v4.2.0...Atc@v4.3.0) (2026-12-03)
+
+
+### New features
+
+* **atc:** add BooleanExpressionEvaluator ([760f346](https://github.com/atc-net/atc/commit/760f34643505595d7c00912db66887219674750b))
+* **atc:** add DateTimeOffset.ToTimeZone ([6f14b48](https://github.com/atc-net/atc/commit/6f14b482ddad7035edde9bd1f306be2d536b9146))
+* **atc:** add DirectoryInfo.ApplyRetention ([e9900b3](https://github.com/atc-net/atc/commit/e9900b31334548f7fff81a9c628f7a21db2d7ba7))
+* **atc:** add download, zip extraction and stream copy with progress, and process lookup ([53c68c6](https://github.com/atc-net/atc/commit/53c68c624730ce3d28364fbbebc34094a0cfc847))
+* **atc:** add EnumHelper.GetNameDifferences to check that two enums have the same names ([9be826b](https://github.com/atc-net/atc/commit/9be826bb6d14d6e680e5d6b8128e0f75cd78ee56))
+* **atc:** add exception, paging, string, URI, resource and lock helpers ([ce4c2af](https://github.com/atc-net/atc/commit/ce4c2afc484f70384d34969098e1cf28e1bccf31))
+* **atc:** add histogram duration scope and Activity error helpers ([edf8bb8](https://github.com/atc-net/atc/commit/edf8bb8823b34cc8d09995279b20a4e773a5b515))
+* **atc:** add HMAC signatures, SHA-256 hashing and self-signed certificates ([f08881d](https://github.com/atc-net/atc/commit/f08881de47570738e5256d375d0c24a689978baa))
+* **atc:** add IP address classification, date range validation and search filter parsing ([27e4c0b](https://github.com/atc-net/atc/commit/27e4c0b6d641a9110d9ef9dc97d2ba27e385d9d8))
+* **atc:** add IsEquivalentTo and GetChangedPropertyNames ([8503b49](https://github.com/atc-net/atc/commit/8503b49fe5df0f2c0110f8d66f81c7d952715203))
+* **atc:** add Iso8601Duration and DateTimeOffset.Add for ISO 8601 durations ([d39eb82](https://github.com/atc-net/atc/commit/d39eb829c950c7030a78b5a48b96608964370f39))
+* **atc:** add MapViaJson, raw JSON string converter and file logger ([48c275c](https://github.com/atc-net/atc/commit/48c275c51e85f9c877623044cf2c03898c678da6))
+* **atc:** add PollingHelper, RetryDelaySchedule and RefreshingSnapshot ([2c70c19](https://github.com/atc-net/atc/commit/2c70c19363bf43bd60e0cd0ba02f6fd8a5224317))
+* **atc:** add time-zone-aware calendar and time-bucket helpers ([1d012eb](https://github.com/atc-net/atc/commit/1d012eb97c522ff25067ca0708fc0dcdf697db9e))
+* **atc:** map a collection of enum values to another enum type ([427bba7](https://github.com/atc-net/atc/commit/427bba7d7265346cc7b5b933169a90622e74a23e))
+
+
+### Bug fixes
+
+* **atc:** classify transient network errors by status code, request error and TLS failure ([64cad75](https://github.com/atc-net/atc/commit/64cad752c254b496be2171ff349fa72a5ec9d648))
+* **atc:** compare public fields and tolerate throwing getters in IsEquivalentTo ([45dc5e8](https://github.com/atc-net/atc/commit/45dc5e882ebbe2dcd8a307d6135609117e0d559d))
+* **atc:** keep the previous folder when zip extraction fails ([fe59abf](https://github.com/atc-net/atc/commit/fe59abfe307ac7b0c268395b41175cd6adea79c9))
+* **atc:** leave key encipherment out of ECDSA self-signed certificates ([df083d2](https://github.com/atc-net/atc/commit/df083d203d7abe813aae4450be5ee95316f30fda))
+* **atc:** match only long file names in ApplyRetention on .NET Framework ([465d6ee](https://github.com/atc-net/atc/commit/465d6ee000cacd5994a5d75b7fba037bbc8f1332))
+* **atc:** read the short oid claim in GetIdentity and add GetObjectId ([94d55cd](https://github.com/atc-net/atc/commit/94d55cd56bfa0b8f66a72e46da5fc312eb33b7b9))
+* **atc:** stop AsyncEnumerableFactory.FromTask waiting after cancellation ([6cd006b](https://github.com/atc-net/atc/commit/6cd006ba4075e4475c09bd4b2649762c9a88825e))
+* **atc:** stop RefreshingSnapshot reporting a failed reload when disposed ([3597a73](https://github.com/atc-net/atc/commit/3597a73f87d918a68b6793d1110f10e687e31d2d))
+* **atc:** stop TimeBucketHelper.GetBucketSize overflowing for the longest windows ([22c5543](https://github.com/atc-net/atc/commit/22c55439c8923e054375b3023ef9843985f92ac5))
+* **atc:** treat multicast, broadcast and reserved addresses as not remote ([eb49080](https://github.com/atc-net/atc/commit/eb490809c8c9e986b7d25dc1aa57110e460495da))
+
 ## [4.2.0](https://github.com/atc-net/atc/compare/Atc@v4.1.0...Atc@v4.2.0) (2026-11-28)
 
 
