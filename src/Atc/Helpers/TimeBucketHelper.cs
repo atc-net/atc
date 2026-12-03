@@ -61,7 +61,9 @@ public static class TimeBucketHelper
 
         var weekTicks = TimeSpan.FromDays(7).Ticks;
         var weeks = CountBuckets(CountBuckets(windowTicks, maxBuckets), weekTicks);
-        return TimeSpan.FromTicks(weeks * weekTicks);
+
+        // A window near TimeSpan.MaxValue would overflow; the largest whole number of weeks is the limit.
+        return TimeSpan.FromTicks(System.Math.Min(weeks, long.MaxValue / weekTicks) * weekTicks);
     }
 
     /// <summary>
