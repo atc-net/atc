@@ -166,4 +166,325 @@ public class ObjectExtensionsTests
         // Assert
         Assert.Equal("Hello", actual);
     }
+
+    [Fact]
+    public void IsEquivalentTo_SameValues_IsTrue()
+    {
+        // Arrange
+        var first = CreateOrder();
+        var second = CreateOrder();
+
+        // Act & Assert
+        Assert.True(first.IsEquivalentTo(second));
+    }
+
+    [Fact]
+    public void IsEquivalentTo_Nulls()
+    {
+        // Arrange
+        EquivalenceOrder? none = null;
+
+        // Act & Assert
+        Assert.True(none.IsEquivalentTo(null));
+        Assert.False(none.IsEquivalentTo(CreateOrder()));
+        Assert.False(CreateOrder().IsEquivalentTo(none));
+    }
+
+    [Fact]
+    public void IsEquivalentTo_IgnoresTheTypesOwnEquals()
+    {
+        // Arrange: Equals compares only the id
+        var first = CreateOrder();
+        var second = CreateOrder();
+        second.Customer.Name = "Changed";
+
+        // Act & Assert
+        Assert.Equal(first.Customer, second.Customer);
+        Assert.False(first.IsEquivalentTo(second));
+    }
+
+    [Fact]
+    public void IsEquivalentTo_WithExcludedName_SkipsItAtEveryDepth()
+    {
+        // Arrange
+        var first = CreateOrder();
+        var second = CreateOrder();
+        second.Modified = second.Modified.AddDays(1);
+        second.Customer.Modified = second.Customer.Modified.AddDays(1);
+
+        // Act & Assert
+        Assert.False(first.IsEquivalentTo(second));
+        Assert.True(first.IsEquivalentTo(second, ["Modified"]));
+        Assert.False(first.IsEquivalentTo(second, ["Customer.Modified"]));
+    }
+
+    [Fact]
+    public void GetChangedPropertyNames_ListsThePathsOfChangedValues()
+    {
+        // Arrange
+        var first = CreateOrder();
+        var second = CreateOrder();
+        second.Status = "Shipped";
+        second.Customer.Name = "Changed";
+        second.Lines[1].Quantity = 99;
+        second.Settings["Theme"] = "Light";
+        second.Settings["Language"] = "da";
+
+        // Act
+        var actual = first.GetChangedPropertyNames(second);
+
+        // Assert
+        Assert.Equal(["Status", "Customer.Name", "Lines[1].Quantity", "Settings[Theme]", "Settings[Language]"], actual);
+    }
+
+    [Fact]
+    public void GetChangedPropertyNames_ListWithAnotherCount_IsReportedAsAWhole()
+    {
+        // Arrange
+        var first = CreateOrder();
+        var second = CreateOrder();
+        second.Lines.Add(new EquivalenceLine { Product = "Extra", Quantity = 1 });
+
+        // Act
+        var actual = first.GetChangedPropertyNames(second);
+
+        // Assert
+        Assert.Equal(["Lines"], actual);
+    }
+
+    [Fact]
+    public void GetChangedPropertyNames_ListOrderMatters_SetOrderDoesNot()
+    {
+        // Arrange
+        var first = CreateOrder();
+        var second = CreateOrder();
+        second.Lines.Reverse();
+        second.Tags = new HashSet<string>(["urgent", "export"], StringComparer.Ordinal);
+
+        // Act
+        var actual = first.GetChangedPropertyNames(second);
+
+        // Assert
+        Assert.Equal(["Lines[0].Product", "Lines[0].Quantity", "Lines[1].Product", "Lines[1].Quantity"], actual);
+    }
+
+    [Fact]
+    public void GetChangedPropertyNames_SetWithAnotherItem_IsReportedAsAWhole()
+    {
+        // Arrange
+        var first = CreateOrder();
+        var second = CreateOrder();
+        second.Tags = new HashSet<string>(["export", "later"], StringComparer.Ordinal);
+
+        // Act
+        var actual = first.GetChangedPropertyNames(second);
+
+        // Assert
+        Assert.Equal(["Tags"], actual);
+    }
+
+    [Fact]
+    public void GetChangedPropertyNames_NullAndTypeChanges()
+    {
+        // Arrange
+        var first = CreateOrder();
+        var second = CreateOrder();
+        second.Note = "A note";
+        second.Payload = 42;
+
+        // Act
+        var actual = first.GetChangedPropertyNames(second);
+
+        // Assert
+        Assert.Equal(["Note", "Payload"], actual);
+    }
+
+    [Fact]
+    public void GetChangedPropertyNames_Cycles_AreSafe()
+    {
+        // Arrange
+        var first = CreateOrder();
+        var second = CreateOrder();
+        first.Customer.LastOrder = first;
+        second.Customer.LastOrder = second;
+        second.Customer.Name = "Changed";
+
+        // Act
+        var actual = first.GetChangedPropertyNames(second);
+
+        // Assert
+        Assert.Equal(["Customer.Name"], actual);
+
+        var third = CreateOrder();
+        third.Customer.LastOrder = third;
+        Assert.True(first.IsEquivalentTo(third));
+    }
+
+    [Fact]
+    public void GetChangedPropertyNames_Records_AreComparedByTheirProperties()
+    {
+        // Arrange
+        var first = new EquivalenceRecord("A", [1, 2]);
+        var second = new EquivalenceRecord("A", [1, 2]);
+        var third = new EquivalenceRecord("A", [1, 3]);
+
+        // Act & Assert
+        Assert.NotEqual(first, second);
+        Assert.Empty(first.GetChangedPropertyNames(second));
+        Assert.Equal(["Values[1]"], first.GetChangedPropertyNames(third));
+    }
+
+    [Fact]
+    public void GetChangedPropertyNames_InvalidArguments_Throw()
+    {
+        // Arrange
+        object order = CreateOrder();
+        object line = new EquivalenceLine();
+        EquivalenceOrder? none = null;
+
+        // Act & Assert
+        Assert.Throws<ArgumentNullException>(() => none.GetChangedPropertyNames(CreateOrder()));
+        Assert.Throws<ArgumentNullException>(() => CreateOrder().GetChangedPropertyNames(null!));
+        Assert.Throws<ArgumentException>(() => order.GetChangedPropertyNames(line));
+    }
+
+    private static EquivalenceOrder CreateOrder()
+        => new()
+        {
+            Id = 1,
+            Status = "New",
+            Modified = new DateTimeOffset(2025, 1, 1, 10, 0, 0, TimeSpan.Zero),
+            Customer = new EquivalenceCustomer
+            {
+                Id = 7,
+                Name = "Contoso",
+                Modified = new DateTimeOffset(2025, 1, 1, 10, 0, 0, TimeSpan.Zero),
+            },
+            Lines =
+            [
+                new EquivalenceLine { Product = "Cable", Quantity = 2 },
+                new EquivalenceLine { Product = "Plug", Quantity = 1 },
+            ],
+            Tags = new HashSet<string>(["export", "urgent"], StringComparer.Ordinal),
+            Settings = new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["Theme"] = "Dark",
+            },
+        };
+
+    private sealed class EquivalenceOrder
+    {
+        public int Id { get; set; }
+
+        public string Status { get; set; } = string.Empty;
+
+        public DateTimeOffset Modified { get; set; }
+
+        public EquivalenceCustomer Customer { get; set; } = new();
+
+        public List<EquivalenceLine> Lines { get; set; } = [];
+
+        public ISet<string> Tags { get; set; } = new HashSet<string>(StringComparer.Ordinal);
+
+        public Dictionary<string, string> Settings { get; set; } = new(StringComparer.Ordinal);
+
+        public string? Note { get; set; }
+
+        public object? Payload { get; set; }
+    }
+
+    private sealed class EquivalenceCustomer : IEquatable<EquivalenceCustomer>
+    {
+        public int Id { get; set; }
+
+        public string Name { get; set; } = string.Empty;
+
+        public DateTimeOffset Modified { get; set; }
+
+        public EquivalenceOrder? LastOrder { get; set; }
+
+        public bool Equals(EquivalenceCustomer? other)
+            => other is not null && Id == other.Id;
+
+        public override bool Equals(object? obj)
+            => Equals(obj as EquivalenceCustomer);
+
+        public override int GetHashCode()
+            => Id;
+    }
+
+    private sealed class EquivalenceLine
+    {
+        public string Product { get; set; } = string.Empty;
+
+        public int Quantity { get; set; }
+    }
+
+    private sealed record EquivalenceRecord(
+        string Name,
+        IReadOnlyList<int> Values);
+
+    [Fact]
+    public void GetChangedPropertyNames_FileSystemInfo_IsComparedByFullPath()
+    {
+        // Arrange
+        var first = new EquivalenceFolder { Folder = new DirectoryInfo(Path.Combine(Path.GetTempPath(), "a")) };
+        var same = new EquivalenceFolder { Folder = new DirectoryInfo(Path.Combine(Path.GetTempPath(), "a")) };
+        var other = new EquivalenceFolder { Folder = new DirectoryInfo(Path.Combine(Path.GetTempPath(), "b")) };
+
+        // Act & Assert
+        Assert.True(first.IsEquivalentTo(same));
+        Assert.Equal(["Folder"], first.GetChangedPropertyNames(other));
+    }
+
+    [Fact]
+    public void IsEquivalentTo_SpanProperties_AreSkipped()
+    {
+        // Arrange: Encoding.Preamble is a ReadOnlySpan<byte>
+        var first = new EquivalenceText { Encoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: true) };
+        var second = new EquivalenceText { Encoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: true) };
+
+        // Act & Assert
+        Assert.True(first.IsEquivalentTo(second));
+    }
+
+    [Fact]
+    public void GetChangedPropertyNames_NestedTooDeeply_Throws()
+    {
+        // Arrange
+        var first = CreateChain(100);
+        var second = CreateChain(100);
+
+        // Act & Assert
+        var exception = Assert.Throws<InvalidOperationException>(() => first.GetChangedPropertyNames(second));
+        Assert.Contains("exclude", exception.Message, StringComparison.Ordinal);
+    }
+
+    private static EquivalenceChainLink CreateChain(int length)
+    {
+        var head = new EquivalenceChainLink();
+        var current = head;
+        for (var i = 1; i < length; i++)
+        {
+            current.Next = new EquivalenceChainLink();
+            current = current.Next;
+        }
+
+        return head;
+    }
+
+    private sealed class EquivalenceFolder
+    {
+        public DirectoryInfo? Folder { get; set; }
+    }
+
+    private sealed class EquivalenceText
+    {
+        public Encoding? Encoding { get; set; }
+    }
+
+    private sealed class EquivalenceChainLink
+    {
+        public EquivalenceChainLink? Next { get; set; }
+    }
 }

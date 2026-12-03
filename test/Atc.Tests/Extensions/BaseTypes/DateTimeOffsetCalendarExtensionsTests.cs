@@ -409,4 +409,111 @@ public class DateTimeOffsetCalendarExtensionsTests
         // Assert
         Assert.Equal(new DateOnly(year, month, day), actual);
     }
+
+    [Theory]
+    [InlineData("P1M", 1, "2025-02-28T10:00:00+01:00")]
+    [InlineData("P1M", 3, "2025-04-30T10:00:00+01:00")]
+    [InlineData("P1Y", 1, "2026-01-31T10:00:00+01:00")]
+    [InlineData("P1W", 2, "2025-02-14T10:00:00+01:00")]
+    [InlineData("PT15M", 4, "2025-01-31T11:00:00+01:00")]
+    [InlineData("P1DT1H", 1, "2025-02-01T11:00:00+01:00")]
+    [InlineData("P1D", -1, "2025-01-30T10:00:00+01:00")]
+    [InlineData("-P1D", 1, "2025-01-30T10:00:00+01:00")]
+    [InlineData("-P1D", -1, "2025-02-01T10:00:00+01:00")]
+    [InlineData("P1M", 0, "2025-01-31T10:00:00+01:00")]
+    public void Add_Iso8601Duration(
+        string duration,
+        int count,
+        string expected)
+    {
+        // Arrange
+        var start = new DateTimeOffset(2025, 1, 31, 10, 0, 0, PlusOne);
+
+        // Act
+        var actual = start.Add(Iso8601Duration.Parse(duration), count);
+
+        // Assert
+        Assert.Equal(DateTimeOffset.Parse(expected, CultureInfo.InvariantCulture), actual);
+        Assert.Equal(PlusOne, actual.Offset);
+    }
+
+    [Fact]
+    public void Add_Iso8601Duration_WithoutTimeZone_ADayIs24Hours()
+    {
+        // Arrange: 10:00 in Copenhagen the day before summer time starts
+        var start = new DateTimeOffset(2025, 3, 29, 10, 0, 0, PlusOne);
+
+        // Act
+        var actual = start.Add(Iso8601Duration.Parse("P1D"));
+
+        // Assert: same offset, so 11:00 on the local clock
+        Assert.Equal(new DateTimeOffset(2025, 3, 30, 10, 0, 0, PlusOne), actual);
+    }
+
+    [Fact]
+    public void Add_Iso8601Duration_WithTimeZone_KeepsTheLocalTimeAcrossDaylightSaving()
+    {
+        // Arrange
+        var start = new DateTimeOffset(2025, 3, 29, 10, 0, 0, PlusOne);
+
+        // Act
+        var actual = start.Add(Iso8601Duration.Parse("P1D"), timeZone: Copenhagen);
+
+        // Assert: 10:00 local the next day, now in summer time
+        Assert.Equal(new DateTimeOffset(2025, 3, 30, 10, 0, 0, PlusTwo), actual);
+        Assert.Equal(TimeSpan.FromHours(23), actual - start);
+    }
+
+    [Fact]
+    public void Add_Iso8601Duration_WithTimeZone_StepsThroughMonthsOfLocalMidnights()
+    {
+        // Arrange
+        var start = new DateTimeOffset(2025, 1, 1, 0, 0, 0, PlusOne);
+        var month = Iso8601Duration.Parse("P1M");
+
+        // Act
+        var starts = Enumerable.Range(0, 12).Select(i => start.Add(month, i, Copenhagen)).ToList();
+
+        // Assert
+        Assert.All(starts, x => Assert.Equal(TimeSpan.Zero, x.TimeOfDay));
+        Assert.Equal(new DateTimeOffset(2025, 4, 1, 0, 0, 0, PlusTwo), starts[3]);
+        Assert.Equal(new DateTimeOffset(2025, 11, 1, 0, 0, 0, PlusOne), starts[10]);
+    }
+
+    [Fact]
+    public void Add_Iso8601Duration_WithTimeZone_TimePartIsElapsedTime()
+    {
+        // Arrange: 01:00 local on the night summer time starts
+        var start = new DateTimeOffset(2025, 3, 30, 1, 0, 0, PlusOne);
+
+        // Act
+        var actual = start.Add(Iso8601Duration.Parse("PT2H"), timeZone: Copenhagen);
+
+        // Assert: two hours later is 04:00 local, because 02:00-03:00 does not exist
+        Assert.Equal(new DateTimeOffset(2025, 3, 30, 4, 0, 0, PlusTwo), actual);
+        Assert.Equal(PlusTwo, actual.Offset);
+    }
+
+    [Fact]
+    public void Add_Iso8601Duration_OutOfRange_Throws()
+    {
+        // Act & Assert
+        Assert.Throws<ArgumentOutOfRangeException>(() => DateTimeOffset.MaxValue.Add(Iso8601Duration.Parse("P1D")));
+        Assert.Throws<ArgumentOutOfRangeException>(() => DateTimeOffset.UtcNow.Add(Iso8601Duration.Parse("P20000Y")));
+        Assert.Throws<OverflowException>(() => DateTimeOffset.UtcNow.Add(Iso8601Duration.Parse("P1000000000D"), 10));
+    }
+
+    [Fact]
+    public void Add_Iso8601Duration_ZeroWithTimeZone_ReturnsTheZonesOffset()
+    {
+        // Arrange
+        var start = new DateTimeOffset(2025, 7, 1, 10, 0, 0, TimeSpan.Zero);
+
+        // Act
+        var actual = start.Add(Iso8601Duration.Parse("P1D"), 0, Copenhagen);
+
+        // Assert
+        Assert.Equal(start, actual);
+        Assert.Equal(PlusTwo, actual.Offset);
+    }
 }
