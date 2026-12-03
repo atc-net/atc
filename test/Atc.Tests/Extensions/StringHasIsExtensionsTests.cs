@@ -500,4 +500,28 @@ public class StringHasIsExtensionsTests
         bool expected,
         string input)
         => Assert.Equal(expected, input.IsMacAddress());
+
+    [Theory]
+    [InlineData(true, "example.com")]
+    [InlineData(true, "8.8.8.8")]
+    [InlineData(true, "[2001:4860:4860::8888]")]
+    [InlineData(false, "localhost")]
+    [InlineData(false, "LOCALHOST.")]
+    [InlineData(false, "api.localhost")]
+    [InlineData(false, "127.0.0.1")]
+    [InlineData(false, "[::1]")]
+    [InlineData(false, "192.168.0.27")]
+    [InlineData(false, "not a host")]
+    [InlineData(false, "")]
+    [InlineData(false, null)]
+    public void IsRemoteHost(
+        bool expected,
+        string? input)
+    {
+        // Act
+        var actual = input!.IsRemoteHost();
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
 }

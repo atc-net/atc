@@ -1476,4 +1476,32 @@ public class StringExtensionsTests
         // Assert
         Assert.Equal(expected, actual);
     }
+
+    [Theory]
+    [InlineData("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "abc", true)]
+    [InlineData("BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD", "abc", false)]
+    [InlineData("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "", true)]
+    public void ToSha256Hex(
+        string expected,
+        string input,
+        bool lowerCase)
+    {
+        // Act
+        var actual = input.ToSha256Hex(lowerCase: lowerCase);
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
+
+    [Fact]
+    public void ToSha256Hex_WithEncoding_HashesThoseBytes()
+    {
+        // Act
+        var utf8 = "æ".ToSha256Hex();
+        var latin1 = "æ".ToSha256Hex(Encoding.Latin1);
+
+        // Assert
+        Assert.NotEqual(utf8, latin1, StringComparer.Ordinal);
+        Assert.Equal(new byte[] { 0xE6 }.ToSha256().ToHex().ToLowerInvariant(), latin1);
+    }
 }

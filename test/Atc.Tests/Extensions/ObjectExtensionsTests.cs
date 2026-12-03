@@ -487,4 +487,62 @@ public class ObjectExtensionsTests
     {
         public EquivalenceChainLink? Next { get; set; }
     }
+
+    [Fact]
+    public void MapViaJson_CopiesIntoATypeWithTheSameShape()
+    {
+        // Arrange
+        var source = new MapSource { Id = 7, Name = "Pump", Tags = ["a", "b"], OnlyInSource = "dropped" };
+
+        // Act
+        var actual = source.MapViaJson<MapTarget>();
+
+        // Assert
+        Assert.Equal(7, actual.Id);
+        Assert.Equal("Pump", actual.Name);
+        Assert.Equal(["a", "b"], actual.Tags, StringComparer.Ordinal);
+        Assert.Equal("default", actual.OnlyInTarget);
+    }
+
+    [Fact]
+    public void MapViaJson_UsesTheOptions()
+    {
+        // Arrange
+        var source = new MapSource { Id = 1, Name = "x" };
+        var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
+
+        // Act
+        var actual = source.MapViaJson<MapTarget>(options);
+
+        // Assert
+        Assert.Equal(1, actual.Id);
+        Assert.Equal("x", actual.Name);
+    }
+
+    [Fact]
+    public void MapViaJson_Null_Throws()
+    {
+        // Arrange
+        object? none = null;
+
+        // Act & Assert
+        Assert.Throws<ArgumentNullException>(() => none!.MapViaJson<MapTarget>());
+    }
+
+    private sealed class MapSource
+    {
+        public int Id { get; set; }
+
+        public string Name { get; set; } = string.Empty;
+
+        public IList<string> Tags { get; set; } = [];
+
+        public string OnlyInSource { get; set; } = string.Empty;
+    }
+
+    private sealed record MapTarget(
+        int Id,
+        string Name,
+        IList<string>? Tags,
+        string OnlyInTarget = "default");
 }

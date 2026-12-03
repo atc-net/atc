@@ -210,4 +210,49 @@ public class DateTimeHelperTests
         // Assert
         Assert.Equal(expected, actual);
     }
+
+    [Theory]
+    [InlineData(true, null, null, null)]
+    [InlineData(true, 0, 24, null)]
+    [InlineData(true, 0, 24, 24)]
+    [InlineData(false, 0, 25, 24)]
+    [InlineData(false, 24, 0, null)]
+    [InlineData(false, 0, null, null)]
+    [InlineData(false, null, 24, null)]
+    public void TryValidateRange(
+        bool expected,
+        int? fromHours,
+        int? toHours,
+        int? maxWindowHours)
+    {
+        // Arrange
+        var start = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
+        DateTime? from = fromHours is null ? null : start.AddHours(fromHours.Value);
+        DateTime? to = toHours is null ? null : start.AddHours(toHours.Value);
+        TimeSpan? maxWindow = maxWindowHours is null ? null : TimeSpan.FromHours(maxWindowHours.Value);
+
+        // Act
+        var actual = DateTimeHelper.TryValidateRange(from, to, maxWindow, out var errorMessage);
+
+        // Assert
+        Assert.Equal(expected, actual);
+        Assert.Equal(expected, errorMessage is null);
+    }
+
+    [Fact]
+    public void TryValidateRange_WithTypedArguments()
+    {
+        // Arrange
+        DateTime? from = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
+        DateTime? to = from.Value.AddHours(1);
+        TimeSpan? maxWindow = TimeSpan.FromHours(2);
+        string? errorMessage;
+
+        // Act
+        var actual = DateTimeHelper.TryValidateRange(from, to, maxWindow, out errorMessage);
+
+        // Assert
+        Assert.True(actual);
+        Assert.Null(errorMessage);
+    }
 }

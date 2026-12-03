@@ -128,4 +128,77 @@ public class SearchQueryHelperTests
             ],
             actual);
     }
+
+    [Theory]
+    [InlineData(null, null)]
+    [InlineData(null, "   ")]
+    [InlineData(null, " ** ")]
+    [InlineData("pump", "*pump*")]
+    [InlineData("main street 8", "  main \t street   8* ")]
+    [InlineData("a*b", "a*b")]
+    public void NormalizeFilter(
+        string? expected,
+        string? filter)
+    {
+        // Act
+        var actual = SearchQueryHelper.NormalizeFilter(filter);
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
+
+    [Fact]
+    public void NormalizeFilter_OtherWildcard()
+        => Assert.Equal("pump", SearchQueryHelper.NormalizeFilter("%pump%", '%'));
+
+    [Fact]
+    public void ParseFilter_ClassifiesTheFilter()
+    {
+        // Arrange
+        var id = Guid.NewGuid();
+
+        // Act
+        var none = SearchQueryHelper.ParseFilter(" * ", CultureInfo.InvariantCulture);
+        var identifier = SearchQueryHelper.ParseFilter($"*{id}*", CultureInfo.InvariantCulture);
+        var number = SearchQueryHelper.ParseFilter("1,234.5", CultureInfo.InvariantCulture);
+        var text = SearchQueryHelper.ParseFilter("pump 7", CultureInfo.InvariantCulture);
+
+        // Assert
+        Assert.Equal(new SearchFilter(SearchFilterType.None, null), none);
+        Assert.Equal(SearchFilterType.Identifier, identifier.Type);
+        Assert.Equal(id, identifier.Identifier);
+        Assert.Equal(SearchFilterType.Number, number.Type);
+        Assert.Equal(1234.5m, number.Number);
+        Assert.Equal(new SearchFilter(SearchFilterType.Text, "pump 7"), text);
+    }
+
+    [Fact]
+    public void ParseFilter_UsesTheGivenCulture()
+    {
+        // Arrange
+        var danish = new CultureInfo("da-DK");
+
+        // Act
+        var invariant = SearchQueryHelper.ParseFilter("1,5", CultureInfo.InvariantCulture);
+        var local = SearchQueryHelper.ParseFilter("1,5", danish);
+
+        // Assert
+        Assert.Equal(15m, invariant.Number);
+        Assert.Equal(1.5m, local.Number);
+    }
+
+    [Fact]
+    public void ParseFilter_OtherWildcard()
+    {
+        // Act
+        var actual = SearchQueryHelper.ParseFilter("%42%", CultureInfo.InvariantCulture, '%');
+
+        // Assert
+        Assert.Equal(SearchFilterType.Number, actual.Type);
+        Assert.Equal(42m, actual.Number);
+    }
+
+    [Fact]
+    public void ParseFilter_NullFormatProvider_Throws()
+        => Assert.Throws<ArgumentNullException>(() => SearchQueryHelper.ParseFilter("1", null!));
 }

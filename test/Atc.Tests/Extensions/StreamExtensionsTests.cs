@@ -322,4 +322,61 @@ public class StreamExtensionsTests
             base.Dispose(disposing);
         }
     }
+
+    [Fact]
+    public async Task CopyToAsync_WithProgress_CopiesAndReportsUpTo100()
+    {
+        // Arrange
+        var data = Enumerable.Range(0, 1000).Select(x => (byte)x).ToArray();
+        using var source = new MemoryStream(data);
+        using var destination = new MemoryStream();
+        var progress = new RecordingProgress();
+
+        // Act
+        var copied = await source.CopyToAsync(destination, null, progress, 100, TestContext.Current.CancellationToken);
+
+        // Assert
+        Assert.Equal(1000, copied);
+        Assert.Equal(data, destination.ToArray());
+        Assert.Equal([10d, 20, 30, 40, 50, 60, 70, 80, 90, 100], progress.Values);
+    }
+
+    [Fact]
+    public async Task CopyToAsync_UnknownLength_ReportsOnly100()
+    {
+        // Arrange
+        using var inner = new MemoryStream(new byte[300]);
+        using var source = new BufferedStream(new NonSeekableStream(inner));
+        using var destination = new MemoryStream();
+        var progress = new RecordingProgress();
+
+        // Act
+        var copied = await source.CopyToAsync(destination, null, progress, 100, TestContext.Current.CancellationToken);
+
+        // Assert
+        Assert.Equal(300, copied);
+        Assert.Equal([100d], progress.Values);
+    }
+
+    [Fact]
+    public async Task CopyToAsync_InvalidArguments_Throw()
+    {
+        // Arrange
+        using var source = new MemoryStream();
+        using var destination = new MemoryStream();
+        Stream? none = null;
+
+        // Act & Assert
+        await Assert.ThrowsAsync<ArgumentNullException>(() => none!.CopyToAsync(destination, 1, null, 10, CancellationToken.None));
+        await Assert.ThrowsAsync<ArgumentNullException>(() => source.CopyToAsync(null!, 1, null, 10, CancellationToken.None));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => source.CopyToAsync(destination, 1, null, 0, CancellationToken.None));
+    }
+
+    private sealed class RecordingProgress : IProgress<double>
+    {
+        public List<double> Values { get; } = [];
+
+        public void Report(double value)
+            => Values.Add(value);
+    }
 }
