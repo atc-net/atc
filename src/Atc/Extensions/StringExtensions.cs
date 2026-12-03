@@ -1895,6 +1895,26 @@ public static class StringExtensions
                !NumberHelper.IsInt(httpStatusCode.ToString());
 
         /// <summary>
+        /// Computes the SHA-256 hash of the text as hex, for example as a cache key or to detect a changed value.
+        /// </summary>
+        /// <remarks>Not for passwords: use a slow, salted password hash for those.</remarks>
+        /// <param name="encoding">How to turn the text into bytes; UTF-8 by default.</param>
+        /// <param name="lowerCase">if set to <see langword="true" />, the hex is lower case (the default); otherwise upper case.</param>
+        /// <returns>The 64-character hex hash.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="value"/> is <see langword="null"/>.</exception>
+        public string ToSha256Hex(
+            Encoding? encoding = null,
+            bool lowerCase = true)
+        {
+            ArgumentNullException.ThrowIfNull(value);
+
+            var hex = (encoding ?? Encoding.UTF8).GetBytes(value).ToSha256().ToHex();
+            return lowerCase
+                ? hex.ToLowerInvariant()
+                : hex;
+        }
+
+        /// <summary>
         /// Gets the text between the first <paramref name="startMarker"/> and the first <paramref name="endMarker"/>
         /// after it, for example a value in the output of a command or a log line.
         /// </summary>
