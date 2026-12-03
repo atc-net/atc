@@ -226,7 +226,7 @@ JSON converter that converts numeric values to string representation and vice ve
 
 ## RawJsonStringJsonConverter
 JSON converter for a `System.String` property that holds a JSON document of its own, such as a stored message payload: a JSON object or array is written as JSON rather than as an escaped string, and any other text is written as a normal JSON string.
-><b>Remarks:</b> Reading takes a JSON string as its text, and any other JSON value (object, array, number, boolean) as its raw JSON text, so a value written by this converter reads back as the same JSON.
+><b>Remarks:</b> Reading takes a JSON string as its text, and any other JSON value (object, array, number, boolean) as its raw JSON text. An object or array therefore round-trips as the same JSON.<br>Only objects and arrays are written raw. A number or boolean that was read as text (`5` becomes `"5"`) is written back as a JSON string, and a JSON string whose text is a valid object or array is written back as that object or array. This is what lets a payload that was stored as an escaped string be written as JSON.
 <b>Code example:</b>
 >```csharp
 > public sealed class Message

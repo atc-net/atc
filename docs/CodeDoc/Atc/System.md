@@ -2796,7 +2796,7 @@ Extensions for the `System.Object` class.
 >```csharp
 >bool IsEquivalentTo(this T source, T other, IEnumerable<string> excludePropertyNames = null)
 >```
-><b>Summary:</b> Determines whether two objects have the same values, comparing their public properties recursively rather than by reference or by the type's own `System.Object.Equals(System.Object)`.
+><b>Summary:</b> Determines whether two objects have the same values, comparing their public properties and fields recursively rather than by reference or by the type's own `System.Object.Equals(System.Object)`.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The object to clone or compare.<br />
@@ -2805,7 +2805,7 @@ Extensions for the `System.Object` class.
 >
 ><b>Returns:</b> <see langword="true" /> if no compared property differs, or both objects are <see langword="null" />; otherwise, <see langword="false" />.
 >
-><b>Remarks:</b> Simple values (numbers, strings, enums, dates, `System.Guid` and other `System` value types) are compared with `System.Object.Equals(System.Object)`. Other objects are compared property by property, so an entity whose `Equals` compares only its id still shows a changed name. Lists and arrays are compared item by item in order, sets regardless of order, and dictionaries by key. Files and directories are compared by full path. Objects of different runtime types are not equivalent. Reference cycles are safe; span properties are skipped.<br>An excluded name skips that property at every depth (e.g. `"ETag"`); a dotted path skips one property (e.g. `"Address.Modified"`).
+><b>Remarks:</b> Simple values (numbers, strings, enums, dates, `System.Guid` and other `System` value types) are compared with `System.Object.Equals(System.Object)`. Other objects are compared property by property, so an entity whose `Equals` compares only its id still shows a changed name. Lists and arrays are compared item by item in order, sets regardless of order, and dictionaries by key. Files and directories are compared by full path. Objects of different runtime types are not equivalent. Reference cycles are safe; span properties are skipped. A property whose getter throws is a difference only when the other object's getter does not throw the same type of exception.<br>An excluded name skips that property at every depth (e.g. `"ETag"`); a dotted path skips one property (e.g. `"Address.Modified"`).
 #### MapViaJson
 >```csharp
 >TTarget MapViaJson(this object source, JsonSerializerOptions options = null)
