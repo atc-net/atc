@@ -454,6 +454,48 @@ public static class EnumHelper
     }
 
     /// <summary>
+    /// Finds the names that two enum types do not share. Use it in a unit test as a safety net for
+    /// name-based mapping with <c>MapTo</c>, so adding a value to one enum and not the other fails the
+    /// build instead of throwing at run time.
+    /// </summary>
+    /// <remarks>
+    /// Only names are compared, not numeric values. Leave <paramref name="ignoreCase"/> set to match how
+    /// <c>MapTo</c> compares names.
+    /// </remarks>
+    /// <example>
+    /// <code>
+    /// var differences = EnumHelper.GetNameDifferences&lt;PetType, ApiPetType&gt;();
+    /// Assert.False(differences.HasDifferences, differences.ToString());
+    ///
+    /// // When the target may have extra values, check one direction only:
+    /// Assert.Empty(differences.OnlyInSource);
+    /// </code>
+    /// </example>
+    /// <typeparam name="TSource">The first enum type, typically the one values are mapped from.</typeparam>
+    /// <typeparam name="TTarget">The second enum type, typically the one values are mapped to.</typeparam>
+    /// <param name="ignoreCase">if set to <see langword="true" />, names that differ only in case match, as in <c>MapTo</c>.</param>
+    /// <returns>The names found in only one of the two enums; both lists are empty when the names match.</returns>
+    public static EnumNameDifferences GetNameDifferences<TSource, TTarget>(
+        bool ignoreCase = true)
+        where TSource : struct, Enum
+        where TTarget : struct, Enum
+    {
+        var comparer = ignoreCase
+            ? StringComparer.OrdinalIgnoreCase
+            : StringComparer.Ordinal;
+        var sourceNames = Enum.GetNames(typeof(TSource));
+        var targetNames = Enum.GetNames(typeof(TTarget));
+        var sourceSet = new HashSet<string>(sourceNames, comparer);
+        var targetSet = new HashSet<string>(targetNames, comparer);
+
+        return new EnumNameDifferences(
+            typeof(TSource),
+            typeof(TTarget),
+            Array.FindAll(sourceNames, x => !targetSet.Contains(x)),
+            Array.FindAll(targetNames, x => !sourceSet.Contains(x)));
+    }
+
+    /// <summary>
     /// Retrieves individual flag values from a enum.
     /// </summary>
     /// <typeparam name="T">The enum type.</typeparam>
