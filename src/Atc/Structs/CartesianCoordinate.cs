@@ -31,7 +31,34 @@ public record struct CartesianCoordinate(
         Latitude.AreClose(other.Latitude) &&
         Longitude.AreClose(other.Longitude);
 
-    /// <inheritdoc />
+    /// <summary>
+    /// Determines whether the specified <see cref="CartesianCoordinate"/> is within an absolute tolerance of the
+    /// current instance, for example to treat positions a few metres apart as the same place.
+    /// </summary>
+    /// <remarks>
+    /// The tolerance is in degrees: 0.00001 degrees is about 1.1 metres of latitude.
+    /// </remarks>
+    /// <param name="other">The coordinate to compare with the current instance.</param>
+    /// <param name="tolerance">The largest difference in latitude and in longitude still treated as equal, in degrees.</param>
+    /// <returns>
+    /// <see langword="true"/> if both the latitude and the longitude differ by at most <paramref name="tolerance"/>; otherwise, <see langword="false"/>.
+    /// </returns>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="tolerance"/> is negative or not a number.</exception>
+    public readonly bool Equals(
+        CartesianCoordinate other,
+        double tolerance) =>
+        Latitude.AreClose(other.Latitude, tolerance) &&
+        Longitude.AreClose(other.Longitude, tolerance);
+
+    /// <summary>
+    /// Returns a hash code built from the exact latitude and longitude.
+    /// </summary>
+    /// <remarks>
+    /// <see cref="Equals(CartesianCoordinate)"/> treats values within a tiny tolerance as equal, and no hash code can
+    /// follow a tolerance exactly: two coordinates that are equal without being identical can get different hash codes.
+    /// Round the values before using coordinates as dictionary keys or in a hash set.
+    /// </remarks>
+    /// <returns>A hash code for the coordinate.</returns>
     public override readonly int GetHashCode()
         => HashCode.Combine(Latitude, Longitude);
 

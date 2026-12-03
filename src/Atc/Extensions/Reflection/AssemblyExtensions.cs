@@ -168,5 +168,94 @@ public static class AssemblyExtensions
                 .OrderBy(x => x.BaseName, StringComparer.Ordinal)
                 .ToArray();
         }
+
+        /// <summary>
+        /// Opens an embedded resource, and throws an exception that lists the resources the assembly does have when
+        /// it is missing, so a misspelt name is easy to fix.
+        /// </summary>
+        /// <remarks>
+        /// <paramref name="resourceName"/> is the full manifest name, such as <c>MyApp.Resources.Template.html</c>, or its
+        /// end after a dot, such as <c>Template.html</c> or <c>Resources.Template.html</c>, when exactly one resource ends that way.
+        /// </remarks>
+        /// <param name="resourceName">The full or partial manifest resource name.</param>
+        /// <returns>A stream with the resource's content; the caller disposes it.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="assembly"/> or <paramref name="resourceName"/> is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentException">No resource, or more than one, matches <paramref name="resourceName"/>.</exception>
+        public Stream GetRequiredManifestResourceStream(string resourceName)
+        {
+            ArgumentNullException.ThrowIfNull(assembly);
+            ArgumentNullException.ThrowIfNull(resourceName);
+
+            var names = assembly.GetManifestResourceNames();
+            var fullName = Array.Find(names, x => string.Equals(x, resourceName, StringComparison.Ordinal));
+            if (fullName is null)
+            {
+                var matches = Array.FindAll(names, x => x.EndsWith("." + resourceName, StringComparison.Ordinal));
+                if (matches.Length > 1)
+                {
+                    throw new ArgumentException(
+                        $"More than one embedded resource in '{assembly.GetName().Name}' ends with '{resourceName}': {string.Join(", ", matches)}.",
+                        nameof(resourceName));
+                }
+
+                fullName = matches.Length == 1 ? matches[0] : null;
+            }
+
+            var stream = fullName is null
+                ? null
+                : assembly.GetManifestResourceStream(fullName);
+            if (stream is null)
+            {
+                var available = names.Length == 0
+                    ? "(none)"
+                    : string.Join(", ", names.OrderBy(x => x, StringComparer.Ordinal));
+                throw new ArgumentException(
+                    $"The embedded resource '{resourceName}' was not found in '{assembly.GetName().Name}'. Available resources: {available}.",
+                    nameof(resourceName));
+            }
+
+            return stream;
+        }
+
+        /// <summary>
+        /// Reads an embedded resource as text, found as <see cref="GetRequiredManifestResourceStream(Assembly, string)"/> finds it.
+        /// </summary>
+        /// <param name="resourceName">The full or partial manifest resource name.</param>
+        /// <param name="encoding">The text encoding; UTF-8 by default. A byte order mark in the resource takes precedence.</param>
+        /// <returns>The resource's content as text.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="assembly"/> or <paramref name="resourceName"/> is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentException">No resource, or more than one, matches <paramref name="resourceName"/>.</exception>
+        public string ReadManifestResourceAsString(
+            string resourceName,
+            Encoding? encoding = null)
+        {
+            using var stream = assembly.GetRequiredManifestResourceStream(resourceName);
+            using var reader = new StreamReader(stream, encoding ?? Encoding.UTF8);
+            return reader.ReadToEnd();
+        }
+
+        /// <summary>
+        /// Reads an embedded resource as text, found as <see cref="GetRequiredManifestResourceStream(Assembly, string)"/> finds it.
+        /// </summary>
+        /// <param name="resourceName">The full or partial manifest resource name.</param>
+        /// <param name="encoding">The text encoding; UTF-8 by default. A byte order mark in the resource takes precedence.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The resource's content as text.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="assembly"/> or <paramref name="resourceName"/> is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentException">No resource, or more than one, matches <paramref name="resourceName"/>.</exception>
+        public async Task<string> ReadManifestResourceAsStringAsync(
+            string resourceName,
+            Encoding? encoding = null,
+            CancellationToken cancellationToken = default)
+        {
+            using var stream = assembly.GetRequiredManifestResourceStream(resourceName);
+            using var reader = new StreamReader(stream, encoding ?? Encoding.UTF8);
+#if NET
+            return await reader.ReadToEndAsync(cancellationToken).ConfigureAwait(false);
+#else
+            cancellationToken.ThrowIfCancellationRequested();
+            return await reader.ReadToEndAsync().ConfigureAwait(false);
+#endif
+        }
     }
 }

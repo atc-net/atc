@@ -54,6 +54,7 @@ public static class StringExtensions
     private static readonly Lazy<Regex> RxCamelCase = new(() => new Regex(@"[a-z][A-Z]", RegexOptions.Multiline | RegexOptions.Compiled, TimeSpan.FromSeconds(1)));
     private static readonly Lazy<Regex> RxWordCountClean = new(() => new Regex("[^a-zA-Z0-9 ]", RegexOptions.Compiled, TimeSpan.FromSeconds(1)));
     private static readonly Lazy<Regex> RxWordCountSplit = new(() => new Regex(@"[\S]+", RegexOptions.Compiled, TimeSpan.FromSeconds(1)));
+    private static readonly Lazy<Regex> RxAnsiEscapeSequence = new(() => new Regex(@"\x1B(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1B]*(?:\x07|\x1B\\)|[ -/]*[0-~])", RegexOptions.Compiled, TimeSpan.FromSeconds(1)));
     private static readonly Lazy<MatchEvaluator> SplitCamelCaseString = new(() => m =>
     {
         var x = m.ToString();
@@ -1892,6 +1893,114 @@ public static class StringExtensions
         public bool TryParseToHttpStatusCode(out HttpStatusCode httpStatusCode)
             => Enum<HttpStatusCode>.TryParse(value, false, out httpStatusCode) &&
                !NumberHelper.IsInt(httpStatusCode.ToString());
+
+        /// <summary>
+        /// Gets the text between the first <paramref name="startMarker"/> and the first <paramref name="endMarker"/>
+        /// after it, for example a value in the output of a command or a log line.
+        /// </summary>
+        /// <param name="startMarker">The text just before the wanted text.</param>
+        /// <param name="endMarker">The text just after the wanted text.</param>
+        /// <param name="result">The text between the markers, which may be empty; <see langword="null"/> when a marker is missing.</param>
+        /// <param name="comparison">How to match the markers; ordinal by default.</param>
+        /// <returns><see langword="true"/> if both markers were found; otherwise, <see langword="false"/>.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="value"/>, <paramref name="startMarker"/> or <paramref name="endMarker"/> is <see langword="null"/>.</exception>
+        public bool TryGetBetween(
+            string startMarker,
+            string endMarker,
+            [NotNullWhen(true)] out string? result,
+            StringComparison comparison = StringComparison.Ordinal)
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            ArgumentNullException.ThrowIfNull(startMarker);
+            ArgumentNullException.ThrowIfNull(endMarker);
+
+            var start = value.IndexOf(startMarker, comparison);
+            if (start >= 0)
+            {
+                start += startMarker.Length;
+                var end = value.IndexOf(endMarker, start, comparison);
+                if (end >= 0)
+                {
+                    result = value.Substring(start, end - start);
+                    return true;
+                }
+            }
+
+            result = null;
+            return false;
+        }
+
+        /// <summary>
+        /// Gets the text before the first <paramref name="marker"/>.
+        /// </summary>
+        /// <param name="marker">The text to look for.</param>
+        /// <param name="comparison">How to match the marker; ordinal by default.</param>
+        /// <returns>The text before the marker, which may be empty; or <see langword="null"/> when the marker is missing.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="value"/> or <paramref name="marker"/> is <see langword="null"/>.</exception>
+        public string? GetBefore(
+            string marker,
+            StringComparison comparison = StringComparison.Ordinal)
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            ArgumentNullException.ThrowIfNull(marker);
+
+            var index = value.IndexOf(marker, comparison);
+            return index < 0
+                ? null
+                : value.Substring(0, index);
+        }
+
+        /// <summary>
+        /// Gets the text after the first <paramref name="marker"/>.
+        /// </summary>
+        /// <param name="marker">The text to look for.</param>
+        /// <param name="comparison">How to match the marker; ordinal by default.</param>
+        /// <returns>The text after the marker, which may be empty; or <see langword="null"/> when the marker is missing.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="value"/> or <paramref name="marker"/> is <see langword="null"/>.</exception>
+        public string? GetAfter(
+            string marker,
+            StringComparison comparison = StringComparison.Ordinal)
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            ArgumentNullException.ThrowIfNull(marker);
+
+            var index = value.IndexOf(marker, comparison);
+            return index < 0
+                ? null
+                : value.Substring(index + marker.Length);
+        }
+
+        /// <summary>
+        /// Cuts the string off at the first <paramref name="marker"/>, for example to drop a signature or a footer;
+        /// the string is returned whole when the marker is missing.
+        /// </summary>
+        /// <param name="marker">The text to cut at; it is not part of the result.</param>
+        /// <param name="comparison">How to match the marker; ordinal by default.</param>
+        /// <returns>The text before the marker, or <paramref name="value"/> when the marker is missing.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="value"/> or <paramref name="marker"/> is <see langword="null"/>.</exception>
+        public string TruncateAt(
+            string marker,
+            StringComparison comparison = StringComparison.Ordinal)
+            => value.GetBefore(marker, comparison) ?? value;
+
+        /// <summary>
+        /// Removes ANSI escape sequences, such as colour codes, from text captured from a terminal, a process or an SSH session.
+        /// </summary>
+        /// <remarks>
+        /// Removes control sequences (<c>ESC [</c> … such as <c>ESC [32m</c>), operating-system commands
+        /// (<c>ESC ]</c> … ended by <c>BEL</c> or <c>ESC \</c>, such as a window title) and other escapes such as
+        /// <c>ESC ( B</c> (character set) and <c>ESC 7</c> / <c>ESC 8</c> (save and restore the cursor).
+        /// </remarks>
+        /// <returns>The text without escape sequences.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="value"/> is <see langword="null"/>.</exception>
+        public string RemoveAnsiEscapeSequences()
+        {
+            ArgumentNullException.ThrowIfNull(value);
+
+            return !value.Contains('\x1B', StringComparison.Ordinal)
+                ? value
+                : RxAnsiEscapeSequence.Value.Replace(value, string.Empty);
+        }
     }
 
 #if NET9_0_OR_GREATER
@@ -2172,6 +2281,104 @@ public static class StringExtensions
             => string.IsNullOrWhiteSpace(value)
                 ? null
                 : value!.Trim();
+
+        /// <summary>
+        /// Splits <c>key:value</c> style text on the first <paramref name="separator"/> only, so the value may contain
+        /// the separator too, as in <c>updated:2025-01-01T10:00</c>.
+        /// </summary>
+        /// <param name="separator">The character between the key and the value.</param>
+        /// <param name="key">The text before the separator; <see langword="null"/> when parsing fails.</param>
+        /// <param name="itemValue">The text after the separator; <see langword="null"/> when parsing fails.</param>
+        /// <param name="allowEmptyValue">if set to <see langword="true" />, text that ends with the separator gives an empty value instead of failing.</param>
+        /// <returns>
+        /// <see langword="true"/> if the text has a separator with a non-empty key before it (and a non-empty value after it,
+        /// unless <paramref name="allowEmptyValue"/> is set); otherwise, <see langword="false"/>, also for <see langword="null"/>.
+        /// </returns>
+        public bool TryParseKeyValue(
+            char separator,
+            [NotNullWhen(true)] out string? key,
+            [NotNullWhen(true)] out string? itemValue,
+            bool allowEmptyValue = false)
+        {
+            key = null;
+            itemValue = null;
+            var index = value?.IndexOf(separator, StringComparison.Ordinal) ?? -1;
+            if (index <= 0 ||
+                (!allowEmptyValue && index == value!.Length - 1))
+            {
+                return false;
+            }
+
+            key = value!.Substring(0, index);
+            itemValue = value.Substring(index + 1);
+            return true;
+        }
+
+        /// <summary>
+        /// Determines whether the string contains at least one of <paramref name="values"/>, for example to filter a
+        /// list by the words typed in a search box.
+        /// </summary>
+        /// <param name="values">The texts to look for; <see langword="null"/> entries are ignored.</param>
+        /// <param name="comparison">How to compare; ordinal by default.</param>
+        /// <returns>
+        /// <see langword="true"/> if the string contains any of the values; otherwise, <see langword="false"/>,
+        /// also when the string is <see langword="null"/> or there are no values.
+        /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="values"/> is <see langword="null"/>.</exception>
+        public bool ContainsAny(
+            IEnumerable<string> values,
+            StringComparison comparison = StringComparison.Ordinal)
+        {
+            ArgumentNullException.ThrowIfNull(values);
+
+            if (value is null)
+            {
+                return false;
+            }
+
+            foreach (var item in values)
+            {
+                if (item is not null && value.Contains(item, comparison))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Determines whether the string contains every one of <paramref name="values"/>, for example to match a list
+        /// item against all the words typed in a search box.
+        /// </summary>
+        /// <param name="values">The texts to look for; <see langword="null"/> entries are ignored.</param>
+        /// <param name="comparison">How to compare; ordinal by default.</param>
+        /// <returns>
+        /// <see langword="true"/> if the string contains all of the values, or there are no values; otherwise,
+        /// <see langword="false"/>, always when the string is <see langword="null"/>.
+        /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="values"/> is <see langword="null"/>.</exception>
+        public bool ContainsAll(
+            IEnumerable<string> values,
+            StringComparison comparison = StringComparison.Ordinal)
+        {
+            ArgumentNullException.ThrowIfNull(values);
+
+            if (value is null)
+            {
+                return false;
+            }
+
+            foreach (var item in values)
+            {
+                if (item is not null && !value.Contains(item, comparison))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
     }
 
     /// <param name="base64Data">The base64 data.</param>

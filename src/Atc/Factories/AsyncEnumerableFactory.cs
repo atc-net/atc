@@ -118,6 +118,66 @@ public static class AsyncEnumerableFactory
         return FromExceptionCore<T>(exception);
     }
 
+    /// <summary>
+    /// Turns an API that returns numbered pages into one stream of items: fetches the first page, yields its items,
+    /// and fetches the next page while <paramref name="hasNextPage"/> says there is one.
+    /// </summary>
+    /// <remarks>
+    /// Pages are fetched one at a time, only when the consumer asks for more items.
+    /// </remarks>
+    /// <typeparam name="TPage">The type of a page returned by the API.</typeparam>
+    /// <typeparam name="TItem">The type of the items on a page.</typeparam>
+    /// <param name="fetchPage">Fetches the page with the given number.</param>
+    /// <param name="getItems">Returns the items on a page.</param>
+    /// <param name="hasNextPage">Given a page and its number, returns whether there is a page after it; for example <c>(page, number) =&gt; number + 1 &lt; page.TotalPages</c>.</param>
+    /// <param name="firstPage">The number of the first page; 0 by default, use 1 for APIs that count from one.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The items of all pages, in order.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="fetchPage"/>, <paramref name="getItems"/> or <paramref name="hasNextPage"/> is <see langword="null"/>.</exception>
+    public static IAsyncEnumerable<TItem> FromPages<TPage, TItem>(
+        Func<int, CancellationToken, Task<TPage>> fetchPage,
+        Func<TPage, IEnumerable<TItem>> getItems,
+        Func<TPage, int, bool> hasNextPage,
+        int firstPage = 0,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(fetchPage);
+        ArgumentNullException.ThrowIfNull(getItems);
+        ArgumentNullException.ThrowIfNull(hasNextPage);
+
+        return FromPagesCore(fetchPage, getItems, hasNextPage, firstPage, cancellationToken);
+    }
+
+    /// <summary>
+    /// Turns an API that pages with continuation tokens into one stream of items: fetches the first page with a
+    /// <see langword="null"/> token, yields its items, and fetches the next page with the page's continuation token
+    /// until a page has none.
+    /// </summary>
+    /// <remarks>
+    /// Pages are fetched one at a time, only when the consumer asks for more items.
+    /// </remarks>
+    /// <typeparam name="TPage">The type of a page returned by the API.</typeparam>
+    /// <typeparam name="TItem">The type of the items on a page.</typeparam>
+    /// <param name="fetchPage">Fetches the page for a continuation token; <see langword="null"/> for the first page.</param>
+    /// <param name="getItems">Returns the items on a page.</param>
+    /// <param name="getContinuationToken">Returns a page's continuation token; <see langword="null"/> or empty on the last page.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The items of all pages, in order.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="fetchPage"/>, <paramref name="getItems"/> or <paramref name="getContinuationToken"/> is <see langword="null"/>.</exception>
+    /// <exception cref="InvalidOperationException">While enumerating: a page returned the token it was fetched with, which would never end.</exception>
+    public static IAsyncEnumerable<TItem> FromContinuationPages<TPage, TItem>(
+        Func<string?, CancellationToken, Task<TPage>> fetchPage,
+        Func<TPage, IEnumerable<TItem>> getItems,
+        Func<TPage, string?> getContinuationToken,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(fetchPage);
+        ArgumentNullException.ThrowIfNull(getItems);
+        ArgumentNullException.ThrowIfNull(getContinuationToken);
+
+        return FromContinuationPagesCore(fetchPage, getItems, getContinuationToken, cancellationToken);
+    }
+
     [SuppressMessage("Major Code Smell", "S1172:Unused method parameters should be removed", Justification = "Generic element type only.")]
     private static async IAsyncEnumerable<T> FromExceptionCore<T>(
         Exception exception)
@@ -153,6 +213,60 @@ public static class AsyncEnumerableFactory
         }
 
         await Task.CompletedTask;
+    }
+
+    private static async IAsyncEnumerable<TItem> FromPagesCore<TPage, TItem>(
+        Func<int, CancellationToken, Task<TPage>> fetchPage,
+        Func<TPage, IEnumerable<TItem>> getItems,
+        Func<TPage, int, bool> hasNextPage,
+        int firstPage,
+        [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        var pageNumber = firstPage;
+        while (true)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var page = await fetchPage(pageNumber, cancellationToken).ConfigureAwait(false);
+            foreach (var item in getItems(page))
+            {
+                yield return item;
+            }
+
+            if (!hasNextPage(page, pageNumber))
+            {
+                yield break;
+            }
+
+            pageNumber++;
+        }
+    }
+
+    private static async IAsyncEnumerable<TItem> FromContinuationPagesCore<TPage, TItem>(
+        Func<string?, CancellationToken, Task<TPage>> fetchPage,
+        Func<TPage, IEnumerable<TItem>> getItems,
+        Func<TPage, string?> getContinuationToken,
+        [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        string? continuationToken = null;
+        do
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var page = await fetchPage(continuationToken, cancellationToken).ConfigureAwait(false);
+            foreach (var item in getItems(page))
+            {
+                yield return item;
+            }
+
+            var nextToken = getContinuationToken(page);
+            if (nextToken is not null &&
+                string.Equals(nextToken, continuationToken, StringComparison.Ordinal))
+            {
+                throw new InvalidOperationException("The page returned the same continuation token it was fetched with, so paging would never end.");
+            }
+
+            continuationToken = nextToken;
+        }
+        while (!string.IsNullOrEmpty(continuationToken));
     }
 
     private static async IAsyncEnumerable<T> FromTaskCore<T>(

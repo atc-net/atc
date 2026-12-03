@@ -222,6 +222,81 @@ var words = "XMLParser.v2".SplitIntoWords();               // ["XML", "Parser", 
 "myPetStore".ToCasingStyle(CasingStyle.UpperSnakeCase);     // "MY_PET_STORE"
 ```
 
+### Picking values out of command output and log lines
+
+```csharp
+"Firmware: [2.4.1] ok".TryGetBetween("[", "]", out var version);   // true, "2.4.1"
+"key=value=more".GetAfter("=");                                     // "value=more"
+"Hello\n-- \nSignature".TruncateAt("\n-- ");                        // "Hello"
+"\u001b[32mOK\u001b[0m".RemoveAnsiEscapeSequences();                // "OK"
+"updated:2025-01-01T10:00".TryParseKeyValue(':', out var key, out var value);
+                                                                    // key "updated", value "2025-01-01T10:00"
+"Main Street 8".ContainsAll(["main", "8"], StringComparison.OrdinalIgnoreCase);  // true
+```
+
+## Retry, paging and locking helpers
+
+### Deciding whether to retry
+
+```csharp
+catch (Exception ex) when (ex.IsTransientNetworkError())
+{
+    // SocketException, TimeoutException, an I/O error, or an HttpRequestException
+    // without a status code or with 408, 429, 500, 502, 503 or 504 - anywhere in the chain.
+}
+
+response.StatusCode.IsTransient();                         // true for 408, 429, 500, 502, 503, 504
+ex.FindInnerException<SqlException>();                     // first match in the chain, or null
+```
+
+### Turning a paged API into one stream with `AsyncEnumerableFactory`
+
+```csharp
+// Numbered pages
+var devices = AsyncEnumerableFactory.FromPages(
+    (page, ct) => client.GetDevicesAsync(page, pageSize: 100, ct),
+    page => page.Items,
+    (page, number) => number + 1 < page.TotalPages);
+
+// Continuation tokens
+var blobs = AsyncEnumerableFactory.FromContinuationPages(
+    (token, ct) => client.ListBlobsAsync(token, ct),
+    page => page.Items,
+    page => page.ContinuationToken);
+
+await foreach (var device in devices)
+{
+    // pages are fetched one at a time, as they are needed
+}
+```
+
+### Using `SemaphoreSlim.LockAsync()`
+
+```csharp
+private readonly SemaphoreSlim gate = new(1, 1);
+
+using (await gate.LockAsync(cancellationToken))
+{
+    // one caller at a time; released even if this throws
+}
+
+using var handle = await gate.TryLockAsync(TimeSpan.Zero);
+if (handle is null)
+{
+    return "Busy, try again later.";
+}
+```
+
+### Building URLs and reading embedded resources
+
+```csharp
+new Uri("https://example.com/items?sort=name#top").WithQueryString("page", "2");
+    // https://example.com/items?sort=name&page=2#top
+
+var html = typeof(Program).Assembly.ReadManifestResourceAsString("Templates.Mail.html");
+    // a missing name throws with the list of resources the assembly does have
+```
+
 ## Code generation helpers
 
 ### Using `CSharpKeywordHelper` and `UniqueNameHelper`
