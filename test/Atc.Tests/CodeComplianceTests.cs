@@ -55,6 +55,9 @@ public class CodeComplianceTests
         typeof(LenientStringEnumMemberJsonConverter<>), // JsonConverter override methods with ref parameters
         typeof(StringEnumMemberJsonConverterFactory), // JsonConverterFactory override methods are not detected
         typeof(NumberHelper), // AST has limitations with certain out-parameter patterns; MonoReflection validates 100%
+        typeof(RawJsonStringJsonConverter), // JsonConverter override methods with ref parameters
+        typeof(DateTimeHelper), // AST cannot match the Nullable<T> parameters of TryValidateRange, even from DateTimeHelperTests; MonoReflection still checks every method
+        typeof(DateTimeOffsetHelper), // AST cannot match the Nullable<T> parameters of TryValidateRange, even from DateTimeOffsetHelperTests; MonoReflection still checks every method
         typeof(TimeBucketHelper), // AST cannot match the generic Fill<T> call with lambda arguments; MonoReflection validates 100%
     };
 

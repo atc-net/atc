@@ -194,4 +194,15 @@ public class ByteExtensionsTests
         // Assert
         Assert.Equal("0x1A, 0x2B, 0x3C", actual);
     }
+
+    [Fact]
+    public void ToSha256()
+    {
+        // Act
+        var actual = "abc"u8.ToArray().ToSha256();
+
+        // Assert
+        Assert.Equal(32, actual.Length);
+        Assert.Equal("BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD", actual.ToHex());
+    }
 }

@@ -224,4 +224,56 @@ public class DateTimeOffsetHelperTests
             out _);
         Assert.Equal(expected, actual);
     }
+
+    [Theory]
+    [InlineData(true, null, null, null)]
+    [InlineData(true, 0, 24, null)]
+    [InlineData(true, 0, 0, null)]
+    [InlineData(true, 0, 24, 24)]
+    [InlineData(false, 0, 25, 24)]
+    [InlineData(false, 24, 0, null)]
+    [InlineData(false, 0, null, null)]
+    [InlineData(false, null, 24, null)]
+    public void TryValidateRange(
+        bool expected,
+        int? fromHours,
+        int? toHours,
+        int? maxWindowHours)
+    {
+        // Arrange
+        var start = new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero);
+        DateTimeOffset? from = fromHours is null ? null : start.AddHours(fromHours.Value);
+        DateTimeOffset? to = toHours is null ? null : start.AddHours(toHours.Value);
+        TimeSpan? maxWindow = maxWindowHours is null ? null : TimeSpan.FromHours(maxWindowHours.Value);
+
+        // Act
+        var actual = DateTimeOffsetHelper.TryValidateRange(from, to, maxWindow, out var errorMessage);
+
+        // Assert
+        Assert.Equal(expected, actual);
+        Assert.Equal(expected, errorMessage is null);
+    }
+
+    [Fact]
+    public void TryValidateRange_ExplainsWhatIsWrong()
+    {
+        // Arrange
+        DateTimeOffset? start = new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero);
+        DateTimeOffset? later = start.Value.AddDays(2);
+        DateTimeOffset? none = null;
+        TimeSpan? noLimit = null;
+        TimeSpan? oneDay = TimeSpan.FromDays(1);
+
+        // Act
+        DateTimeOffsetHelper.TryValidateRange(start, none, noLimit, out var missingTo);
+        DateTimeOffsetHelper.TryValidateRange(none, start, noLimit, out var missingFrom);
+        DateTimeOffsetHelper.TryValidateRange(later, start, noLimit, out var reversed);
+        DateTimeOffsetHelper.TryValidateRange(start, later, oneDay, out var tooLong);
+
+        // Assert
+        Assert.Equal("'to' is required when 'from' is given.", missingTo);
+        Assert.Equal("'from' is required when 'to' is given.", missingFrom);
+        Assert.Equal("'from' must not be after 'to'.", reversed);
+        Assert.Equal("The range must not be longer than 1.00:00:00.", tooLong);
+    }
 }
