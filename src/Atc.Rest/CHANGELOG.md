@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.1](https://github.com/atc-net/atc/compare/Atc.Rest@v4.1.0...Atc.Rest@v4.1.1) (2026-12-03)
+
+
+### Bug fixes
+
+* **atc-rest:** report a request body that was read before buffering was turned on ([a4f21d7](https://github.com/atc-net/atc/commit/a4f21d78bcc630dd0105c63da045b00dfab52570))
+* **atc-rest:** rewind the request body before reading it ([a228b8f](https://github.com/atc-net/atc/commit/a228b8ff1785553be42a34de8a2f0e629605084c))
+
 ## [4.1.0](https://github.com/atc-net/atc/compare/Atc.Rest@v4.0.0...Atc.Rest@v4.1.0) (2026-11-09)
 
 

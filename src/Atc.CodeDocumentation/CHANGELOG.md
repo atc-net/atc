@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.1](https://github.com/atc-net/atc/compare/Atc.CodeDocumentation@v4.1.0...Atc.CodeDocumentation@v4.1.1) (2026-12-03)
+
+
+### Bug fixes
+
+* **atc-codedocumentation:** document extension-block members and overloads ([58777c6](https://github.com/atc-net/atc/commit/58777c6154223b230224c193b199fb5afbaf0f80))
+* **atc-codedocumentation:** document extension-block receivers ([87cf12d](https://github.com/atc-net/atc/commit/87cf12d3207749849b60c8cca43b2d005bf751c6))
+
 ## [4.1.0](https://github.com/atc-net/atc/compare/Atc.CodeDocumentation@v4.0.0...Atc.CodeDocumentation@v4.1.0) (2026-11-09)
 
 
