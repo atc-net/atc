@@ -65,6 +65,10 @@ public sealed class SelfSignedCertificateOptions
     /// <summary>
     /// Gets or sets what the key may be used for; digital signatures and key encipherment by default.
     /// </summary>
+    /// <remarks>
+    /// For an ECDSA key, key encipherment and data encipherment are left out of the certificate, because an EC key
+    /// cannot encrypt and RFC 5480 does not allow them.
+    /// </remarks>
     public X509KeyUsageFlags KeyUsages { get; set; } = X509KeyUsageFlags.DigitalSignature | X509KeyUsageFlags.KeyEncipherment;
 
     /// <summary>
