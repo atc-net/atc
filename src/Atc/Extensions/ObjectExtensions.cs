@@ -82,8 +82,74 @@ public static class ObjectExtensions
         }
     }
 
+    /// <param name="source">The object to clone or compare.</param>
     extension<T>(T source)
     {
+        /// <summary>
+        /// Determines whether two objects have the same values, comparing their public properties recursively
+        /// rather than by reference or by the type's own <see cref="object.Equals(object)"/>.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Simple values (numbers, strings, enums, dates, <see cref="Guid"/> and other <c>System</c> value types) are
+        /// compared with <see cref="object.Equals(object)"/>. Other objects are compared property by property, so an
+        /// entity whose <c>Equals</c> compares only its id still shows a changed name. Lists and arrays are compared
+        /// item by item in order, sets regardless of order, and dictionaries by key. Files and directories are compared
+        /// by full path. Objects of different runtime types are not equivalent. Reference cycles are safe; span
+        /// properties are skipped.
+        /// </para>
+        /// <para>
+        /// An excluded name skips that property at every depth (e.g. <c>"ETag"</c>); a dotted path skips one
+        /// property (e.g. <c>"Address.Modified"</c>).
+        /// </para>
+        /// </remarks>
+        /// <param name="other">The object to compare with.</param>
+        /// <param name="excludePropertyNames">Property names or paths to leave out of the comparison, such as <c>["ETag", "Address.Modified"]</c>; <see langword="null"/> compares every property.</param>
+        /// <returns>
+        /// <see langword="true"/> if no compared property differs, or both objects are <see langword="null"/>;
+        /// otherwise, <see langword="false"/>.
+        /// </returns>
+        public bool IsEquivalentTo(
+            T other,
+            IEnumerable<string>? excludePropertyNames = null)
+            => ObjectEquivalence.GetDifferences(source, other, excludePropertyNames, stopAtFirst: true).Count == 0;
+
+        /// <summary>
+        /// Gets the paths of the properties whose values differ between two objects, compared as
+        /// <see cref="IsEquivalentTo{T}(T, T, IEnumerable{string}?)"/> compares them; for example to log what an update changed.
+        /// </summary>
+        /// <remarks>
+        /// A nested property is written as a path, such as <c>Address.City</c>; a list item by its index, such as
+        /// <c>Lines[2].Quantity</c>; and a dictionary entry by its key, such as <c>Settings[Theme]</c>. A list or set
+        /// whose item count differs, or a set with an item the other lacks, is reported as a whole.
+        /// </remarks>
+        /// <param name="other">The object to compare with, typically the newer version.</param>
+        /// <param name="excludePropertyNames">Property names or paths to leave out of the comparison, such as <c>["ETag", "Address.Modified"]</c>; <see langword="null"/> compares every property.</param>
+        /// <returns>The paths of the differing properties, in declaration order; empty when the objects are equivalent.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="source"/> or <paramref name="other"/> is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentException"><paramref name="source"/> and <paramref name="other"/> have different runtime types.</exception>
+        public IReadOnlyList<string> GetChangedPropertyNames(
+            T other,
+            IEnumerable<string>? excludePropertyNames = null)
+        {
+            ArgumentNullException.ThrowIfNull(source);
+            ArgumentNullException.ThrowIfNull(other);
+
+            if (source.GetType() != other.GetType())
+            {
+                throw new ArgumentException(
+                    $"Cannot compare a {source.GetType().Name} with a {other.GetType().Name}.",
+                    nameof(other));
+            }
+
+            return ObjectEquivalence.GetDifferences(source, other, excludePropertyNames, stopAtFirst: false);
+        }
+
+        /// <summary>
+        /// Creates a copy of the object.
+        /// </summary>
+        /// <param name="strategy">How to copy; <see cref="CloneStrategyType.Json"/> serializes and deserializes the object.</param>
+        /// <returns>The copy.</returns>
         public T Clone(CloneStrategyType strategy = CloneStrategyType.Json)
         {
             switch (strategy)
