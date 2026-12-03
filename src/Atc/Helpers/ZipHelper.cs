@@ -7,10 +7,12 @@ public static class ZipHelper
 {
     /// <summary>
     /// Extracts a zip archive into a folder that holds nothing else afterwards: anything already in the folder is
-    /// deleted first, for example an older version of an unpacked package.
+    /// replaced, for example an older version of an unpacked package.
     /// </summary>
     /// <remarks>
-    /// Entries whose path would land outside the folder are refused by the framework, which throws an
+    /// The archive is extracted into a temporary folder next to the target first, and the target is replaced only
+    /// when that succeeds. A corrupt archive, a full disk or a cancellation therefore leaves the previous contents in
+    /// place. Entries whose path would land outside the folder are refused by the framework, which throws an
     /// <see cref="IOException"/>.
     /// </remarks>
     /// <param name="zipFile">The zip archive.</param>
@@ -48,19 +50,23 @@ public static class ZipHelper
         }
 
         cancellationToken.ThrowIfCancellationRequested();
-        targetDirectory.Refresh();
-        if (targetDirectory.Exists)
+        var suffix = Guid.NewGuid().ToString("N").Substring(0, 8);
+        var staging = target + ".extracting-" + suffix;
+        Directory.CreateDirectory(staging);
+        try
         {
-            targetDirectory.Delete(recursive: true);
-        }
-
-        targetDirectory.Create();
-
 #if NET
-        await ZipFile.ExtractToDirectoryAsync(zipFile.FullName, targetDirectory.FullName, overwriteFiles: false, cancellationToken).ConfigureAwait(false);
+            await ZipFile.ExtractToDirectoryAsync(zipFile.FullName, staging, overwriteFiles: false, cancellationToken).ConfigureAwait(false);
 #else
-        await Task.Run(() => ZipFile.ExtractToDirectory(zipFile.FullName, targetDirectory.FullName), cancellationToken).ConfigureAwait(false);
+            await Task.Run(() => ZipFile.ExtractToDirectory(zipFile.FullName, staging), cancellationToken).ConfigureAwait(false);
 #endif
+            ReplaceDirectory(staging, target, target + ".previous-" + suffix);
+        }
+        catch
+        {
+            TryDeleteDirectory(staging);
+            throw;
+        }
 
         if (deleteZipAfter)
         {
@@ -68,5 +74,50 @@ public static class ZipHelper
         }
 
         targetDirectory.Refresh();
+    }
+
+    private static void ReplaceDirectory(
+        string source,
+        string target,
+        string backup)
+    {
+        if (!Directory.Exists(target))
+        {
+            Directory.Move(source, target);
+            return;
+        }
+
+        // Move the old folder aside first, so it can be put back if the new one cannot be moved in.
+        Directory.Move(target, backup);
+        try
+        {
+            Directory.Move(source, target);
+        }
+        catch
+        {
+            Directory.Move(backup, target);
+            throw;
+        }
+
+        TryDeleteDirectory(backup);
+    }
+
+    private static void TryDeleteDirectory(string path)
+    {
+        try
+        {
+            if (Directory.Exists(path))
+            {
+                Directory.Delete(path, recursive: true);
+            }
+        }
+        catch (IOException)
+        {
+            // Left behind; a later run uses a new name.
+        }
+        catch (UnauthorizedAccessException)
+        {
+            // Left behind; a later run uses a new name.
+        }
     }
 }
