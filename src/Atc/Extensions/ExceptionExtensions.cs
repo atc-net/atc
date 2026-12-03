@@ -10,6 +10,12 @@ namespace System;
     Justification = "False positive on C# 14 extension blocks; analyzer mistakes the extension parameter scope for a nested type.")]
 public static class ExceptionExtensions
 {
+#if !NET
+    // HttpRequestException.StatusCode exists from .NET 5; read it when this build runs there.
+    private static readonly PropertyInfo? HttpRequestExceptionStatusCode =
+        typeof(HttpRequestException).GetProperty("StatusCode", BindingFlags.Public | BindingFlags.Instance);
+
+#endif
     /// <param name="exception">The exception to extract the message from.</param>
     extension(Exception exception)
     {
@@ -169,15 +175,25 @@ public static class ExceptionExtensions
 
         /// <summary>
         /// Determines whether the exception reports a temporary network failure, so the same operation may succeed
-        /// if it is tried again: a <see cref="System.Net.Sockets.SocketException"/>, a <see cref="TimeoutException"/>,
-        /// an I/O failure on a stream, or an <see cref="HttpRequestException"/> without a status code or with a
-        /// transient one (see <see cref="HttpStatusCodeExtensions.IsTransient(HttpStatusCode)"/>), anywhere in the
-        /// exception's chain.
+        /// if it is tried again: a <see cref="System.Net.Sockets.SocketException"/> or a <see cref="TimeoutException"/>
+        /// anywhere in the exception's chain, a response that ended early, or an <see cref="HttpRequestException"/>
+        /// for a failed connection or a transient status code (see
+        /// <see cref="HttpStatusCodeExtensions.IsTransient(HttpStatusCode)"/>).
         /// </summary>
         /// <remarks>
-        /// File-system errors such as <see cref="FileNotFoundException"/> and <see cref="DirectoryNotFoundException"/>
-        /// are not transient. A <see cref="TaskCanceledException"/> is not either, because it usually means the caller
-        /// cancelled; an <see cref="HttpClient"/> timeout carries a <see cref="TimeoutException"/> as its inner exception.
+        /// <para>
+        /// Not transient: a non-transient status code such as 404 or 401, a TLS or certificate failure (an
+        /// <see cref="System.Security.Authentication.AuthenticationException"/> in the chain), an invalid response,
+        /// and other I/O errors such as a full disk or <see cref="FileNotFoundException"/>. A
+        /// <see cref="TaskCanceledException"/> is not either, because it usually means the caller cancelled; an
+        /// <see cref="HttpClient"/> timeout carries a <see cref="TimeoutException"/> as its inner exception.
+        /// </para>
+        /// <para>
+        /// The status code of an <see cref="HttpRequestException"/> is read on every runtime that has it, including
+        /// when this library's .NET Standard build runs on .NET 8 or 9. On .NET Framework, where it does not exist,
+        /// an <see cref="HttpRequestException"/> counts as transient only when it wraps another exception, as a
+        /// failed connection does and a failed status check does not.
+        /// </para>
         /// </remarks>
         /// <returns><see langword="true"/> if retrying may succeed; otherwise, <see langword="false"/>.</returns>
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="exception"/> is <see langword="null"/>.</exception>
@@ -224,16 +240,54 @@ public static class ExceptionExtensions
         {
             System.Net.Sockets.SocketException => true,
             TimeoutException => true,
-            FileNotFoundException or DirectoryNotFoundException or PathTooLongException or DriveNotFoundException => false,
-            IOException => true,
-#if NET
-            HttpRequestException httpRequestException => httpRequestException.StatusCode is null ||
-                                                         httpRequestException.StatusCode.Value.IsTransient(),
-#else
-            HttpRequestException => true,
-#endif
+            HttpRequestException httpRequestException => IsTransientHttpRequestException(httpRequestException),
+            IOException ioException => IsResponseEndedException(ioException),
             _ => false,
         };
+
+    private static bool IsTransientHttpRequestException(
+        HttpRequestException exception)
+    {
+        var statusCode = GetStatusCode(exception);
+        if (statusCode.HasValue)
+        {
+            return statusCode.Value.IsTransient();
+        }
+
+#if NET
+        switch (exception.HttpRequestError)
+        {
+            case HttpRequestError.ConnectionError:
+            case HttpRequestError.NameResolutionError:
+            case HttpRequestError.ProxyTunnelError:
+            case HttpRequestError.ResponseEnded:
+                return true;
+            case HttpRequestError.Unknown:
+                break;
+            default:
+                return false;
+        }
+#endif
+
+        // A failed connection wraps the socket or I/O error; a failed status check wraps nothing.
+        return exception.InnerException is not null &&
+               FindInChain(exception, x => x is System.Security.Authentication.AuthenticationException) is null;
+    }
+
+    private static HttpStatusCode? GetStatusCode(HttpRequestException exception)
+#if NET
+        => exception.StatusCode;
+#else
+        => HttpRequestExceptionStatusCode?.GetValue(exception) as HttpStatusCode?;
+#endif
+
+    private static bool IsResponseEndedException(IOException exception)
+#if NET
+        => exception is HttpIOException { HttpRequestError: HttpRequestError.ResponseEnded };
+#else
+        => string.Equals(exception.GetType().FullName, "System.Net.Http.HttpIOException", StringComparison.Ordinal) &&
+           string.Equals(exception.GetType().GetProperty("HttpRequestError")?.GetValue(exception)?.ToString(), "ResponseEnded", StringComparison.Ordinal);
+#endif
 
     private static string GetExceptionMessageLine(
         Exception exception,
