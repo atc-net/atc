@@ -203,6 +203,52 @@ public class RefreshingSnapshotTests
         Assert.Throws<ArgumentOutOfRangeException>(() => new RefreshingSnapshot<int>(loader, TimeToLive, TimeSpan.FromSeconds(-1)));
     }
 
+    [Fact]
+    public async Task Dispose_DuringABackgroundReload_LogsNothing()
+    {
+        // Arrange
+        var timeProvider = new FakeTimeProvider();
+        var logger = new ListLogger();
+        var reloadStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var reloadCancelled = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var calls = 0;
+        var snapshot = new RefreshingSnapshot<int>(
+            async cancellationToken =>
+            {
+                if (Interlocked.Increment(ref calls) == 1)
+                {
+                    return 1;
+                }
+
+                reloadStarted.TrySetResult();
+                try
+                {
+                    await Task.Delay(Timeout.Infinite, cancellationToken);
+                    return 2;
+                }
+                finally
+                {
+                    reloadCancelled.TrySetResult();
+                }
+            },
+            TimeToLive,
+            timeProvider: timeProvider,
+            logger: logger);
+        await snapshot.GetAsync(TestContext.Current.CancellationToken);
+        timeProvider.Advance(TimeToLive);
+        await snapshot.GetAsync(TestContext.Current.CancellationToken);
+        await reloadStarted.Task.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+
+        // Act
+        snapshot.Dispose();
+        await reloadCancelled.Task.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+        await Task.Delay(100, TestContext.Current.CancellationToken);
+
+        // Assert
+        Assert.Equal(0, logger.Count);
+        await Assert.ThrowsAsync<ObjectDisposedException>(() => snapshot.GetAsync(TestContext.Current.CancellationToken));
+    }
+
     private static async Task WaitUntilAsync(Func<bool> condition)
     {
         var stopwatch = Stopwatch.StartNew();

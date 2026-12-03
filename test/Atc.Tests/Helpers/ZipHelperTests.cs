@@ -67,6 +67,42 @@ public sealed class ZipHelperTests : IDisposable
         Assert.True(File.Exists(zip.FullName));
     }
 
+    [Fact]
+    public async Task ExtractToCleanDirectoryAsync_CorruptArchive_KeepsTheOldContent()
+    {
+        // Arrange
+        var zip = new FileInfo(Path.Combine(root.FullName, "broken.zip"));
+        await File.WriteAllTextAsync(zip.FullName, "not a zip archive", TestContext.Current.CancellationToken);
+        var target = new DirectoryInfo(Path.Combine(root.FullName, "target"));
+        target.Create();
+        await File.WriteAllTextAsync(Path.Combine(target.FullName, "old.txt"), "old", TestContext.Current.CancellationToken);
+
+        // Act
+        await Assert.ThrowsAnyAsync<InvalidDataException>(
+            () => ZipHelper.ExtractToCleanDirectoryAsync(zip, target, cancellationToken: TestContext.Current.CancellationToken));
+
+        // Assert
+        Assert.Equal("old", await File.ReadAllTextAsync(Path.Combine(target.FullName, "old.txt"), TestContext.Current.CancellationToken));
+        Assert.Equal("target", Assert.Single(root.GetDirectories()).Name);
+    }
+
+    [Fact]
+    public async Task ExtractToCleanDirectoryAsync_LeavesNoTemporaryFolders()
+    {
+        // Arrange
+        var zip = CreateZip("package.zip", ("a.txt", "A"));
+        var target = new DirectoryInfo(Path.Combine(root.FullName, "target"));
+        target.Create();
+        await File.WriteAllTextAsync(Path.Combine(target.FullName, "old.txt"), "old", TestContext.Current.CancellationToken);
+
+        // Act
+        await ZipHelper.ExtractToCleanDirectoryAsync(zip, target, cancellationToken: TestContext.Current.CancellationToken);
+
+        // Assert
+        Assert.Equal("target", Assert.Single(root.GetDirectories()).Name);
+        Assert.Equal("a.txt", Assert.Single(target.GetFiles()).Name);
+    }
+
     private FileInfo CreateZip(
         string name,
         params (string Path, string Content)[] entries)

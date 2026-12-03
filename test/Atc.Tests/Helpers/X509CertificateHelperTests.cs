@@ -84,4 +84,37 @@ public sealed class X509CertificateHelperTests
         Assert.Throws<ArgumentOutOfRangeException>(() => X509CertificateHelper.CreateSelfSigned(new SelfSignedCertificateOptions("CN=x") { KeyType = CertificateKeyType.Ecdsa, KeySize = 2048 }));
         Assert.Throws<ArgumentOutOfRangeException>(() => X509CertificateHelper.CreateSelfSigned(new SelfSignedCertificateOptions("CN=x") { Validity = TimeSpan.Zero }));
     }
+
+    [Fact]
+    public void CreateSelfSigned_Ecdsa_LeavesOutKeyEncipherment()
+    {
+        // Arrange
+        var options = new SelfSignedCertificateOptions("CN=ec")
+        {
+            KeyType = CertificateKeyType.Ecdsa,
+            KeySize = 256,
+            KeyUsages = X509KeyUsageFlags.DigitalSignature | X509KeyUsageFlags.KeyEncipherment | X509KeyUsageFlags.DataEncipherment,
+        };
+
+        // Act
+        using var certificate = X509CertificateHelper.CreateSelfSigned(options);
+
+        // Assert
+        var keyUsage = Assert.Single(certificate.Extensions.OfType<X509KeyUsageExtension>());
+        Assert.Equal(X509KeyUsageFlags.DigitalSignature, keyUsage.KeyUsages);
+    }
+
+    [Fact]
+    public void CreateSelfSigned_Rsa_KeepsKeyEncipherment()
+    {
+        // Arrange
+        var options = new SelfSignedCertificateOptions("CN=rsa");
+
+        // Act
+        using var certificate = X509CertificateHelper.CreateSelfSigned(options);
+
+        // Assert
+        var keyUsage = Assert.Single(certificate.Extensions.OfType<X509KeyUsageExtension>());
+        Assert.Equal(X509KeyUsageFlags.DigitalSignature | X509KeyUsageFlags.KeyEncipherment, keyUsage.KeyUsages);
+    }
 }
