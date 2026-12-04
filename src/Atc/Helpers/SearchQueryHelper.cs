@@ -101,6 +101,7 @@ public static class SearchQueryHelper
 
         var sb = new StringBuilder(trimmed.Length);
         var previousWasSpace = false;
+
         foreach (var c in trimmed)
         {
             if (char.IsWhiteSpace(c))
@@ -188,6 +189,7 @@ public static class SearchQueryHelper
 
         var words = new List<string>();
         var current = new StringBuilder();
+
         foreach (var c in text)
         {
             if (char.IsWhiteSpace(c) || options.PhraseSeparators.Contains(c))
@@ -201,6 +203,7 @@ public static class SearchQueryHelper
         }
 
         FlushWord(words, current);
+
         if (words.Count > 0)
         {
             terms.Add(new SearchTerm(SearchTermType.Phrase, string.Join(" ", words)));

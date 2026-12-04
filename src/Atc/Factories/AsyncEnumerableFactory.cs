@@ -223,6 +223,7 @@ public static class AsyncEnumerableFactory
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
         var pageNumber = firstPage;
+
         while (true)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -248,6 +249,7 @@ public static class AsyncEnumerableFactory
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
         string? continuationToken = null;
+
         do
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -274,6 +276,7 @@ public static class AsyncEnumerableFactory
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
+
 #if NET
         yield return await task.WaitAsync(cancellationToken).ConfigureAwait(false);
 #else

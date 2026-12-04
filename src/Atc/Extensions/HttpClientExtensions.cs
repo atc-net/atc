@@ -45,6 +45,7 @@ public static class HttpClientExtensions
             file.Directory?.Create();
             var partialPath = file.FullName + ".partial";
             long copied;
+
             try
             {
 #if NET
@@ -55,6 +56,7 @@ public static class HttpClientExtensions
 #endif
                 {
                     var destination = new FileStream(partialPath, FileMode.Create, FileAccess.Write, FileShare.None, 81920, useAsync: true);
+
 #if NET
                     await using (destination.ConfigureAwait(false))
 #else

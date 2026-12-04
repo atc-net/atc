@@ -6,6 +6,7 @@ public class SwitchCaseDefaultExceptionTests
     public void Throw_WithEnumValue_ThrowsWithEnumDetails()
     {
         Enum enumValue = DayOfWeek.Monday;
+
         try
         {
             SwitchCaseDefaultException.Throw(enumValue);
@@ -23,6 +24,7 @@ public class SwitchCaseDefaultExceptionTests
     public void Throw_WithObjectValue_ThrowsWithDetails()
     {
         object value = "unexpected-value";
+
         try
         {
             SwitchCaseDefaultException.Throw(value);

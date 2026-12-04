@@ -135,6 +135,7 @@ public class StringExtensionsTests
     {
         // Arrange
         var replacements = new Dictionary<string, string>(StringComparer.Ordinal);
+
         for (var i = 0; i < data.Length; i += 2)
         {
             replacements.Add(data[i], data[i + 1]);
@@ -160,6 +161,7 @@ public class StringExtensionsTests
     {
         // Arrange
         var replacements = new Dictionary<string, string>(StringComparer.Ordinal);
+
         for (var i = 0; i < data.Length; i += 2)
         {
             replacements.Add(data[i], data[i + 1]);
@@ -186,6 +188,7 @@ public class StringExtensionsTests
     {
         // Arrange
         var replacements = new Dictionary<string, string>(StringComparer.Ordinal);
+
         for (var i = 0; i < data.Length; i += 2)
         {
             replacements.Add(data[i], data[i + 1]);
@@ -1075,6 +1078,7 @@ public class StringExtensionsTests
     {
         // Arrange
         var replacements = new Dictionary<string, string>(StringComparer.Ordinal);
+
         for (var i = 0; i < data.Length; i += 2)
         {
             replacements.Add(data[i], data[i + 1]);

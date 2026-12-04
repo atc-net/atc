@@ -74,6 +74,7 @@ public static class ExceptionExtensions
             ArgumentNullException.ThrowIfNull(exception);
 
             var sb = new StringBuilder();
+
             if (!string.IsNullOrEmpty(message))
             {
                 sb.AppendLine(message);
@@ -83,6 +84,7 @@ public static class ExceptionExtensions
             while (currentException is not null)
             {
                 sb.AppendLine(currentException.Message);
+
                 if (includeStackTrace && currentException.StackTrace is not null)
                 {
                     sb.AppendLine(currentException.StackTrace);
@@ -211,6 +213,7 @@ public static class ExceptionExtensions
     {
         var pending = new Stack<Exception>();
         pending.Push(exception);
+
         while (pending.Count > 0)
         {
             var current = pending.Pop();

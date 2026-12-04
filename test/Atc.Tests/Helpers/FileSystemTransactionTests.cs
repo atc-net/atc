@@ -161,6 +161,7 @@ public sealed class FileSystemTransactionTests : IDisposable
     public void Begin_Nests_AndRestoresTheOuterTransaction()
     {
         using var outer = FileSystemTransaction.Begin();
+
         using (var inner = FileSystemTransaction.Begin())
         {
             Assert.Same(inner, FileSystemTransaction.Current);

@@ -316,6 +316,7 @@ internal static class MarkdownHelper
                     : "class";
 
         var impl = string.Empty;
+
         if (!typeComments.Type.IsEnum)
         {
             impl = string.Join(
@@ -411,6 +412,7 @@ internal static class MarkdownHelper
         T item)
     {
         var result = new List<KeyValuePair<string, string>>();
+
         if (comment.ReceiverParameters is not null &&
             item is MethodInfo method &&
             method.GetParameters() is { Length: > 0 } methodParameters &&
@@ -455,6 +457,7 @@ internal static class MarkdownHelper
 
         mb.AppendLine();
         IEnumerable<T> seq = array;
+
         if (typeComments.Type.IsEnum)
         {
             string[] head = { "Value", "Name", "Description", "Summary" };
@@ -528,6 +531,7 @@ internal static class MarkdownHelper
             }
 
             mb.AppendLine();
+
             foreach (var item in array.OrderBy(name, StringComparer.Ordinal))
             {
                 mb.AppendLine($"#### {name(item)}");
@@ -551,6 +555,7 @@ internal static class MarkdownHelper
                 {
                     mb.AppendLine(">");
                     mb.AppendLine("><b>Parameters:</b><br>");
+
                     foreach (var parameter in parametersToRender)
                     {
                         mb.Append(">");

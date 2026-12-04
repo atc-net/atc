@@ -16,6 +16,7 @@ public class TypeComments
     {
         Type = type ?? throw new ArgumentNullException(nameof(type));
         CommentLookup = commentLookup ?? throw new ArgumentNullException(nameof(commentLookup));
+
         if (type.FullName is null)
         {
             throw new ArgumentNullOrDefaultPropertyException(nameof(type), nameof(type.FullName));

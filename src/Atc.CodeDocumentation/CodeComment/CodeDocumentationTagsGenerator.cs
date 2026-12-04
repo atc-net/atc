@@ -96,6 +96,7 @@ public class CodeDocumentationTagsGenerator : ICodeDocumentationTagsGenerator
         IReadOnlyDictionary<string, string> exceptions)
     {
         var sb = new StringBuilder();
+
         foreach (var (typeRef, description) in exceptions)
         {
             sb.AppendLine(indentSpaces, $"/// <exception cref=\"{typeRef}\">{description.EnsureEndsWithDot()}</exception>");
@@ -114,6 +115,7 @@ public class CodeDocumentationTagsGenerator : ICodeDocumentationTagsGenerator
         IReadOnlyDictionary<string, string> parameters)
     {
         var sb = new StringBuilder();
+
         foreach (var (name, description) in parameters)
         {
             sb.AppendLine(indentSpaces, $"/// <param name=\"{name}\">{description.EnsureEndsWithDot()}</param>");
@@ -147,6 +149,7 @@ public class CodeDocumentationTagsGenerator : ICodeDocumentationTagsGenerator
         for (var i = 0; i < lines.Length; i++)
         {
             var line = lines[i];
+
             if (i == lines.Length - 1)
             {
                 sb.AppendLine(indentSpaces, $"/// {line.EnsureEndsWithDot()}");

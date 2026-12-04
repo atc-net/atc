@@ -380,6 +380,7 @@ public class ConsoleLogger : ILogger
             }
 
             var parts = new List<string>();
+
             while (scope is not null)
             {
                 var text = scope.State?.ToString();

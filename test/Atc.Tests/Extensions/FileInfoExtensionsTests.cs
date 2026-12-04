@@ -106,6 +106,7 @@ public class FileInfoExtensionsTests
         Directory.CreateDirectory(root.FullName);
 
         var files = new List<FileInfo>();
+
         for (var i = 0; i < numberOfTempFilesToCreate; i++)
         {
             var fileInfo = new FileInfo(Path.Combine(root.FullName, $"Tmp{i}_{DateTime.Now.Ticks}.txt"));

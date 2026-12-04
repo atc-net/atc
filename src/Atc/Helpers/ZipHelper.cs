@@ -33,6 +33,7 @@ public static class ZipHelper
         ArgumentNullException.ThrowIfNull(targetDirectory);
 
         zipFile.Refresh();
+
         if (!zipFile.Exists)
         {
             throw new FileNotFoundException($"File not found: {zipFile.FullName}", zipFile.FullName);
@@ -53,6 +54,7 @@ public static class ZipHelper
         var suffix = Guid.NewGuid().ToString("N").Substring(0, 8);
         var staging = target + ".extracting-" + suffix;
         Directory.CreateDirectory(staging);
+
         try
         {
 #if NET
@@ -89,6 +91,7 @@ public static class ZipHelper
 
         // Move the old folder aside first, so it can be put back if the new one cannot be moved in.
         Directory.Move(target, backup);
+
         try
         {
             Directory.Move(source, target);

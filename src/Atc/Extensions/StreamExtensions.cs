@@ -37,6 +37,7 @@ public static class StreamExtensions
         {
             ArgumentNullException.ThrowIfNull(stream);
             ArgumentNullException.ThrowIfNull(destination);
+
             if (bufferSize <= 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(bufferSize), bufferSize, "The buffer size must be positive.");
@@ -48,6 +49,7 @@ public static class StreamExtensions
             var buffer = new byte[bufferSize];
             long copied = 0;
             var lastPercent = -1d;
+
             while (true)
             {
 #if NET
@@ -68,6 +70,7 @@ public static class StreamExtensions
                 await destination.WriteAsync(buffer, 0, read, cancellationToken).ConfigureAwait(false);
 #endif
                 copied += read;
+
                 if (progress is not null && total > 0)
                 {
                     var percent = System.Math.Min(100d, System.Math.Round(copied * 100d / total, 1));

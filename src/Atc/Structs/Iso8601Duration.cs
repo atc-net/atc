@@ -150,6 +150,7 @@ public readonly record struct Iso8601Duration
         out Iso8601Duration result)
     {
         result = Zero;
+
         if (string.IsNullOrEmpty(value))
         {
             return false;
@@ -202,6 +203,7 @@ public readonly record struct Iso8601Duration
     public bool TryGetTimeSpan(out TimeSpan value)
     {
         value = TimeSpan.Zero;
+
         if (HasYearsOrMonths)
         {
             return false;
@@ -233,6 +235,7 @@ public readonly record struct Iso8601Duration
         AppendComponent(sb, Years, 'Y');
         AppendComponent(sb, Months, 'M');
         AppendComponent(sb, Days, 'D');
+
         if (Time == TimeSpan.Zero)
         {
             return sb.ToString();
@@ -287,6 +290,7 @@ public readonly record struct Iso8601Duration
         params Group[] timeGroups)
     {
         var fractionSeen = false;
+
         foreach (var group in timeGroups)
         {
             if (!group.Success)
@@ -330,6 +334,7 @@ public readonly record struct Iso8601Duration
         out TimeSpan time)
     {
         time = TimeSpan.Zero;
+
         if (!TryParseDecimal(hoursGroup, out var hours) ||
             !TryParseDecimal(minutesGroup, out var minutes) ||
             !TryParseDecimal(secondsGroup, out var seconds))

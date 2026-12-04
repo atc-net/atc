@@ -114,9 +114,11 @@ public static class InvariantCasingHelper
         while (i < original.Length)
         {
             var width = char.IsSurrogatePair(original, i) && char.IsSurrogatePair(cased, i) ? 2 : 1;
+
             if (char.IsLetter(original, i) && !char.IsLetter(cased, i))
             {
                 sb ??= new StringBuilder(cased);
+
                 for (var j = i; j < i + width; j++)
                 {
                     sb[j] = original[j];

@@ -40,6 +40,7 @@ public static class TriangleHelper
         }
 
         var result = new TriangleData();
+
         if (angleA.HasValue)
         {
             result.A = (double)angleA;
@@ -126,6 +127,7 @@ public static class TriangleHelper
             {
                 var a2 = data.a * data.a;
                 var c2 = data.c * data.c;
+
                 if (MathHelper.IsEqualToZero(data.b))
                 {
                     data.b = System.Math.Sqrt(a2 + c2 - (2 * data.a * data.c * MathHelper.Cos(data.B)));
@@ -138,6 +140,7 @@ public static class TriangleHelper
             {
                 var a2 = data.a * data.a;
                 var b2 = data.b * data.b;
+
                 if (MathHelper.IsEqualToZero(data.c))
                 {
                     data.c = System.Math.Sqrt(a2 + b2 - (2 * data.a * data.b * MathHelper.Cos(data.C)));
@@ -185,6 +188,7 @@ public static class TriangleHelper
             {
                 var b2 = data.b * data.b;
                 var c2 = data.c * data.c;
+
                 if (MathHelper.IsEqualToZero(data.a))
                 {
                     data.a = System.Math.Sqrt(b2 + c2 - (2 * data.b * data.c * MathHelper.Cos(data.A)));

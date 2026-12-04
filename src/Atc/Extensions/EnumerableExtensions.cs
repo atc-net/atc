@@ -35,6 +35,7 @@ public static class EnumerableExtensions
             {
                 var result = new TResult[collection.Count];
                 var i = 0;
+
                 foreach (var item in collection)
                 {
                     result[i++] = selector(item);
@@ -116,6 +117,7 @@ public static class EnumerableExtensions
             await Task.Yield();
 
             var count = 0;
+
             foreach (var _ in source)
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -139,6 +141,7 @@ public static class EnumerableExtensions
             await Task.Yield();
 
             var list = new List<T>();
+
             foreach (var item in source)
             {
                 cancellationToken.ThrowIfCancellationRequested();

@@ -77,6 +77,7 @@ public static class PropertyInfoExtensions
             ArgumentNullException.ThrowIfNull(propertyInfo);
 
             string? attributeValue = null;
+
             if (useLocalizedIfPossible)
             {
                 attributeValue = GetAttributeValue<LocalizedDescriptionAttribute, string>(propertyInfo, arg => arg.Description!);

@@ -66,6 +66,7 @@ internal static class AnalyzerHelper
         Tuple<Type, MethodInfo[]>[] testTypeMethods)
     {
         var set = new HashSet<MethodInfo>();
+
         foreach (var tuple in testTypeMethods)
         {
             foreach (var method in tuple.Item2)
@@ -352,6 +353,7 @@ internal static class AnalyzerHelper
         }
 
         var list = new List<MethodInfo>();
+
         foreach (var usedSourceMethod in usedSourceMethods)
         {
             // ReSharper disable once ForeachCanBePartlyConvertedToQueryUsingAnotherGetEnumerator

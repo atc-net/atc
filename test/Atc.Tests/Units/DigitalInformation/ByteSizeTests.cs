@@ -163,6 +163,7 @@ public class ByteSizeTests
     {
         var ok = ByteSize.TryParse(input, out var result);
         Assert.Equal(expectedResult, ok);
+
         if (ok)
         {
             Assert.Equal(expectedValue, result.Value);

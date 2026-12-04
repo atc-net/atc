@@ -82,6 +82,7 @@ public class ByteExtensionsTests
 
         // Act
         var actual = new List<byte[]>();
+
         foreach (var range in value
                      .AsSpan()
                      .Split(splitByte))

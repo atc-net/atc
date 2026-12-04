@@ -161,6 +161,7 @@ public static class CircleHelper
         var signedStep = (turnLeft ? sweepDegrees : -sweepDegrees) / steps;
 
         var points = new List<Point2D>(steps + 1) { start };
+
         for (var i = 1; i <= steps; i++)
         {
             points.Add(start.RotateAround(center, signedStep * i));

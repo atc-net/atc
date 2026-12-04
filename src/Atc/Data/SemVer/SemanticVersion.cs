@@ -318,6 +318,7 @@ public sealed class SemanticVersion : IComparable, IComparable<SemanticVersion>,
             hash = (hash * 397) + Major.GetHashCode();
             hash = (hash * 397) + Minor.GetHashCode();
             hash = (hash * 397) + Patch.GetHashCode();
+
             if (!string.IsNullOrEmpty(PreRelease))
             {
                 hash = (hash * 397) + StringComparer.Ordinal.GetHashCode(PreRelease);
@@ -386,6 +387,7 @@ public sealed class SemanticVersion : IComparable, IComparable<SemanticVersion>,
         }
 
         var version = Parse(ToString(), looseMode);
+
         if (withinMinorReleaseOnly)
         {
             return version.Major == otherVersion.Major &&
@@ -451,6 +453,7 @@ public sealed class SemanticVersion : IComparable, IComparable<SemanticVersion>,
             : $"-{PreReleaseVersion.Build(PreRelease)}";
 
         var buildString = string.Empty;
+
         if (!string.IsNullOrEmpty(Build))
         {
             buildString = Build.IsNumericOnly()
@@ -708,6 +711,7 @@ public sealed class SemanticVersion : IComparable, IComparable<SemanticVersion>,
     private static string GetBuildPreReleaseValue(SemanticVersion version)
     {
         var value = string.Empty;
+
         if (!string.IsNullOrEmpty(version.Build))
         {
             value = version.Build;

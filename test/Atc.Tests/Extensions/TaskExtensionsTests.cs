@@ -27,6 +27,7 @@ public class TaskExtensionsTests
         // Arrange
         var listOfTasks = new List<Task>();
         var timer = Stopwatch.StartNew();
+
         for (var i = 0; i < numberOfTasksToRun; i++)
         {
             listOfTasks.Add(new Task(
@@ -67,6 +68,7 @@ public class TaskExtensionsTests
         // Arrange
         var listOfTasks = new List<Task>();
         var timer = Stopwatch.StartNew();
+
         for (var i = 0; i < numberOfTasksToRun; i++)
         {
             listOfTasks.Add(new Task(

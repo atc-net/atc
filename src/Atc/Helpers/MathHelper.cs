@@ -50,6 +50,7 @@ public static class MathHelper
         }
 
         var p = System.Math.Round(value / totalValue * 100, digits, MidpointRounding.AwayFromZero);
+
         if (limit0To100)
         {
             switch (p)

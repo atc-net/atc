@@ -77,6 +77,7 @@ public static class JsonSerializerOptionsExtensions
             }
 
             target.Converters.Clear();
+
             foreach (var converter in source.Converters)
             {
                 target.Converters.Add(converter);

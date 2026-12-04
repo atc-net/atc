@@ -128,6 +128,7 @@ public static class PollingHelper
         CancellationToken cancellationToken)
     {
         var attempts = 0;
+
         while (true)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -141,6 +142,7 @@ public static class PollingHelper
             }
 
             var wait = interval;
+
             if (timeout != Timeout.InfiniteTimeSpan)
             {
                 var remaining = timeout - getElapsed();

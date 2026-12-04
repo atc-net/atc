@@ -19,6 +19,7 @@ public sealed class FileInfoToFullNameJsonConverterTests
 
         // Assert
         Assert.NotNull(result);
+
         if (OperatingSystem.IsWindows())
         {
             Assert.Equal(file, result.FullName);
@@ -44,6 +45,7 @@ public sealed class FileInfoToFullNameJsonConverterTests
         var result = Encoding.UTF8.GetString(memoryStream.ToArray());
 
         Assert.NotNull(result);
+
         if (OperatingSystem.IsWindows())
         {
             Assert.Equal($"\"{file}\"", result.Replace("\\\\", "\\", StringComparison.Ordinal));

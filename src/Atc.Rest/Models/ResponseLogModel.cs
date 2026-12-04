@@ -58,6 +58,7 @@ public sealed class ResponseLogModel
         IHeaderDictionary headers)
     {
         var pairs = new Dictionary<string, string>(StringComparer.Ordinal);
+
         foreach (var header in headers)
         {
             pairs.Add(header.Key, header.Value!);

@@ -221,6 +221,7 @@ public class RefreshingSnapshotTests
                 }
 
                 reloadStarted.TrySetResult();
+
                 try
                 {
                     await Task.Delay(Timeout.Infinite, cancellationToken);
@@ -252,6 +253,7 @@ public class RefreshingSnapshotTests
     private static async Task WaitUntilAsync(Func<bool> condition)
     {
         var stopwatch = Stopwatch.StartNew();
+
         while (!condition())
         {
             Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(10), "The condition was not met in time.");

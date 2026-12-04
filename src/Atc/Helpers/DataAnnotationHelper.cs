@@ -59,6 +59,7 @@ public static class DataAnnotationHelper
         if (!Validator.TryValidateObject(data, validationContext, validationResults, validateAllProperties))
         {
             var sb = new StringBuilder();
+
             foreach (var validationResult in validationResults)
             {
                 sb.AppendLine(validationResult.ErrorMessage);
@@ -97,6 +98,7 @@ public static class DataAnnotationHelper
         if (!Validator.TryValidateObject(data, validationContext, validationResults, validateAllProperties))
         {
             var sb = new StringBuilder();
+
             foreach (var validationResult in validationResults)
             {
                 sb.AppendLine(validationResult.ErrorMessage);

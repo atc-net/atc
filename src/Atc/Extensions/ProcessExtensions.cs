@@ -64,6 +64,7 @@ public static class ProcessExtensions
             {
                 var children = new HashSet<int>();
                 UnixGetAllChildIds(process.Id, children, timeout);
+
                 foreach (var childId in children)
                 {
                     UnixKillProcess(childId, timeout);
@@ -167,6 +168,7 @@ public static class ProcessExtensions
         }
 
         using var reader = new StringReader(stdout);
+
         while (true)
         {
             var text = reader.ReadLine();
@@ -206,6 +208,7 @@ public static class ProcessExtensions
         }
 
         var outputTask = Task.Run(() => process.StandardOutput.ReadToEnd());
+
         if (process.WaitForExit((int)timeout.TotalMilliseconds))
         {
             return (process.ExitCode, outputTask.GetAwaiter().GetResult());

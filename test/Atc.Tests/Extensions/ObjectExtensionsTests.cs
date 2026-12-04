@@ -464,6 +464,7 @@ public class ObjectExtensionsTests
     {
         var head = new EquivalenceChainLink();
         var current = head;
+
         for (var i = 1; i < length; i++)
         {
             current.Next = new EquivalenceChainLink();

@@ -62,6 +62,7 @@ public class DayOfWeekHelperTests
     {
         // Arrange
         CultureInfo? culture = null;
+
         if (arrangeUiLcid > 0)
         {
             culture = new CultureInfo(arrangeUiLcid, useUserOverride: false);
@@ -98,6 +99,7 @@ public class DayOfWeekHelperTests
 
         // Assert
         Assert.Equal(expected, actual);
+
         if (actual)
         {
             Assert.Equal(input, DayOfWeekHelper.GetDescription(dayOfWeek, culture));

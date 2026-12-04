@@ -62,6 +62,7 @@ public class DotnetCsProjFileHelperTests : IAsyncLifetime
     {
         // Arrange
         await CreateCsProjFile(WorkingDirectory, "Test.csproj", dotnetProjectTypeToCreate);
+
         if (dotnetProjectTypeToCreate == DotnetProjectType.BlazorServerApp)
         {
             await CreateProgramCsFile(WorkingDirectory, "Program.cs", dotnetProjectTypeToCreate);
@@ -212,6 +213,7 @@ public class DotnetCsProjFileHelperTests : IAsyncLifetime
     private static string CreateCsProjFile(DotnetProjectType dotnetProjectType)
     {
         var sb = new StringBuilder();
+
         switch (dotnetProjectType)
         {
             case DotnetProjectType.AzureFunctionApp:
@@ -683,6 +685,7 @@ public class DotnetCsProjFileHelperTests : IAsyncLifetime
         DotnetProjectType dotnetProjectType)
     {
         var sb = new StringBuilder();
+
         switch (dotnetProjectType)
         {
             case DotnetProjectType.AzureFunctionApp:
@@ -778,6 +781,7 @@ public class DotnetCsProjFileHelperTests : IAsyncLifetime
     {
         sb.AppendLine();
         sb.AppendLine(2, "<PropertyGroup>");
+
         if (outputType is not null)
         {
             sb.Append(4, "<OutputType>");
@@ -825,6 +829,7 @@ public class DotnetCsProjFileHelperTests : IAsyncLifetime
     {
         sb.AppendLine();
         sb.AppendLine(2, "<ItemGroup>");
+
         foreach (var packageReference in packageReferences)
         {
             sb.Append(4, "<PackageReference Include=\"");

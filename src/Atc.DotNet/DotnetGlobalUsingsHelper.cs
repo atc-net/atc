@@ -158,6 +158,7 @@ public static class DotnetGlobalUsingsHelper
         List<string> namespaces)
     {
         var sb = new StringBuilder();
+
         if (addNamespaceSeparator)
         {
             sb.Append(ConvertNamespacesToGlobalUsings(namespaces));
@@ -178,6 +179,7 @@ public static class DotnetGlobalUsingsHelper
     {
         var sb = new StringBuilder();
         var lastNamespacePrefix = string.Empty;
+
         foreach (var item in namespaces)
         {
             if (string.IsNullOrEmpty(lastNamespacePrefix))

@@ -59,6 +59,7 @@ public record struct Arc2D(
         get
         {
             var box = BoundingBox2D.Of(StartPoint, EndPoint);
+
             for (var angle = 0; angle < 360; angle += 90)
             {
                 if (ContainsAngle(angle))

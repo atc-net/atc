@@ -110,6 +110,7 @@ public class EnumerableExtensionsTests
 
         // Act
         var result = new List<int>();
+
         await foreach (var item in source.ToAsyncEnumerable())
         {
             result.Add(item);

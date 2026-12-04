@@ -225,6 +225,7 @@ public class ProcessHelperTests
 
         // Assert
         Assert.True(isSuccessful);
+
         foreach (var inputLine in inputLines)
         {
             Assert.True(output.Contains(inputLine, StringComparison.Ordinal));
@@ -254,6 +255,7 @@ public class ProcessHelperTests
 
         // Assert
         Assert.True(isSuccessful);
+
         foreach (var inputLine in inputLines)
         {
             Assert.True(output.Contains(inputLine, StringComparison.Ordinal));
@@ -285,6 +287,7 @@ public class ProcessHelperTests
 
         // Assert
         Assert.True(isSuccessful);
+
         foreach (var inputLine in inputLines)
         {
             Assert.True(output.Contains(inputLine, StringComparison.Ordinal));
@@ -318,6 +321,7 @@ public class ProcessHelperTests
 
         // Assert
         Assert.True(isSuccessful);
+
         foreach (var inputLine in inputLines)
         {
             Assert.True(output.Contains(inputLine, StringComparison.Ordinal));

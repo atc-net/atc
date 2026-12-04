@@ -36,6 +36,7 @@ internal static class DecompilerHelper
         Tuple<Type, MethodInfo[]>[] testTypeMethods)
     {
         var testMethods = new List<Tuple<MethodInfo, MethodDeclaration>>();
+
         foreach (var (testType, testMethodInfos) in testTypeMethods)
         {
             if (testType.FullName is null)
@@ -45,6 +46,7 @@ internal static class DecompilerHelper
 
             var fullTypeName = new FullTypeName(testType.FullName);
             SyntaxTree syntaxTree;
+
             lock (DecompileLock)
             {
                 syntaxTree = decompiler.DecompileType(fullTypeName);

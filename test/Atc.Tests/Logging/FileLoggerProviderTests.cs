@@ -7,6 +7,7 @@ public sealed class FileLoggerProviderTests : IDisposable
     public void Dispose()
     {
         folder.Refresh();
+
         if (folder.Exists)
         {
             folder.Delete(recursive: true);

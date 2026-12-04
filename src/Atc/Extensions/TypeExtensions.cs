@@ -253,6 +253,7 @@ public static class TypeExtensions
             where T : Attribute
         {
             T? attribute = null;
+
             try
             {
                 attribute = type.GetAttribute<T>();
@@ -461,12 +462,14 @@ public static class TypeExtensions
             ArgumentNullException.ThrowIfNull(type);
 
             string typeName = type.BeautifyTypeName(useFullName);
+
             if (!type.IsGenericType)
             {
                 return typeName;
             }
 
             string genericArguments;
+
             if (useGenericParameterNamesAsT)
             {
                 var sa = type
@@ -586,6 +589,7 @@ public static class TypeExtensions
 
             var workOnType = type;
             var isNullable = false;
+
             if (type.IsNullable() && type.GetGenericArguments().Length == 1)
             {
                 isNullable = true;
@@ -593,6 +597,7 @@ public static class TypeExtensions
             }
 
             string? typeName;
+
             if (workOnType.IsByRef)
             {
                 typeName = SimpleTypeHelper.GetBeautifyTypeNameByRef(workOnType);

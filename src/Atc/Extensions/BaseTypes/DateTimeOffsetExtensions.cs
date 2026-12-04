@@ -468,6 +468,7 @@ public static class DateTimeOffsetExtensions
             }
 
             DateTimeOffset result;
+
             if (timeZone is null)
             {
                 result = dateTimeOffset
@@ -576,6 +577,7 @@ public static class DateTimeOffsetExtensions
             DateTimeDiffCompareType howToCompare)
         {
             double diff;
+
             try
             {
                 var timeSpan = new TimeSpan(endDate.Ticks - startDate.Ticks);

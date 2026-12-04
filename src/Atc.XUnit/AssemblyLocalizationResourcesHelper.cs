@@ -24,6 +24,7 @@ public static class AssemblyLocalizationResourcesHelper
         var cultures = CultureInfoHelper.GetCulturesFromNames(cultureNames);
 
         var result = new Dictionary<string, Dictionary<string, List<string>>>(StringComparer.Ordinal);
+
         foreach (var resourceManager in resourceManagers)
         {
             result.Add(
@@ -56,6 +57,7 @@ public static class AssemblyLocalizationResourcesHelper
         var cultures = CultureInfoHelper.GetCulturesFromNames(cultureNames);
 
         var result = new Dictionary<string, Dictionary<string, List<string>>>(StringComparer.Ordinal);
+
         foreach (var resourceManager in resourceManagers)
         {
             result.Add(
@@ -94,6 +96,7 @@ public static class AssemblyLocalizationResourcesHelper
         }
 
         var suffix = string.Empty;
+
         for (var i = key.Length - 1; i >= 0; i--)
         {
             if (char.IsDigit(key[i]))
@@ -154,6 +157,7 @@ public static class AssemblyLocalizationResourcesHelper
         List<DictionaryEntry> defaultDictionaryEntries)
     {
         var missingKeysInDefault = new List<string>();
+
         foreach (var key in allKnownKeys)
         {
             var dictionaryEntry = defaultDictionaryEntries.Find(x => (string)x.Key == key);
@@ -172,6 +176,7 @@ public static class AssemblyLocalizationResourcesHelper
         IList<string>? allowSuffixTerms = null)
     {
         var invalidKeysInDefault = new List<string>();
+
         foreach (var key in allKnownKeys)
         {
             var dictionaryEntry = defaultDictionaryEntries.Find(x => (string)x.Key == key);
@@ -193,6 +198,7 @@ public static class AssemblyLocalizationResourcesHelper
         ResourceSet resourceSet)
     {
         var result = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+
         foreach (DictionaryEntry entry in resourceSet)
         {
             if (entry.Key is not string key)
@@ -237,6 +243,7 @@ public static class AssemblyLocalizationResourcesHelper
         IList<string>? allowSuffixTerms = null)
     {
         var result = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+
         foreach (DictionaryEntry entry in resourceSet)
         {
             if (entry.Key is not string key)

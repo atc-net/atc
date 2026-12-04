@@ -98,6 +98,7 @@ public sealed class RetryDelaySchedule
 
         var delays = new List<TimeSpan>(count);
         var ticks = (double)initialDelay.Ticks;
+
         for (var i = 0; i < count; i++)
         {
             delays.Add(ticks >= TimeSpan.MaxValue.Ticks ? TimeSpan.MaxValue : TimeSpan.FromTicks((long)ticks));

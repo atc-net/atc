@@ -198,6 +198,7 @@ public static class EnumHelper
         var list = new Dictionary<int, string>();
         var enums = Enum.GetValues(enumType);
         var hasFlagAttribute = enumType.IsDefined(typeof(FlagsAttribute), false);
+
         foreach (var e in enums)
         {
             var objEnumValue = e;
@@ -207,6 +208,7 @@ public static class EnumHelper
             }
 
             var value = objEnumValue.ToString() ?? string.Empty;
+
             if (useDescriptionAttribute)
             {
                 var description = ((objEnumValue as Enum)!).GetDescription();
@@ -310,6 +312,7 @@ public static class EnumHelper
         var hasFlagAttribute = enumType.IsDefined(typeof(FlagsAttribute), inherit: false);
 
         var map = new Dictionary<T, int>();
+
         foreach (var raw in Enum.GetValues(enumType))
         {
             if (ShouldEnumValueBeSkipped(
@@ -363,6 +366,7 @@ public static class EnumHelper
         var list = new Dictionary<string, string>(StringComparer.Ordinal);
         var enums = Enum.GetValues(enumType);
         var hasFlagAttribute = enumType.IsDefined(typeof(FlagsAttribute), false);
+
         foreach (var e in enums)
         {
             var objEnumValue = e;
@@ -372,6 +376,7 @@ public static class EnumHelper
             }
 
             var value = objEnumValue.ToString()!;
+
             if (useDescriptionAttribute)
             {
                 var description = ((objEnumValue as Enum)!).GetDescription();
@@ -538,6 +543,7 @@ public static class EnumHelper
             .ToList();
 
         var individualValues = new List<T>();
+
         foreach (var value in allValues)
         {
             var valueAsLong = Convert.ToInt64(value, GlobalizationConstants.EnglishCultureInfo);
@@ -548,6 +554,7 @@ public static class EnumHelper
             }
 
             var bitCount = CountBitsForEnumValue(valueAsLong);
+
             if (includeDefault)
             {
                 if (bitCount is 0 or 1)
@@ -593,6 +600,7 @@ public static class EnumHelper
         }
 
         var matchingValues = new List<T>();
+
         foreach (T value in Enum.GetValues(typeof(T)))
         {
             var valueAsLong = Convert.ToInt64(value, GlobalizationConstants.EnglishCultureInfo);
@@ -603,6 +611,7 @@ public static class EnumHelper
             }
 
             var bitCount = CountBitsForEnumValue(valueAsLong);
+
             if ((combinedValueAsLong & valueAsLong) != valueAsLong)
             {
                 continue;
@@ -650,6 +659,7 @@ public static class EnumHelper
             .ToList();
 
         var individualValues = new List<T>();
+
         foreach (var value in allValues)
         {
             var valueAsLong = Convert.ToInt64(value, GlobalizationConstants.EnglishCultureInfo);
@@ -668,6 +678,7 @@ public static class EnumHelper
     private static int CountBitsForEnumValue(long value)
     {
         var count = 0;
+
         while (value != 0)
         {
             count++;

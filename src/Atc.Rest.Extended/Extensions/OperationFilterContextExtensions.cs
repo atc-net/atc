@@ -31,6 +31,7 @@ public static class OperationFilterContextExtensions
             var actionAttributes = context.MethodInfo.GetCustomAttributes<T>();
 
             var result = new List<T>(actionAttributes);
+
             if (controllerAttributes is not null)
             {
                 result.AddRange(controllerAttributes);

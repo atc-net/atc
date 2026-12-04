@@ -50,6 +50,7 @@ internal static class TypeAndMethodAndParameterHelper
         }
 
         var sb = new StringBuilder();
+
         if (c1)
         {
             sb.Append(", GenericType");

@@ -26,6 +26,7 @@ public static class DateTimeOffsetHelper
         out DateTimeOffset result)
     {
         result = default;
+
         if (!TryParseUsingSpecificCulture(value, CultureInfo.CurrentUICulture, out var res))
         {
             return false;
@@ -56,6 +57,7 @@ public static class DateTimeOffsetHelper
         ArgumentNullException.ThrowIfNull(cultureInfo);
 
         result = default;
+
         if (string.IsNullOrWhiteSpace(value) ||
             value.Length < DateLength)
         {
@@ -92,6 +94,7 @@ public static class DateTimeOffsetHelper
         out DateTimeOffset result)
     {
         result = default;
+
         if (!TryParseShortDateUsingSpecificCulture(value, CultureInfo.CurrentUICulture, out var res))
         {
             return false;
@@ -122,6 +125,7 @@ public static class DateTimeOffsetHelper
         ArgumentNullException.ThrowIfNull(cultureInfo);
 
         result = default;
+
         if (string.IsNullOrWhiteSpace(value) ||
             value.Length > DateLength)
         {
@@ -158,6 +162,7 @@ public static class DateTimeOffsetHelper
         out DateTimeOffset result)
     {
         result = default;
+
         if (!TryParseShortTimeUsingSpecificCulture(value, CultureInfo.CurrentUICulture, out var res))
         {
             return false;
@@ -231,6 +236,7 @@ public static class DateTimeOffsetHelper
         out DateTimeOffset result)
     {
         result = default;
+
         if (!TryParseShortTimeUsingSpecificCultureUtc(value, CultureInfo.CurrentUICulture, out var res))
         {
             return false;

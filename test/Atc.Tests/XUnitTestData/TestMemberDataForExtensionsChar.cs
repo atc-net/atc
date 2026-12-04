@@ -10,6 +10,7 @@ internal static class TestMemberDataForExtensionsChar
         get
         {
             var data = new TheoryData<bool, char>();
+
             foreach (var c in AllAsciiCharacters)
             {
                 data.Add(true, c);

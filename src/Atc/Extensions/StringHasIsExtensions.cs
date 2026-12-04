@@ -178,6 +178,7 @@ public static class StringHasIsExtensions
         public bool IsGuid(out Guid output)
         {
             output = Guid.Empty;
+
             if (!RxGuid.Value.IsMatch(value))
             {
                 return false;
@@ -246,6 +247,7 @@ public static class StringHasIsExtensions
 
             var countLeft = 0;
             var countRight = 0;
+
             foreach (var c in value)
             {
                 if (c == '{')
@@ -668,6 +670,7 @@ public static class StringHasIsExtensions
 
             var validate = new[] { 2, 7, 6, 5, 4, 3, 2 };
             var sum = 0;
+
             for (var i = 0; i < 7; i++)
             {
                 sum += (cvrNumber[i] - '0') * validate[i];
@@ -737,6 +740,7 @@ public static class StringHasIsExtensions
 
             int[] c = { 4, 3, 2, 7, 6, 5, 4, 3, 2, 1 };
             var temp = 0;
+
             for (var i = 0; i < 10; i++)
             {
                 temp += c[i] * (cprNumber[i] - '0');

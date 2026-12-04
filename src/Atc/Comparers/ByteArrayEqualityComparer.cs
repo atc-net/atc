@@ -63,6 +63,7 @@ public class ByteArrayEqualityComparer : IEqualityComparer<byte[]>
         }
 
         var result = 13 * obj.Length;
+
         for (var i = 0; i < obj.Length; i++)
         {
             result = (17 * result) + obj[i];

@@ -38,6 +38,7 @@ public record struct ComplianceSampleVector(
     public readonly ComplianceSampleVector Rotate(double degrees)
     {
         var result = this;
+
         for (var i = 0; i < (int)(degrees / 90) % 4; i++)
         {
             var rotatedX = -result.Y;

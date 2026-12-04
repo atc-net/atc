@@ -197,9 +197,11 @@ public class VisualStudioSolutionFileHelperTests : IAsyncLifetime
         Version? fileFormatVersion = null)
     {
         var sbProps = new StringBuilder();
+
         if (openWithMajor.HasValue || visualStudioVersion is not null || minimumVersion is not null || fileFormatVersion is not null)
         {
             sbProps.AppendLine(2, "<Properties Name=\"Visual Studio\">");
+
             if (openWithMajor.HasValue)
             {
                 sbProps.Append(4, "<Property Name=\"OpenWith\" Value=\"");

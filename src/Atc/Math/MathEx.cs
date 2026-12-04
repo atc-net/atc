@@ -178,6 +178,7 @@ public static class MathEx
         int period)
     {
         var n = x / period;
+
         if (x > 0 && x % period != 0)
         {
             n += 1;
@@ -197,6 +198,7 @@ public static class MathEx
         int period)
     {
         var n = x / period;
+
         if (x < 0 && x % period != 0)
         {
             n -= 1;

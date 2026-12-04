@@ -53,9 +53,11 @@ public static class DataTableExtensions
 
             var draFiltered = dataTable.Select(filterExpression, sortExpression);
             var dtFiltered = dataTable.Clone();
+
             foreach (var drOld in draFiltered)
             {
                 var dr = dtFiltered.NewRow();
+
                 for (var i = 0; i < dataTable.Columns.Count; i++)
                 {
                     dr[dataTable.Columns[i].ColumnName] = drOld[dataTable.Columns[i].ColumnName];
@@ -81,6 +83,7 @@ public static class DataTableExtensions
             }
 
             var list = new Dictionary<string, int>(StringComparer.Ordinal);
+
             foreach (var key in
                      from DataRow dr
                          in dataTable.Rows
@@ -113,9 +116,11 @@ public static class DataTableExtensions
                 .Columns
                 .Cast<DataColumn>()
                 .ToList();
+
             foreach (DataRow item in dataTable.Rows)
             {
                 var cn = (T)Activator.CreateInstance(typeClass)!;
+
                 foreach (var propertyInfo in
                          from pc in propertyInfos
                          let d = dataColumns.Find(c => string.Equals(c.ColumnName, pc.Name, StringComparison.Ordinal))
@@ -139,6 +144,7 @@ public static class DataTableExtensions
             ArgumentNullException.ThrowIfNull(dataTable);
 
             var xmlDocument = new XmlDocument();
+
             using (var ds = new DataSet("DataSet"))
             {
                 ds.Locale = GlobalizationConstants.EnglishCultureInfo;

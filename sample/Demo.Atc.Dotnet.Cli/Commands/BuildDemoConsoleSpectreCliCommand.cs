@@ -17,6 +17,7 @@ internal sealed class BuildDemoConsoleSpectreCliCommand : Command<BuildDemoConso
         CancellationToken cancellationToken)
     {
         var directory = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);
+
         do
         {
             if (directory.Parent is not null)
@@ -41,9 +42,11 @@ internal sealed class BuildDemoConsoleSpectreCliCommand : Command<BuildDemoConso
                 cancellationToken: cancellationToken));
 
         AnsiConsole.MarkupLine(string.Empty);
+
         if (buildAndCollectErrors.Any())
         {
             AnsiConsole.MarkupLine($"[red]{Markup.Escape($"Encountered the following errors when building project '{demoCsproj.Name}'")}[/]");
+
             foreach (var (errorCode, errorCount) in buildAndCollectErrors)
             {
                 AnsiConsole.MarkupLine($"- [yellow]{Markup.Escape(errorCode)}[/] - [blue]{errorCount}[/]");

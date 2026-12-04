@@ -24,12 +24,14 @@ public static class EndpointRouteBuilderExExtensions
         /// The YAML files are cached in memory for performance.
         /// </remarks>
         [SuppressMessage("Performance", "CA1849:Call async methods when in an async method", Justification = "OK. The async method is a sub-method.")]
+        [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
         public void MapApiSpecificationEndpoint(
             List<AssemblyPairOptions> assemblyPairs)
         {
             ArgumentNullException.ThrowIfNull(assemblyPairs);
 
             var yamlEndpoints = new List<string>();
+
             foreach (var assemblyPair in assemblyPairs)
             {
                 var apiAssemblyName = assemblyPair.ApiAssembly.GetName().Name!;
@@ -43,6 +45,7 @@ public static class EndpointRouteBuilderExExtensions
                 endpoints.Map(yamlEndpoint, async context =>
                 {
                     string yaml;
+
                     if (YamlCache.TryGetValue(yamlEndpoint, out var value))
                     {
                         yaml = value;
@@ -50,6 +53,7 @@ public static class EndpointRouteBuilderExExtensions
                     else
                     {
                         Stream? stream = null;
+
                         try
                         {
                             stream = resourceStream;

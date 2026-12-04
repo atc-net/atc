@@ -40,6 +40,7 @@ public static class TaskHelper
         timeoutCancellation.Cancel();
 #pragma warning restore CA1849
 #endif
+
         if (completedTask == originalTask)
         {
             return await originalTask.ConfigureAwait(false);

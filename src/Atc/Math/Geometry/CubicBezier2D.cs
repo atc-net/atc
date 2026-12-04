@@ -44,6 +44,7 @@ public record struct CubicBezier2D(
         get
         {
             var box = BoundingBox2D.Of(P0, P3);
+
             foreach (var t in GetExtremaParameters(P0.X, P1.X, P2.X, P3.X))
             {
                 box = box.Include(PointAt(t));
@@ -116,9 +117,11 @@ public record struct CubicBezier2D(
 
         var length = 0.0;
         var width = 1.0 / segments;
+
         for (var segment = 0; segment < segments; segment++)
         {
             var middle = (segment + 0.5) * width;
+
             for (var i = 0; i < GaussAbscissas.Length; i++)
             {
                 var t = middle + (GaussAbscissas[i] * width / 2);
@@ -157,6 +160,7 @@ public record struct CubicBezier2D(
         var c = v1 - v0;
 
         var roots = new List<double>();
+
         if (System.Math.Abs(a) < 1e-12)
         {
             if (System.Math.Abs(b) > 1e-12)

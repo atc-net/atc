@@ -88,6 +88,7 @@ internal static class ObjectEquivalence
         Context context)
     {
         bool isEqual;
+
         if (first is FileSystemInfo firstFileSystemInfo)
         {
             // A file or directory is its path; its properties (such as Root) return new objects on every read.
@@ -202,6 +203,7 @@ internal static class ObjectEquivalence
         foreach (DictionaryEntry entry in first)
         {
             var entryPath = path + "[" + Convert.ToString(entry.Key, CultureInfo.InvariantCulture) + "]";
+
             if (second.Contains(entry.Key))
             {
                 Compare(entry.Value, second[entry.Key], entryPath, context);
@@ -222,6 +224,7 @@ internal static class ObjectEquivalence
             if (!first.Contains(entry.Key))
             {
                 context.Add(path + "[" + Convert.ToString(entry.Key, CultureInfo.InvariantCulture) + "]");
+
                 if (context.IsDone)
                 {
                     return;

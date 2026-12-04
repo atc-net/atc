@@ -78,6 +78,7 @@ public static class DateTimeExtensions
             DateTimeDiffCompareType howToCompare)
         {
             double diff;
+
             try
             {
                 var timeSpan = new TimeSpan(endDate.Ticks - startDate.Ticks);

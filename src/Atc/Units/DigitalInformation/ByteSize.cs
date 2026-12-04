@@ -229,6 +229,7 @@ public struct ByteSize : IEquatable<ByteSize>, IComparable<ByteSize>, IComparabl
     public static ByteSize Parse(string value)
     {
         ArgumentNullException.ThrowIfNull(value);
+
         if (long.TryParse(
                 value.Trim(),
                 NumberStyles.Integer,
@@ -256,6 +257,7 @@ public struct ByteSize : IEquatable<ByteSize>, IComparable<ByteSize>, IComparabl
         out ByteSize result)
     {
         result = default;
+
         if (value is null)
         {
             return false;

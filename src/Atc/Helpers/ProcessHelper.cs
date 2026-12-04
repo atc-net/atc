@@ -575,6 +575,7 @@ public static class ProcessHelper
         }
 
         var extensions = new List<string> { string.Empty };
+
 #if NET5_0_OR_GREATER
         if (OperatingSystem.IsWindows())
 #else
@@ -591,6 +592,7 @@ public static class ProcessHelper
             foreach (var extension in extensions)
             {
                 string candidate;
+
                 try
                 {
                     candidate = Path.Combine(directory.Trim('"'), executableName + extension);
@@ -747,9 +749,11 @@ public static class ProcessHelper
             ? StringComparison.OrdinalIgnoreCase
             : StringComparison.Ordinal;
         var result = new List<Process>();
+
         foreach (var process in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(fileInfo.Name)))
         {
             var isMatch = false;
+
             try
             {
                 isMatch = string.Equals(process.MainModule?.FileName, fileInfo.FullName, comparison);
@@ -851,6 +855,7 @@ public static class ProcessHelper
         }
 
         var processes = Process.GetProcessesByName(processName);
+
         if (allowMultiKill)
         {
             if (processes.Length == 0)
@@ -940,6 +945,7 @@ public static class ProcessHelper
                 .ConfigureAwait(false);
 
             string output;
+
             if (string.IsNullOrEmpty(stdErr))
             {
                 output = stdOut;
@@ -1015,6 +1021,7 @@ public static class ProcessHelper
         {
             var processId = Volatile.Read(ref processIdHolder[0]);
             string stdErr;
+
             if (processId > 0)
             {
                 var (killIsSuccessful, _) = KillById(processId);

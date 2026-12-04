@@ -46,6 +46,7 @@ public static class TimeBucketHelper
         int maxBuckets = 200)
     {
         var windowTicks = CalendarMath.GetPositiveTicks(window, nameof(window));
+
         if (maxBuckets < 1)
         {
             throw new ArgumentOutOfRangeException(nameof(maxBuckets), maxBuckets, "At least one bucket is needed.");
@@ -108,6 +109,7 @@ public static class TimeBucketHelper
 
         var firstBucket = start.FloorTo(bucketSize);
         var itemsByBucket = new Dictionary<long, T>();
+
         foreach (var item in items)
         {
             var time = timeSelector(item);
@@ -128,6 +130,7 @@ public static class TimeBucketHelper
         }
 
         var result = new List<T>();
+
         for (var bucketStart = firstBucket; bucketStart < end; bucketStart = bucketStart.AddTicks(bucketTicks))
         {
             result.Add(itemsByBucket.TryGetValue(bucketStart.UtcTicks, out var item)

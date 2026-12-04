@@ -66,6 +66,7 @@ public sealed class DurationScope : IDisposable
 
         var index = tags.FindIndex(x => string.Equals(x.Key, name, StringComparison.Ordinal));
         var tag = new KeyValuePair<string, object?>(name, value);
+
         if (index >= 0)
         {
             tags[index] = tag;
@@ -116,6 +117,7 @@ public sealed class DurationScope : IDisposable
         }
 
         var tagList = default(TagList);
+
         foreach (var tag in tags)
         {
             tagList.Add(tag);

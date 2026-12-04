@@ -50,6 +50,7 @@ public class NumericAlphaComparerTests
         // the Replace call could fail to strip the number, causing wrong ordering. After the fix,
         // EnglishCultureInfo is always used regardless of the ambient thread culture.
         var originalCulture = Thread.CurrentThread.CurrentCulture;
+
         try
         {
             Thread.CurrentThread.CurrentCulture = GlobalizationConstants.EnglishCultureInfo;

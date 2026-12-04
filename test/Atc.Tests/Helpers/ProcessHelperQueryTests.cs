@@ -17,6 +17,7 @@ public class ProcessHelperQueryTests
         // Assert
         Assert.True(isRunning);
         Assert.Contains(processes, x => x.Id == Environment.ProcessId);
+
         foreach (var process in processes)
         {
             process.Dispose();

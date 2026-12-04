@@ -93,6 +93,7 @@ internal static class PreReleaseVersion
     {
         using var firstEnumerator = firstIdentifiers.GetEnumerator();
         using var secondEnumerator = secondIdentifiers.GetEnumerator();
+
         while (firstEnumerator.MoveNext())
         {
             if (secondEnumerator.MoveNext())

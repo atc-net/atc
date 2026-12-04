@@ -168,6 +168,7 @@ public abstract class ContentResultAssertionsBase<TAssertions> : ReferenceTypeAs
         out object content)
     {
         content = default!;
+
         try
         {
             content = JsonSerializer.Deserialize(Subject.Content!, type, JsonSerializerOptions)!;

@@ -274,6 +274,7 @@ public static class StringExtensions
             ArgumentNullException.ThrowIfNull(replacements);
 
             var placeholders = value.GetStringFormatParameterTemplatePlaceholders(useDoubleBracket: useDoubleBracket);
+
             if (useDoubleBracket)
             {
                 foreach (var pair in replacements)
@@ -358,6 +359,7 @@ public static class StringExtensions
             bool includeTemplatePattern = false)
         {
             var result = new List<string>();
+
             if (string.IsNullOrEmpty(value) ||
                 templatePatternType == TemplatePatternType.None)
             {
@@ -920,11 +922,13 @@ public static class StringExtensions
             }
 
             var sb = new StringBuilder();
+
             for (var i = 0; i < value.Length; i++)
             {
                 if (i > 0 && char.IsUpper(value[i]) && !char.IsUpper(value[i - 1]))
                 {
                     sb.Append(' ');
+
                     if (i == value.Length - 1 || char.IsUpper(value[i + 1]))
                     {
                         sb.Append(value[i]);
@@ -973,9 +977,11 @@ public static class StringExtensions
                 var chars = value.ToCharArray();
                 var lengthMinusOne = chars.Length - 1;
                 var sb = new StringBuilder();
+
                 for (var i = 0; i < chars.Length; i++)
                 {
                     sb.Append(chars[i]);
+
                     if (i != lengthMinusOne && char.IsDigit(chars[i]) && !char.IsDigit(chars[i + 1]))
                     {
                         sb.Append(' ');
@@ -1102,9 +1108,11 @@ public static class StringExtensions
             }
 
             var sb = new StringBuilder();
+
             for (var i = 0; i < strArray.Length; i++)
             {
                 sb.Append(strArray[i]);
+
                 if (removeSeparators)
                 {
                     continue;
@@ -1135,12 +1143,14 @@ public static class StringExtensions
         public IReadOnlyList<string> SplitIntoWords()
         {
             var words = new List<string>();
+
             if (string.IsNullOrEmpty(value))
             {
                 return words;
             }
 
             var currentWord = new StringBuilder();
+
             for (var i = 0; i < value.Length; i++)
             {
                 var c = value[i];
@@ -1206,6 +1216,7 @@ public static class StringExtensions
             }
 
             var words = value.SplitIntoWords();
+
             switch (casingStyle)
             {
                 case CasingStyle.PascalCase:
@@ -1734,6 +1745,7 @@ public static class StringExtensions
             }
 
             var lengthBefore = value.Length;
+
             while (value.Contains("\n ", StringComparison.Ordinal))
             {
                 value = value.Replace("\n ", "\n", StringComparison.Ordinal);
@@ -1746,6 +1758,7 @@ public static class StringExtensions
             }
 
             lengthBefore = value.Length;
+
             while (value.Contains("\n\n", StringComparison.Ordinal))
             {
                 value = value.Replace("\n\n", "\n", StringComparison.Ordinal);
@@ -1758,6 +1771,7 @@ public static class StringExtensions
             }
 
             lengthBefore = value.Length;
+
             while (value.Contains("\r\n\r\n", StringComparison.Ordinal))
             {
                 value = value.Replace("\r\n\r\n", "\r\n", StringComparison.Ordinal);
@@ -2447,6 +2461,7 @@ public static class StringExtensions
             var argNames = new[] { arg0Name, arg1Name, arg2Name, arg3Name, arg4Name, arg5Name, arg6Name, arg7Name, arg8Name, arg9Name };
 
             var dictionary = new Dictionary<string, string>(StringComparer.Ordinal);
+
             foreach (var placeholder in placeholders)
             {
                 var key = placeholder.Trim('{', '}');

@@ -16,6 +16,7 @@ public static class DayOfWeekHelper
         CultureInfo? culture = null)
     {
         string? description = null;
+
         if (culture is null)
         {
             if (DateTimeFormatInfo.CurrentInfo is not null)
@@ -64,6 +65,7 @@ public static class DayOfWeekHelper
         CultureInfo? culture = null)
     {
         dayOfWeek = DayOfWeek.Sunday;
+
         if (string.IsNullOrEmpty(value))
         {
             return false;

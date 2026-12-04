@@ -103,6 +103,7 @@ public static class NetworkInformationHelper
         }
 
         var client = new TcpClient();
+
         try
         {
             return client.ConnectAsync(ipAddress, port).Wait(5_000) && client.Connected;
@@ -275,6 +276,7 @@ public static class NetworkInformationHelper
         }
 
         var client = new TcpClient();
+
         try
         {
 #if NET5_0_OR_GREATER

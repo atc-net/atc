@@ -18,6 +18,7 @@ public class LoggingBuilderExtensionsTests
         var descriptor = Assert.Single(services);
         Assert.Equal(typeof(ILoggerProvider), descriptor.ServiceType);
         Assert.Equal(ServiceLifetime.Singleton, descriptor.Lifetime);
+
         using (var provider = Assert.IsType<FileLoggerProvider>(descriptor.ImplementationFactory!(null!)))
         {
             Assert.Equal(LogLevel.Warning, provider.MinimumLevel);

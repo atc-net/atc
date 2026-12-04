@@ -41,6 +41,7 @@ public static class UriExtensions
             ArgumentNullException.ThrowIfNull(parameters);
 
             var query = new StringBuilder();
+
             foreach (var parameter in parameters)
             {
                 if (string.IsNullOrEmpty(parameter.Key))

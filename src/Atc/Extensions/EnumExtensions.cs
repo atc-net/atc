@@ -85,6 +85,7 @@ public static class EnumExtensions
             ArgumentNullException.ThrowIfNull(enumeration);
 
             string? attributeValue = null;
+
             if (useLocalizedIfPossible)
             {
                 attributeValue = GetAttributeValue<LocalizedDescriptionAttribute, string>(enumeration, arg => arg.Description);
@@ -238,6 +239,7 @@ public static class EnumExtensions
 
             var excludedSet = excluded is null ? null : new HashSet<TTarget>(excluded);
             var result = new List<TTarget>();
+
             foreach (var item in source)
             {
                 var mapped = AsEnum(item, nameof(source)).MapTo<TTarget>();
@@ -277,6 +279,7 @@ public static class EnumExtensions
 
             var excludedSet = excluded is null ? null : new HashSet<TTarget>(excluded);
             var result = new List<TTarget>();
+
             foreach (var item in source)
             {
                 if (AsEnum(item, nameof(source)).TryMapTo<TTarget>(out var mapped) &&

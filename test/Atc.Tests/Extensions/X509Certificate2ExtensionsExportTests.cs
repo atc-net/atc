@@ -7,6 +7,7 @@ public sealed class X509Certificate2ExtensionsExportTests : IDisposable
     public void Dispose()
     {
         folder.Refresh();
+
         if (folder.Exists)
         {
             folder.Delete(recursive: true);
@@ -85,6 +86,7 @@ public sealed class X509Certificate2ExtensionsExportTests : IDisposable
         var formats = CertificateExportFormats.Pem;
         string? pfxPassword = null;
         var cancellationToken = CancellationToken.None;
+
         try
         {
             // Act
