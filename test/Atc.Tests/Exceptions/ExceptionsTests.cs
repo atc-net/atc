@@ -16,6 +16,7 @@ public class ExceptionsTests
     {
         // Arrange & Act
         ArgumentNullOrDefaultException sut;
+
         if (inputParam != null && inputMessage != null)
         {
             sut = new ArgumentNullOrDefaultException(inputParam, inputMessage);
@@ -61,6 +62,7 @@ public class ExceptionsTests
     {
         // Arrange & Act
         ArgumentNullOrDefaultPropertyException sut;
+
         if (inputParam != null && inputMessage != null)
         {
             sut = new ArgumentNullOrDefaultPropertyException(inputParam, inputMessage);
@@ -106,6 +108,7 @@ public class ExceptionsTests
     {
         // Arrange & Act
         ArgumentNullPropertyException sut;
+
         if (inputParam != null && inputMessage != null)
         {
             sut = new ArgumentNullPropertyException(inputParam, inputMessage);
@@ -151,6 +154,7 @@ public class ExceptionsTests
     {
         // Arrange & Act
         ArgumentPropertyException sut;
+
         if (inputParam != null && inputMessage != null)
         {
             sut = new ArgumentPropertyException(inputParam, inputMessage);
@@ -196,6 +200,7 @@ public class ExceptionsTests
     {
         // Arrange & Act
         ArgumentPropertyNullException sut;
+
         if (inputParam != null && inputMessage != null)
         {
             sut = new ArgumentPropertyNullException(inputParam, inputMessage);

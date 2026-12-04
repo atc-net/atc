@@ -104,6 +104,7 @@ public static class IntersectionHelper
 
         var foot = -f.Dot(d) / lengthSquared;
         var candidates = new List<double>();
+
         if (System.Math.Abs(lineDistance - arc.Radius) <= tolerance)
         {
             candidates.Add(foot);
@@ -117,6 +118,7 @@ public static class IntersectionHelper
         }
 
         var result = new List<Point2D>();
+
         foreach (var t in candidates)
         {
             var point = segment.Start + (d * t);

@@ -59,6 +59,7 @@ public class SwaggerEnumDescriptionsDocumentFilter : IDocumentFilter
         foreach (var operation in operations)
         {
             var operationDescription = pathDescriptions.Find(a => a.HttpMethod!.Equals(operation.Key.Method, StringComparison.OrdinalIgnoreCase));
+
             foreach (var param in operation.Value.Parameters ?? [])
             {
                 var parameterDescription = operationDescription?.ParameterDescriptions.FirstOrDefault(a => string.Equals(a.Name, param.Name, StringComparison.Ordinal));

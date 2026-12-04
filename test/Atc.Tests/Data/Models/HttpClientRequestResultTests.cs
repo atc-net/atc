@@ -104,6 +104,7 @@ public class HttpClientRequestResultTests
     {
         // Arrange
         HttpClientRequestResult<int> sut;
+
         if (hasException)
         {
             sut = new HttpClientRequestResult<int>(new HttpRequestException(exceptionMessage!));

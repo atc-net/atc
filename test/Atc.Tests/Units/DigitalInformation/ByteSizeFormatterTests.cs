@@ -11,6 +11,7 @@ public class ByteSizeFormatterTests
         // a byte-size formatter.
         var prevCulture = Thread.CurrentThread.CurrentCulture;
         var prevUICulture = Thread.CurrentThread.CurrentUICulture;
+
         try
         {
             Thread.CurrentThread.CurrentCulture = CultureInfo.GetCultureInfo("en-US");

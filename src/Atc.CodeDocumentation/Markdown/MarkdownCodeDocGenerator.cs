@@ -137,6 +137,7 @@ public static class MarkdownCodeDocGenerator
 
             var hashKey = $"# {g.Key}";
             sb.AppendLine(hashKey);
+
             foreach (var item in g.OrderBy(x => x.Name, StringComparer.Ordinal))
             {
                 var beautifyItemName1 = item.BeautifyHtmlName;

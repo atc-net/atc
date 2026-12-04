@@ -21,6 +21,7 @@ public sealed class DurationScopeTests : IDisposable
             (_, value, tags, _) =>
             {
                 var dictionary = new Dictionary<string, object?>(StringComparer.Ordinal);
+
                 foreach (var tag in tags)
                 {
                     dictionary[tag.Key] = tag.Value;

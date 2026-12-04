@@ -43,6 +43,7 @@ internal static class AssemblyAnalyzerHelper
         };
 
         var list = new Dictionary<MethodInfo, string>();
+
         foreach (var type in types)
         {
             CollectMethodsWithWrongNamingForType(type, listModuleScopeNamesToExclude, list);
@@ -263,6 +264,7 @@ internal static class AssemblyAnalyzerHelper
     private static string GetSimpleTypeName(Type type)
     {
         var beautifyName = type.BeautifyName();
+
         if (type.IsNullable())
         {
             beautifyName = beautifyName.Replace("?", string.Empty, StringComparison.Ordinal);

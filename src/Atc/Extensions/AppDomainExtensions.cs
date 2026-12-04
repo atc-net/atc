@@ -23,6 +23,7 @@ public static class AppDomainExtensions
             ArgumentNullException.ThrowIfNull(appDomain);
 
             var list = new List<Type>();
+
             foreach (var assembly in appDomain
                          .GetAssemblies()
                          .Where(x => !x.IsDynamic))

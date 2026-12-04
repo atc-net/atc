@@ -57,6 +57,7 @@ public static class DirectoryInfoExtensions
             var files = new List<FileInfo>();
             var directories = new Queue<string>();
             directories.Enqueue(directoryInfo.FullName);
+
             while (directories.Count != 0)
             {
                 var workOnDirectory = directories.Dequeue();
@@ -301,6 +302,7 @@ public static class DirectoryInfoExtensions
             foreach (var group in groups)
             {
                 var rank = 0;
+
                 foreach (var file in group
                              .OrderByDescending(x => x.LastWriteTimeUtc)
                              .ThenByDescending(x => x.FullName, StringComparer.Ordinal))
@@ -317,6 +319,7 @@ public static class DirectoryInfoExtensions
                     }
 
                     cancellationToken.ThrowIfCancellationRequested();
+
                     if (policy.DryRun)
                     {
                         deleted.Add(file);
@@ -346,6 +349,7 @@ public static class DirectoryInfoExtensions
         var files = directoryInfo.EnumerateFiles(
             policy.SearchPattern,
             policy.Recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly);
+
 #if NET
         return files;
 #else

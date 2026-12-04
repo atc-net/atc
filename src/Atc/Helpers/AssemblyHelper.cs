@@ -114,6 +114,7 @@ public static class AssemblyHelper
         try
         {
             using var ms = new MemoryStream();
+
             using (var fs = File.Open(assemblyFile.FullName, FileMode.Open))
             {
                 var buffer = new byte[1024];

@@ -14,18 +14,21 @@ public static class TestResultHelper
         IReadOnlyCollection<TestResult> testResults)
     {
         Assert.NotNull(testResults);
+
         if (!testResults.Any(x => x.IsError))
         {
             return;
         }
 
         var lines = new List<string>();
+
         foreach (var testResult in testResults)
         {
             if (testResult.IsError)
             {
                 var indentSpaces = testResult.IndentLevel * 3;
                 lines.Add(testResult.Text.PadLeft(testResult.Text.Length + indentSpaces));
+
                 if (testResult.SubLines is not null)
                 {
                     lines.AddRange(testResult.SubLines
@@ -48,6 +51,7 @@ public static class TestResultHelper
         }
 
         var sb = new StringBuilder();
+
         for (var i = 0; i < lines.Count; i++)
         {
             if (i < lines.Count - 1
@@ -132,9 +136,11 @@ public static class TestResultHelper
         ws.Cell("A1").Value = "Class";
         ws.Cell("B1").Value = "Method";
         var row = 2;
+
         foreach (var item in methodsWithMissingTestsGroups)
         {
             ws.Cell("A" + row).Value = item.Key;
+
             foreach (var methodInfo in item)
             {
                 ws.Cell("B" + row).Value = methodInfo.BeautifyName(useFullName: true);
@@ -199,6 +205,7 @@ public static class TestResultHelper
         IDictionary<string, Dictionary<string, List<string>>>? invalidKeysSuffixWithPlaceholders)
     {
         var assemblyTotalCount = 0;
+
         if (missingTranslations is not null)
         {
             assemblyTotalCount += missingTranslations.Sum(item => missingTranslations[item.Key].Values.Sum(x => x.Count));
@@ -225,6 +232,7 @@ public static class TestResultHelper
                 }
 
                 testResults.Add(new TestResult(isError: false, 1, $"Resource: {item.Key} ({resourceTotalCount})"));
+
                 foreach (var itemForResource in item.Value)
                 {
                     testResults.Add(new TestResult(isError: false, 2, $"Missing translation values for '{itemForResource.Key}' ({itemForResource.Value.Count})"));
@@ -244,6 +252,7 @@ public static class TestResultHelper
                 }
 
                 testResults.Add(new TestResult(isError: false, 1, $"Resource: {item.Key} ({totalCount})"));
+
                 foreach (var itemForResource in item.Value)
                 {
                     testResults.Add(new TestResult(isError: false, 2, $"Invalid placeholder values for '{itemForResource.Key}' ({itemForResource.Value.Count})"));

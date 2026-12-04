@@ -114,6 +114,7 @@ public class StringAttributeTests
 
         // Assert
         Assert.Equal(expected, isValid);
+
         if (expected)
         {
             return;
@@ -178,6 +179,7 @@ public class StringAttributeTests
 
         // Assert
         Assert.Equal(expected, isValid);
+
         if (expected)
         {
             return;
@@ -246,6 +248,7 @@ public class StringAttributeTests
 
         // Assert
         Assert.Equal(expected, isValid);
+
         if (expected)
         {
             return;
@@ -318,6 +321,7 @@ public class StringAttributeTests
 
         // Assert
         Assert.Equal(expected, isValid);
+
         if (expected)
         {
             return;

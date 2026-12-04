@@ -122,6 +122,7 @@ public static class GlobHelper
         var s = 0;
         var starPattern = -1;
         var starText = 0;
+
         while (t < text.Length)
         {
             if (s < pattern.Length && (pattern[s] == '?' || CharEquals(pattern[s], text[t], ignoreCase)))

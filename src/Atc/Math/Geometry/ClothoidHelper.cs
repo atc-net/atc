@@ -58,6 +58,7 @@ public static class ClothoidHelper
 
         double x = 0;
         double y = 0;
+
         for (var i = 0; i <= intervals; i++)
         {
             var weight = i == 0 || i == intervals ? 1 : (i % 2 == 1 ? 4 : 2);

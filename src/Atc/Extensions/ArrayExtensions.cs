@@ -47,6 +47,7 @@ public static class ArrayExtensions
 
             var list = new List<string>(array.Length);
             var seen = removeDuplicates ? new HashSet<string>(StringComparer.OrdinalIgnoreCase) : null;
+
             for (var i = 0; i < array.Length; i++)
             {
                 var s = array.GetValue(i)?.ToString() ?? string.Empty;

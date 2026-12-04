@@ -189,6 +189,7 @@ internal sealed class MarkdownBuilder
         List<string[]> items)
     {
         sb.Append("| ");
+
         foreach (var item in headers)
         {
             sb.Append(EscapeTableCell(item));
@@ -198,6 +199,7 @@ internal sealed class MarkdownBuilder
         sb.AppendLine();
 
         sb.Append("| ");
+
         foreach (var unused in headers)
         {
             sb.Append("---");
@@ -209,6 +211,7 @@ internal sealed class MarkdownBuilder
         foreach (var item in items)
         {
             sb.Append("| ");
+
             foreach (var item2 in item)
             {
                 sb.Append(EscapeTableCell(item2));

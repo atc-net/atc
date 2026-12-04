@@ -59,6 +59,7 @@ public class MarkdownCodeDocGeneratorTests
     private static string[] GenerateSections()
     {
         var outputPath = new DirectoryInfo(Path.Combine(Path.GetTempPath(), "atc-codedoc-tests", Guid.NewGuid().ToString("N")));
+
         try
         {
             MarkdownCodeDocGenerator.Run(typeof(MarkdownCodeDocGeneratorTests).Assembly, outputPath, runOnNonWindows: true);

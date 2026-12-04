@@ -71,6 +71,7 @@ public static class BooleanExpressionEvaluator
         }
 
         var values = new Dictionary<string, bool>(StringComparer.Ordinal);
+
         foreach (var identifier in GetIdentifiers(root))
         {
             var value = resolveIdentifier(identifier);
@@ -149,6 +150,7 @@ public static class BooleanExpressionEvaluator
         var seen = new HashSet<string>(StringComparer.Ordinal);
         var pending = new Stack<INode>();
         pending.Push(root);
+
         while (pending.Count > 0)
         {
             switch (pending.Pop())
@@ -224,6 +226,7 @@ public static class BooleanExpressionEvaluator
             else if (IsIdentifierChar(c))
             {
                 var start = i;
+
                 while (i < expression.Length && IsIdentifierChar(expression[i]))
                 {
                     i++;
@@ -321,6 +324,7 @@ public static class BooleanExpressionEvaluator
             }
 
             var operands = new List<INode> { first };
+
             do
             {
                 var operand = parseOperand(depth);
@@ -339,6 +343,7 @@ public static class BooleanExpressionEvaluator
         private INode? ParseUnary(int depth)
         {
             var notCount = 0;
+
             while (Accept(TokenType.Not))
             {
                 notCount++;
@@ -440,6 +445,7 @@ public static class BooleanExpressionEvaluator
                     return Operands.Exists(x => x.GetValue(values));
                 default:
                     var result = false;
+
                     foreach (var operand in Operands)
                     {
                         result ^= operand.GetValue(values);

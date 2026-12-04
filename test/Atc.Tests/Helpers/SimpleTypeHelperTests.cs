@@ -50,6 +50,7 @@ public class SimpleTypeHelperTests
     {
         // Act
         Exception exception = null;
+
         try
         {
             SimpleTypeHelper.GetBeautifyTypeNameByRef(type);

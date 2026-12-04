@@ -63,6 +63,7 @@ internal static class AssemblyTestHelper
         var testTypes = new[] { testType };
 
         var testTypeMethods = TypeAndMethodAndParameterHelper.GetTypeMethodsWithTestAttributes(testTypes);
+
         switch (decompilerType)
         {
             case DecompilerType.AbstractSyntaxTree:
@@ -99,6 +100,7 @@ internal static class AssemblyTestHelper
         var testTypes = testAssembly.ExportedTypes.ToArray();
 
         var testTypeMethods = TypeAndMethodAndParameterHelper.GetTypeMethodsWithTestAttributes(testTypes);
+
         switch (decompilerType)
         {
             case DecompilerType.AbstractSyntaxTree:
@@ -156,6 +158,7 @@ internal static class AssemblyTestHelper
 
         var testTypes = testAssembly.ExportedTypes.ToArray();
         var testTypeMethods = TypeAndMethodAndParameterHelper.GetTypeMethodsWithTestAttributes(testTypes);
+
         switch (decompilerType)
         {
             case DecompilerType.AbstractSyntaxTree:
@@ -186,6 +189,7 @@ internal static class AssemblyTestHelper
     {
         var methodsAsRenderTextItems = GetMethodsAsRenderTextLines(methods, useFullName);
         var sb = new StringBuilder();
+
         foreach (var item in methodsAsRenderTextItems)
         {
             sb.AppendLine(item);

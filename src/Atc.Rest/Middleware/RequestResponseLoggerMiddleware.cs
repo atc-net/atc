@@ -67,6 +67,7 @@ public class RequestResponseLoggerMiddleware
 
         Stream? originalResponseBody = null;
         MemoryStream? swapStream = null;
+
         if (apiOptions.RequestResponseLoggerOptions.IncludeResponseBody)
         {
             // Temporarily replace the HttpResponseStream, which is a write-only stream, with a MemoryStream to capture its value in-flight.
@@ -116,6 +117,7 @@ public class RequestResponseLoggerMiddleware
                 {
                     swapStream.Seek(0, SeekOrigin.Begin);
                     string responseBodyText;
+
                     using (var reader = new StreamReader(swapStream, leaveOpen: true))
                     {
                         responseBodyText = await reader.ReadToEndAsync(CancellationToken.None);
@@ -174,6 +176,7 @@ public class RequestResponseLoggerMiddleware
         }
 
         string requestBody;
+
         if (maxBufferSize > 0)
         {
             // Read at most maxBufferSize bytes so the documented cap is enforced.
@@ -213,6 +216,7 @@ public class RequestResponseLoggerMiddleware
         }
 
         var sb = new StringBuilder();
+
         foreach (var part in saContentTypes)
         {
             if (IsBinaryContent(part))
@@ -235,6 +239,7 @@ public class RequestResponseLoggerMiddleware
 
                     const int MaxAsciiValue = 255;
                     var sbOverridePart = new StringBuilder();
+
                     foreach (var s in saDoubleNewLines)
                     {
                         sbOverridePart.Append(

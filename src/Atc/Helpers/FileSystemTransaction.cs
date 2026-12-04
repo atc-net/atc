@@ -215,6 +215,7 @@ public sealed class FileSystemTransaction : IDisposable
         }
 
         string? outermost = null;
+
         for (var directory = Path.GetFullPath(path);
              !string.IsNullOrEmpty(directory) && !Directory.Exists(directory);
              directory = Path.GetDirectoryName(directory))
@@ -245,6 +246,7 @@ public sealed class FileSystemTransaction : IDisposable
         }
 
         disposed = true;
+
         if (ReferenceEquals(Ambient.Value, this))
         {
             Ambient.Value = previous;

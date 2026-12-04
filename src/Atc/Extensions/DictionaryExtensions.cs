@@ -30,6 +30,7 @@ public static class DictionaryExtensions
             TValue value)
         {
             ref var dictionaryValue = ref CollectionsMarshal.GetValueRefOrAddDefault(dict, key, out var exists);
+
             if (exists)
             {
                 return dictionaryValue!;
@@ -52,6 +53,7 @@ public static class DictionaryExtensions
             ArgumentNullException.ThrowIfNull(valueFactory);
 
             ref var dictionaryValue = ref CollectionsMarshal.GetValueRefOrAddDefault(dict, key, out var exists);
+
             if (exists)
             {
                 return dictionaryValue!;

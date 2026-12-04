@@ -13,6 +13,7 @@ internal static class DecompilerMethodHelper
         }
 
         var list = new List<Tuple<MethodInfo, MethodDeclaration>>();
+
         foreach (var testMethodWithDeclaration in testMethodsWithDeclaration)
         {
             // ReSharper disable once ForeachCanBePartlyConvertedToQueryUsingAnotherGetEnumerator
@@ -117,6 +118,7 @@ internal static class DecompilerMethodHelper
         }
 
         Tuple<MethodInfo, MethodDeclaration>[] tuples;
+
         if (method.HasDeclaringTypeValidationAttributes())
         {
             tuples = testMethodsWithDeclaration

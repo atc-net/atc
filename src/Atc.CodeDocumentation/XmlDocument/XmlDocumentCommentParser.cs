@@ -52,6 +52,7 @@ internal static class XmlDocumentCommentParser
             .ToList();
 
         var membersByName = new Dictionary<string, XElement>(StringComparer.Ordinal);
+
         foreach (var member in members)
         {
             var memberName = member.Attribute("name")?.Value;
@@ -144,6 +145,7 @@ internal static class XmlDocumentCommentParser
         out string? inheritedFrom)
     {
         inheritedFrom = null;
+
         if (member.Element("summary") is not null)
         {
             return member;
@@ -168,6 +170,7 @@ internal static class XmlDocumentCommentParser
         Dictionary<string, XElement> membersByName)
     {
         var result = new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
+
         foreach (var pair in membersByName)
         {
             var match = ExtensionMarkerRegex.Match(pair.Key);
@@ -225,6 +228,7 @@ internal static class XmlDocumentCommentParser
         var sa = code.Split(new[] { '\n' }, StringSplitOptions.None);
         var ei = sa.Length - 1;
         const string lineStartOverheadSpaces = "            ";
+
         for (var i = 0; i < sa.Length; i++)
         {
             if (i == 0 && sa[i].Length == 0)
@@ -251,6 +255,7 @@ internal static class XmlDocumentCommentParser
 
         var s = sb.ToString();
         var charsToRemove = 0;
+
         if (s.EndsWith(Environment.NewLine, StringComparison.Ordinal))
         {
             charsToRemove += 2;
@@ -272,6 +277,7 @@ internal static class XmlDocumentCommentParser
         string? ns)
     {
         var typeName = m.Groups[1].Value;
+
         if (string.IsNullOrWhiteSpace(ns))
         {
             return $"`{typeName}`";

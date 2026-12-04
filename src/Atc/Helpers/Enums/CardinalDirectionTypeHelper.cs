@@ -26,6 +26,7 @@ public static class CardinalDirectionTypeHelper
         }
 
         var tmp = cardinalDirectionType;
+
         for (var i = 0; i < rotationNumber; i++)
         {
             tmp = GetWhenRotateRight(cardinalDirectionTypeToInclude, tmp);
@@ -46,6 +47,7 @@ public static class CardinalDirectionTypeHelper
         CardinalDirectionType cardinalDirectionType)
     {
         var returnValue = CardinalDirectionType.None;
+
         if (cardinalDirectionTypeToInclude == CardinalDirectionType.Simple ||
             cardinalDirectionTypeToInclude == CardinalDirectionType.Medium ||
             cardinalDirectionTypeToInclude == CardinalDirectionType.Advanced)
@@ -125,6 +127,7 @@ public static class CardinalDirectionTypeHelper
         }
 
         var tmp = cardinalDirectionType;
+
         for (var i = 0; i < rotationNumber; i++)
         {
             tmp = GetWhenRotateLeft(cardinalDirectionTypeToInclude, tmp);
@@ -144,6 +147,7 @@ public static class CardinalDirectionTypeHelper
         CardinalDirectionType cardinalDirectionType)
     {
         var returnValue = CardinalDirectionType.None;
+
         if (cardinalDirectionTypeToInclude == CardinalDirectionType.Simple ||
             cardinalDirectionTypeToInclude == CardinalDirectionType.Medium ||
             cardinalDirectionTypeToInclude == CardinalDirectionType.Advanced)
@@ -213,6 +217,7 @@ public static class CardinalDirectionTypeHelper
         CardinalDirectionType cardinalDirectionType)
     {
         var returnValue = CardinalDirectionType.None;
+
         if (cardinalDirectionTypeToInclude == CardinalDirectionType.Simple ||
             cardinalDirectionTypeToInclude == CardinalDirectionType.Medium ||
             cardinalDirectionTypeToInclude == CardinalDirectionType.Advanced)

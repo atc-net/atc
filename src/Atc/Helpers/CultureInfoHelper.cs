@@ -20,6 +20,7 @@ public static class CultureInfoHelper
         }
 
         var cultures = new List<CultureInfo>();
+
         foreach (var cultureName in cultureNames)
         {
             if (cultureName.IsDigitOnly())

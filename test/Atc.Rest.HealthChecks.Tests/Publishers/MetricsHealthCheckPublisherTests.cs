@@ -98,6 +98,7 @@ public sealed class MetricsHealthCheckPublisherTests
         listener.SetMeasurementEventCallback<double>((instrument, value, tags, _) =>
         {
             string? name = null;
+
             foreach (var tag in tags)
             {
                 if (tag.Key == MetricsHealthCheckPublisher.HealthCheckNameTag)

@@ -54,10 +54,12 @@ internal static class EnumMemberNames<TEnum>
     private static Dictionary<string, TEnum> BuildNameToValue()
     {
         var map = new Dictionary<string, TEnum>(StringComparer.OrdinalIgnoreCase);
+
         foreach (var field in typeof(TEnum).GetFields(BindingFlags.Public | BindingFlags.Static))
         {
             var value = (TEnum)field.GetValue(null)!;
             map[JsonName(field)] = value;
+
             if (!map.ContainsKey(field.Name))
             {
                 map[field.Name] = value;
@@ -70,6 +72,7 @@ internal static class EnumMemberNames<TEnum>
     private static HashSet<TEnum> BuildExactNames()
     {
         var set = new HashSet<TEnum>();
+
         foreach (var field in typeof(TEnum).GetFields(BindingFlags.Public | BindingFlags.Static))
         {
             if (field.GetCustomAttribute<JsonStringEnumMemberNameAttribute>() is not null)
@@ -84,6 +87,7 @@ internal static class EnumMemberNames<TEnum>
     private static Dictionary<TEnum, string> BuildValueToName()
     {
         var map = new Dictionary<TEnum, string>();
+
         foreach (var field in typeof(TEnum).GetFields(BindingFlags.Public | BindingFlags.Static))
         {
             var value = (TEnum)field.GetValue(null)!;

@@ -35,12 +35,14 @@ public class NumericAlphaComparer : IComparer<string>
         }
 
         int? a = null;
+
         if (x!.IsDigitOnly() && int.TryParse(x, out var i1))
         {
             a = i1;
         }
 
         int? b = null;
+
         if (y!.IsDigitOnly() && int.TryParse(y, out var i2))
         {
             b = i2;

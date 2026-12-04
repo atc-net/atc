@@ -10,6 +10,7 @@ public sealed class ZipHelperTests : IDisposable
     public void Dispose()
     {
         root.Refresh();
+
         if (root.Exists)
         {
             root.Delete(recursive: true);

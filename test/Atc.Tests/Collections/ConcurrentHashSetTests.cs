@@ -21,6 +21,7 @@ public class ConcurrentHashSetTests
     {
         // Arrange
         using var set = new ConcurrentHashSet<int>();
+
         for (var i = 0; i < 1000; i++)
         {
             set.TryAdd(i);
@@ -30,6 +31,7 @@ public class ConcurrentHashSetTests
         var exception = Record.Exception(() =>
         {
             var seed = 1_000;
+
             foreach (var unused in set)
             {
                 set.TryAdd(seed++);

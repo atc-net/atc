@@ -64,6 +64,7 @@ public sealed class RefreshingSnapshot<T> : IDisposable
     {
         ArgumentNullException.ThrowIfNull(loader);
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(timeToLive, TimeSpan.Zero);
+
         if (retryAfterFailure < TimeSpan.Zero)
         {
             throw new ArgumentOutOfRangeException(nameof(retryAfterFailure), retryAfterFailure, "The retry delay cannot be negative.");
@@ -115,6 +116,7 @@ public sealed class RefreshingSnapshot<T> : IDisposable
     public Task<T> GetAsync(CancellationToken cancellationToken = default)
     {
         Task<T> pending;
+
         lock (sync)
         {
             ObjectDisposedException.ThrowIf(disposed, this);
@@ -171,11 +173,13 @@ public sealed class RefreshingSnapshot<T> : IDisposable
     private async Task<T> LoadAsync()
     {
         CancellationToken token;
+
         lock (sync)
         {
             if (disposed)
             {
                 load = null;
+
                 if (hasValue)
                 {
                     // A background reload that started just before Dispose: nobody waits for it, so it must not fault.
@@ -191,6 +195,7 @@ public sealed class RefreshingSnapshot<T> : IDisposable
         try
         {
             var loaded = await loader(token).ConfigureAwait(false);
+
             lock (sync)
             {
                 var now = timeProvider.GetUtcNow();
@@ -225,6 +230,7 @@ public sealed class RefreshingSnapshot<T> : IDisposable
         lock (sync)
         {
             load = null;
+
             if (disposed)
             {
                 // Cancelled by Dispose: not a failure worth a warning.

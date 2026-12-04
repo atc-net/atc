@@ -49,6 +49,7 @@ public sealed class JsonComplexDataTests
 
         // Assert
         Assert.NotNull(actual);
+
         if (OperatingSystem.IsWindows())
         {
             Assert.Equal(expected, actual);
@@ -102,6 +103,7 @@ public sealed class JsonComplexDataTests
 
         // Assert
         Assert.NotNull(actual);
+
         if (OperatingSystem.IsWindows())
         {
             Assert.Equal(expected.ToString(), actual.ToString());

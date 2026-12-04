@@ -37,6 +37,7 @@ public class CommandTests : SampleIntegrationTestBase
 
         // Assert
         Assert.True(isCliExecutedCorrectly, "isCliExecutedCorrectly");
+
         foreach (var expected in expectedList)
         {
             AssertInLines(expected, outputLines);

@@ -26,6 +26,7 @@ public static class DataFactory
         dt.AcceptChanges();
 
         DataRow dr;
+
         switch (dropDownFirstItemType)
         {
             case DropDownFirstItemType.None:
@@ -76,6 +77,7 @@ public static class DataFactory
         dt.AcceptChanges();
 
         DataRow dr;
+
         switch (dropDownFirstItemType)
         {
             case DropDownFirstItemType.None:
@@ -116,6 +118,7 @@ public static class DataFactory
         DropDownFirstItemType dropDownFirstItemType = DropDownFirstItemType.None)
     {
         var dictionary = new Dictionary<int, string>();
+
         switch (dropDownFirstItemType)
         {
             case DropDownFirstItemType.None:
@@ -153,6 +156,7 @@ public static class DataFactory
         DropDownFirstItemType dropDownFirstItemType = DropDownFirstItemType.None)
     {
         var dictionary = new Dictionary<Guid, string>();
+
         switch (dropDownFirstItemType)
         {
             case DropDownFirstItemType.None:
@@ -190,6 +194,7 @@ public static class DataFactory
         DropDownFirstItemType dropDownFirstItemType = DropDownFirstItemType.None)
     {
         var dictionary = new Dictionary<string, string>(StringComparer.Ordinal);
+
         switch (dropDownFirstItemType)
         {
             case DropDownFirstItemType.None:

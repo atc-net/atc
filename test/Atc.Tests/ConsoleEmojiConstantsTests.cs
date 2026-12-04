@@ -73,6 +73,7 @@ public class ConsoleEmojiConstantsTests
         sb.AppendLine("public static partial class EmojiConstants");
         sb.AppendLine('{');
         var isFirst = true;
+
         foreach (var groupName in groupNames)
         {
             var emojisForGroupName = emojis
@@ -91,6 +92,7 @@ public class ConsoleEmojiConstantsTests
             }
 
             sb.AppendLine(4, $"// {groupName}");
+
             foreach (var (_, _, name, value) in emojisForGroupName)
             {
                 sb.AppendLine(4, $"public const string {name} = \"{value}\";");

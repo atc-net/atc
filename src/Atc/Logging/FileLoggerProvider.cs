@@ -85,6 +85,7 @@ public sealed class FileLoggerProvider : ILoggerProvider
         sb.Append(DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss.fff zzz", CultureInfo.InvariantCulture));
         sb.Append(" [").Append(GetLevelText(logLevel)).Append("] ");
         sb.Append(categoryName).Append(": ").Append(message);
+
         if (exception is not null)
         {
             sb.AppendLine();

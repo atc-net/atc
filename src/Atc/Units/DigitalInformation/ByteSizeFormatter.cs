@@ -150,6 +150,7 @@ public class ByteSizeFormatter
         decimal displaySize)
     {
         var text = "B";
+
         if (SuffixFormat == ByteSizeSuffixType.Full)
         {
             if (prefixIndex == 0)

@@ -74,12 +74,14 @@ public static class HmacSignatureHelper
         ArgumentNullException.ThrowIfNull(key);
 
         var expected = ComputeHash(algorithm, payload, key);
+
         if (signature is null)
         {
             return false;
         }
 
         var hex = signature.Trim();
+
         if (!string.IsNullOrEmpty(prefix))
         {
             if (!hex.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
@@ -170,6 +172,7 @@ public static class HmacSignatureHelper
         }
 
         var difference = 0;
+
         for (var i = 0; i < expected.Length; i++)
         {
             difference |= expected[i] ^ actual[i];
@@ -184,6 +187,7 @@ public static class HmacSignatureHelper
         out byte[] bytes)
     {
         bytes = Array.Empty<byte>();
+
         if (hex.Length == 0 || hex.Length % 2 != 0)
         {
             return false;
@@ -218,6 +222,7 @@ public static class HmacSignatureHelper
     private static string ToLowerHex(byte[] bytes)
     {
         var sb = new StringBuilder(bytes.Length * 2);
+
         foreach (var b in bytes)
         {
             sb.Append(b.ToString("x2", CultureInfo.InvariantCulture));

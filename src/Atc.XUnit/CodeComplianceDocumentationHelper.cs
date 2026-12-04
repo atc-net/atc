@@ -15,6 +15,7 @@ public static class CodeComplianceDocumentationHelper
         var typeComments = DocumentationHelper.CollectExportedTypeWithCommentsFromType(type);
 
         var testResults = new List<TestResult>();
+
         if (typeComments is not null && !typeComments.HasComments)
         {
             testResults.Add(new TestResult(isError: true, 0, $"Type: {typeComments.Type.BeautifyTypeName(useFullName: true)}"));

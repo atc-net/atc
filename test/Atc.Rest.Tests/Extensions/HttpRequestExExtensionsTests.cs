@@ -24,6 +24,7 @@ public class HttpRequestExExtensionsTests
         // Arrange: model binding has buffered the body and read it to the end
         var request = CreateRequest();
         request.EnableBuffering();
+
         using (var reader = new StreamReader(request.Body, Encoding.UTF8, leaveOpen: true))
         {
             await reader.ReadToEndAsync();

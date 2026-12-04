@@ -56,6 +56,7 @@ public static class X509Certificate2Extensions
             ArgumentNullException.ThrowIfNull(certificate);
             ArgumentNullException.ThrowIfNull(directory);
             ArgumentException.ThrowIfNullOrWhiteSpace(fileName);
+
             if (fileName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
             {
                 throw new ArgumentException("The file name holds characters a file name cannot have.", nameof(fileName));
@@ -69,6 +70,7 @@ public static class X509Certificate2Extensions
 
             directory.Create();
             var files = new List<FileInfo>();
+
             if (formats.HasFlag(CertificateExportFormats.Der))
             {
                 files.Add(await WriteAsync(directory, fileName + ".cer", certificate.Export(X509ContentType.Cert), cancellationToken).ConfigureAwait(false));

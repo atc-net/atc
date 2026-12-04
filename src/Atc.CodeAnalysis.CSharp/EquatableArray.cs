@@ -50,9 +50,10 @@ public readonly struct EquatableArray<T> : IEquatable<EquatableArray<T>>, IReadO
     /// </summary>
     public int Count => Values.Length;
 
-    private ImmutableArray<T> Values => values.IsDefault
-        ? ImmutableArray<T>.Empty
-        : values;
+    private ImmutableArray<T> Values
+        => values.IsDefault
+            ? ImmutableArray<T>.Empty
+            : values;
 
     /// <summary>
     /// Gets the element at the specified index.
@@ -121,6 +122,7 @@ public readonly struct EquatableArray<T> : IEquatable<EquatableArray<T>>, IReadO
         }
 
         var comparer = EqualityComparer<T>.Default;
+
         for (var i = 0; i < left.Length; i++)
         {
             if (!comparer.Equals(left[i], right[i]))
@@ -143,9 +145,11 @@ public readonly struct EquatableArray<T> : IEquatable<EquatableArray<T>>, IReadO
     public override int GetHashCode()
     {
         var comparer = EqualityComparer<T>.Default;
+
         unchecked
         {
             var hash = 17;
+
             foreach (var item in Values)
             {
                 hash = (hash * 31) + (item is null ? 0 : comparer.GetHashCode(item));

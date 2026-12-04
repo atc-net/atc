@@ -158,6 +158,7 @@ internal static class AssemblyCommentHelper
         bool useFullName)
     {
         var sb = new StringBuilder();
+
         foreach (var item in typesWithMissingComments)
         {
             sb.AppendLine(item.Type.BeautifyTypeName(useFullName));

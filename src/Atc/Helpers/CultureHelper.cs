@@ -128,6 +128,7 @@ public static class CultureHelper
         List<string>? includeOnlyCultureNames)
     {
         CultureInfo? backupCultureInfo = null;
+
         if (Thread.CurrentThread.CurrentUICulture.LCID != displayLanguageLcid)
         {
             backupCultureInfo = Thread.CurrentThread.CurrentUICulture;
@@ -135,6 +136,7 @@ public static class CultureHelper
         }
 
         List<Culture> cultures;
+
         try
         {
             cultures = GetCultures();
@@ -148,6 +150,7 @@ public static class CultureHelper
         }
 
         var data = new List<Culture>();
+
         foreach (var culture in cultures)
         {
             if (includeOnlyCultureNames is null ||
@@ -194,6 +197,7 @@ public static class CultureHelper
         var languageNames = GetLanguageNames();
 
         var data = new List<Culture>();
+
         foreach (var item in languageNames)
         {
             var culture = GetCultureByLcid(item.Key);
@@ -397,6 +401,7 @@ public static class CultureHelper
 
         var cultures = GetCultures(displayLanguageLcid, includeLcids);
         Culture? culture;
+
         switch (value.Length)
         {
             case 2:
@@ -613,12 +618,14 @@ public static class CultureHelper
     /// <param name="includeOnlyCultureNames">The include only culture names.</param>
     /// <param name="dropDownFirstItemType">Type of the dropdown first item.</param>
     [SuppressMessage("Critical Code Smell", "S3776:Cognitive Complexity of methods should not be too high", Justification = "OK.")]
+    [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
     public static Dictionary<int, string> GetCountryNames(
         int displayLanguageLcid,
         List<string> includeOnlyCultureNames,
         DropDownFirstItemType dropDownFirstItemType = DropDownFirstItemType.None)
     {
         CultureInfo? backupCultureInfo = null;
+
         if (Thread.CurrentThread.CurrentUICulture.LCID != displayLanguageLcid)
         {
             backupCultureInfo = Thread.CurrentThread.CurrentUICulture;
@@ -627,6 +634,7 @@ public static class CultureHelper
 
         List<Culture> cultures;
         Dictionary<int, string> data;
+
         try
         {
             cultures = GetCultures();
@@ -641,6 +649,7 @@ public static class CultureHelper
         }
 
         var countryDisplayNameCount = new Dictionary<string, int>(StringComparer.Ordinal);
+
         foreach (var culture in cultures)
         {
             if (includeOnlyCultureNames is not null && includeOnlyCultureNames.Count > 0 && !includeOnlyCultureNames.Contains(culture.Name, StringComparer.OrdinalIgnoreCase))
@@ -756,12 +765,14 @@ public static class CultureHelper
     /// <param name="includeOnlyCultureNames">The include only culture names.</param>
     /// <param name="dropDownFirstItemType">Type of the dropdown first item.</param>
     [SuppressMessage("Critical Code Smell", "S3776:Cognitive Complexity of methods should not be too high", Justification = "OK.")]
+    [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
     public static Dictionary<int, string> GetLanguageNames(
         int displayLanguageLcid,
         List<string> includeOnlyCultureNames,
         DropDownFirstItemType dropDownFirstItemType = DropDownFirstItemType.None)
     {
         CultureInfo? backupCultureInfo = null;
+
         if (Thread.CurrentThread.CurrentUICulture.LCID != displayLanguageLcid)
         {
             backupCultureInfo = Thread.CurrentThread.CurrentUICulture;
@@ -770,6 +781,7 @@ public static class CultureHelper
 
         List<Culture> cultures;
         Dictionary<int, string> data;
+
         try
         {
             cultures = GetCultures();
@@ -784,6 +796,7 @@ public static class CultureHelper
         }
 
         var languageDisplayNameCount = new Dictionary<string, int>(StringComparer.Ordinal);
+
         foreach (var culture in cultures)
         {
             if (includeOnlyCultureNames is not null && includeOnlyCultureNames.Count > 0 && !includeOnlyCultureNames.Contains(culture.Name, StringComparer.OrdinalIgnoreCase))
@@ -830,6 +843,7 @@ public static class CultureHelper
         List<int>? includeOnlyLcids)
     {
         CultureInfo? backupCultureInfo = null;
+
         if (Thread.CurrentThread.CurrentUICulture.LCID != displayLanguageLcid)
         {
             backupCultureInfo = Thread.CurrentThread.CurrentUICulture;
@@ -837,6 +851,7 @@ public static class CultureHelper
         }
 
         List<int> data;
+
         try
         {
             var culturesFromPlatform = GetCultureInfoFromPlatform();
@@ -877,6 +892,7 @@ public static class CultureHelper
         List<int>? includeOnlyLcids)
     {
         CultureInfo? backupCultureInfo = null;
+
         if (Thread.CurrentThread.CurrentUICulture.LCID != displayLanguageLcid)
         {
             backupCultureInfo = Thread.CurrentThread.CurrentUICulture;
@@ -920,6 +936,7 @@ public static class CultureHelper
         };
 
         var cultures = new List<Culture>();
+
         foreach (var lcid in lcids)
         {
             var culture = GetCultureByLcid(displayLanguageLcid, lcid);
@@ -1001,6 +1018,7 @@ public static class CultureHelper
         resourceManagerCountry ??= GetResourceManagerForResource("Country");
 
         var result = resourceManagerCountry.GetString(value.Replace(" ", string.Empty, StringComparison.Ordinal));
+
         if (useValueAsDefault)
         {
             return result ?? value;
@@ -1018,6 +1036,7 @@ public static class CultureHelper
         resourceManagerLanguage ??= GetResourceManagerForResource("Language");
 
         var result = resourceManagerLanguage.GetString(value);
+
         if (useValueAsDefault)
         {
             return result ?? value;

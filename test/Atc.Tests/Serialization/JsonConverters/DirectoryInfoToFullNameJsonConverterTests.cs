@@ -19,6 +19,7 @@ public sealed class DirectoryInfoToFullNameJsonConverterTests
 
         // Assert
         Assert.NotNull(result);
+
         if (OperatingSystem.IsWindows())
         {
             Assert.Equal(directory, result.FullName);
@@ -45,6 +46,7 @@ public sealed class DirectoryInfoToFullNameJsonConverterTests
         var result = Encoding.UTF8.GetString(memoryStream.ToArray());
 
         Assert.NotNull(result);
+
         if (OperatingSystem.IsWindows())
         {
             Assert.Equal($"\"{directory}\"", result.Replace("\\\\", "\\", StringComparison.Ordinal));

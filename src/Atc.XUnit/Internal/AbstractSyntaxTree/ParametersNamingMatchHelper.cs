@@ -13,6 +13,7 @@ internal static class ParametersNamingMatchHelper
         Tuple<AstNode, List<AstNode>> astNodeForTestMethodAndParameters)
     {
         var astNodeForTestParameters = astNodeForTestMethodAndParameters.Item2;
+
         if (parameters.Length != astNodeForTestMethodAndParameters.Item2.Count)
         {
             astNodeForTestParameters = DecompilerMethodHelper.GetAstNodesForMethodParameters(astNodeForTestMethodAndParameters.Item1);
@@ -115,6 +116,7 @@ internal static class ParametersNamingMatchHelper
         for (var i = 0; i < astNodeForTestMethodAndParameters.Item2.Count; i++)
         {
             var pc = false;
+
             if (i < parameters.Length)
             {
                 var parameter = parameters[i];

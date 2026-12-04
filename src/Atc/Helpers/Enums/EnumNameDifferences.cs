@@ -40,6 +40,7 @@ public sealed record EnumNameDifferences(
         }
 
         var parts = new List<string>(2);
+
         if (OnlyInSource.Count > 0)
         {
             parts.Add($"Only in {SourceType.Name}: {string.Join(", ", OnlyInSource)}.");

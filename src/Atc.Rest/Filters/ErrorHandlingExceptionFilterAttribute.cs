@@ -77,6 +77,7 @@ public sealed class ErrorHandlingExceptionFilterAttribute : ExceptionFilterAttri
         ExceptionContext context)
     {
         var statusCode = HttpStatusCode.InternalServerError;
+
         if (context.Exception is null)
         {
             return statusCode;

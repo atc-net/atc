@@ -24,6 +24,7 @@ public static class OpenApiResponsesExtensions
             ArgumentNullException.ThrowIfNull(responses);
 
             var result = new List<HttpStatusCode>();
+
             foreach (var responseKey in responses.Keys.OrderBy(x => x, StringComparer.Ordinal))
             {
                 if (!Enum.TryParse(typeof(HttpStatusCode), responseKey, out var parsedType))

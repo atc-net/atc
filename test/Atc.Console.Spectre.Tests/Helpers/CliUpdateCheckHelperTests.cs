@@ -302,6 +302,7 @@ public class CliUpdateCheckHelperTests
             CancellationToken cancellationToken)
         {
             RequestedPackageId = packageId;
+
             if (throwOnLookup)
             {
                 throw new InvalidOperationException("The feed answered nonsense.");

@@ -87,6 +87,7 @@ public static class DateOnlyExtensions
             var monthsUntilEnd = ((to.Year - date.Year) * 12) + to.Month - date.Month;
             var periodStart = date;
             var months = 0;
+
             while (periodStart < to)
             {
                 months += maxMonths;

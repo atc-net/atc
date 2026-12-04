@@ -102,9 +102,10 @@ public class Pagination<T>
     /// <summary>
     /// Gets the total number of pages based on TotalCount and PageSize.
     /// </summary>
-    public int? TotalPages => TotalCount is null || PageSize <= 0
-        ? default(int?)
-        : (int)System.Math.Ceiling((double)TotalCount / PageSize);
+    public int? TotalPages
+        => TotalCount is null || PageSize <= 0
+            ? default(int?)
+            : (int)System.Math.Ceiling((double)TotalCount / PageSize);
 
     /// <summary>
     /// Gets or sets the items for the current page.

@@ -162,6 +162,7 @@ public static class ByteExtensions
             ArgumentNullException.ThrowIfNull(value);
 
             var s = BitConverter.ToString(value);
+
             if (separator is null)
             {
                 return s.Replace("-", string.Empty, StringComparison.Ordinal);

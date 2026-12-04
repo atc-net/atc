@@ -41,6 +41,7 @@ public static class UniqueNameHelper
 
         var unique = name;
         var number = 1;
+
         while (!taken.Add(unique))
         {
             number++;

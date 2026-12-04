@@ -7,6 +7,7 @@ public sealed class HttpClientExtensionsTests : IDisposable
     public void Dispose()
     {
         folder.Refresh();
+
         if (folder.Exists)
         {
             folder.Delete(recursive: true);
@@ -97,6 +98,7 @@ public sealed class HttpClientExtensionsTests : IDisposable
         var file = new FileInfo(Path.Combine(folder.FullName, "x.bin"));
         IProgress<double>? progress = null;
         var cancellationToken = CancellationToken.None;
+
         try
         {
             // Act

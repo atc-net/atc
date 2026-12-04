@@ -83,6 +83,7 @@ public record struct BoundingBox2D(
         }
 
         var box = Empty;
+
         foreach (var point in points)
         {
             box = box.Include(point);

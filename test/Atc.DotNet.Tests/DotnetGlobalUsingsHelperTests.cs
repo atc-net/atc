@@ -373,6 +373,7 @@ global using Sch.Oct.Api.Generated.Contracts.Products;
         bool addNamespaceSeparator = true)
     {
         var sb = new StringBuilder();
+
         if (setSystemFirst)
         {
             var rawSortedSystemUsings = required
@@ -419,6 +420,7 @@ global using Sch.Oct.Api.Generated.Contracts.Products;
         bool addNamespaceSeparator)
     {
         var lastNamespacePrefix = string.Empty;
+
         foreach (var item in sortedUsings)
         {
             if (string.IsNullOrEmpty(lastNamespacePrefix))
@@ -431,6 +433,7 @@ global using Sch.Oct.Api.Generated.Contracts.Products;
                 if (!lastNamespacePrefix.Equals(namespacePrefix, StringComparison.Ordinal))
                 {
                     lastNamespacePrefix = namespacePrefix;
+
                     if (addNamespaceSeparator)
                     {
                         sb.AppendLine();

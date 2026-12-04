@@ -270,6 +270,7 @@ public static class FileHelper
         }
 
         var text = content ?? string.Empty;
+
         if (useLineFeedLineEndings)
         {
             text = ToLineFeedLineEndings(text);
@@ -281,6 +282,7 @@ public static class FileHelper
         }
 
         fileInfo.Refresh();
+
         if (fileInfo.Exists)
         {
             var existing = File.ReadAllText(fileInfo.FullName, Encoding.UTF8);
@@ -510,6 +512,7 @@ public static class FileHelper
         var cr = 0;
         var lf = 0;
         var crlf = 0;
+
         for (var i = 0; i < text.Length; i++)
         {
             if (text[i] == '\r')
@@ -519,6 +522,7 @@ public static class FileHelper
             else if (text[i] == '\n')
             {
                 lf++;
+
                 if (i > 0 && text[i - 1] == '\r')
                 {
                     crlf++;

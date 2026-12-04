@@ -188,9 +188,11 @@ public static class CodeComplianceTestHelper
         sb.AppendLine(12, "var excludeTypes = new List<Type>");
         sb.AppendLine(12, '{');
         sb.AppendLine(12, "{    // TODO: Implement tests on the following types, and then remove the type from the exclude list.");
+
         for (var i = 0; i < typesWithMissingTests.Length; i++)
         {
             var type = typesWithMissingTests[i];
+
             if (i == typesWithMissingTests.Length - 1)
             {
                 var text = useFullName

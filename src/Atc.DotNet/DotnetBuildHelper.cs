@@ -272,6 +272,7 @@ public static class DotnetBuildHelper
             : $" {additionalBuildArguments.Trim()}";
 
         string arguments;
+
         if (buildFile is not null && buildFile.Exists)
         {
             arguments = $"build {buildFile.FullName}{argumentNugetRestore}{argumentConfigurationReleaseMode}{argumentAdditional} -v q -clp:NoSummary";

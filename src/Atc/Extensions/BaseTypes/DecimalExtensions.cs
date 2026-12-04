@@ -41,9 +41,11 @@ public static class DecimalExtensions
             var sab = sb.Split('.');
 
             var sad = string.Empty;
+
             if (saa.Length == 2)
             {
                 sad = saa[1];
+
                 if (saa[1].Length > decimalPrecision)
                 {
                     sad = saa[1][..decimalPrecision];
@@ -51,9 +53,11 @@ public static class DecimalExtensions
             }
 
             var sbd = string.Empty;
+
             if (sab.Length == 2)
             {
                 sbd = sab[1];
+
                 if (sab[1].Length > decimalPrecision)
                 {
                     sbd = sab[1][..decimalPrecision];

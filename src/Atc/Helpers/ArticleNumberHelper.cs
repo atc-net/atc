@@ -177,9 +177,11 @@ public static partial class ArticleNumberHelper
 
         var checksum = 0;
         var multi = 8;
+
         foreach (var c in code.Replace("-", string.Empty, StringComparison.Ordinal))
         {
             int number;
+
             if (c == 'X')
             {
                 number = 10;
@@ -239,6 +241,7 @@ public static partial class ArticleNumberHelper
         }
 
         var sum = 0;
+
         for (var i = 0; i < 9; i++)
         {
             sum += (isbn10[i] - '0') * (i + 1);
@@ -291,6 +294,7 @@ public static partial class ArticleNumberHelper
         }
 
         var sum = 0;
+
         for (var i = 0; i < 12; i++)
         {
             sum += (isbn13[i] - '0') * (i % 2 == 1 ? 3 : 1);

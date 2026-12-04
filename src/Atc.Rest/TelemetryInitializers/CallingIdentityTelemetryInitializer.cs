@@ -37,6 +37,7 @@ public class CallingIdentityTelemetryInitializer : ITelemetryInitializer
         ArgumentNullException.ThrowIfNull(telemetry);
 
         telemetry.Context.User.AuthenticatedUserId = context.CallingIdentity;
+
         if (telemetry is not ISupportProperties sp)
         {
             return;

@@ -25,6 +25,7 @@ public static class X509CertificateHelper
         TimeProvider? timeProvider = null)
     {
         ArgumentNullException.ThrowIfNull(options);
+
         if (options.Validity <= TimeSpan.Zero)
         {
             throw new ArgumentOutOfRangeException(nameof(options), options.Validity, "The validity must be positive.");
@@ -90,6 +91,7 @@ public static class X509CertificateHelper
         var keyUsages = options.IsCertificateAuthority
             ? options.KeyUsages | X509KeyUsageFlags.KeyCertSign | X509KeyUsageFlags.CrlSign
             : options.KeyUsages;
+
         if (options.KeyType == CertificateKeyType.Ecdsa)
         {
             // An EC key cannot encrypt, so RFC 5480 does not allow these usages; strict validators reject them.
@@ -101,6 +103,7 @@ public static class X509CertificateHelper
         if (options.EnhancedKeyUsageOids.Count > 0)
         {
             var oids = new OidCollection();
+
             foreach (var oid in options.EnhancedKeyUsageOids)
             {
                 oids.Add(new Oid(oid));
@@ -112,6 +115,7 @@ public static class X509CertificateHelper
         if (options.DnsNames.Count > 0 || options.IPAddresses.Count > 0)
         {
             var san = new SubjectAlternativeNameBuilder();
+
             foreach (var dnsName in options.DnsNames)
             {
                 san.AddDnsName(dnsName);

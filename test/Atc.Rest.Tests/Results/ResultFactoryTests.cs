@@ -15,6 +15,7 @@ public class ResultFactoryTests
         // Assert
         Assert.NotNull(actual);
         Assert.Equal((int)statusCode, actual.Status);
+
         if (message is not null)
         {
             Assert.NotNull(actual.Detail);
@@ -35,6 +36,7 @@ public class ResultFactoryTests
         // Assert
         Assert.NotNull(actual);
         Assert.Equal((int)statusCode, actual.Status);
+
         if (message is not null)
         {
             Assert.NotNull(actual.Detail);
@@ -55,6 +57,7 @@ public class ResultFactoryTests
         // Assert
         Assert.NotNull(actual);
         Assert.Equal((int)statusCode, actual.StatusCode);
+
         if (message is not null)
         {
             Assert.NotNull(actual.Content);
@@ -76,6 +79,7 @@ public class ResultFactoryTests
         // Assert
         Assert.NotNull(actual);
         Assert.Equal((int)statusCode, actual.StatusCode);
+
         if (value is not null)
         {
             Assert.NotNull(actual.Content);
@@ -97,6 +101,7 @@ public class ResultFactoryTests
         // Assert
         Assert.NotNull(actual);
         Assert.Equal((int)statusCode, actual.StatusCode);
+
         if (message is not null)
         {
             Assert.NotNull(actual.Content);
@@ -121,6 +126,7 @@ public class ResultFactoryTests
         // Assert
         Assert.NotNull(actual);
         Assert.Equal((int)statusCode, actual.StatusCode);
+
         if (message is not null)
         {
             Assert.NotNull(actual.Content);
@@ -144,6 +150,7 @@ public class ResultFactoryTests
         // Assert
         Assert.NotNull(actual);
         Assert.Equal((int)statusCode, actual.StatusCode);
+
         if (message is not null)
         {
             Assert.NotNull(actual.Content);
@@ -165,6 +172,7 @@ public class ResultFactoryTests
         // Assert
         Assert.NotNull(actual);
         Assert.Equal((int)statusCode, actual.StatusCode);
+
         if (message is not null)
         {
             Assert.NotNull(actual.Content);
@@ -187,6 +195,7 @@ public class ResultFactoryTests
         // Assert
         Assert.NotNull(actual);
         Assert.Equal((int)statusCode, actual.StatusCode);
+
         if (message is not null)
         {
             Assert.NotNull(actual.Content);

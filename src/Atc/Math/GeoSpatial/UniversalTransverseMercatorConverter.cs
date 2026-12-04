@@ -85,6 +85,7 @@ public class UniversalTransverseMercatorConverter
         else
         {
             zoneNumber = (int)((longitudeTemp + 180) / 6) + 1;
+
             if (latitude >= 72.0 && latitude < 84.0)
             {
                 if (longitudeTemp >= 0.0 && longitudeTemp < 9.0)

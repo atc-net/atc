@@ -162,6 +162,7 @@ public static class IntegerExtensions
             var firstWeek = CultureInfo.CurrentCulture.Calendar.GetWeekOfYear(firstThursday, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
 
             var weekNum = weekNumber;
+
             if (firstWeek <= 1)
             {
                 weekNum -= 1;
@@ -187,6 +188,7 @@ public static class IntegerExtensions
             var firstWeek = CultureInfo.CurrentUICulture.Calendar.GetWeekOfYear(firstThursday, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
 
             var weekNum = weekNumber;
+
             if (firstWeek <= 1)
             {
                 weekNum -= 1;

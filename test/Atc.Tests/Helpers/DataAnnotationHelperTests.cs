@@ -26,6 +26,7 @@ public class DataAnnotationHelperTests
 
         // Assert
         Assert.Equal(expected, isValid);
+
         if (!expected)
         {
             Assert.Equal(2, validationResults.Count);
@@ -57,6 +58,7 @@ public class DataAnnotationHelperTests
 
         // Assert
         Assert.Equal(expected, isValid);
+
         if (!expected)
         {
             Assert.Equal(
@@ -88,6 +90,7 @@ public class DataAnnotationHelperTests
 
         // Assert
         Assert.Equal(expected, isValid);
+
         if (!expected)
         {
             Assert.Equal(

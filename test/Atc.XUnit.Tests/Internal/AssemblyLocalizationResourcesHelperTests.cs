@@ -51,6 +51,7 @@ public class AssemblyLocalizationResourcesHelperTests
         string? allowSuffixTerm)
     {
         List<string>? allowSuffixTerms = null;
+
         if (allowSuffixTerm is not null)
         {
             allowSuffixTerms = new List<string>

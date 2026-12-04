@@ -71,12 +71,14 @@ public class AsyncEnumerableFactoryTests
         }
 
         var stringResult = new List<string>();
+
         await foreach (var item in AsyncEnumerableFactory.Empty<string>())
         {
             stringResult.Add(item);
         }
 
         var customTypeResult = new List<LogKeyValueItem>();
+
         await foreach (var item in AsyncEnumerableFactory.Empty<LogKeyValueItem>())
         {
             customTypeResult.Add(item);
@@ -95,6 +97,7 @@ public class AsyncEnumerableFactoryTests
 
         // Act
         var result = new List<int>();
+
         await foreach (var value in AsyncEnumerableFactory.FromSingleItem(item))
         {
             result.Add(value);
@@ -113,6 +116,7 @@ public class AsyncEnumerableFactoryTests
 
         // Act
         var result = new List<string>();
+
         await foreach (var value in AsyncEnumerableFactory.FromSingleItem(item))
         {
             result.Add(value);
@@ -132,12 +136,14 @@ public class AsyncEnumerableFactoryTests
 
         // Act
         var firstEnumeration = new List<int>();
+
         await foreach (var value in asyncEnumerable)
         {
             firstEnumeration.Add(value);
         }
 
         var secondEnumeration = new List<int>();
+
         await foreach (var value in asyncEnumerable)
         {
             secondEnumeration.Add(value);
@@ -288,6 +294,7 @@ public class AsyncEnumerableFactoryTests
 
         // Act
         var result = new List<int>();
+
         await foreach (var value in AsyncEnumerableFactory.FromTask(task))
         {
             result.Add(value);

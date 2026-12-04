@@ -31,9 +31,11 @@ public sealed class TypeDiscriminatorJsonConverter<T> : JsonConverter<T>
         types = TypeCache.GetOrAdd(typeof(T), static baseType =>
         {
             var found = new List<Type>();
+
             foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
             {
                 IEnumerable<Type> assemblyTypes;
+
                 try
                 {
                     assemblyTypes = assembly.GetTypes();
