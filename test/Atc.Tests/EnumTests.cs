@@ -66,6 +66,34 @@ public class EnumTests
         Assert.True(expected.Equals(dayOfWeek), "Enum-value compare");
     }
 
+    [Fact]
+    public void TryGetEnumFromEnumType_NoMatchingName_ReturnsFalse()
+    {
+        var isParsed = Enum<DayOfWeek>.TryGetEnumValue(TestPetTypeB.Dog, out var dayOfWeek);
+        Assert.False(isParsed);
+        Assert.Equal(default(DayOfWeek), dayOfWeek);
+    }
+
+    [Fact]
+    public void TryGetEnumFromEnumType_UndefinedValue_IsNotMatchedByNumber()
+    {
+        var isParsed = Enum<DayOfWeek>.TryGetEnumValue((TestPetTypeB)5, out var dayOfWeek);
+        Assert.False(isParsed);
+        Assert.Equal(default(DayOfWeek), dayOfWeek);
+    }
+
+    [Fact]
+    public void TryGetEnumFromEnumType_NegativeUndefinedValue_IsNotMatchedByNumber()
+    {
+        var isParsed = Enum<SignedPetType>.TryGetEnumValue((TestPetTypeB)(-1), out var result);
+        Assert.False(isParsed);
+        Assert.Equal(SignedPetType.None, result);
+    }
+
+    [Fact]
+    public void TryGetEnumFromEnumType_Null_ReturnsFalse()
+        => Assert.False(Enum<DayOfWeek>.TryGetEnumValue((Enum?)null, out _));
+
     [Theory]
     [InlineData(DayOfWeek.Monday, "Monday")]
     [InlineData(DayOfWeek.Monday, "MONDAY")]
@@ -258,5 +286,11 @@ public class EnumTests
             .Should().NotBeNull()
             .And.HaveCount(expectedCount);
         actual[DayOfWeek.Monday].Should().Be(1);
+    }
+
+    private enum SignedPetType
+    {
+        Lost = -1,
+        None = 0,
     }
 }

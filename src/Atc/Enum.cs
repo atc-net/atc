@@ -70,23 +70,37 @@ public static class Enum<T>
         return false;
     }
 
-    /// <summary>Converts the string representation of the name or numeric value of one or more enumerated constants to an equivalent enumerated object.</summary>
-    /// <param name="value">A string containing the name or value to convert.</param>
-    /// <param name="returnedValue">When this method returns, contains the enum value, if the conversion succeeded, or default enum if the conversion failed.</param>
-    /// <returns>If parsed successfully and defined as a valid enum value, the enum value is returned. Otherwise the default value is returned.</returns>
-    /// <code><![CDATA[bool isParsed = Enum<DayOfWeek>.TryGetEnumValue(value, out var dayOfWeek);]]></code>
+    /// <summary>Converts a value of another enum type to the value of <typeparamref name="T"/> with the same name.</summary>
+    /// <remarks>
+    /// Names are compared case-sensitively. A value that isn't defined in its own enum, such as <c>(PetType)99</c>,
+    /// has no name, so it has no match, even when <typeparamref name="T"/> has a member with that number.
+    /// </remarks>
+    /// <param name="value">The enum value to convert.</param>
+    /// <param name="returnedValue">When this method returns, contains the enum value with the same name, if the conversion succeeded, or default enum if the conversion failed.</param>
+    /// <returns><see langword="true"/> if <typeparamref name="T"/> has a member with the name of <paramref name="value"/>; otherwise, <see langword="false"/>, also for <see langword="null"/>.</returns>
+    /// <code><![CDATA[bool isConverted = Enum<DayOfWeek>.TryGetEnumValue(value, out var dayOfWeek);]]></code>
     /// <example><![CDATA[
-    /// DayOfWeek expectedOut;
-    /// bool isParsed = Enum<DayOfWeek>.TryGetEnumValue("Monday", out var dayOfWeek);
-    /// Assert.True(isParsed);
-    /// Assert.Equal(expectedOut, dayOfWeek);
+    /// bool isConverted = Enum<ApiPetType>.TryGetEnumValue(PetType.Dog, out var apiPetType);
+    /// Assert.True(isConverted);
+    /// Assert.Equal(ApiPetType.Dog, apiPetType);
     /// ]]></example>
     public static bool TryGetEnumValue(
         Enum? value,
         out T returnedValue)
     {
         returnedValue = default!;
-        return value is not null && TryGetEnumValue(value.ToString(), ignoreCase: false, out returnedValue);
+
+        if (value is null)
+        {
+            return false;
+        }
+
+        // An undefined value has no name: ToString() gives its number, such as "99" or "-5",
+        // which would otherwise parse as the member of T with that number
+        var name = value.ToString();
+        return !char.IsDigit(name[0]) &&
+               name[0] != '-' &&
+               TryGetEnumValue(name, ignoreCase: false, out returnedValue);
     }
 
     /// <summary>Determines whether the specified value has flag.</summary>
