@@ -161,6 +161,10 @@ public static class EnumExtensions
         /// Returns <paramref name="defaultValue"/> if no matching name is found,
         /// or throws an <see cref="InvalidOperationException"/> when <paramref name="defaultValue"/> is <see langword="null"/>.
         /// </summary>
+        /// <remarks>
+        /// A value that isn't defined in its own enum, such as <c>(PetType)99</c>, has no name, so it has no match,
+        /// even when <typeparamref name="TTarget"/> has a member with that number.
+        /// </remarks>
         /// <typeparam name="TTarget">The target enum type.</typeparam>
         /// <param name="defaultValue">The default value if no match is found, or <see langword="null"/> to throw on mismatch.</param>
         /// <returns>The matched target enum value, or <paramref name="defaultValue"/>.</returns>
@@ -170,8 +174,7 @@ public static class EnumExtensions
         {
             ArgumentNullException.ThrowIfNull(source);
 
-            if (Enum.TryParse<TTarget>(source.ToString(), ignoreCase: true, out var result) &&
-                Enum.IsDefined(typeof(TTarget), result))
+            if (TryMapByName<TTarget>(source, out var result))
             {
                 return result;
             }
@@ -183,6 +186,10 @@ public static class EnumExtensions
         /// Tries to map the current enum value to a target enum type by matching the name (case-insensitive).
         /// Unlike <see cref="MapTo{TTarget}(Enum, TTarget?)"/>, this method never throws — it returns <see langword="false"/> when no match is found.
         /// </summary>
+        /// <remarks>
+        /// A value that isn't defined in its own enum, such as <c>(PetType)99</c>, has no name, so it has no match,
+        /// even when <typeparamref name="TTarget"/> has a member with that number.
+        /// </remarks>
         /// <typeparam name="TTarget">The target enum type.</typeparam>
         /// <param name="result">
         /// When this method returns <see langword="true"/>, the matched target value; otherwise, the default value of <typeparamref name="TTarget"/>.
@@ -193,14 +200,7 @@ public static class EnumExtensions
         {
             ArgumentNullException.ThrowIfNull(source);
 
-            if (Enum.TryParse<TTarget>(source.ToString(), ignoreCase: true, out result) &&
-                Enum.IsDefined(typeof(TTarget), result))
-            {
-                return true;
-            }
-
-            result = default;
-            return false;
+            return TryMapByName(source, out result);
         }
     }
 
@@ -225,8 +225,7 @@ public static class EnumExtensions
         /// so a value with no match throws here and not when the result is enumerated.
         /// Exclusion applies only to values that map: a value with no match still throws,
         /// even when <paramref name="excluded"/> is given.
-        /// Matching uses the value's name, so a value that isn't defined in its own enum
-        /// is matched by its number.
+        /// A value that isn't defined in its own enum has no name, so it has no match and throws.
         /// </remarks>
         /// <exception cref="ArgumentNullException">Thrown when the source collection is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException">Thrown when an item in the collection is <see langword="null"/> or not an enum value.</exception>
@@ -266,8 +265,7 @@ public static class EnumExtensions
         /// The collection is non-generic so callers give only <typeparamref name="TTarget"/>
         /// (<c>values.MapToOrSkip&lt;ApiRoleType&gt;()</c>); every item must be an enum value.
         /// Duplicates in the source are kept. This method never throws for a value with no match.
-        /// Matching uses the value's name, so a value that isn't defined in its own enum
-        /// is matched by its number.
+        /// A value that isn't defined in its own enum has no name, so it has no match and is left out.
         /// </remarks>
         /// <exception cref="ArgumentNullException">Thrown when the source collection is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException">Thrown when an item in the collection is <see langword="null"/> or not an enum value.</exception>
@@ -291,6 +289,29 @@ public static class EnumExtensions
 
             return result;
         }
+    }
+
+    /// <summary>
+    /// Parses the name of <paramref name="source"/> as a <typeparamref name="TTarget"/> value. A value that isn't
+    /// defined in its own enum has no name: <see cref="Enum.ToString()"/> gives its number, such as "99" or "-5",
+    /// which would otherwise parse as the target member with that number, so it never maps.
+    /// </summary>
+    private static bool TryMapByName<TTarget>(
+        Enum source,
+        out TTarget result)
+        where TTarget : struct, Enum
+    {
+        var name = source.ToString();
+        if (!char.IsDigit(name[0]) &&
+            name[0] != '-' &&
+            Enum.TryParse<TTarget>(name, ignoreCase: true, out result) &&
+            Enum.IsDefined(typeof(TTarget), result))
+        {
+            return true;
+        }
+
+        result = default;
+        return false;
     }
 
     private static Enum AsEnum(
