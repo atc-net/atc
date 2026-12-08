@@ -1297,6 +1297,62 @@ public class StringExtensionsTests
             "ReadOnly, HIDDEN".ToEnumByNameOrDefault(FileAttributes.Normal, ignoreCase: false));
 
     [Theory]
+    [InlineData(true, DayOfWeek.Monday, "Monday")]
+    [InlineData(true, DayOfWeek.Monday, " monday ")]
+    [InlineData(true, DayOfWeek.Sunday, "Sunday")]
+    [InlineData(false, DayOfWeek.Sunday, "3")]
+    [InlineData(false, DayOfWeek.Sunday, "+3")]
+    [InlineData(false, DayOfWeek.Sunday, "-1")]
+    [InlineData(false, DayOfWeek.Sunday, "0x3")]
+    [InlineData(false, DayOfWeek.Sunday, "Funday")]
+    [InlineData(false, DayOfWeek.Sunday, "Monday, Tuesday")]
+    [InlineData(false, DayOfWeek.Sunday, null)]
+    [InlineData(false, DayOfWeek.Sunday, "")]
+    [InlineData(false, DayOfWeek.Sunday, " ")]
+    public void TryParseEnumByName(
+        bool expected,
+        DayOfWeek expectedResult,
+        string? input)
+    {
+        var actual = input.TryParseEnumByName<DayOfWeek>(out var result);
+
+        Assert.Equal(expected, actual);
+        Assert.Equal(expectedResult, result);
+    }
+
+    [Theory]
+    [InlineData(true, DayOfWeek.Monday, "Monday", false)]
+    [InlineData(false, DayOfWeek.Sunday, "monday", false)]
+    [InlineData(true, DayOfWeek.Monday, "monday", true)]
+    [InlineData(false, DayOfWeek.Sunday, "3", true)]
+    public void TryParseEnumByName_IgnoreCase(
+        bool expected,
+        DayOfWeek expectedResult,
+        string input,
+        bool ignoreCase)
+    {
+        var actual = input.TryParseEnumByName<DayOfWeek>(ignoreCase, out var result);
+
+        Assert.Equal(expected, actual);
+        Assert.Equal(expectedResult, result);
+    }
+
+    [Theory]
+    [InlineData(true, FileAttributes.ReadOnly | FileAttributes.Hidden, "ReadOnly, hidden")]
+    [InlineData(false, (FileAttributes)0, "ReadOnly, 2")]
+    [InlineData(false, (FileAttributes)0, "ReadOnly,")]
+    public void TryParseEnumByName_Flags(
+        bool expected,
+        FileAttributes expectedResult,
+        string input)
+    {
+        var actual = input.TryParseEnumByName<FileAttributes>(out var result);
+
+        Assert.Equal(expected, actual);
+        Assert.Equal(expectedResult, result);
+    }
+
+    [Theory]
     [InlineData(null, null)]
     [InlineData(null, "")]
     [InlineData(null, "   ")]
