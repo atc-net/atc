@@ -789,8 +789,9 @@ DeviceStatus c = "1".ToEnumByWireValueOrDefault(DeviceStatus.Unknown);          
 bool found = "in-maintenance".TryParseEnumByWireValue<DeviceStatus>(out var status); // true, DeviceStatus.InMaintenance
 ```
 
-Case is ignored unless you pass `ignoreCase: false`. Unlike `ToEnumByNameOrDefault`, a comma-separated list is never
-split, because a value on the wire may contain a comma.
+Case is ignored unless you pass `ignoreCase: false`, and a value on the wire written exactly wins over another member's
+name. Unlike `ToEnumByNameOrDefault`, a comma-separated list is never split, because a value on the wire may contain a
+comma.
 
 ### Mapping between enums with `MapTo()`
 
@@ -809,6 +810,12 @@ ApiPetType e = LegacyPetType.DOG.MapTo(ApiPetType.Unknown, ignoreCase: false);  
 bool found = LegacyPetType.DOG.TryMapTo<ApiPetType>(ignoreCase: false, out _);  // false
 List<ApiPetType> f = legacyPetTypes.MapToOrSkip<ApiPetType>(ignoreCase: false); // exact names only
 ```
+
+When names differ only in case, such as `Ok` and `OK`, the name written exactly wins, and a name that matches both
+only when case is ignored, such as `ok`, has no match rather than whichever member comes first. `MapTo`, `TryMapTo`,
+`ToEnumByNameOrDefault`, `TryParseEnumByName`, the wire-value helpers, the difference helpers below and Atc's
+string-enum JSON converters all follow this rule. `ToEnumOrDefault`, `GetEnumValue`, `Enum<T>.Parse` and
+`Enum<T>.TryGetEnumValue` for a string accept a number too and follow `Enum.Parse` instead.
 
 ### Guarding `MapTo()` with `EnumHelper.GetNameDifferences<TSource, TTarget>()`
 

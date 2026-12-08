@@ -2272,6 +2272,11 @@ public static class StringExtensions
         /// <see cref="FlagsAttribute"/> enum, a comma-separated combination such as "Read, Write" is accepted when every
         /// part is a name; for any other enum, a comma-separated list gives <paramref name="defaultValue"/>.
         /// </para>
+        /// <para>
+        /// When names differ only in case, such as <c>Ok</c> and <c>OK</c>, the name written exactly wins, and a name
+        /// that matches both only when case is ignored, such as "ok", gives <paramref name="defaultValue"/> instead of
+        /// picking one of them.
+        /// </para>
         /// </remarks>
         /// <typeparam name="TEnum">The enum type.</typeparam>
         /// <param name="defaultValue">The value to return when <paramref name="value"/> is not a name of <typeparamref name="TEnum"/>.</param>
@@ -2281,7 +2286,7 @@ public static class StringExtensions
             TEnum defaultValue = default,
             bool ignoreCase = true)
             where TEnum : struct, Enum
-            => TryParseEnumByNameCore(value, ignoreCase, out TEnum result)
+            => EnumNameLookup<TEnum>.TryParseNames(value, ignoreCase, out TEnum result)
                 ? result
                 : defaultValue;
 
@@ -2306,7 +2311,7 @@ public static class StringExtensions
         /// <returns><see langword="true"/> if <paramref name="value"/> is a name of <typeparamref name="TEnum"/>; otherwise, <see langword="false"/>.</returns>
         public bool TryParseEnumByName<TEnum>(out TEnum result)
             where TEnum : struct, Enum
-            => TryParseEnumByNameCore(value, ignoreCase: true, out result);
+            => EnumNameLookup<TEnum>.TryParseNames(value, ignoreCase: true, out result);
 
         /// <summary>
         /// Tries to convert the string to the enum value with that name, accepting names only and comparing case as
@@ -2326,7 +2331,7 @@ public static class StringExtensions
             bool ignoreCase,
             out TEnum result)
             where TEnum : struct, Enum
-            => TryParseEnumByNameCore(value, ignoreCase, out result);
+            => EnumNameLookup<TEnum>.TryParseNames(value, ignoreCase, out result);
 
         /// <summary>
         /// Converts the string to the enum value with that value on the wire, as set by
@@ -2343,7 +2348,9 @@ public static class StringExtensions
         /// </para>
         /// <para>
         /// The string is trimmed and matched case-insensitively unless <paramref name="ignoreCase"/> is
-        /// <see langword="false"/>; an exact match wins over one that differs in case. A number gives
+        /// <see langword="false"/>. An exact match wins, and a string that matches members with different values only
+        /// when case is ignored, such as "ACTIVE" for "active" and "Active", gives <paramref name="defaultValue"/>. A
+        /// value on the wire written exactly also wins over another member's name. A number gives
         /// <paramref name="defaultValue"/> unless it is a member's value on the wire, such as
         /// <c>[EnumMember(Value = "3")]</c>. Unlike <see cref="ToEnumByNameOrDefault{TEnum}(string, TEnum, bool)"/>,
         /// a comma-separated list is never split, also not for a <see cref="FlagsAttribute"/> enum, because a value on
@@ -2358,7 +2365,7 @@ public static class StringExtensions
             TEnum defaultValue = default,
             bool ignoreCase = true)
             where TEnum : struct, Enum
-            => TryParseEnumByWireValueCore(value, ignoreCase, out TEnum result)
+            => EnumNameLookup<TEnum>.TryGetValueByWireValue(value.TrimToNull(), ignoreCase, out TEnum result)
                 ? result
                 : defaultValue;
 
@@ -2377,7 +2384,7 @@ public static class StringExtensions
         /// <returns><see langword="true"/> if <paramref name="value"/> is a value of <typeparamref name="TEnum"/> on the wire; otherwise, <see langword="false"/>.</returns>
         public bool TryParseEnumByWireValue<TEnum>(out TEnum result)
             where TEnum : struct, Enum
-            => TryParseEnumByWireValueCore(value, ignoreCase: true, out result);
+            => EnumNameLookup<TEnum>.TryGetValueByWireValue(value.TrimToNull(), ignoreCase: true, out result);
 
         /// <summary>
         /// Tries to convert the string to the enum value with that value on the wire, as set by
@@ -2396,7 +2403,7 @@ public static class StringExtensions
             bool ignoreCase,
             out TEnum result)
             where TEnum : struct, Enum
-            => TryParseEnumByWireValueCore(value, ignoreCase, out result);
+            => EnumNameLookup<TEnum>.TryGetValueByWireValue(value.TrimToNull(), ignoreCase, out result);
 
         /// <summary>
         /// Removes all leading and trailing white-space characters, and returns <see langword="null"/>
@@ -2666,80 +2673,6 @@ public static class StringExtensions
         }
     }
 #endif
-
-    /// <summary>
-    /// The name-only parsing shared by <c>ToEnumByNameOrDefault</c> and <c>TryParseEnumByName</c>.
-    /// </summary>
-    private static bool TryParseEnumByNameCore<TEnum>(
-        string? value,
-        bool ignoreCase,
-        out TEnum result)
-        where TEnum : struct, Enum
-    {
-        result = default;
-
-        var text = value.TrimToNull();
-        if (text is null)
-        {
-            return false;
-        }
-
-        var parts = text.Split(',');
-        if (parts.Length > 1 &&
-            !typeof(TEnum).IsDefined(typeof(FlagsAttribute), inherit: false))
-        {
-            return false;
-        }
-
-        var names = Enum.GetNames(typeof(TEnum));
-
-        for (var i = 0; i < parts.Length; i++)
-        {
-            var name = FindEnumName(names, parts[i].Trim(), ignoreCase);
-            if (name is null)
-            {
-                return false;
-            }
-
-            parts[i] = name;
-        }
-
-        return Enum.TryParse(string.Join(",", parts), ignoreCase: false, out result);
-    }
-
-    /// <summary>
-    /// The lookup by value on the wire shared by <c>ToEnumByWireValueOrDefault</c> and <c>TryParseEnumByWireValue</c>;
-    /// it uses the names the string-enum JSON converters read.
-    /// </summary>
-    private static bool TryParseEnumByWireValueCore<TEnum>(
-        string? value,
-        bool ignoreCase,
-        out TEnum result)
-        where TEnum : struct, Enum
-    {
-        var text = value.TrimToNull();
-        if (text is not null &&
-            EnumMemberNames<TEnum>.TryGetValue(text, ignoreCase, out result))
-        {
-            return true;
-        }
-
-        result = default;
-        return false;
-    }
-
-    /// <summary>
-    /// Finds the enum name that <paramref name="candidate"/> equals. An exact match wins over a case-insensitive one,
-    /// so names that differ only in case resolve to the one written.
-    /// </summary>
-    private static string? FindEnumName(
-        string[] names,
-        string candidate,
-        bool ignoreCase)
-        => Array.Find(names, name => string.Equals(name, candidate, StringComparison.Ordinal))
-           ?? (ignoreCase
-               ? Array.Find(names, name => string.Equals(name, candidate, StringComparison.OrdinalIgnoreCase))
-               : null);
 
     [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
     [SuppressMessage("Critical Code Smell", "S3776:Cognitive Complexity of methods should not be too high", Justification = "OK.")]

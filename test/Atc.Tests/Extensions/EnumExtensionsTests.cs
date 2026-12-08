@@ -263,6 +263,32 @@ public class EnumExtensionsTests
         => Assert.Equal(TestPetTypeA.Dog, TestPetTypeB.Dog.MapTo(TestPetTypeA.None, ignoreCase: false));
 
     [Fact]
+    public void MapTo_NamesThatDifferOnlyInCase_ExactNameWins()
+    {
+        Assert.Equal(TestCaseCollidingType.OK, TestCaseCollidingSourceType.OK.MapTo<TestCaseCollidingType>());
+        Assert.Equal(TestCaseCollidingType.OK, TestCaseCollidingSourceType.OK.MapTo(TestCaseCollidingType.None));
+    }
+
+    [Fact]
+    public void MapTo_NamesThatDifferOnlyInCase_NameMatchingBoth_Throws()
+        => Assert.Throws<InvalidOperationException>(() => TestCaseCollidingSourceType.ok.MapTo<TestCaseCollidingType>());
+
+    [Fact]
+    public void TryMapTo_NamesThatDifferOnlyInCase_NameMatchingBoth_ReturnsFalse()
+    {
+        var success = TestCaseCollidingSourceType.ok.TryMapTo<TestCaseCollidingType>(out var result);
+        Assert.False(success);
+        Assert.Equal(TestCaseCollidingType.None, result);
+    }
+
+    [Fact]
+    public void MapToOrSkip_NamesThatDifferOnlyInCase_SkipsTheNameMatchingBoth()
+        => Assert.Equal(
+            [TestCaseCollidingType.None, TestCaseCollidingType.OK],
+            new[] { TestCaseCollidingSourceType.None, TestCaseCollidingSourceType.OK, TestCaseCollidingSourceType.ok }
+                .MapToOrSkip<TestCaseCollidingType>());
+
+    [Fact]
     public void TryMapTo_IgnoresCaseByDefault()
     {
         var success = TestPetTypeUpperCase.CAT.TryMapTo<TestPetTypeA>(out var result);

@@ -3,55 +3,28 @@ namespace Atc.Serialization.JsonConverters;
 /// <summary>
 /// The JSON names of the members of <typeparamref name="TEnum"/>, shared by the string-enum converters.
 /// A member's name is its <see cref="JsonStringEnumMemberNameAttribute"/> value, else its
-/// <see cref="EnumMemberAttribute"/> value, else the member name; reading also accepts the member name.
+/// <see cref="EnumMemberAttribute"/> value, else the member name; reading also accepts the member name, as
+/// <see cref="EnumNameLookup{TEnum}"/> finds it.
 /// </summary>
 /// <typeparam name="TEnum">The enum type.</typeparam>
 internal static class EnumMemberNames<TEnum>
     where TEnum : Enum
 {
-    private static readonly Dictionary<string, TEnum> NameToValue = BuildNameToValue(StringComparer.OrdinalIgnoreCase);
-    private static readonly Dictionary<string, TEnum> NameToValueExact = BuildNameToValue(StringComparer.Ordinal);
     private static readonly Dictionary<TEnum, string> ValueToName = BuildValueToName();
     private static readonly HashSet<TEnum> ExactNames = BuildExactNames();
 
-    public static bool TryGetValue(
-        string? name,
-        out TEnum value)
-    {
-        if (name is not null && NameToValue.TryGetValue(name, out var found))
-        {
-            value = found;
-            return true;
-        }
-
-        value = default!;
-        return false;
-    }
-
     /// <summary>
-    /// Finds the member with this JSON name or member name. An exact match wins over a case-insensitive one,
-    /// so names that differ only in case resolve to the one written.
+    /// Finds the member with this JSON name or member name, ignoring case, by the rule of
+    /// <see cref="EnumNameLookup{TEnum}"/>: an exact match wins, and a name that members with different values share
+    /// in another casing has no match.
     /// </summary>
     /// <param name="name">The JSON name or member name to look up.</param>
-    /// <param name="ignoreCase">if set to <see langword="true" />, a name that differs only in case matches.</param>
     /// <param name="value">The member found, or the default value.</param>
     /// <returns><see langword="true"/> if a member has that name; otherwise, <see langword="false"/>.</returns>
     public static bool TryGetValue(
         string? name,
-        bool ignoreCase,
         out TEnum value)
-    {
-        if (name is not null &&
-            (NameToValueExact.TryGetValue(name, out var found) ||
-             (ignoreCase && NameToValue.TryGetValue(name, out found))))
-        {
-            value = found;
-            return true;
-        }
-
-        value = default!;
-        return false;
-    }
+        => EnumNameLookup<TEnum>.TryGetValueByWireValue(name, ignoreCase: true, out value);
 
     public static void Write(
         Utf8JsonWriter writer,
@@ -70,30 +43,6 @@ internal static class EnumMemberNames<TEnum>
         writer.WriteStringValue(options.PropertyNamingPolicy == JsonNamingPolicy.CamelCase
             ? enumValue.EnsureFirstCharacterToLower()
             : enumValue.EnsureFirstCharacterToUpper());
-    }
-
-    private static string JsonName(FieldInfo field)
-        => field.GetCustomAttribute<JsonStringEnumMemberNameAttribute>()?.Name ??
-           field.GetCustomAttribute<EnumMemberAttribute>()?.Value ??
-           field.Name;
-
-    private static Dictionary<string, TEnum> BuildNameToValue(
-        StringComparer comparer)
-    {
-        var map = new Dictionary<string, TEnum>(comparer);
-
-        foreach (var field in typeof(TEnum).GetFields(BindingFlags.Public | BindingFlags.Static))
-        {
-            var value = (TEnum)field.GetValue(null)!;
-            map[JsonName(field)] = value;
-
-            if (!map.ContainsKey(field.Name))
-            {
-                map[field.Name] = value;
-            }
-        }
-
-        return map;
     }
 
     private static HashSet<TEnum> BuildExactNames()
@@ -115,12 +64,12 @@ internal static class EnumMemberNames<TEnum>
     {
         var map = new Dictionary<TEnum, string>();
 
-        foreach (var field in typeof(TEnum).GetFields(BindingFlags.Public | BindingFlags.Static))
+        for (var i = 0; i < EnumNameLookup<TEnum>.Values.Count; i++)
         {
-            var value = (TEnum)field.GetValue(null)!;
+            var value = EnumNameLookup<TEnum>.Values[i];
             if (!map.ContainsKey(value))
             {
-                map[value] = JsonName(field);
+                map[value] = EnumNameLookup<TEnum>.WireValues[i];
             }
         }
 

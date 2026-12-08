@@ -35,6 +35,20 @@ public sealed class LenientStringEnumMemberJsonConverterTests
         Assert.Equal(expected, result);
     }
 
+    [Theory]
+    [InlineData("\"active\"", TestCaseCollidingWireType.Active1)]
+    [InlineData("\"Active\"", TestCaseCollidingWireType.Active2)]
+    [InlineData("\"ACTIVE\"", null)]
+    [InlineData("\"paused\"", null)]
+    public void Read_ValuesThatCollide(
+        string json,
+        TestCaseCollidingWireType? expected)
+        => Assert.Equal(
+            expected,
+            JsonSerializer.Deserialize<TestCaseCollidingWireType?>(
+                json,
+                new JsonSerializerOptions { Converters = { new LenientStringEnumMemberJsonConverter<TestCaseCollidingWireType>() } }));
+
     [Fact]
     public void Read_ReportsUnknownValues()
     {
