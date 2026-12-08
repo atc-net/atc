@@ -543,6 +543,9 @@ public static class EnumHelper
     /// <para>
     /// The name of each value is its <see cref="object.ToString"/>: the value on the wire for a generated extensible
     /// enum, the string itself for a string. Duplicates count once, and <see langword="null"/> items are ignored.
+    /// The names are compared with the member names of <typeparamref name="TTarget"/>, so it guards a mapping by
+    /// <c>ToEnumByNameOrDefault</c>; it doesn't read <see cref="EnumMemberAttribute"/> or
+    /// <see cref="JsonStringEnumMemberNameAttribute"/>.
     /// </para>
     /// <para>
     /// <see cref="EnumNameDifferences.OnlyInSource"/> lists the values with no member in <typeparamref name="TTarget"/>:

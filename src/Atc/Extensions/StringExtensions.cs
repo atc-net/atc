@@ -2329,6 +2329,76 @@ public static class StringExtensions
             => TryParseEnumByNameCore(value, ignoreCase, out result);
 
         /// <summary>
+        /// Converts the string to the enum value with that value on the wire, as set by
+        /// <see cref="JsonStringEnumMemberNameAttribute"/> or <see cref="EnumMemberAttribute"/>, or returns
+        /// <paramref name="defaultValue"/> when the string is <see langword="null"/>, blank or no such value.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Use it to map a value from an API, such as "in-maintenance", onto a member that carries it, such as
+        /// <c>[EnumMember(Value = "in-maintenance")] InMaintenance</c>. It accepts the names Atc's
+        /// <see cref="StringEnumMemberJsonConverter{TEnum}"/> reads: the <see cref="JsonStringEnumMemberNameAttribute"/>
+        /// name, else the <see cref="EnumMemberAttribute"/> value, and also the member name, so it suits a member
+        /// without an attribute too.
+        /// </para>
+        /// <para>
+        /// The string is trimmed and matched case-insensitively unless <paramref name="ignoreCase"/> is
+        /// <see langword="false"/>; an exact match wins over one that differs in case. A number gives
+        /// <paramref name="defaultValue"/> unless it is a member's value on the wire, such as
+        /// <c>[EnumMember(Value = "3")]</c>. Unlike <see cref="ToEnumByNameOrDefault{TEnum}(string, TEnum, bool)"/>,
+        /// a comma-separated list is never split, also not for a <see cref="FlagsAttribute"/> enum, because a value on
+        /// the wire may contain a comma.
+        /// </para>
+        /// </remarks>
+        /// <typeparam name="TEnum">The enum type.</typeparam>
+        /// <param name="defaultValue">The value to return when <paramref name="value"/> is not a value of <typeparamref name="TEnum"/> on the wire.</param>
+        /// <param name="ignoreCase">if set to <see langword="true" /> (the default), the value is matched case-insensitively; set it to <see langword="false" /> to require an exact match.</param>
+        /// <returns>The enum value with that value on the wire, or <paramref name="defaultValue"/>.</returns>
+        public TEnum ToEnumByWireValueOrDefault<TEnum>(
+            TEnum defaultValue = default,
+            bool ignoreCase = true)
+            where TEnum : struct, Enum
+            => TryParseEnumByWireValueCore(value, ignoreCase, out TEnum result)
+                ? result
+                : defaultValue;
+
+        /// <summary>
+        /// Tries to convert the string to the enum value with that value on the wire, as set by
+        /// <see cref="JsonStringEnumMemberNameAttribute"/> or <see cref="EnumMemberAttribute"/>.
+        /// </summary>
+        /// <remarks>
+        /// It follows the rules of <see cref="ToEnumByWireValueOrDefault{TEnum}(string, TEnum, bool)"/>, ignoring case,
+        /// but tells a string that is no value on the wire apart from one that is the default member's. Use
+        /// <see cref="TryParseEnumByWireValue{TEnum}(string, bool, out TEnum)"/> with <c>ignoreCase: false</c> to
+        /// require an exact match.
+        /// </remarks>
+        /// <typeparam name="TEnum">The enum type.</typeparam>
+        /// <param name="result">When this method returns <see langword="true"/>, the enum value with that value on the wire; otherwise, the default value of <typeparamref name="TEnum"/>.</param>
+        /// <returns><see langword="true"/> if <paramref name="value"/> is a value of <typeparamref name="TEnum"/> on the wire; otherwise, <see langword="false"/>.</returns>
+        public bool TryParseEnumByWireValue<TEnum>(out TEnum result)
+            where TEnum : struct, Enum
+            => TryParseEnumByWireValueCore(value, ignoreCase: true, out result);
+
+        /// <summary>
+        /// Tries to convert the string to the enum value with that value on the wire, as set by
+        /// <see cref="JsonStringEnumMemberNameAttribute"/> or <see cref="EnumMemberAttribute"/>, comparing case as
+        /// <paramref name="ignoreCase"/> says.
+        /// </summary>
+        /// <remarks>
+        /// It follows the rules of <see cref="ToEnumByWireValueOrDefault{TEnum}(string, TEnum, bool)"/>, but tells a
+        /// string that is no value on the wire apart from one that is the default member's.
+        /// </remarks>
+        /// <typeparam name="TEnum">The enum type.</typeparam>
+        /// <param name="ignoreCase">if set to <see langword="true" />, the value is matched case-insensitively; set it to <see langword="false" /> to require an exact match.</param>
+        /// <param name="result">When this method returns <see langword="true"/>, the enum value with that value on the wire; otherwise, the default value of <typeparamref name="TEnum"/>.</param>
+        /// <returns><see langword="true"/> if <paramref name="value"/> is a value of <typeparamref name="TEnum"/> on the wire; otherwise, <see langword="false"/>.</returns>
+        public bool TryParseEnumByWireValue<TEnum>(
+            bool ignoreCase,
+            out TEnum result)
+            where TEnum : struct, Enum
+            => TryParseEnumByWireValueCore(value, ignoreCase, out result);
+
+        /// <summary>
         /// Removes all leading and trailing white-space characters, and returns <see langword="null"/>
         /// when nothing is left. Use it for user input such as a search or a filter, so a value of only
         /// spaces is treated as not set rather than sent on.
@@ -2635,6 +2705,27 @@ public static class StringExtensions
         }
 
         return Enum.TryParse(string.Join(",", parts), ignoreCase: false, out result);
+    }
+
+    /// <summary>
+    /// The lookup by value on the wire shared by <c>ToEnumByWireValueOrDefault</c> and <c>TryParseEnumByWireValue</c>;
+    /// it uses the names the string-enum JSON converters read.
+    /// </summary>
+    private static bool TryParseEnumByWireValueCore<TEnum>(
+        string? value,
+        bool ignoreCase,
+        out TEnum result)
+        where TEnum : struct, Enum
+    {
+        var text = value.TrimToNull();
+        if (text is not null &&
+            EnumMemberNames<TEnum>.TryGetValue(text, ignoreCase, out result))
+        {
+            return true;
+        }
+
+        result = default;
+        return false;
     }
 
     /// <summary>
