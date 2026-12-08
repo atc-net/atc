@@ -854,6 +854,18 @@ instant.IsStartOfPeriod(CalendarPeriod.Day, copenhagen);           // false
 
 // A local time that does not exist moves forward; one that occurs twice takes its first occurrence.
 copenhagen.ToDateTimeOffset(new DateTime(2025, 3, 30, 2, 30, 0)); // 2025-03-30 03:30 +02:00
+
+// Start from a year and month, or (on .NET 10) from a local date.
+copenhagen.StartOfMonth(2025, 4);                                  // 2025-04-01 00:00 +02:00
+copenhagen.StartOfDay(new DateOnly(2025, 3, 30));                  // 2025-03-30 00:00 +01:00
+```
+
+These results carry the time zone's own UTC offset. They are the same instants as their UTC values, but they serialize and print differently, so call `ToUniversalTime()` when the instant must be stored or sent in UTC:
+
+```csharp
+var date = new DateOnly(2025, 3, 30);
+var from = copenhagen.StartOfDay(date).ToUniversalTime();             // 2025-03-29 23:00 +00:00
+var to = copenhagen.StartOfDay(date.AddDays(1)).ToUniversalTime();    // 2025-03-30 22:00 +00:00 (23 hours later)
 ```
 
 On .NET 10 there are also `DateOnly` versions (`StartOfWeek`, `EndOfMonth`, …), `instant.ToDateOnly(timeZone)` and `timeProvider.GetToday(timeZone)`.

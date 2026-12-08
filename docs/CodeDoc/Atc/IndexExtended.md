@@ -6019,6 +6019,8 @@
      - SecondsNotZero(this TimeSpan timeSpan)
 - [TimeZoneInfoExtensions](System.md#timezoneinfoextensions)
   -  Static Methods
+     - StartOfDay(this TimeZoneInfo timeZone, DateOnly date)
+     - StartOfMonth(this TimeZoneInfo timeZone, int year, int month)
      - ToDateTimeOffset(this TimeZoneInfo timeZone, DateOnly date, TimeOnly time)
      - ToDateTimeOffset(this TimeZoneInfo timeZone, DateTime localDateTime)
 - [TypeExtensions](System.md#typeextensions)

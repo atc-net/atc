@@ -4364,6 +4364,33 @@ Extensions for the `System.TimeZoneInfo` class.
 
 ### Static Methods
 
+#### StartOfDay
+>```csharp
+>DateTimeOffset StartOfDay(this TimeZoneInfo timeZone, DateOnly date)
+>```
+><b>Summary:</b> Returns the instant a local date starts in the time zone, also on days when daylight saving time starts or ends.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeZone`&nbsp;&nbsp;-&nbsp;&nbsp;The time zone the local date and time belongs to.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;The local date in the time zone.<br />
+>
+><b>Returns:</b> The start of the local date, with the time zone's UTC offset at that instant.
+>
+><b>Remarks:</b> The day starts at local midnight, or at the first moment after the gap when the clocks skip midnight. When midnight occurs twice, the day starts at the first one. The day ends where the next one starts: `timeZone.StartOfDay(date.AddDays(1))`. Call `System.DateTimeOffset.ToUniversalTime` on the result when the instant is needed in UTC.
+#### StartOfMonth
+>```csharp
+>DateTimeOffset StartOfMonth(this TimeZoneInfo timeZone, int year, int month)
+>```
+><b>Summary:</b> Returns the instant a local month starts in the time zone, also when daylight saving time starts or ends on its first day.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`timeZone`&nbsp;&nbsp;-&nbsp;&nbsp;The time zone the local date and time belongs to.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`year`&nbsp;&nbsp;-&nbsp;&nbsp;The year, from 1 to 9999.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`month`&nbsp;&nbsp;-&nbsp;&nbsp;The month, from 1 to 12.<br />
+>
+><b>Returns:</b> The start of the local month, with the time zone's UTC offset at that instant.
+>
+><b>Remarks:</b> The month starts at local midnight on its first day, or at the first moment after the gap when the clocks skip that midnight. Call `System.DateTimeOffset.ToUniversalTime` on the result when the instant is needed in UTC.
 #### ToDateTimeOffset
 >```csharp
 >DateTimeOffset ToDateTimeOffset(this TimeZoneInfo timeZone, DateTime localDateTime)
