@@ -2,13 +2,17 @@ namespace Atc.Helpers;
 
 /// <summary>
 /// The names that two enum types do not share, as found by
-/// <see cref="EnumHelper.GetNameDifferences{TSource, TTarget}(bool)"/>.
+/// <see cref="EnumHelper.GetNameDifferences{TSource, TTarget}(bool)"/>, or that a list of values and an enum type
+/// do not share, as found by <see cref="EnumHelper.GetNameDifferences{TSource, TTarget}(IEnumerable{TSource}, bool)"/>.
 /// </summary>
-/// <param name="SourceType">The first enum type, typically the one values are mapped from.</param>
+/// <param name="SourceType">
+/// The first enum type, or the type of the values compared (such as a generated extensible enum), typically the one
+/// values are mapped from.
+/// </param>
 /// <param name="TargetType">The second enum type, typically the one values are mapped to.</param>
 /// <param name="OnlyInSource">
-/// The names of <paramref name="SourceType"/> with no match in <paramref name="TargetType"/>, in declaration order:
-/// the values that <c>MapTo</c> cannot map from source to target.
+/// The names of <paramref name="SourceType"/> with no match in <paramref name="TargetType"/>, in declaration order
+/// (or in the order of the values compared): the values that cannot be mapped by name from source to target.
 /// </param>
 /// <param name="OnlyInTarget">
 /// The names of <paramref name="TargetType"/> with no match in <paramref name="SourceType"/>, in declaration order:
