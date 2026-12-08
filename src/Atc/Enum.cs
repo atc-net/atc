@@ -72,8 +72,10 @@ public static class Enum<T>
 
     /// <summary>Converts a value of another enum type to the value of <typeparamref name="T"/> with the same name.</summary>
     /// <remarks>
-    /// Names are compared case-sensitively. A value that isn't defined in its own enum, such as <c>(PetType)99</c>,
-    /// has no name, so it has no match, even when <typeparamref name="T"/> has a member with that number.
+    /// Names are compared case-insensitively, as <c>MapTo</c> compares them; use
+    /// <see cref="TryGetEnumValue(Enum, bool, out T)"/> with <c>ignoreCase: false</c> to require an exact match.
+    /// A value that isn't defined in its own enum, such as <c>(PetType)99</c>, has no name, so it has no match,
+    /// even when <typeparamref name="T"/> has a member with that number.
     /// </remarks>
     /// <param name="value">The enum value to convert.</param>
     /// <param name="returnedValue">When this method returns, contains the enum value with the same name, if the conversion succeeded, or default enum if the conversion failed.</param>
@@ -86,6 +88,22 @@ public static class Enum<T>
     /// ]]></example>
     public static bool TryGetEnumValue(
         Enum? value,
+        out T returnedValue)
+        => TryGetEnumValue(value, ignoreCase: true, out returnedValue);
+
+    /// <summary>Converts a value of another enum type to the value of <typeparamref name="T"/> with the same name.</summary>
+    /// <remarks>
+    /// A value that isn't defined in its own enum, such as <c>(PetType)99</c>, has no name, so it has no match,
+    /// even when <typeparamref name="T"/> has a member with that number.
+    /// </remarks>
+    /// <param name="value">The enum value to convert.</param>
+    /// <param name="ignoreCase">if set to <see langword="true" />, names that differ only in case match; set it to <see langword="false" /> to require an exact match.</param>
+    /// <param name="returnedValue">When this method returns, contains the enum value with the same name, if the conversion succeeded, or default enum if the conversion failed.</param>
+    /// <returns><see langword="true"/> if <typeparamref name="T"/> has a member with the name of <paramref name="value"/>; otherwise, <see langword="false"/>, also for <see langword="null"/>.</returns>
+    /// <code><![CDATA[bool isConverted = Enum<DayOfWeek>.TryGetEnumValue(value, ignoreCase: false, out var dayOfWeek);]]></code>
+    public static bool TryGetEnumValue(
+        Enum? value,
+        bool ignoreCase,
         out T returnedValue)
     {
         returnedValue = default!;
@@ -100,7 +118,7 @@ public static class Enum<T>
         var name = value.ToString();
         return !char.IsDigit(name[0]) &&
                name[0] != '-' &&
-               TryGetEnumValue(name, ignoreCase: false, out returnedValue);
+               TryGetEnumValue(name, ignoreCase, out returnedValue);
     }
 
     /// <summary>Determines whether the specified value has flag.</summary>

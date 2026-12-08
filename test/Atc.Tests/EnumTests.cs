@@ -94,6 +94,46 @@ public class EnumTests
     public void TryGetEnumFromEnumType_Null_ReturnsFalse()
         => Assert.False(Enum<DayOfWeek>.TryGetEnumValue((Enum?)null, out _));
 
+    [Fact]
+    public void TryGetEnumFromEnumType_IgnoresCaseByDefault()
+    {
+        var isParsed = Enum<TestPetTypeA>.TryGetEnumValue(TestPetTypeUpperCase.CAT, out var result);
+        Assert.True(isParsed);
+        Assert.Equal(TestPetTypeA.Cat, result);
+    }
+
+    [Theory]
+    [InlineData(true, TestPetTypeA.Cat, true)]
+    [InlineData(false, TestPetTypeA.None, false)]
+    public void TryGetEnumFromEnumType_IgnoreCase(
+        bool expected,
+        TestPetTypeA expectedResult,
+        bool ignoreCase)
+    {
+        var isParsed = Enum<TestPetTypeA>.TryGetEnumValue(TestPetTypeUpperCase.CAT, ignoreCase, out var result);
+        Assert.Equal(expected, isParsed);
+        Assert.Equal(expectedResult, result);
+    }
+
+    [Fact]
+    public void TryGetEnumFromEnumType_IgnoreCase_False_ExactNameStillMatches()
+    {
+        var isParsed = Enum<TestPetTypeA>.TryGetEnumValue(TestPetTypeB.Dog, ignoreCase: false, out var result);
+        Assert.True(isParsed);
+        Assert.Equal(TestPetTypeA.Dog, result);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void TryGetEnumFromEnumType_IgnoreCase_UndefinedValue_IsNotMatchedByNumber(
+        bool ignoreCase)
+        => Assert.False(Enum<DayOfWeek>.TryGetEnumValue((TestPetTypeB)5, ignoreCase, out _));
+
+    [Fact]
+    public void TryGetEnumFromEnumType_IgnoreCase_Null_ReturnsFalse()
+        => Assert.False(Enum<DayOfWeek>.TryGetEnumValue((Enum?)null, ignoreCase: false, out _));
+
     [Theory]
     [InlineData(DayOfWeek.Monday, "Monday")]
     [InlineData(DayOfWeek.Monday, "MONDAY")]
