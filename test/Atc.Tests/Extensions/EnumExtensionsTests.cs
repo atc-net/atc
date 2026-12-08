@@ -135,6 +135,31 @@ public class EnumExtensionsTests
     }
 
     [Fact]
+    public void MapTo_UndefinedSourceValue_IsNotMatchedByNumber()
+        => Assert.Equal(DayOfWeek.Sunday, ((TestPetTypeB)5).MapTo<DayOfWeek>(DayOfWeek.Sunday));
+
+    [Fact]
+    public void MapTo_UndefinedSourceValue_WithoutDefault_Throws()
+        => Assert.Throws<InvalidOperationException>(() => ((TestPetTypeB)5).MapTo<DayOfWeek>());
+
+    [Fact]
+    public void TryMapTo_UndefinedSourceValue_ReturnsFalse()
+    {
+        var success = ((TestPetTypeB)5).TryMapTo<DayOfWeek>(out var result);
+        Assert.False(success);
+        Assert.Equal(default(DayOfWeek), result);
+    }
+
+    [Fact]
+    public void MapTo_Collection_UndefinedSourceValue_Throws()
+        => Assert.Throws<InvalidOperationException>(
+            () => new[] { (TestPetTypeB)5 }.MapTo<DayOfWeek>());
+
+    [Fact]
+    public void MapToOrSkip_UndefinedSourceValue_IsSkipped()
+        => Assert.Empty(new[] { (TestPetTypeB)5 }.MapToOrSkip<DayOfWeek>());
+
+    [Fact]
     public void MapTo_Collection_MapsEachValueByName_InSourceOrder()
         => Assert.Equal(
             [TestPetTypeA.Cat, TestPetTypeA.Dog],
