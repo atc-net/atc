@@ -2211,9 +2211,16 @@ public static class StringExtensions
         /// string is <see langword="null"/>, blank, or not a defined value of <typeparamref name="TEnum"/>.
         /// </summary>
         /// <remarks>
+        /// <para>
         /// Unlike <see cref="Enum.TryParse{TEnum}(string, bool, out TEnum)"/>, a number that is not a defined value
-        /// (e.g. "42") gives <paramref name="defaultValue"/> rather than an undefined enum value. Named combinations of a
-        /// <see cref="FlagsAttribute"/> enum, such as "Read, Write", are accepted. Leading and trailing white space is ignored.
+        /// (e.g. "42") gives <paramref name="defaultValue"/> rather than an undefined enum value. A number that is a
+        /// defined value (e.g. "1") gives that value. Named combinations of a <see cref="FlagsAttribute"/> enum, such as
+        /// "Read, Write", are accepted. Leading and trailing white space is ignored.
+        /// </para>
+        /// <para>
+        /// To accept names only, for example when mapping a string from an API onto your own enum, use
+        /// <see cref="ToEnumByNameOrDefault{TEnum}(string, TEnum, bool)"/>.
+        /// </para>
         /// </remarks>
         /// <typeparam name="TEnum">The enum type.</typeparam>
         /// <param name="defaultValue">The value to return when <paramref name="value"/> cannot be converted.</param>
@@ -2238,6 +2245,66 @@ public static class StringExtensions
 
             var isNumeric = char.IsDigit(text[0]) || text[0] == '-' || text[0] == '+';
             return !isNumeric && typeof(TEnum).IsDefined(typeof(FlagsAttribute), inherit: false)
+                ? parsed
+                : defaultValue;
+        }
+
+        /// <summary>
+        /// Converts the string to the enum value with that name, accepting names only, or returns
+        /// <paramref name="defaultValue"/> when the string is <see langword="null"/>, blank, a number, or not a name
+        /// of <typeparamref name="TEnum"/>.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Use it to map a name from another system, such as a string value from an API, onto your own enum.
+        /// Unlike <see cref="ToEnumOrDefault{TEnum}(string, TEnum, bool)"/>, a number such as "3" gives
+        /// <paramref name="defaultValue"/> even when it is a defined value, so the result never depends on the order or
+        /// the numeric values of the enum members.
+        /// </para>
+        /// <para>
+        /// The trimmed string must equal one of the names of <typeparamref name="TEnum"/>, compared with
+        /// <see cref="StringComparison.Ordinal"/>, or <see cref="StringComparison.OrdinalIgnoreCase"/> when
+        /// <paramref name="ignoreCase"/> is set. For a <see cref="FlagsAttribute"/> enum, a comma-separated combination
+        /// such as "Read, Write" is accepted when every part is a name; for any other enum, a comma-separated list
+        /// gives <paramref name="defaultValue"/>.
+        /// </para>
+        /// </remarks>
+        /// <typeparam name="TEnum">The enum type.</typeparam>
+        /// <param name="defaultValue">The value to return when <paramref name="value"/> is not a name of <typeparamref name="TEnum"/>.</param>
+        /// <param name="ignoreCase">if set to <see langword="true" />, the name is matched case-insensitively.</param>
+        /// <returns>The enum value with that name, or <paramref name="defaultValue"/>.</returns>
+        public TEnum ToEnumByNameOrDefault<TEnum>(
+            TEnum defaultValue = default,
+            bool ignoreCase = true)
+            where TEnum : struct, Enum
+        {
+            var text = value.TrimToNull();
+            if (text is null)
+            {
+                return defaultValue;
+            }
+
+            var parts = text.Split(',');
+            if (parts.Length > 1 &&
+                !typeof(TEnum).IsDefined(typeof(FlagsAttribute), inherit: false))
+            {
+                return defaultValue;
+            }
+
+            var names = Enum.GetNames(typeof(TEnum));
+
+            for (var i = 0; i < parts.Length; i++)
+            {
+                var name = FindEnumName(names, parts[i].Trim(), ignoreCase);
+                if (name is null)
+                {
+                    return defaultValue;
+                }
+
+                parts[i] = name;
+            }
+
+            return Enum.TryParse<TEnum>(string.Join(",", parts), ignoreCase: false, out var parsed)
                 ? parsed
                 : defaultValue;
         }
@@ -2510,6 +2577,19 @@ public static class StringExtensions
         }
     }
 #endif
+
+    /// <summary>
+    /// Finds the enum name that <paramref name="candidate"/> equals. An exact match wins over a case-insensitive one,
+    /// so names that differ only in case resolve to the one written.
+    /// </summary>
+    private static string? FindEnumName(
+        string[] names,
+        string candidate,
+        bool ignoreCase)
+        => Array.Find(names, name => string.Equals(name, candidate, StringComparison.Ordinal))
+           ?? (ignoreCase
+               ? Array.Find(names, name => string.Equals(name, candidate, StringComparison.OrdinalIgnoreCase))
+               : null);
 
     [SuppressMessage("Design", "MA0051:Method is too long", Justification = "OK.")]
     [SuppressMessage("Critical Code Smell", "S3776:Cognitive Complexity of methods should not be too high", Justification = "OK.")]
