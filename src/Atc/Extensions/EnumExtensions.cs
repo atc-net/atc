@@ -162,8 +162,14 @@ public static class EnumExtensions
         /// or throws an <see cref="InvalidOperationException"/> when <paramref name="defaultValue"/> is <see langword="null"/>.
         /// </summary>
         /// <remarks>
+        /// <para>
         /// A value that isn't defined in its own enum, such as <c>(PetType)99</c>, has no name, so it has no match,
         /// even when <typeparamref name="TTarget"/> has a member with that number.
+        /// </para>
+        /// <para>
+        /// To require an exact match, pass <c>ignoreCase: false</c> to
+        /// <see cref="MapTo{TTarget}(Enum, TTarget, bool)"/> or <see cref="TryMapTo{TTarget}(Enum, bool, out TTarget)"/>.
+        /// </para>
         /// </remarks>
         /// <typeparam name="TTarget">The target enum type.</typeparam>
         /// <param name="defaultValue">The default value if no match is found, or <see langword="null"/> to throw on mismatch.</param>
@@ -179,7 +185,7 @@ public static class EnumExtensions
                 return result;
             }
 
-            return defaultValue ?? throw new InvalidOperationException($"Cannot map '{source}' from {source.GetType().Name} to {typeof(TTarget).Name}.");
+            return defaultValue ?? throw CannotMap<TTarget>(source);
         }
 
         /// <summary>
@@ -222,6 +228,7 @@ public static class EnumExtensions
         /// <remarks>
         /// A value that isn't defined in its own enum, such as <c>(PetType)99</c>, has no name, so it has no match,
         /// even when <typeparamref name="TTarget"/> has a member with that number.
+        /// To require an exact match, use <see cref="TryMapTo{TTarget}(Enum, bool, out TTarget)"/>.
         /// </remarks>
         /// <typeparam name="TTarget">The target enum type.</typeparam>
         /// <param name="result">
@@ -234,6 +241,30 @@ public static class EnumExtensions
             ArgumentNullException.ThrowIfNull(source);
 
             return TryMapByName(source, ignoreCase: true, out result);
+        }
+
+        /// <summary>
+        /// Tries to map the current enum value to a target enum type by matching the name, comparing case as
+        /// <paramref name="ignoreCase"/> says. It never throws — it returns <see langword="false"/> when no match is found.
+        /// </summary>
+        /// <remarks>
+        /// A value that isn't defined in its own enum, such as <c>(PetType)99</c>, has no name, so it has no match,
+        /// even when <typeparamref name="TTarget"/> has a member with that number.
+        /// </remarks>
+        /// <typeparam name="TTarget">The target enum type.</typeparam>
+        /// <param name="ignoreCase">if set to <see langword="true" />, names that differ only in case match; set it to <see langword="false" /> to require an exact match.</param>
+        /// <param name="result">
+        /// When this method returns <see langword="true"/>, the matched target value; otherwise, the default value of <typeparamref name="TTarget"/>.
+        /// </param>
+        /// <returns><see langword="true"/> if a matching named value was found in <typeparamref name="TTarget"/>; otherwise, <see langword="false"/>.</returns>
+        public bool TryMapTo<TTarget>(
+            bool ignoreCase,
+            out TTarget result)
+            where TTarget : struct, Enum
+        {
+            ArgumentNullException.ThrowIfNull(source);
+
+            return TryMapByName(source, ignoreCase, out result);
         }
     }
 
@@ -259,11 +290,38 @@ public static class EnumExtensions
         /// Exclusion applies only to values that map: a value with no match still throws,
         /// even when <paramref name="excluded"/> is given.
         /// A value that isn't defined in its own enum has no name, so it has no match and throws.
+        /// To require an exact match, use <see cref="MapTo{TTarget}(IEnumerable, bool, IEnumerable{TTarget})"/>.
         /// </remarks>
         /// <exception cref="ArgumentNullException">Thrown when the source collection is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException">Thrown when an item in the collection is <see langword="null"/> or not an enum value.</exception>
         /// <exception cref="InvalidOperationException">Thrown when a value has no matching name in <typeparamref name="TTarget"/>.</exception>
         public List<TTarget> MapTo<TTarget>(
+            IEnumerable<TTarget>? excluded = null)
+            where TTarget : struct, Enum
+            => source.MapTo(ignoreCase: true, excluded);
+
+        /// <summary>
+        /// Maps each enum value in the collection to the target enum type by name, comparing case as
+        /// <paramref name="ignoreCase"/> says, in source order.
+        /// </summary>
+        /// <typeparam name="TTarget">The target enum type.</typeparam>
+        /// <param name="ignoreCase">if set to <see langword="true" />, names that differ only in case match; set it to <see langword="false" /> to require an exact match.</param>
+        /// <param name="excluded">
+        /// Target values to leave out of the result, such as <c>Unknown</c> or <c>None</c>.
+        /// <see langword="null"/> or empty leaves nothing out.
+        /// </param>
+        /// <returns>A new list with the mapped values, in source order.</returns>
+        /// <remarks>
+        /// Every item must be an enum value. Duplicates in the source are kept. The result is built when the method is
+        /// called, so a value with no match throws here and not when the result is enumerated, even when
+        /// <paramref name="excluded"/> is given. A value that isn't defined in its own enum has no name, so it has no
+        /// match and throws.
+        /// </remarks>
+        /// <exception cref="ArgumentNullException">Thrown when the source collection is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentException">Thrown when an item in the collection is <see langword="null"/> or not an enum value.</exception>
+        /// <exception cref="InvalidOperationException">Thrown when a value has no matching name in <typeparamref name="TTarget"/>.</exception>
+        public List<TTarget> MapTo<TTarget>(
+            bool ignoreCase,
             IEnumerable<TTarget>? excluded = null)
             where TTarget : struct, Enum
         {
@@ -274,7 +332,12 @@ public static class EnumExtensions
 
             foreach (var item in source)
             {
-                var mapped = AsEnum(item, nameof(source)).MapTo<TTarget>();
+                var value = AsEnum(item, nameof(source));
+                if (!TryMapByName<TTarget>(value, ignoreCase, out var mapped))
+                {
+                    throw CannotMap<TTarget>(value);
+                }
+
                 if (excludedSet is null || !excludedSet.Contains(mapped))
                 {
                     result.Add(mapped);
@@ -299,10 +362,34 @@ public static class EnumExtensions
         /// (<c>values.MapToOrSkip&lt;ApiRoleType&gt;()</c>); every item must be an enum value.
         /// Duplicates in the source are kept. This method never throws for a value with no match.
         /// A value that isn't defined in its own enum has no name, so it has no match and is left out.
+        /// To require an exact match, use <see cref="MapToOrSkip{TTarget}(IEnumerable, bool, IEnumerable{TTarget})"/>.
         /// </remarks>
         /// <exception cref="ArgumentNullException">Thrown when the source collection is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException">Thrown when an item in the collection is <see langword="null"/> or not an enum value.</exception>
         public List<TTarget> MapToOrSkip<TTarget>(
+            IEnumerable<TTarget>? excluded = null)
+            where TTarget : struct, Enum
+            => source.MapToOrSkip(ignoreCase: true, excluded);
+
+        /// <summary>
+        /// Maps each enum value in the collection to the target enum type by name, comparing case as
+        /// <paramref name="ignoreCase"/> says, in source order, and leaves out values with no matching name.
+        /// </summary>
+        /// <typeparam name="TTarget">The target enum type.</typeparam>
+        /// <param name="ignoreCase">if set to <see langword="true" />, names that differ only in case match; set it to <see langword="false" /> to require an exact match.</param>
+        /// <param name="excluded">
+        /// Target values to leave out of the result, such as <c>Unknown</c> or <c>None</c>.
+        /// <see langword="null"/> or empty leaves nothing out.
+        /// </param>
+        /// <returns>A new list with the values that matched, in source order.</returns>
+        /// <remarks>
+        /// Every item must be an enum value. Duplicates in the source are kept. This method never throws for a value
+        /// with no match. A value that isn't defined in its own enum has no name, so it has no match and is left out.
+        /// </remarks>
+        /// <exception cref="ArgumentNullException">Thrown when the source collection is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentException">Thrown when an item in the collection is <see langword="null"/> or not an enum value.</exception>
+        public List<TTarget> MapToOrSkip<TTarget>(
+            bool ignoreCase,
             IEnumerable<TTarget>? excluded = null)
             where TTarget : struct, Enum
         {
@@ -313,7 +400,7 @@ public static class EnumExtensions
 
             foreach (var item in source)
             {
-                if (AsEnum(item, nameof(source)).TryMapTo<TTarget>(out var mapped) &&
+                if (TryMapByName<TTarget>(AsEnum(item, nameof(source)), ignoreCase, out var mapped) &&
                     (excludedSet is null || !excludedSet.Contains(mapped)))
                 {
                     result.Add(mapped);
@@ -347,6 +434,9 @@ public static class EnumExtensions
         result = default;
         return false;
     }
+
+    private static InvalidOperationException CannotMap<TTarget>(Enum source)
+        => new($"Cannot map '{source}' from {source.GetType().Name} to {typeof(TTarget).Name}.");
 
     private static Enum AsEnum(
         object? item,

@@ -1247,6 +1247,7 @@ public class StringExtensionsTests
     [InlineData(DayOfWeek.Monday, "Monday")]
     [InlineData(DayOfWeek.Monday, " Monday ")]
     [InlineData(DayOfWeek.Monday, "monday")]
+    [InlineData(DayOfWeek.Monday, "MONDAY")]
     [InlineData(DayOfWeek.Sunday, "3")]
     [InlineData(DayOfWeek.Sunday, " 3 ")]
     [InlineData(DayOfWeek.Sunday, "+3")]
@@ -1263,14 +1264,22 @@ public class StringExtensionsTests
         string? input)
         => Assert.Equal(expected, input.ToEnumByNameOrDefault(DayOfWeek.Sunday));
 
-    [Fact]
-    public void ToEnumByNameOrDefault_RespectsCase_WhenAsked()
-        => Assert.Equal(DayOfWeek.Sunday, "monday".ToEnumByNameOrDefault(DayOfWeek.Sunday, ignoreCase: false));
+    [Theory]
+    [InlineData(DayOfWeek.Monday, "Monday")]
+    [InlineData(DayOfWeek.Monday, " Monday ")]
+    [InlineData(DayOfWeek.Sunday, "monday")]
+    [InlineData(DayOfWeek.Sunday, " MONDAY ")]
+    [InlineData(DayOfWeek.Sunday, "3")]
+    public void ToEnumByNameOrDefault_RespectsCase_WhenAsked(
+        DayOfWeek expected,
+        string input)
+        => Assert.Equal(expected, input.ToEnumByNameOrDefault(DayOfWeek.Sunday, ignoreCase: false));
 
     [Theory]
     [InlineData(FileAttributes.ReadOnly | FileAttributes.Hidden, "ReadOnly, Hidden")]
     [InlineData(FileAttributes.ReadOnly | FileAttributes.Hidden, " ReadOnly ,Hidden ")]
     [InlineData(FileAttributes.ReadOnly | FileAttributes.Hidden, "readonly, hidden")]
+    [InlineData(FileAttributes.ReadOnly | FileAttributes.Hidden, "ReadOnly, HIDDEN")]
     [InlineData(FileAttributes.Normal, "ReadOnly, 2")]
     [InlineData(FileAttributes.Normal, "ReadOnly,")]
     [InlineData(FileAttributes.Normal, "ReadOnly,,Hidden")]
@@ -1280,6 +1289,12 @@ public class StringExtensionsTests
         FileAttributes expected,
         string input)
         => Assert.Equal(expected, input.ToEnumByNameOrDefault(FileAttributes.Normal));
+
+    [Fact]
+    public void ToEnumByNameOrDefault_Flags_RespectsCase_WhenAsked()
+        => Assert.Equal(
+            FileAttributes.Normal,
+            "ReadOnly, HIDDEN".ToEnumByNameOrDefault(FileAttributes.Normal, ignoreCase: false));
 
     [Theory]
     [InlineData(null, null)]

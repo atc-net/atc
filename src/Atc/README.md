@@ -747,13 +747,16 @@ DayOfWeek d = "3".ToEnumOrDefault(DayOfWeek.Sunday);       // DayOfWeek.Wednesda
 ### Using `ToEnumByNameOrDefault<T>()`
 
 Use it to map a name from another system, such as a string value from an API, onto your own enum.
-It accepts names only, so a number never lands on whichever member happens to have that value:
+It accepts names only, so a number never lands on whichever member happens to have that value.
+Case is ignored unless you pass `ignoreCase: false`:
 
 ```csharp
-OrderStatus a = "Shipped".ToEnumByNameOrDefault(OrderStatus.Unknown, ignoreCase: false);  // Shipped
-OrderStatus b = "3".ToEnumByNameOrDefault(OrderStatus.Unknown, ignoreCase: false);        // Unknown
-FileAttributes c = "ReadOnly, Hidden".ToEnumByNameOrDefault(FileAttributes.Normal);       // ReadOnly | Hidden ([Flags])
-FileAttributes d = "ReadOnly, 2".ToEnumByNameOrDefault(FileAttributes.Normal);            // Normal (every part must be a name)
+OrderStatus a = "Shipped".ToEnumByNameOrDefault(OrderStatus.Unknown);                     // Shipped
+OrderStatus b = "3".ToEnumByNameOrDefault(OrderStatus.Unknown);                           // Unknown
+OrderStatus c = "shipped".ToEnumByNameOrDefault(OrderStatus.Unknown);                     // Shipped
+OrderStatus d = "shipped".ToEnumByNameOrDefault(OrderStatus.Unknown, ignoreCase: false);  // Unknown
+FileAttributes e = "ReadOnly, Hidden".ToEnumByNameOrDefault(FileAttributes.Normal);      // ReadOnly | Hidden ([Flags])
+FileAttributes f = "ReadOnly, 2".ToEnumByNameOrDefault(FileAttributes.Normal);           // Normal (every part must be a name)
 ```
 
 ### Mapping between enums with `MapTo()`
@@ -762,6 +765,16 @@ FileAttributes d = "ReadOnly, 2".ToEnumByNameOrDefault(FileAttributes.Normal);  
 ApiPetType a = PetType.Dog.MapTo(ApiPetType.Unknown);   // ApiPetType.Dog: the target type comes from the default
 ApiPetType b = PetType.Bird.MapTo(ApiPetType.Unknown);  // ApiPetType.Unknown (no member named Bird)
 ApiPetType c = PetType.Bird.MapTo<ApiPetType>();        // throws InvalidOperationException
+```
+
+The Atc helpers that match enum names ignore case by default; pass `ignoreCase: false` to require an exact match.
+`MapTo<T>()` without a default has no strict overload, so use `TryMapTo` when an exact match must not fall back:
+
+```csharp
+ApiPetType d = LegacyPetType.DOG.MapTo(ApiPetType.Unknown);                     // ApiPetType.Dog
+ApiPetType e = LegacyPetType.DOG.MapTo(ApiPetType.Unknown, ignoreCase: false);  // ApiPetType.Unknown
+bool found = LegacyPetType.DOG.TryMapTo<ApiPetType>(ignoreCase: false, out _);  // false
+List<ApiPetType> f = legacyPetTypes.MapToOrSkip<ApiPetType>(ignoreCase: false); // exact names only
 ```
 
 ### Guarding `MapTo()` with `EnumHelper.GetNameDifferences<TSource, TTarget>()`

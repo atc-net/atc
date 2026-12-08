@@ -84,6 +84,27 @@ public class EnumHelperTests
     }
 
     [Theory]
+    [InlineData(ForwardReverseType.Forward, "Forward", true)]
+    [InlineData(ForwardReverseType.Forward, "forward", true)]
+    [InlineData(ForwardReverseType.Forward, "Forward", false)]
+    [InlineData(ForwardReverseType.None, "forward", false)]
+    [InlineData(ForwardReverseType.None, "FORWARD", false)]
+    public void GetValueFromDescription_IgnoreCase(
+        ForwardReverseType expected,
+        string input,
+        bool ignoreCase)
+    {
+        // Arrange
+        Thread.CurrentThread.CurrentUICulture = GlobalizationConstants.EnglishCultureInfo;
+
+        // Act
+        var actual = EnumHelper.GetValueFromDescription<ForwardReverseType>(input, ignoreCase);
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
+
+    [Theory]
     [MemberData(nameof(TestMemberDataForEnum.DayOfWeekData), MemberType = typeof(TestMemberDataForEnum), DisableDiscoveryEnumeration = true)]
     public void ConvertEnumToArray<T>(
         T dummyForT,
