@@ -124,6 +124,35 @@ public class EnumTests
     }
 
     [Theory]
+    [InlineData(true, TestCaseCollidingSourceType.OK, TestCaseCollidingType.OK)]
+    [InlineData(false, TestCaseCollidingSourceType.ok, TestCaseCollidingType.None)]
+    public void TryGetEnumFromEnumType_NamesThatDifferOnlyInCase(
+        bool expected,
+        TestCaseCollidingSourceType value,
+        TestCaseCollidingType expectedResult)
+    {
+        var isParsed = Enum<TestCaseCollidingType>.TryGetEnumValue(value, out var result);
+        Assert.Equal(expected, isParsed);
+        Assert.Equal(expectedResult, result);
+    }
+
+    [Fact]
+    public void TryGetEnumFromEnumType_FlagsCombination_IntoEnumWithoutFlags_IsNoMatch()
+    {
+        var isParsed = Enum<FileState>.TryGetEnumValue(FileAttributes.ReadOnly | FileAttributes.Hidden, out var result);
+        Assert.False(isParsed);
+        Assert.Equal(FileState.None, result);
+    }
+
+    [Fact]
+    public void TryGetEnumFromEnumType_FlagsCombination_IntoFlagsEnum_Matches()
+    {
+        var isParsed = Enum<FileAttributes>.TryGetEnumValue(FileState.ReadOnly, out var result);
+        Assert.True(isParsed);
+        Assert.Equal(FileAttributes.ReadOnly, result);
+    }
+
+    [Theory]
     [InlineData(true)]
     [InlineData(false)]
     public void TryGetEnumFromEnumType_IgnoreCase_UndefinedValue_IsNotMatchedByNumber(
@@ -332,5 +361,12 @@ public class EnumTests
     {
         Lost = -1,
         None = 0,
+    }
+
+    private enum FileState
+    {
+        None,
+        ReadOnly,
+        Hidden,
     }
 }

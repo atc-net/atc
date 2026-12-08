@@ -15,8 +15,9 @@ namespace Atc.Helpers;
 /// (or in the order of the values compared): the values that cannot be mapped by name from source to target.
 /// </param>
 /// <param name="OnlyInTarget">
-/// The names of <paramref name="TargetType"/> with no match in <paramref name="SourceType"/>, in declaration order:
-/// the values that <c>MapTo</c> cannot map back from target to source.
+/// The names of <paramref name="TargetType"/> with no match in <paramref name="SourceType"/>: for two enum types, in
+/// declaration order, the values that <c>MapTo</c> cannot map back from target to source; for a list of values, the
+/// names of the members whose value no value maps to.
 /// </param>
 public sealed record EnumNameDifferences(
     Type SourceType,

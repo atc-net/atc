@@ -74,6 +74,8 @@ public static class Enum<T>
     /// <remarks>
     /// Names are compared case-insensitively, as <c>MapTo</c> compares them; use
     /// <see cref="TryGetEnumValue(Enum, bool, out T)"/> with <c>ignoreCase: false</c> to require an exact match.
+    /// When names of <typeparamref name="T"/> differ only in case, such as <c>Ok</c> and <c>OK</c>, the name written
+    /// exactly wins, and a name that matches both only when case is ignored, such as <c>ok</c>, has no match.
     /// A value that isn't defined in its own enum, such as <c>(PetType)99</c>, has no name, so it has no match,
     /// even when <typeparamref name="T"/> has a member with that number.
     /// </remarks>
@@ -106,19 +108,14 @@ public static class Enum<T>
         bool ignoreCase,
         out T returnedValue)
     {
-        returnedValue = default!;
-
         if (value is null)
         {
+            returnedValue = default!;
             return false;
         }
 
-        // An undefined value has no name: ToString() gives its number, such as "99" or "-5",
-        // which would otherwise parse as the member of T with that number
-        var name = value.ToString();
-        return !char.IsDigit(name[0]) &&
-               name[0] != '-' &&
-               TryGetEnumValue(name, ignoreCase, out returnedValue);
+        // An undefined value has no name: ToString() gives its number, such as "99" or "-5", which is no name
+        return EnumNameLookup<T>.TryParseNames(value.ToString(), ignoreCase, out returnedValue);
     }
 
     /// <summary>Determines whether the specified value has flag.</summary>

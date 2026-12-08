@@ -1441,6 +1441,68 @@ public class StringExtensionsTests
     }
 
     [Theory]
+    [InlineData(TestCaseCollidingType.Ok, "Ok", true)]
+    [InlineData(TestCaseCollidingType.OK, "OK", true)]
+    [InlineData(TestCaseCollidingType.None, "ok", true)]
+    [InlineData(TestCaseCollidingType.None, "oK", true)]
+    [InlineData(TestCaseCollidingType.OK, " OK ", false)]
+    [InlineData(TestCaseCollidingType.None, "ok", false)]
+    public void ToEnumByNameOrDefault_NamesThatDifferOnlyInCase(
+        TestCaseCollidingType expected,
+        string input,
+        bool ignoreCase)
+        => Assert.Equal(expected, input.ToEnumByNameOrDefault(TestCaseCollidingType.None, ignoreCase));
+
+    [Theory]
+    [InlineData(true, TestCaseCollidingType.OK, "OK")]
+    [InlineData(false, TestCaseCollidingType.None, "ok")]
+    public void TryParseEnumByName_NamesThatDifferOnlyInCase(
+        bool expected,
+        TestCaseCollidingType expectedResult,
+        string input)
+    {
+        var actual = input.TryParseEnumByName<TestCaseCollidingType>(out var result);
+
+        Assert.Equal(expected, actual);
+        Assert.Equal(expectedResult, result);
+    }
+
+    [Theory]
+    [InlineData("ok")]
+    [InlineData("OK")]
+    [InlineData("Ok")]
+    public void ToEnumByNameOrDefault_AliasesThatDifferOnlyInCase_AreNoAmbiguity(
+        string input)
+        => Assert.Equal(TestCaseAliasType.Ok, input.ToEnumByNameOrDefault(TestCaseAliasType.None));
+
+    [Theory]
+    [InlineData(TestCaseCollidingWireType.Active1, "active")]
+    [InlineData(TestCaseCollidingWireType.Active2, "Active")]
+    [InlineData(TestCaseCollidingWireType.None, "ACTIVE")]
+    [InlineData(TestCaseCollidingWireType.Active1, "active1")]
+    [InlineData(TestCaseCollidingWireType.None, "paused")]
+    [InlineData(TestCaseCollidingWireType.Gone, "Retired")]
+    [InlineData(TestCaseCollidingWireType.Retired, "retired-member")]
+    [InlineData(TestCaseCollidingWireType.None, "RETIRED")]
+    public void ToEnumByWireValueOrDefault_ValuesThatCollide(
+        TestCaseCollidingWireType expected,
+        string input)
+        => Assert.Equal(expected, input.ToEnumByWireValueOrDefault(TestCaseCollidingWireType.None));
+
+    [Theory]
+    [InlineData("\"active\"")]
+    [InlineData("\"Active\"")]
+    [InlineData("\"Retired\"")]
+    public void ToEnumByWireValueOrDefault_ValuesThatCollide_MatchTheJsonConverter(
+        string json)
+    {
+        var options = new JsonSerializerOptions { Converters = { new StringEnumMemberJsonConverter<TestCaseCollidingWireType>() } };
+        var fromJson = JsonSerializer.Deserialize<TestCaseCollidingWireType>(json, options);
+
+        Assert.Equal(fromJson, json.Trim('"').ToEnumByWireValueOrDefault(TestCaseCollidingWireType.None));
+    }
+
+    [Theory]
     [InlineData(null, null)]
     [InlineData(null, "")]
     [InlineData(null, "   ")]

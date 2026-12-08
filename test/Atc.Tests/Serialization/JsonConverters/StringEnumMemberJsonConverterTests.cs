@@ -100,6 +100,31 @@ public sealed class StringEnumMemberJsonConverterTests
                 }));
 
     [Theory]
+    [InlineData("\"active\"", TestCaseCollidingWireType.Active1)]
+    [InlineData("\"Active\"", TestCaseCollidingWireType.Active2)]
+    [InlineData("\"Retired\"", TestCaseCollidingWireType.Gone)]
+    [InlineData("\"retired-member\"", TestCaseCollidingWireType.Retired)]
+    public void Read_ValuesThatCollide_ExactValueWins(
+        string json,
+        TestCaseCollidingWireType expected)
+        => Assert.Equal(
+            expected,
+            JsonSerializer.Deserialize<TestCaseCollidingWireType>(
+                json,
+                new JsonSerializerOptions { Converters = { new StringEnumMemberJsonConverter<TestCaseCollidingWireType>() } }));
+
+    [Theory]
+    [InlineData("\"ACTIVE\"")]
+    [InlineData("\"paused\"")]
+    [InlineData("\"RETIRED\"")]
+    public void Read_ThrowsJsonException_ForValuesThatMatchMembersWithDifferentValues(
+        string json)
+        => Assert.Throws<JsonException>(() =>
+            JsonSerializer.Deserialize<TestCaseCollidingWireType>(
+                json,
+                new JsonSerializerOptions { Converters = { new StringEnumMemberJsonConverter<TestCaseCollidingWireType>() } }));
+
+    [Theory]
     [InlineData("\"something-new\"")]
     [InlineData("42")]
     public void Read_ThrowsJsonException_ForUnknownValues(string json)

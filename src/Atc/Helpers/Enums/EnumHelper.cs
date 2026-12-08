@@ -497,8 +497,9 @@ public static class EnumHelper
     /// build instead of throwing at run time.
     /// </summary>
     /// <remarks>
-    /// Only names are compared, not numeric values. Leave <paramref name="ignoreCase"/> set to match how
-    /// <c>MapTo</c> compares names.
+    /// Only names are compared, not numeric values, by the rule <c>MapTo</c> follows: leave
+    /// <paramref name="ignoreCase"/> set to match how it compares names. A name that matches names of the other enum
+    /// that differ only in case, such as <c>ok</c> for <c>Ok</c> and <c>OK</c>, has no match there, as in <c>MapTo</c>.
     /// </remarks>
     /// <example>
     /// <code>
@@ -518,19 +519,14 @@ public static class EnumHelper
         where TSource : struct, Enum
         where TTarget : struct, Enum
     {
-        var comparer = ignoreCase
-            ? StringComparer.OrdinalIgnoreCase
-            : StringComparer.Ordinal;
         var sourceNames = Enum.GetNames(typeof(TSource));
         var targetNames = Enum.GetNames(typeof(TTarget));
-        var sourceSet = new HashSet<string>(sourceNames, comparer);
-        var targetSet = new HashSet<string>(targetNames, comparer);
 
         return new EnumNameDifferences(
             typeof(TSource),
             typeof(TTarget),
-            Array.FindAll(sourceNames, x => !targetSet.Contains(x)),
-            Array.FindAll(targetNames, x => !sourceSet.Contains(x)));
+            Array.FindAll(sourceNames, x => !EnumNameLookup<TTarget>.TryFindByName(x, ignoreCase, out _)),
+            Array.FindAll(targetNames, x => !EnumNameLookup<TSource>.TryFindByName(x, ignoreCase, out _)));
     }
 
     /// <summary>
@@ -543,19 +539,20 @@ public static class EnumHelper
     /// <para>
     /// The name of each value is its <see cref="object.ToString"/>: the value on the wire for a generated extensible
     /// enum, the string itself for a string. Duplicates count once, and <see langword="null"/> items are ignored.
-    /// The names are compared with the member names of <typeparamref name="TTarget"/>, so it guards a mapping by
-    /// <c>ToEnumByNameOrDefault</c>; it doesn't read <see cref="EnumMemberAttribute"/> or
-    /// <see cref="JsonStringEnumMemberNameAttribute"/>.
+    /// The names are matched with the member names of <typeparamref name="TTarget"/> as
+    /// <c>ToEnumByNameOrDefault</c> matches them, so it guards a mapping by that method; it doesn't read
+    /// <see cref="EnumMemberAttribute"/> or <see cref="JsonStringEnumMemberNameAttribute"/>.
     /// </para>
     /// <para>
     /// <see cref="EnumNameDifferences.OnlyInSource"/> lists the values with no member in <typeparamref name="TTarget"/>:
-    /// they fall back when mapped onto it. <see cref="EnumNameDifferences.OnlyInTarget"/> lists the members that no
-    /// value names, such as your own <c>Unknown</c>.
+    /// they fall back when mapped onto it. <see cref="EnumNameDifferences.OnlyInTarget"/> lists the members whose value
+    /// no value maps to, such as your own <c>Unknown</c>.
     /// </para>
     /// <para>
     /// Names are compared case-insensitively by default, as <c>ToEnumByNameOrDefault</c> compares them. When the
     /// mapping passes <c>ignoreCase: false</c>, pass it here too, so <c>online</c> and <c>Online</c> differ here as
-    /// they do in the mapping.
+    /// they do in the mapping. A value that matches member names that differ only in case, such as <c>ok</c> for
+    /// <c>Ok</c> and <c>OK</c>, has no match, as in the mapping.
     /// </para>
     /// </remarks>
     /// <example>
@@ -578,30 +575,12 @@ public static class EnumHelper
     {
         ArgumentNullException.ThrowIfNull(values);
 
-        var comparer = ignoreCase
-            ? StringComparer.OrdinalIgnoreCase
-            : StringComparer.Ordinal;
-        var sourceNames = new List<string>();
-        var sourceSet = new HashSet<string>(comparer);
-
-        foreach (var value in values)
-        {
-            var name = value?.ToString();
-            if (name is not null &&
-                sourceSet.Add(name))
-            {
-                sourceNames.Add(name);
-            }
-        }
-
-        var targetNames = Enum.GetNames(typeof(TTarget));
-        var targetSet = new HashSet<string>(targetNames, comparer);
-
-        return new EnumNameDifferences(
-            typeof(TSource),
-            typeof(TTarget),
-            sourceNames.FindAll(x => !targetSet.Contains(x)),
-            Array.FindAll(targetNames, x => !sourceSet.Contains(x)));
+        return GetValueDifferences<TSource, TTarget>(
+            values,
+            x => EnumNameLookup<TTarget>.TryParseNames(x, ignoreCase, out var result)
+                ? result
+                : null,
+            EnumNameLookup<TTarget>.Names);
     }
 
     /// <summary>
@@ -826,5 +805,57 @@ public static class EnumHelper
         }
 
         return !includeDefault || Convert.ToInt64(objEnumValue, CultureInfo.InvariantCulture) != 0L;
+    }
+
+    /// <summary>
+    /// Compares a list of values with an enum type by a mapping: the values that map to no member, and the texts of
+    /// the members whose value no value maps to, each once, in order.
+    /// </summary>
+    private static EnumNameDifferences GetValueDifferences<TSource, TTarget>(
+        IEnumerable<TSource> values,
+        Func<string, TTarget?> map,
+        IReadOnlyList<string> targetTexts)
+        where TTarget : struct, Enum
+    {
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var mapped = new HashSet<TTarget>();
+        var onlyInSource = new List<string>();
+
+        foreach (var value in values)
+        {
+            var text = value?.ToString();
+            if (text is null ||
+                !seen.Add(text))
+            {
+                continue;
+            }
+
+            if (map(text) is { } member)
+            {
+                mapped.Add(member);
+            }
+            else
+            {
+                onlyInSource.Add(text);
+            }
+        }
+
+        var onlyInTarget = new List<string>();
+        var listed = new HashSet<string>(StringComparer.Ordinal);
+
+        for (var i = 0; i < targetTexts.Count; i++)
+        {
+            if (!mapped.Contains(EnumNameLookup<TTarget>.Values[i]) &&
+                listed.Add(targetTexts[i]))
+            {
+                onlyInTarget.Add(targetTexts[i]);
+            }
+        }
+
+        return new EnumNameDifferences(
+            typeof(TSource),
+            typeof(TTarget),
+            onlyInSource,
+            onlyInTarget);
     }
 }

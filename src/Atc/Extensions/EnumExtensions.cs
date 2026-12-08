@@ -167,6 +167,11 @@ public static class EnumExtensions
         /// even when <typeparamref name="TTarget"/> has a member with that number.
         /// </para>
         /// <para>
+        /// When target names differ only in case, such as <c>Ok</c> and <c>OK</c>, the name written exactly wins, and a
+        /// name that matches both only when case is ignored, such as <c>ok</c>, has no match. The same holds for every
+        /// <c>MapTo</c> and <c>TryMapTo</c> overload.
+        /// </para>
+        /// <para>
         /// To require an exact match, pass <c>ignoreCase: false</c> to
         /// <see cref="MapTo{TTarget}(Enum, TTarget, bool)"/> or <see cref="TryMapTo{TTarget}(Enum, bool, out TTarget)"/>.
         /// </para>
@@ -412,9 +417,9 @@ public static class EnumExtensions
     }
 
     /// <summary>
-    /// Parses the name of <paramref name="source"/> as a <typeparamref name="TTarget"/> value. A value that isn't
-    /// defined in its own enum has no name: <see cref="Enum.ToString()"/> gives its number, such as "99" or "-5",
-    /// which would otherwise parse as the target member with that number, so it never maps.
+    /// Parses the name of <paramref name="source"/> as a <typeparamref name="TTarget"/> value, by the rule of
+    /// <see cref="EnumNameLookup{TEnum}"/>. A value that isn't defined in its own enum has no name:
+    /// <see cref="Enum.ToString()"/> gives its number, such as "99" or "-5", which is no name, so it never maps.
     /// </summary>
     private static bool TryMapByName<TTarget>(
         Enum source,
@@ -422,10 +427,7 @@ public static class EnumExtensions
         out TTarget result)
         where TTarget : struct, Enum
     {
-        var name = source.ToString();
-        if (!char.IsDigit(name[0]) &&
-            name[0] != '-' &&
-            Enum.TryParse<TTarget>(name, ignoreCase, out result) &&
+        if (EnumNameLookup<TTarget>.TryParseNames(source.ToString(), ignoreCase, out result) &&
             Enum.IsDefined(typeof(TTarget), result))
         {
             return true;
