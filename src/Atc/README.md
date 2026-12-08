@@ -741,6 +741,19 @@ Status statusFromDescription = EnumExtensions.GetEnumValueFromDescription<Status
 DayOfWeek a = "monday".ToEnumOrDefault(DayOfWeek.Sunday);  // DayOfWeek.Monday
 DayOfWeek b = "Funday".ToEnumOrDefault(DayOfWeek.Sunday);  // DayOfWeek.Sunday (unknown name)
 DayOfWeek c = "42".ToEnumOrDefault(DayOfWeek.Sunday);      // DayOfWeek.Sunday (undefined number)
+DayOfWeek d = "3".ToEnumOrDefault(DayOfWeek.Sunday);       // DayOfWeek.Wednesday (defined number)
+```
+
+### Using `ToEnumByNameOrDefault<T>()`
+
+Use it to map a name from another system, such as a string value from an API, onto your own enum.
+It accepts names only, so a number never lands on whichever member happens to have that value:
+
+```csharp
+OrderStatus a = "Shipped".ToEnumByNameOrDefault(OrderStatus.Unknown, ignoreCase: false);  // Shipped
+OrderStatus b = "3".ToEnumByNameOrDefault(OrderStatus.Unknown, ignoreCase: false);        // Unknown
+FileAttributes c = "ReadOnly, Hidden".ToEnumByNameOrDefault(FileAttributes.Normal);       // ReadOnly | Hidden ([Flags])
+FileAttributes d = "ReadOnly, 2".ToEnumByNameOrDefault(FileAttributes.Normal);            // Normal (every part must be a name)
 ```
 
 ### Guarding `MapTo()` with `EnumHelper.GetNameDifferences<TSource, TTarget>()`

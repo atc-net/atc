@@ -1243,6 +1243,44 @@ public class StringExtensionsTests
         => Assert.Equal(FileAttributes.Normal, "999999999".ToEnumOrDefault(FileAttributes.Normal));
 
     [Theory]
+    [InlineData(DayOfWeek.Monday, "Monday")]
+    [InlineData(DayOfWeek.Monday, " Monday ")]
+    [InlineData(DayOfWeek.Monday, "monday")]
+    [InlineData(DayOfWeek.Sunday, "3")]
+    [InlineData(DayOfWeek.Sunday, " 3 ")]
+    [InlineData(DayOfWeek.Sunday, "+3")]
+    [InlineData(DayOfWeek.Sunday, "-1")]
+    [InlineData(DayOfWeek.Sunday, "42")]
+    [InlineData(DayOfWeek.Sunday, "0x3")]
+    [InlineData(DayOfWeek.Sunday, "Funday")]
+    [InlineData(DayOfWeek.Sunday, "Monday, Tuesday")]
+    [InlineData(DayOfWeek.Sunday, null)]
+    [InlineData(DayOfWeek.Sunday, "")]
+    [InlineData(DayOfWeek.Sunday, " ")]
+    public void ToEnumByNameOrDefault(
+        DayOfWeek expected,
+        string? input)
+        => Assert.Equal(expected, input.ToEnumByNameOrDefault(DayOfWeek.Sunday));
+
+    [Fact]
+    public void ToEnumByNameOrDefault_RespectsCase_WhenAsked()
+        => Assert.Equal(DayOfWeek.Sunday, "monday".ToEnumByNameOrDefault(DayOfWeek.Sunday, ignoreCase: false));
+
+    [Theory]
+    [InlineData(FileAttributes.ReadOnly | FileAttributes.Hidden, "ReadOnly, Hidden")]
+    [InlineData(FileAttributes.ReadOnly | FileAttributes.Hidden, " ReadOnly ,Hidden ")]
+    [InlineData(FileAttributes.ReadOnly | FileAttributes.Hidden, "readonly, hidden")]
+    [InlineData(FileAttributes.Normal, "ReadOnly, 2")]
+    [InlineData(FileAttributes.Normal, "ReadOnly,")]
+    [InlineData(FileAttributes.Normal, "ReadOnly,,Hidden")]
+    [InlineData(FileAttributes.Normal, "ReadOnly, Bogus")]
+    [InlineData(FileAttributes.Normal, "3")]
+    public void ToEnumByNameOrDefault_Flags(
+        FileAttributes expected,
+        string input)
+        => Assert.Equal(expected, input.ToEnumByNameOrDefault(FileAttributes.Normal));
+
+    [Theory]
     [InlineData(null, null)]
     [InlineData(null, "")]
     [InlineData(null, "   ")]
