@@ -1353,6 +1353,94 @@ public class StringExtensionsTests
     }
 
     [Theory]
+    [InlineData(TestWireDeviceStatus.InMaintenance, "in-maintenance")]
+    [InlineData(TestWireDeviceStatus.InMaintenance, " in-maintenance ")]
+    [InlineData(TestWireDeviceStatus.InMaintenance, "IN-MAINTENANCE")]
+    [InlineData(TestWireDeviceStatus.InMaintenance, "InMaintenance")]
+    [InlineData(TestWireDeviceStatus.OutOfOrder, "out-of-order")]
+    [InlineData(TestWireDeviceStatus.Retired, "retired")]
+    [InlineData(TestWireDeviceStatus.Retired, "Retired")]
+    [InlineData(TestWireDeviceStatus.Unknown, "decommissioned")]
+    [InlineData(TestWireDeviceStatus.Online, "Online")]
+    [InlineData(TestWireDeviceStatus.Online, "online")]
+    [InlineData(TestWireDeviceStatus.Three, "3")]
+    [InlineData(TestWireDeviceStatus.Unknown, "1")]
+    [InlineData(TestWireDeviceStatus.Unknown, "in maintenance")]
+    [InlineData(TestWireDeviceStatus.Unknown, "Online, in-maintenance")]
+    [InlineData(TestWireDeviceStatus.Unknown, null)]
+    [InlineData(TestWireDeviceStatus.Unknown, "")]
+    [InlineData(TestWireDeviceStatus.Unknown, " ")]
+    public void ToEnumByWireValueOrDefault(
+        TestWireDeviceStatus expected,
+        string? input)
+        => Assert.Equal(expected, input.ToEnumByWireValueOrDefault(TestWireDeviceStatus.Unknown));
+
+    [Theory]
+    [InlineData(TestWireDeviceStatus.InMaintenance, "in-maintenance")]
+    [InlineData(TestWireDeviceStatus.InMaintenance, "InMaintenance")]
+    [InlineData(TestWireDeviceStatus.Online, "Online")]
+    [InlineData(TestWireDeviceStatus.Unknown, "IN-MAINTENANCE")]
+    [InlineData(TestWireDeviceStatus.Unknown, "online")]
+    public void ToEnumByWireValueOrDefault_RespectsCase_WhenAsked(
+        TestWireDeviceStatus expected,
+        string input)
+        => Assert.Equal(expected, input.ToEnumByWireValueOrDefault(TestWireDeviceStatus.Unknown, ignoreCase: false));
+
+    [Fact]
+    public void ToEnumByWireValueOrDefault_Flags_DoesNotSplitACommaList()
+        => Assert.Equal(
+            FileAttributes.Normal,
+            "ReadOnly, Hidden".ToEnumByWireValueOrDefault(FileAttributes.Normal));
+
+    [Theory]
+    [InlineData(true, TestWireDeviceStatus.InMaintenance, "in-maintenance")]
+    [InlineData(true, TestWireDeviceStatus.Unknown, "Unknown")]
+    [InlineData(true, TestWireDeviceStatus.Three, "3")]
+    [InlineData(false, TestWireDeviceStatus.Unknown, "bogus")]
+    [InlineData(false, TestWireDeviceStatus.Unknown, "2")]
+    [InlineData(false, TestWireDeviceStatus.Unknown, null)]
+    public void TryParseEnumByWireValue(
+        bool expected,
+        TestWireDeviceStatus expectedResult,
+        string? input)
+    {
+        var actual = input.TryParseEnumByWireValue<TestWireDeviceStatus>(out var result);
+
+        Assert.Equal(expected, actual);
+        Assert.Equal(expectedResult, result);
+    }
+
+    [Theory]
+    [InlineData(true, TestWireDeviceStatus.OutOfOrder, "out-of-order", false)]
+    [InlineData(false, TestWireDeviceStatus.Unknown, "Out-Of-Order", false)]
+    [InlineData(true, TestWireDeviceStatus.OutOfOrder, "Out-Of-Order", true)]
+    public void TryParseEnumByWireValue_IgnoreCase(
+        bool expected,
+        TestWireDeviceStatus expectedResult,
+        string input,
+        bool ignoreCase)
+    {
+        var actual = input.TryParseEnumByWireValue<TestWireDeviceStatus>(ignoreCase, out var result);
+
+        Assert.Equal(expected, actual);
+        Assert.Equal(expectedResult, result);
+    }
+
+    [Theory]
+    [InlineData("\"in-maintenance\"")]
+    [InlineData("\"InMaintenance\"")]
+    [InlineData("\"retired\"")]
+    [InlineData("\"3\"")]
+    public void ToEnumByWireValueOrDefault_MatchesTheJsonConverter(string json)
+    {
+        // The helper accepts exactly the names Atc's string-enum JSON converter reads
+        var options = new JsonSerializerOptions { Converters = { new StringEnumMemberJsonConverter<TestWireDeviceStatus>() } };
+        var fromJson = JsonSerializer.Deserialize<TestWireDeviceStatus>(json, options);
+
+        Assert.Equal(fromJson, json.Trim('"').ToEnumByWireValueOrDefault(TestWireDeviceStatus.Unknown));
+    }
+
+    [Theory]
     [InlineData(null, null)]
     [InlineData(null, "")]
     [InlineData(null, "   ")]
