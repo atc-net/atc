@@ -174,12 +174,45 @@ public static class EnumExtensions
         {
             ArgumentNullException.ThrowIfNull(source);
 
-            if (TryMapByName<TTarget>(source, out var result))
+            if (TryMapByName<TTarget>(source, ignoreCase: true, out var result))
             {
                 return result;
             }
 
             return defaultValue ?? throw new InvalidOperationException($"Cannot map '{source}' from {source.GetType().Name} to {typeof(TTarget).Name}.");
+        }
+
+        /// <summary>
+        /// Maps the current enum value to a target enum type by matching the name,
+        /// or returns <paramref name="defaultValue"/> if no matching name is found.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The target type is inferred from <paramref name="defaultValue"/>, so
+        /// <c>status.MapTo(ApiStatus.Unknown)</c> needs no type argument. Use
+        /// <see cref="MapTo{TTarget}(Enum, TTarget?)"/> without a default to throw on a mismatch instead.
+        /// </para>
+        /// <para>
+        /// A value that isn't defined in its own enum, such as <c>(PetType)99</c>, has no name, so it has no match,
+        /// even when <typeparamref name="TTarget"/> has a member with that number.
+        /// A <see langword="default"/> literal, as in <c>MapTo&lt;ApiStatus&gt;(default)</c>, is
+        /// <c>default(ApiStatus)</c> here, not a missing default.
+        /// </para>
+        /// </remarks>
+        /// <typeparam name="TTarget">The target enum type.</typeparam>
+        /// <param name="defaultValue">The value to return when no matching name is found.</param>
+        /// <param name="ignoreCase">if set to <see langword="true" /> (the default), names that differ only in case match; set it to <see langword="false" /> to require an exact match.</param>
+        /// <returns>The matched target enum value, or <paramref name="defaultValue"/>.</returns>
+        public TTarget MapTo<TTarget>(
+            TTarget defaultValue,
+            bool ignoreCase = true)
+            where TTarget : struct, Enum
+        {
+            ArgumentNullException.ThrowIfNull(source);
+
+            return TryMapByName<TTarget>(source, ignoreCase, out var result)
+                ? result
+                : defaultValue;
         }
 
         /// <summary>
@@ -200,7 +233,7 @@ public static class EnumExtensions
         {
             ArgumentNullException.ThrowIfNull(source);
 
-            return TryMapByName(source, out result);
+            return TryMapByName(source, ignoreCase: true, out result);
         }
     }
 
@@ -298,13 +331,14 @@ public static class EnumExtensions
     /// </summary>
     private static bool TryMapByName<TTarget>(
         Enum source,
+        bool ignoreCase,
         out TTarget result)
         where TTarget : struct, Enum
     {
         var name = source.ToString();
         if (!char.IsDigit(name[0]) &&
             name[0] != '-' &&
-            Enum.TryParse<TTarget>(name, ignoreCase: true, out result) &&
+            Enum.TryParse<TTarget>(name, ignoreCase, out result) &&
             Enum.IsDefined(typeof(TTarget), result))
         {
             return true;
