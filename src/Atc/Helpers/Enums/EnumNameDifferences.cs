@@ -3,7 +3,8 @@ namespace Atc.Helpers;
 /// <summary>
 /// The names that two enum types do not share, as found by
 /// <see cref="EnumHelper.GetNameDifferences{TSource, TTarget}(bool)"/>, or that a list of values and an enum type
-/// do not share, as found by <see cref="EnumHelper.GetNameDifferences{TSource, TTarget}(IEnumerable{TSource}, bool)"/>.
+/// do not share, as found by <see cref="EnumHelper.GetNameDifferences{TSource, TTarget}(IEnumerable{TSource}, bool)"/>
+/// and, by value on the wire, <see cref="EnumHelper.GetWireValueDifferences{TSource, TTarget}(IEnumerable{TSource}, bool)"/>.
 /// </summary>
 /// <param name="SourceType">
 /// The first enum type, or the type of the values compared (such as a generated extensible enum), typically the one
@@ -17,7 +18,7 @@ namespace Atc.Helpers;
 /// <param name="OnlyInTarget">
 /// The names of <paramref name="TargetType"/> with no match in <paramref name="SourceType"/>: for two enum types, in
 /// declaration order, the values that <c>MapTo</c> cannot map back from target to source; for a list of values, the
-/// names of the members whose value no value maps to.
+/// names, or values on the wire, of the members whose value no value maps to.
 /// </param>
 public sealed record EnumNameDifferences(
     Type SourceType,
