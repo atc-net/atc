@@ -1,5 +1,5 @@
 {
-  "src/Atc": "4.4.0",
+  "src/Atc": "4.5.0",
   "src/Atc.CodeAnalysis.CSharp": "4.1.1",
   "src/Atc.CodeDocumentation": "4.1.1",
   "src/Atc.Console.Spectre": "4.1.0",
