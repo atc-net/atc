@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.5.0](https://github.com/atc-net/atc/compare/Atc@v4.4.0...Atc@v4.5.0) (2026-12-08)
+
+
+### New features
+
+* **atc:** add string.ToEnumByNameOrDefault that accepts enum names only ([3917845](https://github.com/atc-net/atc/commit/3917845e65ca40b3f71c702fa5d3deed41de6c83))
+
+
+### Bug fixes
+
+* **atc:** return the default from ToEnumOrDefault for a comma list on a non-Flags enum ([2d778e6](https://github.com/atc-net/atc/commit/2d778e6ec6df3b314971b358f8102b833ee63355))
+* **atc:** stop MapTo and TryMapTo matching undefined enum values by their number ([52d4712](https://github.com/atc-net/atc/commit/52d47129b0f3c9fb93d999703784b66269fa22da))
+
 ## [4.4.0](https://github.com/atc-net/atc/compare/Atc@v4.3.0...Atc@v4.4.0) (2026-12-08)
 
 
