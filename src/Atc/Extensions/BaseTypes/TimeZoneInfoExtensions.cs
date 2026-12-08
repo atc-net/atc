@@ -80,7 +80,46 @@ public static class TimeZoneInfoExtensions
             DateOnly date,
             TimeOnly time)
             => timeZone.ToDateTimeOffset(date.ToDateTime(time));
+
+        /// <summary>
+        /// Returns the instant a local date starts in the time zone, also on days when daylight saving time
+        /// starts or ends.
+        /// </summary>
+        /// <remarks>
+        /// The day starts at local midnight, or at the first moment after the gap when the clocks skip midnight.
+        /// When midnight occurs twice, the day starts at the first one. The day ends where the next one starts:
+        /// <c>timeZone.StartOfDay(date.AddDays(1))</c>. Call <see cref="DateTimeOffset.ToUniversalTime"/> on the
+        /// result when the instant is needed in UTC.
+        /// </remarks>
+        /// <param name="date">The local date in the time zone.</param>
+        /// <returns>The start of the local date, with the time zone's UTC offset at that instant.</returns>
+        /// <exception cref="ArgumentNullException">The time zone is <see langword="null"/>.</exception>
+        public DateTimeOffset StartOfDay(DateOnly date)
+            => timeZone.ToDateTimeOffset(date.ToDateTime(TimeOnly.MinValue));
 #endif
+
+        /// <summary>
+        /// Returns the instant a local month starts in the time zone, also when daylight saving time starts
+        /// or ends on its first day.
+        /// </summary>
+        /// <remarks>
+        /// The month starts at local midnight on its first day, or at the first moment after the gap when the
+        /// clocks skip that midnight. Call <see cref="DateTimeOffset.ToUniversalTime"/> on the result when the
+        /// instant is needed in UTC.
+        /// </remarks>
+        /// <param name="year">The year, from 1 to 9999.</param>
+        /// <param name="month">The month, from 1 to 12.</param>
+        /// <returns>The start of the local month, with the time zone's UTC offset at that instant.</returns>
+        /// <exception cref="ArgumentNullException">The time zone is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="year"/> or <paramref name="month"/> is out of range.</exception>
+        public DateTimeOffset StartOfMonth(
+            int year,
+            int month)
+        {
+            ArgumentNullException.ThrowIfNull(timeZone);
+
+            return timeZone.ToDateTimeOffset(new DateTime(year, month, 1, 0, 0, 0, DateTimeKind.Unspecified));
+        }
     }
 
     private static bool IsOffsetOfLocalTime(
