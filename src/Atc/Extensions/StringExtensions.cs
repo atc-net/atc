@@ -2267,14 +2267,15 @@ public static class StringExtensions
         /// <para>
         /// The trimmed string must equal one of the names of <typeparamref name="TEnum"/>, compared with
         /// <see cref="StringComparison.Ordinal"/>, or <see cref="StringComparison.OrdinalIgnoreCase"/> when
-        /// <paramref name="ignoreCase"/> is set. For a <see cref="FlagsAttribute"/> enum, a comma-separated combination
-        /// such as "Read, Write" is accepted when every part is a name; for any other enum, a comma-separated list
-        /// gives <paramref name="defaultValue"/>.
+        /// <paramref name="ignoreCase"/> is set, as it is by default: an API often writes <c>online</c> for a member
+        /// named <c>Online</c>. Pass <see langword="false"/> to require an exact match. For a
+        /// <see cref="FlagsAttribute"/> enum, a comma-separated combination such as "Read, Write" is accepted when every
+        /// part is a name; for any other enum, a comma-separated list gives <paramref name="defaultValue"/>.
         /// </para>
         /// </remarks>
         /// <typeparam name="TEnum">The enum type.</typeparam>
         /// <param name="defaultValue">The value to return when <paramref name="value"/> is not a name of <typeparamref name="TEnum"/>.</param>
-        /// <param name="ignoreCase">if set to <see langword="true" />, the name is matched case-insensitively.</param>
+        /// <param name="ignoreCase">if set to <see langword="true" /> (the default), the name is matched case-insensitively; set it to <see langword="false" /> to require an exact match.</param>
         /// <returns>The enum value with that name, or <paramref name="defaultValue"/>.</returns>
         public TEnum ToEnumByNameOrDefault<TEnum>(
             TEnum defaultValue = default,

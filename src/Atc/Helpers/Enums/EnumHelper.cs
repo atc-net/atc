@@ -70,11 +70,35 @@ public static class EnumHelper
     /// <summary>
     /// Gets the value from the description.
     /// </summary>
+    /// <remarks>
+    /// The description is matched case-insensitively against the member names and their localized description,
+    /// <see cref="DescriptionAttribute"/>, <see cref="DisplayNameAttribute"/> and <see cref="DisplayAttribute"/>.
+    /// Use <see cref="GetValueFromDescription{T}(string, bool)"/> with <c>ignoreCase: false</c> to require an exact match.
+    /// </remarks>
     /// <typeparam name="T">The type.</typeparam>
     /// <param name="description">The description.</param>
     /// <returns>The associated enumeration value.</returns>
-    [SuppressMessage("Critical Code Smell", "S3776:Cognitive Complexity of methods should not be too high", Justification = "OK.")]
     public static T GetValueFromDescription<T>(string description)
+        => GetValueFromDescription<T>(description, ignoreCase: true);
+
+    /// <summary>
+    /// Gets the value from the description.
+    /// </summary>
+    /// <remarks>
+    /// The description is matched against the member names and their localized description,
+    /// <see cref="DescriptionAttribute"/>, <see cref="DisplayNameAttribute"/> and <see cref="DisplayAttribute"/>.
+    /// </remarks>
+    /// <typeparam name="T">The type.</typeparam>
+    /// <param name="description">The description.</param>
+    /// <param name="ignoreCase">if set to <see langword="true" />, text that differs only in case matches; set it to <see langword="false" /> to require an exact match.</param>
+    /// <returns>The associated enumeration value, or the default value of <typeparamref name="T"/> when nothing matches.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="description"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="description"/> is empty.</exception>
+    /// <exception cref="UnexpectedTypeException">Thrown when <typeparamref name="T"/> is not an enum type.</exception>
+    [SuppressMessage("Critical Code Smell", "S3776:Cognitive Complexity of methods should not be too high", Justification = "OK.")]
+    public static T GetValueFromDescription<T>(
+        string description,
+        bool ignoreCase)
     {
         if (description is null)
         {
@@ -92,37 +116,41 @@ public static class EnumHelper
             throw new UnexpectedTypeException($"Type {type.FullName} is not a enumerated type");
         }
 
+        var comparison = ignoreCase
+            ? StringComparison.OrdinalIgnoreCase
+            : StringComparison.Ordinal;
+
         foreach (var fieldInfo in type.GetFields())
         {
-            if (fieldInfo.Name.Equals(description, StringComparison.OrdinalIgnoreCase))
+            if (fieldInfo.Name.Equals(description, comparison))
             {
                 return (T)fieldInfo.GetValue(null)!;
             }
 
             var localizedDescriptionAttribute = Attribute.GetCustomAttribute(fieldInfo, typeof(LocalizedDescriptionAttribute)) as LocalizedDescriptionAttribute;
             if (localizedDescriptionAttribute?.Description is not null &&
-                localizedDescriptionAttribute.Description.Equals(description, StringComparison.OrdinalIgnoreCase))
+                localizedDescriptionAttribute.Description.Equals(description, comparison))
             {
                 return (T)fieldInfo.GetValue(null)!;
             }
 
             var descriptionAttributeOrg = Attribute.GetCustomAttribute(fieldInfo, typeof(DescriptionAttribute)) as DescriptionAttribute;
             if (descriptionAttributeOrg?.Description is not null &&
-                descriptionAttributeOrg.Description.Equals(description, StringComparison.OrdinalIgnoreCase))
+                descriptionAttributeOrg.Description.Equals(description, comparison))
             {
                 return (T)fieldInfo.GetValue(null)!;
             }
 
             var displayNameAttribute = Attribute.GetCustomAttribute(fieldInfo, typeof(DisplayNameAttribute)) as DisplayNameAttribute;
             if (displayNameAttribute?.DisplayName is not null &&
-                displayNameAttribute.DisplayName.Equals(description, StringComparison.OrdinalIgnoreCase))
+                displayNameAttribute.DisplayName.Equals(description, comparison))
             {
                 return (T)fieldInfo.GetValue(null)!;
             }
 
             var displayAttribute = Attribute.GetCustomAttribute(fieldInfo, typeof(DisplayAttribute)) as DisplayAttribute;
             if (displayAttribute?.Description is not null &&
-                displayAttribute.Description.Equals(description, StringComparison.OrdinalIgnoreCase))
+                displayAttribute.Description.Equals(description, comparison))
             {
                 return (T)fieldInfo.GetValue(null)!;
             }

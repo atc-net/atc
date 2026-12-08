@@ -105,4 +105,36 @@ public class DayOfWeekHelperTests
             Assert.Equal(input, DayOfWeekHelper.GetDescription(dayOfWeek, culture));
         }
     }
+
+    [Fact]
+    public void TryParseDescription_IgnoresCaseByDefault()
+    {
+        var actual = DayOfWeekHelper.TryParseDescription("MANDAG", out var dayOfWeek, new CultureInfo(GlobalizationLcidConstants.Denmark, useUserOverride: false));
+
+        Assert.True(actual);
+        Assert.Equal(DayOfWeek.Monday, dayOfWeek);
+    }
+
+    [Theory]
+    [InlineData(true, DayOfWeek.Monday, "Mandag", true)]
+    [InlineData(true, DayOfWeek.Monday, "mandag", true)]
+    [InlineData(true, DayOfWeek.Monday, "Mandag", false)]
+    [InlineData(false, DayOfWeek.Sunday, "mandag", false)]
+    [InlineData(false, DayOfWeek.Sunday, "MANDAG", false)]
+    public void TryParseDescription_IgnoreCase(
+        bool expected,
+        DayOfWeek expectedDayOfWeek,
+        string input,
+        bool ignoreCase)
+    {
+        // Arrange
+        var culture = new CultureInfo(GlobalizationLcidConstants.Denmark, useUserOverride: false);
+
+        // Act
+        var actual = DayOfWeekHelper.TryParseDescription(input, ignoreCase, out var dayOfWeek, culture);
+
+        // Assert
+        Assert.Equal(expected, actual);
+        Assert.Equal(expectedDayOfWeek, dayOfWeek);
+    }
 }

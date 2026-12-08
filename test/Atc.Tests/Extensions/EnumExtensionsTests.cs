@@ -262,6 +262,76 @@ public class EnumExtensionsTests
     public void MapTo_RespectsCase_ExactNameStillMatches()
         => Assert.Equal(TestPetTypeA.Dog, TestPetTypeB.Dog.MapTo(TestPetTypeA.None, ignoreCase: false));
 
+    [Fact]
+    public void TryMapTo_IgnoresCaseByDefault()
+    {
+        var success = TestPetTypeUpperCase.CAT.TryMapTo<TestPetTypeA>(out var result);
+        Assert.True(success);
+        Assert.Equal(TestPetTypeA.Cat, result);
+    }
+
+    [Theory]
+    [InlineData(true, TestPetTypeA.Cat, true)]
+    [InlineData(false, TestPetTypeA.None, false)]
+    public void TryMapTo_IgnoreCase(
+        bool expected,
+        TestPetTypeA expectedResult,
+        bool ignoreCase)
+    {
+        var success = TestPetTypeUpperCase.CAT.TryMapTo<TestPetTypeA>(ignoreCase, out var result);
+        Assert.Equal(expected, success);
+        Assert.Equal(expectedResult, result);
+    }
+
+    [Fact]
+    public void TryMapTo_IgnoreCase_UndefinedSourceValue_ReturnsFalse()
+        => Assert.False(((TestPetTypeB)5).TryMapTo<DayOfWeek>(ignoreCase: true, out _));
+
+    [Fact]
+    public void MapTo_Collection_IgnoresCaseByDefault()
+        => Assert.Equal(
+            [TestPetTypeA.Cat, TestPetTypeA.Dog],
+            new[] { TestPetTypeUpperCase.CAT, TestPetTypeUpperCase.DOG }.MapTo<TestPetTypeA>());
+
+    [Fact]
+    public void MapTo_Collection_IgnoreCase_True_Maps()
+        => Assert.Equal(
+            [TestPetTypeA.Dog],
+            new[] { TestPetTypeUpperCase.CAT, TestPetTypeUpperCase.DOG }.MapTo<TestPetTypeA>(ignoreCase: true, [TestPetTypeA.Cat]));
+
+    [Fact]
+    public void MapTo_Collection_IgnoreCase_False_ThrowsOnCaseMismatch()
+        => Assert.Throws<InvalidOperationException>(
+            () => new[] { TestPetTypeUpperCase.CAT }.MapTo<TestPetTypeA>(ignoreCase: false));
+
+    [Fact]
+    public void MapTo_Collection_IgnoreCase_False_Null_Throws()
+        => Assert.Throws<ArgumentNullException>(
+            () => ((IEnumerable<TestPetTypeB>)null!).MapTo<TestPetTypeA>(ignoreCase: false));
+
+    [Fact]
+    public void MapToOrSkip_Collection_IgnoresCaseByDefault()
+        => Assert.Equal(
+            [TestPetTypeA.Cat],
+            new[] { TestPetTypeUpperCase.CAT }.MapToOrSkip<TestPetTypeA>());
+
+    [Fact]
+    public void MapToOrSkip_Collection_IgnoreCase_True_Maps()
+        => Assert.Equal(
+            [TestPetTypeA.Cat],
+            new[] { TestPetTypeUpperCase.CAT }.MapToOrSkip<TestPetTypeA>(ignoreCase: true));
+
+    [Fact]
+    public void MapToOrSkip_Collection_IgnoreCase_False_SkipsCaseMismatch()
+        => Assert.Equal(
+            [TestPetTypeA.Dog],
+            new object[] { TestPetTypeUpperCase.CAT, TestPetTypeB.Dog, TestPetTypeB.Cat }.MapToOrSkip<TestPetTypeA>(ignoreCase: false, [TestPetTypeA.Cat]));
+
+    [Fact]
+    public void MapToOrSkip_Collection_IgnoreCase_False_Null_Throws()
+        => Assert.Throws<ArgumentNullException>(
+            () => ((IEnumerable<TestPetTypeB>)null!).MapToOrSkip<TestPetTypeA>(ignoreCase: false));
+
     [Theory]
     [InlineData("Display Red", TestColorType.Red)]
     [InlineData("Display Green", TestColorType.Green)]
