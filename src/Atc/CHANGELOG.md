@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.4.0](https://github.com/atc-net/atc/compare/Atc@v4.3.0...Atc@v4.4.0) (2026-12-08)
+
+
+### New features
+
+* **atc:** add TimeZoneInfo StartOfDay(DateOnly) and StartOfMonth(year, month) ([0fd2f8a](https://github.com/atc-net/atc/commit/0fd2f8a842a540dcd8d768b7931efe5e69ed49d7))
+
+
+### Bug fixes
+
+* **atc:** resolve local times correctly with Linux and macOS time zone data ([32cecf2](https://github.com/atc-net/atc/commit/32cecf2e25619a090c9a7901005d2821615a5b78))
+
 ## [4.3.0](https://github.com/atc-net/atc/compare/Atc@v4.2.0...Atc@v4.3.0) (2026-12-03)
 
 
