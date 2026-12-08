@@ -2215,7 +2215,8 @@ public static class StringExtensions
         /// Unlike <see cref="Enum.TryParse{TEnum}(string, bool, out TEnum)"/>, a number that is not a defined value
         /// (e.g. "42") gives <paramref name="defaultValue"/> rather than an undefined enum value. A number that is a
         /// defined value (e.g. "1") gives that value. Named combinations of a <see cref="FlagsAttribute"/> enum, such as
-        /// "Read, Write", are accepted. Leading and trailing white space is ignored.
+        /// "Read, Write", are accepted; a comma-separated list for any other enum gives <paramref name="defaultValue"/>.
+        /// Leading and trailing white space is ignored.
         /// </para>
         /// <para>
         /// To accept names only, for example when mapping a string from an API onto your own enum, use
@@ -2232,7 +2233,9 @@ public static class StringExtensions
             where TEnum : struct, Enum
         {
             var text = value.TrimToNull();
+            var isFlags = typeof(TEnum).IsDefined(typeof(FlagsAttribute), inherit: false);
             if (text is null ||
+                (!isFlags && text.Contains(',', StringComparison.Ordinal)) ||
                 !Enum.TryParse<TEnum>(text, ignoreCase, out var parsed))
             {
                 return defaultValue;
@@ -2244,7 +2247,7 @@ public static class StringExtensions
             }
 
             var isNumeric = char.IsDigit(text[0]) || text[0] == '-' || text[0] == '+';
-            return !isNumeric && typeof(TEnum).IsDefined(typeof(FlagsAttribute), inherit: false)
+            return !isNumeric && isFlags
                 ? parsed
                 : defaultValue;
         }

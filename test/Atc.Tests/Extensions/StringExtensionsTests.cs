@@ -1223,6 +1223,7 @@ public class StringExtensionsTests
     [InlineData(DayOfWeek.Sunday, "Funday")]
     [InlineData(DayOfWeek.Sunday, "42")]
     [InlineData(DayOfWeek.Sunday, "-1")]
+    [InlineData(DayOfWeek.Sunday, "Monday, Tuesday")]
     public void ToEnumOrDefault(
         DayOfWeek expected,
         string? input)
