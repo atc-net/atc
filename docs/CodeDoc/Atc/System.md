@@ -2326,6 +2326,8 @@ Extension methods for enumerations.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`defaultValue`&nbsp;&nbsp;-&nbsp;&nbsp;The default value if no match is found, or  to throw on mismatch.<br />
 >
 ><b>Returns:</b> The matched target enum value, or `defaultValue`.
+>
+><b>Remarks:</b> A value that isn't defined in its own enum, such as `(PetType)99`, has no name, so it has no match, even when `TTarget` has a member with that number.
 #### MapTo
 >```csharp
 >List<TTarget> MapTo(this IEnumerable source, IEnumerable<TTarget> excluded = null)
@@ -2343,7 +2345,7 @@ Extension methods for enumerations.
 >
 ><b>Returns:</b> A new list with the mapped values, in source order.
 >
-><b>Remarks:</b> The collection is non-generic so callers give only `TTarget` (`values.MapTo&lt;ApiRoleType&gt;()`); every item must be an enum value. Duplicates in the source are kept. The result is built when the method is called, so a value with no match throws here and not when the result is enumerated. Exclusion applies only to values that map: a value with no match still throws, even when `excluded` is given. Matching uses the value's name, so a value that isn't defined in its own enum is matched by its number.
+><b>Remarks:</b> The collection is non-generic so callers give only `TTarget` (`values.MapTo&lt;ApiRoleType&gt;()`); every item must be an enum value. Duplicates in the source are kept. The result is built when the method is called, so a value with no match throws here and not when the result is enumerated. Exclusion applies only to values that map: a value with no match still throws, even when `excluded` is given. A value that isn't defined in its own enum has no name, so it has no match and throws.
 #### MapToOrSkip
 >```csharp
 >List<TTarget> MapToOrSkip(this IEnumerable source, IEnumerable<TTarget> excluded = null)
@@ -2359,7 +2361,7 @@ Extension methods for enumerations.
 >
 ><b>Returns:</b> A new list with the values that matched, in source order.
 >
-><b>Remarks:</b> The collection is non-generic so callers give only `TTarget` (`values.MapToOrSkip&lt;ApiRoleType&gt;()`); every item must be an enum value. Duplicates in the source are kept. This method never throws for a value with no match. Matching uses the value's name, so a value that isn't defined in its own enum is matched by its number.
+><b>Remarks:</b> The collection is non-generic so callers give only `TTarget` (`values.MapToOrSkip&lt;ApiRoleType&gt;()`); every item must be an enum value. Duplicates in the source are kept. This method never throws for a value with no match. A value that isn't defined in its own enum has no name, so it has no match and is left out.
 #### ToStringLowerCase
 >```csharp
 >string ToStringLowerCase(this Enum enumeration)
@@ -2389,6 +2391,8 @@ Extension methods for enumerations.
             <br />
 >
 ><b>Returns:</b> <see langword="true" /> if a matching named value was found in `TTarget`; otherwise, <see langword="false" />.
+>
+><b>Remarks:</b> A value that isn't defined in its own enum, such as `(PetType)99`, has no name, so it has no match, even when `TTarget` has a member with that number.
 
 <br />
 
@@ -3548,6 +3552,20 @@ Extensions for the string class.
 >"my-pet-store".ToCasingStyle(CasingStyle.SnakeCase);      // "my_pet_store"
 >"myPetStore".ToCasingStyle(CasingStyle.UpperSnakeCase);   // "MY_PET_STORE"
 >```
+#### ToEnumByNameOrDefault
+>```csharp
+>TEnum ToEnumByNameOrDefault(this string value, TEnum defaultValue = null, bool ignoreCase = True)
+>```
+><b>Summary:</b> Converts the string to the enum value with that name, accepting names only, or returns `defaultValue` when the string is <see langword="null" />, blank, a number, or not a name of `TEnum`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`defaultValue`&nbsp;&nbsp;-&nbsp;&nbsp;The value to return when  is not a name of .<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCase`&nbsp;&nbsp;-&nbsp;&nbsp;if set to , the name is matched case-insensitively.<br />
+>
+><b>Returns:</b> The enum value with that name, or `defaultValue`.
+>
+><b>Remarks:</b> Use it to map a name from another system, such as a string value from an API, onto your own enum. Unlike `System.StringExtensions.ToEnumOrDefault``1(System.String,``0,System.Boolean)`, a number such as "3" gives `defaultValue` even when it is a defined value, so the result never depends on the order or the numeric values of the enum members.<br>The trimmed string must equal one of the names of `TEnum`, compared with `System.StringComparison.Ordinal`, or `System.StringComparison.OrdinalIgnoreCase` when `ignoreCase` is set. For a `System.FlagsAttribute` enum, a comma-separated combination such as "Read, Write" is accepted when every part is a name; for any other enum, a comma-separated list gives `defaultValue`.
 #### ToEnumOrDefault
 >```csharp
 >TEnum ToEnumOrDefault(this string value, TEnum defaultValue = null, bool ignoreCase = True)
@@ -3561,7 +3579,7 @@ Extensions for the string class.
 >
 ><b>Returns:</b> The matching enum value, or `defaultValue`.
 >
-><b>Remarks:</b> Unlike `System.Enum.TryParse``1(System.String,System.Boolean,``0@)`, a number that is not a defined value (e.g. "42") gives `defaultValue` rather than an undefined enum value. Named combinations of a `System.FlagsAttribute` enum, such as "Read, Write", are accepted. Leading and trailing white space is ignored.
+><b>Remarks:</b> Unlike `System.Enum.TryParse``1(System.String,System.Boolean,``0@)`, a number that is not a defined value (e.g. "42") gives `defaultValue` rather than an undefined enum value. A number that is a defined value (e.g. "1") gives that value. Named combinations of a `System.FlagsAttribute` enum, such as "Read, Write", are accepted; a comma-separated list for any other enum gives `defaultValue`. Leading and trailing white space is ignored.<br>To accept names only, for example when mapping a string from an API onto your own enum, use `System.StringExtensions.ToEnumByNameOrDefault``1(System.String,``0,System.Boolean)`.
 #### ToLines
 >```csharp
 >string[] ToLines(this string value)

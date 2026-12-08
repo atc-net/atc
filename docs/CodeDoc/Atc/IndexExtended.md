@@ -5936,6 +5936,7 @@
      - SetStringFormatParameterTemplatePlaceholders(this string value, IDictionary&lt;string, string&gt; replacements, bool useDoubleBracket = True, StringComparison comparison = Ordinal)
      - SplitIntoWords(this string value)
      - ToCasingStyle(this string value, CasingStyle casingStyle)
+     - ToEnumByNameOrDefault(this string value, TEnum defaultValue = null, bool ignoreCase = True)
      - ToEnumOrDefault(this string value, TEnum defaultValue = null, bool ignoreCase = True)
      - ToLines(this string value)
      - ToSha256Hex(this string value, Encoding encoding = null, bool lowerCase = True)
