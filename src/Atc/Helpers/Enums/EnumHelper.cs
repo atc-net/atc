@@ -501,6 +501,74 @@ public static class EnumHelper
     }
 
     /// <summary>
+    /// Finds the names that a list of values and an enum type do not share. Use it in a unit test as a safety net
+    /// for mapping by name between your own enum and something that is not one, such as an extensible enum generated
+    /// by Atc.Rest.Api.SourceGenerator, so a value added on one side and not the other fails the build instead of
+    /// falling back at run time.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The name of each value is its <see cref="object.ToString"/>: the value on the wire for a generated extensible
+    /// enum, the string itself for a string. Duplicates count once, and <see langword="null"/> items are ignored.
+    /// </para>
+    /// <para>
+    /// <see cref="EnumNameDifferences.OnlyInSource"/> lists the values with no member in <typeparamref name="TTarget"/>:
+    /// they fall back when mapped onto it. <see cref="EnumNameDifferences.OnlyInTarget"/> lists the members that no
+    /// value names, such as your own <c>Unknown</c>.
+    /// </para>
+    /// <para>
+    /// Names are compared case-insensitively by default, as <c>ToEnumByNameOrDefault</c> compares them. When the
+    /// mapping passes <c>ignoreCase: false</c>, pass it here too, so <c>online</c> and <c>Online</c> differ here as
+    /// they do in the mapping.
+    /// </para>
+    /// </remarks>
+    /// <example>
+    /// <code>
+    /// var differences = EnumHelper.GetNameDifferences&lt;ApiDeviceStatus, DeviceStatus&gt;(ApiDeviceStatus.KnownValues);
+    /// Assert.Empty(differences.OnlyInSource);
+    /// </code>
+    /// </example>
+    /// <typeparam name="TSource">The type of the values, typically a generated extensible enum.</typeparam>
+    /// <typeparam name="TTarget">The enum type, typically your own enum the values are mapped onto.</typeparam>
+    /// <param name="values">The values to compare with the names of <typeparamref name="TTarget"/>, such as the
+    /// <c>KnownValues</c> of a generated extensible enum.</param>
+    /// <param name="ignoreCase">if set to <see langword="true" /> (the default), names that differ only in case match; set it to <see langword="false" /> to require an exact match.</param>
+    /// <returns>The names found on only one of the two sides; both lists are empty when the names match.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="values"/> is <see langword="null"/>.</exception>
+    public static EnumNameDifferences GetNameDifferences<TSource, TTarget>(
+        IEnumerable<TSource> values,
+        bool ignoreCase = true)
+        where TTarget : struct, Enum
+    {
+        ArgumentNullException.ThrowIfNull(values);
+
+        var comparer = ignoreCase
+            ? StringComparer.OrdinalIgnoreCase
+            : StringComparer.Ordinal;
+        var sourceNames = new List<string>();
+        var sourceSet = new HashSet<string>(comparer);
+
+        foreach (var value in values)
+        {
+            var name = value?.ToString();
+            if (name is not null &&
+                sourceSet.Add(name))
+            {
+                sourceNames.Add(name);
+            }
+        }
+
+        var targetNames = Enum.GetNames(typeof(TTarget));
+        var targetSet = new HashSet<string>(targetNames, comparer);
+
+        return new EnumNameDifferences(
+            typeof(TSource),
+            typeof(TTarget),
+            sourceNames.FindAll(x => !targetSet.Contains(x)),
+            Array.FindAll(targetNames, x => !sourceSet.Contains(x)));
+    }
+
+    /// <summary>
     /// Retrieves individual flag values from a enum.
     /// </summary>
     /// <typeparam name="T">The enum type.</typeparam>
