@@ -225,6 +225,21 @@ public class DateTimeOffsetCalendarExtensionsTests
     }
 
     [Fact]
+    public void StartOfPeriod_SystemZoneDayWithoutMidnight_StartsAfterTheGap()
+    {
+        // Arrange: noon on 1 October 2023 in Asuncion, where the clocks jumped from 00:00 to 01:00 that day
+        var timeZone = TimeZoneInfo.FindSystemTimeZoneById("America/Asuncion");
+        var value = new DateTimeOffset(2023, 10, 1, 12, 0, 0, TimeSpan.FromHours(-3));
+
+        // Act
+        var actual = value.StartOfPeriod(CalendarPeriod.Day, timeZone);
+
+        // Assert
+        Assert.Equal(new DateTimeOffset(2023, 10, 1, 4, 0, 0, TimeSpan.Zero), actual.ToUniversalTime());
+        Assert.True(actual.IsStartOfPeriod(CalendarPeriod.Day, timeZone));
+    }
+
+    [Fact]
     public void StartOfPeriod_DayWithTwoMidnights_StartsAtTheFirst()
     {
         // Arrange: noon on 26 October 2025, when the clocks fall back from 01:00 to 00:00

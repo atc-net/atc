@@ -61,6 +61,27 @@ public class TimeZoneInfoExtensionsTests
         Assert.Equal(new DateTimeOffset(2025, 3, 30, 3, 30, 0, TimeSpan.FromHours(2)), actual);
     }
 
+    [Theory]
+    [InlineData("America/Vancouver", "2026-03-08T02:30:00", "2026-03-08T03:30:00-07:00")]
+    [InlineData("America/Vancouver", "2026-11-01T01:30:00", "2026-11-01T01:30:00-07:00")]
+    [InlineData("America/Asuncion", "2023-10-01T00:00:00", "2023-10-01T01:00:00-03:00")]
+    public void ToDateTimeOffset_ClockChangeStoredAsBaseOffsetChange_ResolvesLikeAnyOther(
+        string timeZoneId,
+        string localDateTime,
+        string expected)
+    {
+        // Arrange
+        var timeZone = TimeZoneInfo.FindSystemTimeZoneById(timeZoneId);
+
+        // Act
+        var actual = timeZone.ToDateTimeOffset(DateTime.Parse(localDateTime, CultureInfo.InvariantCulture));
+
+        // Assert
+        var expectedValue = DateTimeOffset.Parse(expected, CultureInfo.InvariantCulture);
+        Assert.Equal(expectedValue, actual);
+        Assert.Equal(expectedValue.Offset, actual.Offset);
+    }
+
     [Fact]
     public void ToDateTimeOffset_NullTimeZone_Throws()
     {

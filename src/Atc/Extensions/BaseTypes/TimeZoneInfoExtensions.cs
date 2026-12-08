@@ -34,25 +34,33 @@ public static class TimeZoneInfoExtensions
         {
             ArgumentNullException.ThrowIfNull(timeZone);
 
+            // Only instant-to-offset lookups are used: IsInvalidTime, IsAmbiguousTime and GetUtcOffset(DateTime)
+            // miss clock changes that the operating system's time zone data stores as a change of the base offset,
+            // which is common with the IANA data on Linux and macOS.
+            // Assumes the zone does not change its offset twice within a day of the local time.
             var local = DateTime.SpecifyKind(localDateTime, DateTimeKind.Unspecified);
-            if (timeZone.IsInvalidTime(local))
+            var offsetBefore = GetUtcOffsetAt(timeZone, local.Ticks - TimeSpan.TicksPerDay);
+            var offsetAfter = GetUtcOffsetAt(timeZone, local.Ticks + TimeSpan.TicksPerDay);
+
+            // The larger offset gives the earlier instant, so trying it first resolves a time that occurs twice
+            // to its first occurrence.
+            var largerOffset = offsetBefore >= offsetAfter ? offsetBefore : offsetAfter;
+            var smallerOffset = offsetBefore >= offsetAfter ? offsetAfter : offsetBefore;
+
+            if (IsOffsetOfLocalTime(timeZone, local, largerOffset))
             {
-                // Across a gap the offset grows, so the smaller offset is the one before the gap.
-                // Reading the time with that offset moves it forward by the length of the gap.
-                var offsetBefore = timeZone.GetUtcOffset(local.AddDays(-1));
-                var offsetAfter = timeZone.GetUtcOffset(local.AddDays(1));
-                var offset = offsetBefore < offsetAfter ? offsetBefore : offsetAfter;
-                var instant = new DateTimeOffset(local.Ticks - offset.Ticks, TimeSpan.Zero);
-                return TimeZoneInfo.ConvertTime(instant, timeZone);
+                return new DateTimeOffset(local, largerOffset);
             }
 
-            if (timeZone.IsAmbiguousTime(local))
+            if (IsOffsetOfLocalTime(timeZone, local, smallerOffset))
             {
-                // The first occurrence is before the clocks move back, so it has the larger offset.
-                return new DateTimeOffset(local, timeZone.GetAmbiguousTimeOffsets(local).Max());
+                return new DateTimeOffset(local, smallerOffset);
             }
 
-            return new DateTimeOffset(local, timeZone.GetUtcOffset(local));
+            // No offset maps back to the local time, so the clocks skipped it. Reading it with the offset in force
+            // before the gap moves it forward by the length of the gap.
+            var instant = new DateTimeOffset(local.Ticks - offsetBefore.Ticks, TimeSpan.Zero);
+            return TimeZoneInfo.ConvertTime(instant, timeZone);
         }
 
 #if NET
@@ -73,5 +81,29 @@ public static class TimeZoneInfoExtensions
             TimeOnly time)
             => timeZone.ToDateTimeOffset(date.ToDateTime(time));
 #endif
+    }
+
+    private static bool IsOffsetOfLocalTime(
+        TimeZoneInfo timeZone,
+        DateTime local,
+        TimeSpan offset)
+    {
+        var utcTicks = local.Ticks - offset.Ticks;
+        return utcTicks >= DateTime.MinValue.Ticks &&
+               utcTicks <= DateTime.MaxValue.Ticks &&
+               GetUtcOffsetAt(timeZone, utcTicks) == offset;
+    }
+
+    private static TimeSpan GetUtcOffsetAt(
+        TimeZoneInfo timeZone,
+        long utcTicks)
+    {
+        var clampedTicks = utcTicks < DateTime.MinValue.Ticks
+            ? DateTime.MinValue.Ticks
+            : utcTicks > DateTime.MaxValue.Ticks
+                ? DateTime.MaxValue.Ticks
+                : utcTicks;
+
+        return timeZone.GetUtcOffset(new DateTimeOffset(clampedTicks, TimeSpan.Zero));
     }
 }
