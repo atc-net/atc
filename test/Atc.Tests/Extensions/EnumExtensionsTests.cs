@@ -135,6 +135,22 @@ public class EnumExtensionsTests
     }
 
     [Fact]
+    public void MapTo_InfersTheTargetFromTheDefault()
+        => Assert.Equal(TestPetTypeA.Dog, TestPetTypeB.Dog.MapTo(TestPetTypeA.None));
+
+    [Fact]
+    public void MapTo_InfersTheTargetFromTheDefault_NoMatch_ReturnsDefault()
+        => Assert.Equal(TestPetTypeA.None, TestPetTypeB.Unknown.MapTo(TestPetTypeA.None));
+
+    [Fact]
+    public void MapTo_InfersTheTargetFromTheDefault_UndefinedSourceValue_ReturnsDefault()
+        => Assert.Equal(DayOfWeek.Saturday, ((TestPetTypeB)5).MapTo(DayOfWeek.Saturday));
+
+    [Fact]
+    public void MapTo_DefaultLiteral_ReturnsTheDefaultOfTheTarget()
+        => Assert.Equal(TestPetTypeA.None, TestPetTypeB.Unknown.MapTo<TestPetTypeA>(default));
+
+    [Fact]
     public void MapTo_UndefinedSourceValue_IsNotMatchedByNumber()
         => Assert.Equal(DayOfWeek.Sunday, ((TestPetTypeB)5).MapTo<DayOfWeek>(DayOfWeek.Sunday));
 
@@ -226,6 +242,25 @@ public class EnumExtensionsTests
     public void MapToOrSkip_Collection_NonEnumItem_Throws()
         => Assert.Throws<ArgumentException>(
             () => new object?[] { TestPetTypeB.Dog, null }.MapToOrSkip<TestPetTypeA>());
+
+    [Fact]
+    public void MapTo_IgnoresCaseByDefault()
+    {
+        Assert.Equal(TestPetTypeA.Cat, TestPetTypeUpperCase.CAT.MapTo<TestPetTypeA>());
+        Assert.Equal(TestPetTypeA.Cat, TestPetTypeUpperCase.CAT.MapTo(TestPetTypeA.None));
+    }
+
+    [Theory]
+    [InlineData(TestPetTypeA.Cat, true)]
+    [InlineData(TestPetTypeA.None, false)]
+    public void MapTo_IgnoreCase(
+        TestPetTypeA expected,
+        bool ignoreCase)
+        => Assert.Equal(expected, TestPetTypeUpperCase.CAT.MapTo(TestPetTypeA.None, ignoreCase));
+
+    [Fact]
+    public void MapTo_RespectsCase_ExactNameStillMatches()
+        => Assert.Equal(TestPetTypeA.Dog, TestPetTypeB.Dog.MapTo(TestPetTypeA.None, ignoreCase: false));
 
     [Theory]
     [InlineData("Display Red", TestColorType.Red)]

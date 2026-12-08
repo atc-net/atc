@@ -756,6 +756,14 @@ FileAttributes c = "ReadOnly, Hidden".ToEnumByNameOrDefault(FileAttributes.Norma
 FileAttributes d = "ReadOnly, 2".ToEnumByNameOrDefault(FileAttributes.Normal);            // Normal (every part must be a name)
 ```
 
+### Mapping between enums with `MapTo()`
+
+```csharp
+ApiPetType a = PetType.Dog.MapTo(ApiPetType.Unknown);   // ApiPetType.Dog: the target type comes from the default
+ApiPetType b = PetType.Bird.MapTo(ApiPetType.Unknown);  // ApiPetType.Unknown (no member named Bird)
+ApiPetType c = PetType.Bird.MapTo<ApiPetType>();        // throws InvalidOperationException
+```
+
 ### Guarding `MapTo()` with `EnumHelper.GetNameDifferences<TSource, TTarget>()`
 
 `MapTo` maps enums by name, so a value added to one enum and not the other only fails at run time.
