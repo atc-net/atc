@@ -759,6 +759,15 @@ FileAttributes e = "ReadOnly, Hidden".ToEnumByNameOrDefault(FileAttributes.Norma
 FileAttributes f = "ReadOnly, 2".ToEnumByNameOrDefault(FileAttributes.Normal);           // Normal (every part must be a name)
 ```
 
+Use `TryParseEnumByName<T>()` when you must know whether the string was a name, for example to validate input where
+every member, including the default, is a valid choice:
+
+```csharp
+bool g = " monday ".TryParseEnumByName<DayOfWeek>(out var day);                // true, DayOfWeek.Monday
+bool h = "monday".TryParseEnumByName<DayOfWeek>(ignoreCase: false, out _);     // false
+bool i = "3".TryParseEnumByName<DayOfWeek>(out _);                             // false (names only)
+```
+
 ### Mapping between enums with `MapTo()`
 
 ```csharp

@@ -2281,37 +2281,52 @@ public static class StringExtensions
             TEnum defaultValue = default,
             bool ignoreCase = true)
             where TEnum : struct, Enum
-        {
-            var text = value.TrimToNull();
-            if (text is null)
-            {
-                return defaultValue;
-            }
-
-            var parts = text.Split(',');
-            if (parts.Length > 1 &&
-                !typeof(TEnum).IsDefined(typeof(FlagsAttribute), inherit: false))
-            {
-                return defaultValue;
-            }
-
-            var names = Enum.GetNames(typeof(TEnum));
-
-            for (var i = 0; i < parts.Length; i++)
-            {
-                var name = FindEnumName(names, parts[i].Trim(), ignoreCase);
-                if (name is null)
-                {
-                    return defaultValue;
-                }
-
-                parts[i] = name;
-            }
-
-            return Enum.TryParse<TEnum>(string.Join(",", parts), ignoreCase: false, out var parsed)
-                ? parsed
+            => TryParseEnumByNameCore(value, ignoreCase, out TEnum result)
+                ? result
                 : defaultValue;
-        }
+
+        /// <summary>
+        /// Tries to convert the string to the enum value with that name, accepting names only.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// It follows the rules of <see cref="ToEnumByNameOrDefault{TEnum}(string, TEnum, bool)"/>, ignoring case, but
+        /// tells a string that is not a name apart from one that names the default member. Use it to validate input
+        /// where every member is a valid choice, or for an enum with no <c>Unknown</c> member to fall back to.
+        /// </para>
+        /// <para>
+        /// A number such as "3", a <see langword="null"/> or blank string, and a comma-separated list for an enum
+        /// without <see cref="FlagsAttribute"/> give <see langword="false"/>. Use
+        /// <see cref="TryParseEnumByName{TEnum}(string, bool, out TEnum)"/> with <c>ignoreCase: false</c> to require an
+        /// exact match.
+        /// </para>
+        /// </remarks>
+        /// <typeparam name="TEnum">The enum type.</typeparam>
+        /// <param name="result">When this method returns <see langword="true"/>, the enum value with that name; otherwise, the default value of <typeparamref name="TEnum"/>.</param>
+        /// <returns><see langword="true"/> if <paramref name="value"/> is a name of <typeparamref name="TEnum"/>; otherwise, <see langword="false"/>.</returns>
+        public bool TryParseEnumByName<TEnum>(out TEnum result)
+            where TEnum : struct, Enum
+            => TryParseEnumByNameCore(value, ignoreCase: true, out result);
+
+        /// <summary>
+        /// Tries to convert the string to the enum value with that name, accepting names only and comparing case as
+        /// <paramref name="ignoreCase"/> says.
+        /// </summary>
+        /// <remarks>
+        /// It follows the rules of <see cref="ToEnumByNameOrDefault{TEnum}(string, TEnum, bool)"/>, but tells a string
+        /// that is not a name apart from one that names the default member. A number such as "3", a
+        /// <see langword="null"/> or blank string, and a comma-separated list for an enum without
+        /// <see cref="FlagsAttribute"/> give <see langword="false"/>.
+        /// </remarks>
+        /// <typeparam name="TEnum">The enum type.</typeparam>
+        /// <param name="ignoreCase">if set to <see langword="true" />, the name is matched case-insensitively; set it to <see langword="false" /> to require an exact match.</param>
+        /// <param name="result">When this method returns <see langword="true"/>, the enum value with that name; otherwise, the default value of <typeparamref name="TEnum"/>.</param>
+        /// <returns><see langword="true"/> if <paramref name="value"/> is a name of <typeparamref name="TEnum"/>; otherwise, <see langword="false"/>.</returns>
+        public bool TryParseEnumByName<TEnum>(
+            bool ignoreCase,
+            out TEnum result)
+            where TEnum : struct, Enum
+            => TryParseEnumByNameCore(value, ignoreCase, out result);
 
         /// <summary>
         /// Removes all leading and trailing white-space characters, and returns <see langword="null"/>
@@ -2581,6 +2596,46 @@ public static class StringExtensions
         }
     }
 #endif
+
+    /// <summary>
+    /// The name-only parsing shared by <c>ToEnumByNameOrDefault</c> and <c>TryParseEnumByName</c>.
+    /// </summary>
+    private static bool TryParseEnumByNameCore<TEnum>(
+        string? value,
+        bool ignoreCase,
+        out TEnum result)
+        where TEnum : struct, Enum
+    {
+        result = default;
+
+        var text = value.TrimToNull();
+        if (text is null)
+        {
+            return false;
+        }
+
+        var parts = text.Split(',');
+        if (parts.Length > 1 &&
+            !typeof(TEnum).IsDefined(typeof(FlagsAttribute), inherit: false))
+        {
+            return false;
+        }
+
+        var names = Enum.GetNames(typeof(TEnum));
+
+        for (var i = 0; i < parts.Length; i++)
+        {
+            var name = FindEnumName(names, parts[i].Trim(), ignoreCase);
+            if (name is null)
+            {
+                return false;
+            }
+
+            parts[i] = name;
+        }
+
+        return Enum.TryParse(string.Join(",", parts), ignoreCase: false, out result);
+    }
 
     /// <summary>
     /// Finds the enum name that <paramref name="candidate"/> equals. An exact match wins over a case-insensitive one,

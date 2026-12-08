@@ -22,6 +22,11 @@ public static class EnumHelper
     /// <summary>
     /// Gets the enum value.
     /// </summary>
+    /// <remarks>
+    /// Like <see cref="Enum.Parse(Type, string, bool)"/>, it accepts a name or a defined numeric value, so "3" gives
+    /// the member with the value 3. To accept names only, use <c>ToEnumByNameOrDefault</c> or
+    /// <c>TryParseEnumByName</c> on the string.
+    /// </remarks>
     /// <typeparam name="T">The type.</typeparam>
     /// <param name="value">The value.</param>
     /// <param name="ignoreCase">if set to <see langword="true" /> [ignore case].</param>
