@@ -24,6 +24,27 @@ public class CodeComplianceTestHelperTests
     }
 
     [Fact]
+    public void CollectExportedMethodsWithMissingTestsFromAssembly_AbstractSyntaxTree_RecognizesExtensionCallsWithOutArguments()
+    {
+        // Arrange: scan only the sample extensions; their tests live in ComplianceSampleVectorExtensionsTests
+        var assembly = typeof(ComplianceSampleVectorExtensions).Assembly;
+        var excludeTypes = assembly
+            .GetExportedTypes()
+            .Where(x => !x.Equals(typeof(ComplianceSampleVectorExtensions)))
+            .ToList();
+
+        // Act
+        var actual = CodeComplianceTestHelper.CollectExportedMethodsWithMissingTestsFromAssembly(
+            DecompilerType.AbstractSyntaxTree,
+            assembly,
+            assembly,
+            excludeTypes);
+
+        // Assert
+        Assert.Empty(actual.Select(x => x.ToString()));
+    }
+
+    [Fact]
     public void CollectExportedMethodsWithMissingTestsFromAssembly_AbstractSyntaxTree_CanRunInParallel()
     {
         // Arrange: the decompiler for an assembly is cached and shared, so parallel scans must not interfere

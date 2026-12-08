@@ -71,8 +71,11 @@ internal static class ParametersNamingMatchHelper
             return true;
         }
 
+        // Leave out the 'out' arguments, as the 'out' parameters are left out above, so a call such as
+        // value.TryMap(ignoreCase, out var result) lines up 'ignoreCase' with its parameter
         var filteredAstParameters = astNodeForTestMethodAndParameters
             .Item2
+            .Where(x => !IsOutArgument(x))
             .TakeLast(filteredParameters.Length)
             .ToList();
 
@@ -367,6 +370,10 @@ internal static class ParametersNamingMatchHelper
                (string.Equals(createdTypeName, parameter.ParameterType.Name, StringComparison.Ordinal) ||
                 createdTypeName.EndsWith("." + parameter.ParameterType.Name, StringComparison.Ordinal));
     }
+
+    private static bool IsOutArgument(AstNode astNode)
+        => astNode is OutVarDeclarationExpression ||
+           astNode is DirectionExpression { FieldDirection: FieldDirection.Out };
 
     private static bool ParameterCheckForDirectionExpression(
         ParameterInfo parameter,
