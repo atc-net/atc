@@ -1,5 +1,5 @@
 {
-  "src/Atc": "4.5.0",
+  "src/Atc": "4.6.0",
   "src/Atc.CodeAnalysis.CSharp": "4.1.1",
   "src/Atc.CodeDocumentation": "4.1.1",
   "src/Atc.Console.Spectre": "4.1.0",
@@ -10,5 +10,5 @@
   "src/Atc.Rest.Extended": "4.0.0",
   "src/Atc.Rest.FluentAssertions": "4.0.0",
   "src/Atc.Rest.HealthChecks": "4.1.0",
-  "src/Atc.XUnit": "4.0.2"
+  "src/Atc.XUnit": "4.0.3"
 }

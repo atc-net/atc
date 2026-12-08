@@ -1,5 +1,24 @@
 # Changelog
 
+## [4.6.0](https://github.com/atc-net/atc/compare/Atc@v4.5.0...Atc@v4.6.0) (2026-12-08)
+
+
+### New features
+
+* **atc:** add EnumHelper.GetWireValueDifferences ([d87a909](https://github.com/atc-net/atc/commit/d87a909a6e33ac421e224eedca928d493376ba24))
+* **atc:** add string.ToEnumByWireValueOrDefault and TryParseEnumByWireValue ([7bc3f60](https://github.com/atc-net/atc/commit/7bc3f60dbff6731772835dca983c4175df9440a2))
+* **atc:** add string.TryParseEnumByName that tells a non-name apart from the default member ([5b33a59](https://github.com/atc-net/atc/commit/5b33a59ecc4ee9a4ae6af94f448a417e0eb0f695))
+* **atc:** compare a list of values with an enum in EnumHelper.GetNameDifferences ([2af5e4f](https://github.com/atc-net/atc/commit/2af5e4fa15067ca5b1e29ffbcc0fa0b6d3c478fa))
+* **atc:** ignore case in Enum&lt;T&gt;.TryGetEnumValue for an enum value, as MapTo does ([ffa290f](https://github.com/atc-net/atc/commit/ffa290fb61a92b4730c10db8571b00a1b94cea76))
+* **atc:** infer the target type of MapTo from its default value ([6433812](https://github.com/atc-net/atc/commit/643381291d0933d8b9cc51a16752cb19a7638885))
+* **atc:** let every enum name helper require an exact match with ignoreCase: false ([0e4b0a5](https://github.com/atc-net/atc/commit/0e4b0a5687242fe10638f899b1ccad786b9ec294))
+
+
+### Bug fixes
+
+* **atc:** resolve enum names that differ only in case the same way in every name helper ([18cc2e9](https://github.com/atc-net/atc/commit/18cc2e98edb7b054b59d10940177c2b6d7aeadd9))
+* **atc:** stop Enum&lt;T&gt;.TryGetEnumValue matching undefined enum values by their number ([a541776](https://github.com/atc-net/atc/commit/a54177603477e3fc4093ec836104f1565e1baecc))
+
 ## [4.5.0](https://github.com/atc-net/atc/compare/Atc@v4.4.0...Atc@v4.5.0) (2026-12-08)
 
 

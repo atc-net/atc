@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.3](https://github.com/atc-net/atc/compare/Atc.XUnit@v4.0.2...Atc.XUnit@v4.0.3) (2026-12-08)
+
+
+### Bug fixes
+
+* **atc-xunit:** recognize extension calls with an out argument before other arguments ([24d7164](https://github.com/atc-net/atc/commit/24d7164da6d95b453b4e8dfa17a87f64957057ce))
+
 ## [4.0.2](https://github.com/atc-net/atc/compare/Atc.XUnit@v4.0.1...Atc.XUnit@v4.0.2) (2026-12-03)
 
 
