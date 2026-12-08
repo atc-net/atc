@@ -2327,7 +2327,21 @@ Extension methods for enumerations.
 >
 ><b>Returns:</b> The matched target enum value, or `defaultValue`.
 >
-><b>Remarks:</b> A value that isn't defined in its own enum, such as `(PetType)99`, has no name, so it has no match, even when `TTarget` has a member with that number.
+><b>Remarks:</b> A value that isn't defined in its own enum, such as `(PetType)99`, has no name, so it has no match, even when `TTarget` has a member with that number.<br>When target names differ only in case, such as `Ok` and `OK`, the name written exactly wins, and a name that matches both only when case is ignored, such as `ok`, has no match. The same holds for every `MapTo` and `TryMapTo` overload.<br>To require an exact match, pass `ignoreCase: false` to `System.EnumExtensions.MapTo``1(System.Enum,``0,System.Boolean)` or `System.EnumExtensions.TryMapTo``1(System.Enum,System.Boolean,``0@)`.
+#### MapTo
+>```csharp
+>TTarget MapTo(this Enum source, TTarget defaultValue, bool ignoreCase = True)
+>```
+><b>Summary:</b> Maps the current enum value to a target enum type by matching the name, or returns `defaultValue` if no matching name is found.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The source enum value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`defaultValue`&nbsp;&nbsp;-&nbsp;&nbsp;The value to return when no matching name is found.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCase`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  (the default), names that differ only in case match; set it to  to require an exact match.<br />
+>
+><b>Returns:</b> The matched target enum value, or `defaultValue`.
+>
+><b>Remarks:</b> The target type is inferred from `defaultValue`, so `status.MapTo(ApiStatus.Unknown)` needs no type argument. Use `System.EnumExtensions.MapTo``1(System.Enum,System.Nullable{``0})` without a default to throw on a mismatch instead.<br>A value that isn't defined in its own enum, such as `(PetType)99`, has no name, so it has no match, even when `TTarget` has a member with that number. A <see langword="default" /> literal, as in `MapTo&lt;ApiStatus&gt;(default)`, is `default(ApiStatus)` here, not a missing default.
 #### MapTo
 >```csharp
 >List<TTarget> MapTo(this IEnumerable source, IEnumerable<TTarget> excluded = null)
@@ -2345,7 +2359,24 @@ Extension methods for enumerations.
 >
 ><b>Returns:</b> A new list with the mapped values, in source order.
 >
-><b>Remarks:</b> The collection is non-generic so callers give only `TTarget` (`values.MapTo&lt;ApiRoleType&gt;()`); every item must be an enum value. Duplicates in the source are kept. The result is built when the method is called, so a value with no match throws here and not when the result is enumerated. Exclusion applies only to values that map: a value with no match still throws, even when `excluded` is given. A value that isn't defined in its own enum has no name, so it has no match and throws.
+><b>Remarks:</b> The collection is non-generic so callers give only `TTarget` (`values.MapTo&lt;ApiRoleType&gt;()`); every item must be an enum value. Duplicates in the source are kept. The result is built when the method is called, so a value with no match throws here and not when the result is enumerated. Exclusion applies only to values that map: a value with no match still throws, even when `excluded` is given. A value that isn't defined in its own enum has no name, so it has no match and throws. To require an exact match, use `System.EnumExtensions.MapTo``1(System.Collections.IEnumerable,System.Boolean,System.Collections.Generic.IEnumerable{``0})`.
+#### MapTo
+>```csharp
+>List<TTarget> MapTo(this IEnumerable source, bool ignoreCase, IEnumerable<TTarget> excluded = null)
+>```
+><b>Summary:</b> Maps each enum value in the collection to the target enum type by name, comparing case as `ignoreCase` says, in source order.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of enum values to map.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCase`&nbsp;&nbsp;-&nbsp;&nbsp;if set to , names that differ only in case match; set it to  to require an exact match.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excluded`&nbsp;&nbsp;-&nbsp;&nbsp;
+            Target values to leave out of the result, such as Unknown or None.
+             or empty leaves nothing out.
+            <br />
+>
+><b>Returns:</b> A new list with the mapped values, in source order.
+>
+><b>Remarks:</b> Every item must be an enum value. Duplicates in the source are kept. The result is built when the method is called, so a value with no match throws here and not when the result is enumerated, even when `excluded` is given. A value that isn't defined in its own enum has no name, so it has no match and throws.
 #### MapToOrSkip
 >```csharp
 >List<TTarget> MapToOrSkip(this IEnumerable source, IEnumerable<TTarget> excluded = null)
@@ -2361,7 +2392,24 @@ Extension methods for enumerations.
 >
 ><b>Returns:</b> A new list with the values that matched, in source order.
 >
-><b>Remarks:</b> The collection is non-generic so callers give only `TTarget` (`values.MapToOrSkip&lt;ApiRoleType&gt;()`); every item must be an enum value. Duplicates in the source are kept. This method never throws for a value with no match. A value that isn't defined in its own enum has no name, so it has no match and is left out.
+><b>Remarks:</b> The collection is non-generic so callers give only `TTarget` (`values.MapToOrSkip&lt;ApiRoleType&gt;()`); every item must be an enum value. Duplicates in the source are kept. This method never throws for a value with no match. A value that isn't defined in its own enum has no name, so it has no match and is left out. To require an exact match, use `System.EnumExtensions.MapToOrSkip``1(System.Collections.IEnumerable,System.Boolean,System.Collections.Generic.IEnumerable{``0})`.
+#### MapToOrSkip
+>```csharp
+>List<TTarget> MapToOrSkip(this IEnumerable source, bool ignoreCase, IEnumerable<TTarget> excluded = null)
+>```
+><b>Summary:</b> Maps each enum value in the collection to the target enum type by name, comparing case as `ignoreCase` says, in source order, and leaves out values with no matching name.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The collection of enum values to map.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCase`&nbsp;&nbsp;-&nbsp;&nbsp;if set to , names that differ only in case match; set it to  to require an exact match.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`excluded`&nbsp;&nbsp;-&nbsp;&nbsp;
+            Target values to leave out of the result, such as Unknown or None.
+             or empty leaves nothing out.
+            <br />
+>
+><b>Returns:</b> A new list with the values that matched, in source order.
+>
+><b>Remarks:</b> Every item must be an enum value. Duplicates in the source are kept. This method never throws for a value with no match. A value that isn't defined in its own enum has no name, so it has no match and is left out.
 #### ToStringLowerCase
 >```csharp
 >string ToStringLowerCase(this Enum enumeration)
@@ -2386,6 +2434,22 @@ Extension methods for enumerations.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The source enum value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`result`&nbsp;&nbsp;-&nbsp;&nbsp;
+            When this method returns , the matched target value; otherwise, the default value of .
+            <br />
+>
+><b>Returns:</b> <see langword="true" /> if a matching named value was found in `TTarget`; otherwise, <see langword="false" />.
+>
+><b>Remarks:</b> A value that isn't defined in its own enum, such as `(PetType)99`, has no name, so it has no match, even when `TTarget` has a member with that number. To require an exact match, use `System.EnumExtensions.TryMapTo``1(System.Enum,System.Boolean,``0@)`.
+#### TryMapTo
+>```csharp
+>bool TryMapTo(this Enum source, bool ignoreCase, out TTarget result)
+>```
+><b>Summary:</b> Tries to map the current enum value to a target enum type by matching the name, comparing case as `ignoreCase` says. It never throws — it returns <see langword="false" /> when no match is found.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`source`&nbsp;&nbsp;-&nbsp;&nbsp;The source enum value.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCase`&nbsp;&nbsp;-&nbsp;&nbsp;if set to , names that differ only in case match; set it to  to require an exact match.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`result`&nbsp;&nbsp;-&nbsp;&nbsp;
             When this method returns , the matched target value; otherwise, the default value of .
             <br />
@@ -3561,11 +3625,25 @@ Extensions for the string class.
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`defaultValue`&nbsp;&nbsp;-&nbsp;&nbsp;The value to return when  is not a name of .<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCase`&nbsp;&nbsp;-&nbsp;&nbsp;if set to , the name is matched case-insensitively.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCase`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  (the default), the name is matched case-insensitively; set it to  to require an exact match.<br />
 >
 ><b>Returns:</b> The enum value with that name, or `defaultValue`.
 >
-><b>Remarks:</b> Use it to map a name from another system, such as a string value from an API, onto your own enum. Unlike `System.StringExtensions.ToEnumOrDefault``1(System.String,``0,System.Boolean)`, a number such as "3" gives `defaultValue` even when it is a defined value, so the result never depends on the order or the numeric values of the enum members.<br>The trimmed string must equal one of the names of `TEnum`, compared with `System.StringComparison.Ordinal`, or `System.StringComparison.OrdinalIgnoreCase` when `ignoreCase` is set. For a `System.FlagsAttribute` enum, a comma-separated combination such as "Read, Write" is accepted when every part is a name; for any other enum, a comma-separated list gives `defaultValue`.
+><b>Remarks:</b> Use it to map a name from another system, such as a string value from an API, onto your own enum. Unlike `System.StringExtensions.ToEnumOrDefault``1(System.String,``0,System.Boolean)`, a number such as "3" gives `defaultValue` even when it is a defined value, so the result never depends on the order or the numeric values of the enum members.<br>The trimmed string must equal one of the names of `TEnum`, compared with `System.StringComparison.Ordinal`, or `System.StringComparison.OrdinalIgnoreCase` when `ignoreCase` is set, as it is by default: an API often writes `online` for a member named `Online`. Pass <see langword="false" /> to require an exact match. For a `System.FlagsAttribute` enum, a comma-separated combination such as "Read, Write" is accepted when every part is a name; for any other enum, a comma-separated list gives `defaultValue`.<br>When names differ only in case, such as `Ok` and `OK`, the name written exactly wins, and a name that matches both only when case is ignored, such as "ok", gives `defaultValue` instead of picking one of them.
+#### ToEnumByWireValueOrDefault
+>```csharp
+>TEnum ToEnumByWireValueOrDefault(this string value, TEnum defaultValue = null, bool ignoreCase = True)
+>```
+><b>Summary:</b> Converts the string to the enum value with that value on the wire, as set by `System.Text.Json.Serialization.JsonStringEnumMemberNameAttribute` or `System.Runtime.Serialization.EnumMemberAttribute`, or returns `defaultValue` when the string is <see langword="null" />, blank or no such value.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`defaultValue`&nbsp;&nbsp;-&nbsp;&nbsp;The value to return when  is not a value of  on the wire.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCase`&nbsp;&nbsp;-&nbsp;&nbsp;if set to  (the default), the value is matched case-insensitively; set it to  to require an exact match.<br />
+>
+><b>Returns:</b> The enum value with that value on the wire, or `defaultValue`.
+>
+><b>Remarks:</b> Use it to map a value from an API, such as "in-maintenance", onto a member that carries it, such as `[EnumMember(Value = "in-maintenance")] InMaintenance`. It accepts the names Atc's `Atc.Serialization.JsonConverters.StringEnumMemberJsonConverter`1` reads: the `System.Text.Json.Serialization.JsonStringEnumMemberNameAttribute` name, else the `System.Runtime.Serialization.EnumMemberAttribute` value, and also the member name, so it suits a member without an attribute too.<br>The string is trimmed and matched case-insensitively unless `ignoreCase` is <see langword="false" />. An exact match wins, and a string that matches members with different values only when case is ignored, such as "ACTIVE" for "active" and "Active", gives `defaultValue`. A value on the wire written exactly also wins over another member's name. A number gives `defaultValue` unless it is a member's value on the wire, such as `[EnumMember(Value = "3")]`. Unlike `System.StringExtensions.ToEnumByNameOrDefault``1(System.String,``0,System.Boolean)`, a comma-separated list is never split, also not for a `System.FlagsAttribute` enum, because a value on the wire may contain a comma.
 #### ToEnumOrDefault
 >```csharp
 >TEnum ToEnumOrDefault(this string value, TEnum defaultValue = null, bool ignoreCase = True)
@@ -3732,6 +3810,60 @@ Extensions for the string class.
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`dateTime`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the  object if parsing succeeded; otherwise, the default value.<br />
 >
 ><b>Returns:</b> <see langword="true" /> if the string was successfully parsed; otherwise, <see langword="false" />.
+#### TryParseEnumByName
+>```csharp
+>bool TryParseEnumByName(this string value, out TEnum result)
+>```
+><b>Summary:</b> Tries to convert the string to the enum value with that name, accepting names only.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`result`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns , the enum value with that name; otherwise, the default value of .<br />
+>
+><b>Returns:</b> <see langword="true" /> if `value` is a name of `TEnum`; otherwise, <see langword="false" />.
+>
+><b>Remarks:</b> It follows the rules of `System.StringExtensions.ToEnumByNameOrDefault``1(System.String,``0,System.Boolean)`, ignoring case, but tells a string that is not a name apart from one that names the default member. Use it to validate input where every member is a valid choice, or for an enum with no `Unknown` member to fall back to.<br>A number such as "3", a <see langword="null" /> or blank string, and a comma-separated list for an enum without `System.FlagsAttribute` give <see langword="false" />. Use `System.StringExtensions.TryParseEnumByName``1(System.String,System.Boolean,``0@)` with `ignoreCase: false` to require an exact match.
+#### TryParseEnumByName
+>```csharp
+>bool TryParseEnumByName(this string value, bool ignoreCase, out TEnum result)
+>```
+><b>Summary:</b> Tries to convert the string to the enum value with that name, accepting names only and comparing case as `ignoreCase` says.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCase`&nbsp;&nbsp;-&nbsp;&nbsp;if set to , the name is matched case-insensitively; set it to  to require an exact match.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`result`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns , the enum value with that name; otherwise, the default value of .<br />
+>
+><b>Returns:</b> <see langword="true" /> if `value` is a name of `TEnum`; otherwise, <see langword="false" />.
+>
+><b>Remarks:</b> It follows the rules of `System.StringExtensions.ToEnumByNameOrDefault``1(System.String,``0,System.Boolean)`, but tells a string that is not a name apart from one that names the default member. A number such as "3", a <see langword="null" /> or blank string, and a comma-separated list for an enum without `System.FlagsAttribute` give <see langword="false" />.
+#### TryParseEnumByWireValue
+>```csharp
+>bool TryParseEnumByWireValue(this string value, out TEnum result)
+>```
+><b>Summary:</b> Tries to convert the string to the enum value with that value on the wire, as set by `System.Text.Json.Serialization.JsonStringEnumMemberNameAttribute` or `System.Runtime.Serialization.EnumMemberAttribute`.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`result`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns , the enum value with that value on the wire; otherwise, the default value of .<br />
+>
+><b>Returns:</b> <see langword="true" /> if `value` is a value of `TEnum` on the wire; otherwise, <see langword="false" />.
+>
+><b>Remarks:</b> It follows the rules of `System.StringExtensions.ToEnumByWireValueOrDefault``1(System.String,``0,System.Boolean)`, ignoring case, but tells a string that is no value on the wire apart from one that is the default member's. Use `System.StringExtensions.TryParseEnumByWireValue``1(System.String,System.Boolean,``0@)` with `ignoreCase: false` to require an exact match.
+#### TryParseEnumByWireValue
+>```csharp
+>bool TryParseEnumByWireValue(this string value, bool ignoreCase, out TEnum result)
+>```
+><b>Summary:</b> Tries to convert the string to the enum value with that value on the wire, as set by `System.Text.Json.Serialization.JsonStringEnumMemberNameAttribute` or `System.Runtime.Serialization.EnumMemberAttribute`, comparing case as `ignoreCase` says.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The string to search within.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCase`&nbsp;&nbsp;-&nbsp;&nbsp;if set to , the value is matched case-insensitively; set it to  to require an exact match.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`result`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns , the enum value with that value on the wire; otherwise, the default value of .<br />
+>
+><b>Returns:</b> <see langword="true" /> if `value` is a value of `TEnum` on the wire; otherwise, <see langword="false" />.
+>
+><b>Remarks:</b> It follows the rules of `System.StringExtensions.ToEnumByWireValueOrDefault``1(System.String,``0,System.Boolean)`, but tells a string that is no value on the wire apart from one that is the default member's.
 #### TryParseKeyValue
 >```csharp
 >bool TryParseKeyValue(this string value, char separator, out string key, out string itemValue, bool allowEmptyValue = False)
