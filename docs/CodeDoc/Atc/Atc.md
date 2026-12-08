@@ -663,25 +663,45 @@ Extension methods for enums.
 >```csharp
 >bool TryGetEnumValue(Enum value, out T returnedValue)
 >```
-><b>Summary:</b> Converts the string representation of the name or numeric value of one or more enumerated constants to an equivalent enumerated object.
+><b>Summary:</b> Converts a value of another enum type to the value of `T` with the same name.
 >
 ><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;A string containing the name or value to convert.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`returnedValue`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the enum value, if the conversion succeeded, or default enum if the conversion failed.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The enum value to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`returnedValue`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the enum value with the same name, if the conversion succeeded, or default enum if the conversion failed.<br />
 >
-><b>Returns:</b> If parsed successfully and defined as a valid enum value, the enum value is returned. Otherwise the default value is returned.
+><b>Returns:</b> <see langword="true" /> if `T` has a member with the name of `value`; otherwise, <see langword="false" />, also for <see langword="null" />.
+>
+><b>Remarks:</b> Names are compared case-insensitively, as `MapTo` compares them; use `Atc.Enum`1.TryGetEnumValue(System.Enum,System.Boolean,`0@)` with `ignoreCase: false` to require an exact match. When names of `T` differ only in case, such as `Ok` and `OK`, the name written exactly wins, and a name that matches both only when case is ignored, such as `ok`, has no match. A value that isn't defined in its own enum, such as `(PetType)99`, has no name, so it has no match, even when `T` has a member with that number.
 >
 ><b>Code usage:</b>
 >```csharp
->bool isParsed = Enum<DayOfWeek>.TryGetEnumValue(value, out var dayOfWeek);
+>bool isConverted = Enum<DayOfWeek>.TryGetEnumValue(value, out var dayOfWeek);
 >```
 >
 ><b>Code example:</b>
 >```csharp
->DayOfWeek expectedOut;
->bool isParsed = Enum<DayOfWeek>.TryGetEnumValue("Monday", out var dayOfWeek);
->Assert.True(isParsed);
->Assert.Equal(expectedOut, dayOfWeek);
+>bool isConverted = Enum<ApiPetType>.TryGetEnumValue(PetType.Dog, out var apiPetType);
+>Assert.True(isConverted);
+>Assert.Equal(ApiPetType.Dog, apiPetType);
+>```
+#### TryGetEnumValue
+>```csharp
+>bool TryGetEnumValue(Enum value, bool ignoreCase, out T returnedValue)
+>```
+><b>Summary:</b> Converts a value of another enum type to the value of `T` with the same name.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`value`&nbsp;&nbsp;-&nbsp;&nbsp;The enum value to convert.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ignoreCase`&nbsp;&nbsp;-&nbsp;&nbsp;if set to , names that differ only in case match; set it to  to require an exact match.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`returnedValue`&nbsp;&nbsp;-&nbsp;&nbsp;When this method returns, contains the enum value with the same name, if the conversion succeeded, or default enum if the conversion failed.<br />
+>
+><b>Returns:</b> <see langword="true" /> if `T` has a member with the name of `value`; otherwise, <see langword="false" />, also for <see langword="null" />.
+>
+><b>Remarks:</b> A value that isn't defined in its own enum, such as `(PetType)99`, has no name, so it has no match, even when `T` has a member with that number.
+>
+><b>Code usage:</b>
+>```csharp
+>bool isConverted = Enum<DayOfWeek>.TryGetEnumValue(value, ignoreCase: false, out var dayOfWeek);
 >```
 #### TryParse
 >```csharp
