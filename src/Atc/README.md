@@ -476,6 +476,19 @@ GlobHelper.IsMatch("src/a/b/Program.cs", "src/**/*.cs");     // true
 GlobHelper.IsMatchAny("/pets/1", new[] { "/pets/*", "/users" }); // true
 ```
 
+### Returning an exit code with `ConsoleExitStatusCodes`
+
+```csharp
+// 0 and 1 mean the same on Windows, Linux and macOS. Keep any other code from 2 to 125:
+// Linux and macOS pass only the low 8 bits, so -1 arrives as 255, and 256 as 0, which reads as success.
+return succeeded
+    ? ConsoleExitStatusCodes.Success
+    : ConsoleExitStatusCodes.Failure;
+```
+
+For a CLI built on Spectre.Console.Cli, see the
+[exit codes of Atc.Console.Spectre](https://github.com/atc-net/atc/blob/main/src/Atc.Console.Spectre/README.md#exit-codes).
+
 ### Running a tool with `ProcessHelper`
 
 ```csharp
