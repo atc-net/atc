@@ -2,7 +2,7 @@
   "src/Atc": "4.6.0",
   "src/Atc.CodeAnalysis.CSharp": "4.1.1",
   "src/Atc.CodeDocumentation": "4.1.1",
-  "src/Atc.Console.Spectre": "4.1.0",
+  "src/Atc.Console.Spectre": "4.1.1",
   "src/Atc.DotNet": "4.1.0",
   "src/Atc.OpenApi": "4.0.1",
   "src/Atc.Rest": "4.1.1",
