@@ -123,6 +123,36 @@ public sealed class CommandAppFactoryTests : IDisposable
         testConsole.Output.TrimEnd().Should().Be("Error: --tenant-id is not set.");
     }
 
+    [Fact]
+    public void Create_OnWindows_NamesTheApplicationAfterTheExe()
+    {
+        Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows runs a tool as an .exe.");
+
+        // Arrange
+        var app = CommandAppFactory.Create(new ServiceCollection());
+
+        // Act
+        var applicationName = GetApplicationName(app);
+
+        // Assert
+        applicationName.Should().Be(Assembly.GetEntryAssembly()!.GetName().Name + ".exe");
+    }
+
+    [Fact]
+    public void Create_OnLinuxOrMacOS_NamesTheApplicationWithoutExe()
+    {
+        Assert.SkipWhen(OperatingSystem.IsWindows(), "Only Windows runs a tool as an .exe.");
+
+        // Arrange
+        var app = CommandAppFactory.Create(new ServiceCollection());
+
+        // Act
+        var applicationName = GetApplicationName(app);
+
+        // Assert
+        applicationName.Should().Be(Assembly.GetEntryAssembly()!.GetName().Name);
+    }
+
     private static void Configure(
         CommandApp app,
         IAnsiConsole console)
@@ -133,6 +163,13 @@ public sealed class CommandAppFactoryTests : IDisposable
             config.AddCommand<CancelCommand>("cancel");
             config.AddCommand<TimeoutCommand>("timeout");
         });
+
+    private static string? GetApplicationName(CommandApp app)
+    {
+        string? applicationName = null;
+        app.Configure(config => applicationName = config.Settings.ApplicationName);
+        return applicationName;
+    }
 
     [SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes", Justification = "Created by Spectre.Console.Cli.")]
     private sealed class FailCommand : Command

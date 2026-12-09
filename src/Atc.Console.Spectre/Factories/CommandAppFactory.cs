@@ -5,7 +5,11 @@ namespace Atc.Console.Spectre.Factories;
 /// </summary>
 /// <remarks>
 /// <para>
-/// An application from this factory reports a parse error, a validation error or an unhandled exception as a single red line and exits with
+/// An application from this factory names itself in the help after the entry assembly, with <c>.exe</c> on Windows
+/// only, as a tool is started there.
+/// </para>
+/// <para>
+/// It reports a parse error, a validation error or an unhandled exception as a single red line and exits with
 /// <see cref="ConsoleExitStatusCodes.Failure"/> (1), the same code on every platform, where Spectre.Console.Cli
 /// exits with -1; see <see cref="CommandAppHelper.UseSingleLineExceptionHandler(ICommandApp)"/>.
 /// A handler of your own, set with <c>config.SetExceptionHandler</c>, replaces it.
@@ -38,7 +42,7 @@ public static class CommandAppFactory
         var commandApp = new CommandApp(registrar);
         commandApp.Configure(config =>
         {
-            config.SetApplicationName(GetAppNameExe());
+            config.SetApplicationName(GetApplicationName());
         });
 
         CommandAppHelper.UseSingleLineExceptionHandler(commandApp);
@@ -63,7 +67,7 @@ public static class CommandAppFactory
         var commandApp = new CommandApp<T>(registrar);
         commandApp.Configure(config =>
         {
-            config.SetApplicationName(GetAppNameExe());
+            config.SetApplicationName(GetApplicationName());
         });
 
         CommandAppHelper.UseSingleLineExceptionHandler(commandApp);
@@ -77,13 +81,16 @@ public static class CommandAppFactory
         System.Console.OutputEncoding = encoding;
     }
 
-    private static string GetAppNameExe()
+    private static string GetApplicationName()
     {
         var appName = Assembly
             .GetEntryAssembly()!
             .GetName()
-            .Name;
+            .Name!;
 
-        return $"{appName}.exe";
+        // A tool runs as name.exe on Windows only; on Linux and macOS the command has no extension
+        return OperatingSystem.IsWindows()
+            ? $"{appName}.exe"
+            : appName;
     }
 }
