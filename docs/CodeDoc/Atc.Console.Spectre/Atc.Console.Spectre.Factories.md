@@ -9,6 +9,7 @@
 
 ## CommandAppFactory
 Factory for creating preconfigured `Spectre.Console.Cli.CommandApp` instances for Spectre.Console CLI applications.
+><b>Remarks:</b> An application from this factory names itself in the help after the entry assembly, with `.exe` on Windows only, as a tool is started there.<br>It reports a parse error, a validation error or an unhandled exception as a single red line and exits with `Atc.ConsoleExitStatusCodes.Failure` (1), the same code on every platform, where Spectre.Console.Cli exits with -1; see `Atc.Console.Spectre.Helpers.CommandAppHelper.UseSingleLineExceptionHandler(Spectre.Console.Cli.ICommandApp)`. A handler of your own, set with `config.SetExceptionHandler`, replaces it.
 
 >```csharp
 >public static class CommandAppFactory

@@ -167,7 +167,7 @@ Settings for the start-up update check of a CLI tool that is installed as a .NET
 <br />
 
 ## CommandAppHelper
-Opt-in settings for a Spectre.Console `Spectre.Console.Cli.ICommandApp`, such as the one created by `Atc.Console.Spectre.Factories.CommandAppFactory`. Nothing here is applied unless it is called.
+Settings for a Spectre.Console `Spectre.Console.Cli.ICommandApp`. `Atc.Console.Spectre.Factories.CommandAppFactory` applies `Atc.Console.Spectre.Helpers.CommandAppHelper.UseSingleLineExceptionHandler(Spectre.Console.Cli.ICommandApp)`; nothing else here is applied unless it is called.
 
 >```csharp
 >public static class CommandAppHelper
@@ -179,15 +179,17 @@ Opt-in settings for a Spectre.Console `Spectre.Console.Cli.ICommandApp`, such as
 >```csharp
 >void UseSingleLineExceptionHandler(ICommandApp app)
 >```
-><b>Summary:</b> Makes the application report a parse error, a validation error or an unhandled exception as a single red line on `Spectre.Console.AnsiConsole.Console` and exit with code 1, instead of printing a stack trace.
+><b>Summary:</b> Makes the application report a parse error, a validation error or an unhandled exception as a single red line on the console the application is configured with, else on `Spectre.Console.AnsiConsole.Console`, and exit with `Atc.ConsoleExitStatusCodes.Failure` (1) instead of -1.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`app`&nbsp;&nbsp;-&nbsp;&nbsp;The command application to configure.<br />
+>
+><b>Remarks:</b> Spectre.Console.Cli exits with -1 for these errors when no handler is set. Windows reports that as -1, but Linux and macOS keep only the low 8 bits of an exit code, so a shell there reports 255, and Git Bash reports 127, its code for a command that is not found. Exit code 1 means the same on every platform.<br>A canceled command, an `System.OperationCanceledException`, writes nothing and exits with `Spectre.Console.Cli.ICommandAppSettings.CancellationExitCode`, 130 by default, as Spectre.Console.Cli does without a handler. A `System.Threading.Tasks.TaskCanceledException` that holds a `System.TimeoutException`, which is how `HttpClient` reports a timeout, is an error.
 #### UseSingleLineExceptionHandler
 >```csharp
 >void UseSingleLineExceptionHandler(ICommandApp app, IAnsiConsole console)
 >```
-><b>Summary:</b> Makes the application report a parse error, a validation error or an unhandled exception as a single red line on the given console and exit with code 1, instead of printing a stack trace.
+><b>Summary:</b> Makes the application report a parse error, a validation error or an unhandled exception as a single red line on the given console and exit with `Atc.ConsoleExitStatusCodes.Failure` (1) instead of -1. A canceled command writes nothing and exits with `Spectre.Console.Cli.ICommandAppSettings.CancellationExitCode`, as described for `Atc.Console.Spectre.Helpers.CommandAppHelper.UseSingleLineExceptionHandler(Spectre.Console.Cli.ICommandApp)`.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`app`&nbsp;&nbsp;-&nbsp;&nbsp;The command application to configure.<br />
@@ -204,13 +206,13 @@ Opt-in settings for a Spectre.Console `Spectre.Console.Cli.ICommandApp`, such as
 >```csharp
 >int WriteException(IAnsiConsole console, Exception exception)
 >```
-><b>Summary:</b> Writes an exception as a single red `Error:` line and returns exit code 1. A Spectre.Console.Cli parse error that carries its own rendering (`Spectre.Console.Cli.CommandAppException.Pretty`) is written as that rendering. The exception message is never parsed as markup, so a message that holds a `[`, such as a path, is written as it is. Use it from `config.SetExceptionHandler` when the handler is set up in your own `Configure` call.
+><b>Summary:</b> Writes an exception as a single red `Error:` line and returns `Atc.ConsoleExitStatusCodes.Failure` (1). A Spectre.Console.Cli parse error that carries its own rendering (`Spectre.Console.Cli.CommandAppException.Pretty`) is written as that rendering. The exception message is never parsed as markup, so a message that holds a `[`, such as a path, is written as it is. Use it from `config.SetExceptionHandler` when the handler is set up in your own `Configure` call. It writes a canceled command as an error too, where `Atc.Console.Spectre.Helpers.CommandAppHelper.UseSingleLineExceptionHandler(Spectre.Console.Cli.ICommandApp)` exits with the cancellation exit code.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`console`&nbsp;&nbsp;-&nbsp;&nbsp;The console the error is written to.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`exception`&nbsp;&nbsp;-&nbsp;&nbsp;The exception to report.<br />
 >
-><b>Returns:</b> The exit code: always 1.
+><b>Returns:</b> The exit code: always `Atc.ConsoleExitStatusCodes.Failure` (1).
 
 <br />
 
