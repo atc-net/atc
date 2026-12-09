@@ -3,6 +3,14 @@ namespace Atc.Console.Spectre.Factories;
 /// <summary>
 /// Factory for creating preconfigured <see cref="CommandApp"/> instances for Spectre.Console CLI applications.
 /// </summary>
+/// <remarks>
+/// <para>
+/// An application from this factory reports a parse error, a validation error or an unhandled exception as a single red line and exits with
+/// <see cref="ConsoleExitStatusCodes.Failure"/> (1), the same code on every platform, where Spectre.Console.Cli
+/// exits with -1; see <see cref="CommandAppHelper.UseSingleLineExceptionHandler(ICommandApp)"/>.
+/// A handler of your own, set with <c>config.SetExceptionHandler</c>, replaces it.
+/// </para>
+/// </remarks>
 public static class CommandAppFactory
 {
     /// <summary>
@@ -33,6 +41,8 @@ public static class CommandAppFactory
             config.SetApplicationName(GetAppNameExe());
         });
 
+        CommandAppHelper.UseSingleLineExceptionHandler(commandApp);
+
         return commandApp;
     }
 
@@ -55,6 +65,8 @@ public static class CommandAppFactory
         {
             config.SetApplicationName(GetAppNameExe());
         });
+
+        CommandAppHelper.UseSingleLineExceptionHandler(commandApp);
 
         return commandApp;
     }
