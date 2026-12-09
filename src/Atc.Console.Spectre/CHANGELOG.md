@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.1](https://github.com/atc-net/atc/compare/Atc.Console.Spectre@v4.1.0...Atc.Console.Spectre@v4.1.1) (2026-12-09)
+
+
+### Bug fixes
+
+* **atc-console-spectre:** exit with code 1 instead of -1 when a CommandAppFactory app fails ([421c769](https://github.com/atc-net/atc/commit/421c769fe48eb4460672d0ca93c2bef879bd105f))
+* **atc-console-spectre:** leave .exe out of the app name on Linux and macOS ([b9caccb](https://github.com/atc-net/atc/commit/b9caccb19fb33deb269d4935eb8dce7500ea1e6c))
+
 ## [4.1.0](https://github.com/atc-net/atc/compare/Atc.Console.Spectre@v4.0.0...Atc.Console.Spectre@v4.1.0) (2026-11-09)
 
 
