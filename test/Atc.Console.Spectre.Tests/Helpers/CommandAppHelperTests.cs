@@ -66,6 +66,54 @@ public class CommandAppHelperTests
     }
 
     [Fact]
+    public void UseSingleLineExceptionHandler_CommandIsCanceled_WritesNothingAndReturns130()
+    {
+        // Arrange
+        using var testConsole = new TestConsole();
+        var app = CreateApp(testConsole.Console);
+
+        // Act
+        CommandAppHelper.UseSingleLineExceptionHandler(app, testConsole.Console);
+        var exitCode = app.Run(["cancel"], TestContext.Current.CancellationToken);
+
+        // Assert
+        exitCode.Should().Be(130);
+        testConsole.Output.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void UseSingleLineExceptionHandler_CommandIsCanceled_ReturnsTheCancellationExitCodeOfTheApp()
+    {
+        // Arrange
+        using var testConsole = new TestConsole();
+        var app = CreateApp(testConsole.Console);
+        app.Configure(config => config.Settings.CancellationExitCode = 99);
+
+        // Act
+        CommandAppHelper.UseSingleLineExceptionHandler(app, testConsole.Console);
+        var exitCode = app.Run(["cancel"], TestContext.Current.CancellationToken);
+
+        // Assert
+        exitCode.Should().Be(99);
+    }
+
+    [Fact]
+    public void UseSingleLineExceptionHandler_DefaultConsole_WritesToTheConsoleOfTheApp()
+    {
+        // Arrange
+        using var testConsole = new TestConsole();
+        var app = CreateApp(testConsole.Console);
+
+        // Act
+        CommandAppHelper.UseSingleLineExceptionHandler(app);
+        var exitCode = app.Run(["fail"], TestContext.Current.CancellationToken);
+
+        // Assert
+        exitCode.Should().Be(1);
+        testConsole.Output.TrimEnd().Should().Be("Error: Something [went] wrong");
+    }
+
+    [Fact]
     public void UseSingleLineExceptionHandler_DefaultConsole_ConfiguresTheApp()
     {
         // Arrange
@@ -125,6 +173,7 @@ public class CommandAppHelperTests
             config.ConfigureConsole(console);
             config.AddCommand<OkCommand>("ok");
             config.AddCommand<FailCommand>("fail");
+            config.AddCommand<CancelCommand>("cancel");
         });
 
         return app;
@@ -146,5 +195,14 @@ public class CommandAppHelperTests
             CommandContext context,
             CancellationToken cancellationToken)
             => throw new InvalidOperationException("Something [went] wrong");
+    }
+
+    [SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes", Justification = "Created by Spectre.Console.Cli.")]
+    private sealed class CancelCommand : Command
+    {
+        public override int Execute(
+            CommandContext context,
+            CancellationToken cancellationToken)
+            => throw new OperationCanceledException();
     }
 }

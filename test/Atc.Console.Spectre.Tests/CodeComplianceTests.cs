@@ -12,7 +12,6 @@ public class CodeComplianceTests
         // TODO: Add UnitTest and remove from this list!!
         typeof(BaseCommandSettings),
         typeof(ServiceCollectionExtensions),
-        typeof(CommandAppFactory),
         typeof(TypeRegistrar),
         typeof(TypeResolver),
         typeof(ServiceCollectionFactory),
