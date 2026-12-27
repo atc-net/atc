@@ -1,6 +1,6 @@
 # Atc.DotNet
 
-**Target Framework:** `net10.0`
+**Target Frameworks:** `netstandard2.0`, `net10.0`
 
 Programmatic interface to dotnet.exe and utilities for parsing .NET project files. Provides helpers for executing dotnet commands, analyzing project structure, and extracting metadata from solution and project files.
 
@@ -53,6 +53,7 @@ dotnet add package Atc.DotNet
 ## Key Dependencies
 
 - Atc (foundation library)
+- System.Text.Json (through Atc, for .NET Standard 2.0)
 
 ## Main Components
 

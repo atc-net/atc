@@ -51,6 +51,7 @@ dotnet add package Atc.CodeDocumentation
 ## Key Dependencies
 
 - Atc (foundation library)
+- System.Text.Json (through Atc, for .NET Standard 2.0)
 
 ## Main Components
 
