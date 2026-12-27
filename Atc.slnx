@@ -25,6 +25,7 @@
     <Project Path="test/Atc.CodeDocumentation.Tests/Atc.CodeDocumentation.Tests.csproj" />
     <Project Path="test/Atc.Console.Spectre.Tests/Atc.Console.Spectre.Tests.csproj" />
     <Project Path="test/Atc.DotNet.Tests/Atc.DotNet.Tests.csproj" />
+    <Project Path="test/Atc.NetStandard.Tests/Atc.NetStandard.Tests.csproj" />
     <Project Path="test/Atc.OpenApi.Tests/Atc.OpenApi.Tests.csproj" />
     <Project Path="test/Atc.Rest.AwesomeAssertions.Tests/Atc.Rest.AwesomeAssertions.Tests.csproj" />
     <Project Path="test/Atc.Rest.Extended.Tests/Atc.Rest.Extended.Tests.csproj" />

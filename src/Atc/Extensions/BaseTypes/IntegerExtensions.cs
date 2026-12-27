@@ -133,86 +133,70 @@ public static class IntegerExtensions
     extension(int year)
     {
         /// <summary>
-        /// Gets the number of weeks by year.
+        /// Gets the number of ISO 8601 weeks in the given year.
         /// </summary>
-        /// <returns>The get number of weeks.</returns>
+        /// <returns>52 or 53 depending on the year.</returns>
+        /// <remarks>
+        /// The year is the ISO week-numbering year in the Gregorian calendar, for every culture.
+        /// </remarks>
         public int GetNumberOfWeeksByYear()
-            => CultureInfo.CurrentCulture.Calendar.GetWeekOfYear(new DateTime(year, 12, 28), CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+            => CalendarMath.GetNumberOfIsoWeeks(year);
 
         /// <summary>
-        /// Returns the number of ISO weeks in the given year using the current UI culture's calendar.
+        /// Gets the number of ISO 8601 weeks in the given year.
         /// Use this variant when rendering the value for display in a user interface.
         /// </summary>
-        /// <returns>52 or 53 depending on the year and calendar.</returns>
+        /// <returns>52 or 53 depending on the year.</returns>
+        /// <remarks>
+        /// The year is the ISO week-numbering year in the Gregorian calendar, for every culture.
+        /// </remarks>
         public int GetNumberOfWeeksByYearUi()
-            => CultureInfo.CurrentUICulture.Calendar.GetWeekOfYear(new DateTime(year, 12, 28), CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+            => CalendarMath.GetNumberOfIsoWeeks(year);
 
         /// <summary>
-        /// Get the date of the first day in the given year and week number.
+        /// Gets the date of the first day of an ISO 8601 week in the given year.
         /// </summary>
-        /// <param name="weekNumber">The week number.</param>
-        /// <returns>The date of the first day in the given year and week number.</returns>
+        /// <param name="weekNumber">The ISO week number (1–53).</param>
+        /// <returns>The <see cref="DateTime"/> of the Monday that starts the requested week.</returns>
+        /// <remarks>
+        /// The year is the ISO week-numbering year in the Gregorian calendar, for every culture.
+        /// </remarks>
         public DateTime GetFirstDayOfWeekNumberByYear(int weekNumber)
-        {
-            var calendar = CultureInfo.CurrentCulture.Calendar;
-            var firstOfYear = new DateTime(year, 1, 1, calendar);
-            var daysOffset = DayOfWeek.Thursday - firstOfYear.DayOfWeek;
-
-            var firstThursday = firstOfYear.AddDays(daysOffset);
-            var firstWeek = CultureInfo.CurrentCulture.Calendar.GetWeekOfYear(firstThursday, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
-
-            var weekNum = weekNumber;
-
-            if (firstWeek <= 1)
-            {
-                weekNum -= 1;
-            }
-
-            var result = firstThursday.AddDays(weekNum * 7);
-            return result.AddDays(-3);
-        }
+            => CalendarMath.GetFirstDayOfIsoWeek(year, weekNumber);
 
         /// <summary>
-        /// Gets the date of the first day of a given week in a given year using the current UI culture's calendar.
+        /// Gets the date of the first day of an ISO 8601 week in the given year.
         /// Use this variant when rendering dates for display in a user interface.
         /// </summary>
         /// <param name="weekNumber">The ISO week number (1–53).</param>
         /// <returns>The <see cref="DateTime"/> of the Monday that starts the requested week.</returns>
+        /// <remarks>
+        /// The year is the ISO week-numbering year in the Gregorian calendar, for every culture.
+        /// </remarks>
         public DateTime GetFirstDayOfWeekNumberByYearUi(int weekNumber)
-        {
-            var calendar = CultureInfo.CurrentUICulture.Calendar;
-            var firstOfYear = new DateTime(year, 1, 1, calendar);
-            var daysOffset = DayOfWeek.Thursday - firstOfYear.DayOfWeek;
-
-            var firstThursday = firstOfYear.AddDays(daysOffset);
-            var firstWeek = CultureInfo.CurrentUICulture.Calendar.GetWeekOfYear(firstThursday, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
-
-            var weekNum = weekNumber;
-
-            if (firstWeek <= 1)
-            {
-                weekNum -= 1;
-            }
-
-            var result = firstThursday.AddDays(weekNum * 7);
-            return result.AddDays(-3);
-        }
+            => CalendarMath.GetFirstDayOfIsoWeek(year, weekNumber);
 
         /// <summary>
-        /// Get the date of the last day in the given year and week number.
+        /// Gets the date of the last day of an ISO 8601 week in the given year.
         /// </summary>
-        /// <param name="weekNumber">The week number.</param>
-        /// <returns>The date of the last day in the given year and week number.</returns>
+        /// <param name="weekNumber">The ISO week number (1–53).</param>
+        /// <returns>The <see cref="DateTime"/> of the Sunday that ends the requested week.</returns>
+        /// <remarks>
+        /// The year is the ISO week-numbering year in the Gregorian calendar, for every culture.
+        /// </remarks>
         public DateTime GetLastDayOfWeekNumberByYear(int weekNumber)
-            => GetFirstDayOfWeekNumberByYear(year, weekNumber).AddDays(6);
+            => CalendarMath.GetFirstDayOfIsoWeek(year, weekNumber).AddDays(6);
 
         /// <summary>
-        /// Gets the date of the last day of a given week in a given year using the current UI culture's calendar.
+        /// Gets the date of the last day of an ISO 8601 week in the given year.
         /// Use this variant when rendering dates for display in a user interface.
         /// </summary>
         /// <param name="weekNumber">The ISO week number (1–53).</param>
         /// <returns>The <see cref="DateTime"/> of the Sunday that ends the requested week.</returns>
+        /// <remarks>
+        /// The year is the ISO week-numbering year in the Gregorian calendar, for every culture.
+        /// </remarks>
         public DateTime GetLastDayOfWeekNumberByYearUi(int weekNumber)
-            => GetFirstDayOfWeekNumberByYearUi(year, weekNumber).AddDays(6);
+            => CalendarMath.GetFirstDayOfIsoWeek(year, weekNumber).AddDays(6);
     }
 }
