@@ -117,6 +117,24 @@ public sealed class WeekNumberTests : IDisposable
         Assert.Equal(expected, actual);
     }
 
+    [Fact]
+    public void GetWeekYear_WithWeekNumber_FindsTheWeekOfTheDate()
+    {
+        // Arrange
+        var firstDate = new DateTime(2000, 1, 1);
+        var dates = Enumerable
+            .Range(0, (new DateTime(2101, 1, 1) - firstDate).Days)
+            .Select(days => firstDate.AddDays(days))
+            .ToList();
+
+        // Act
+        var actual = dates.ConvertAll(date => date.GetWeekYear().GetFirstDayOfWeekNumberByYear(date.GetWeekNumber()));
+
+        // Assert
+        var expected = dates.ConvertAll(date => date.StartOfWeek());
+        Assert.Equal(expected, actual);
+    }
+
     [Theory]
     [MemberData(nameof(Calendars))]
     public void GetNumberOfWeeksByYear_IsTheSameForEveryCalendar(

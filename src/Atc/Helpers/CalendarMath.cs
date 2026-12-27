@@ -25,6 +25,21 @@ internal static class CalendarMath
     }
 
     /// <summary>
+    /// Returns the Thursday of the ISO 8601 week a date is in. Its year is the year the week belongs to.
+    /// </summary>
+    /// <param name="date">A date in the week.</param>
+    /// <returns>The Thursday, with the time of day of <paramref name="date"/>.</returns>
+    internal static DateTime GetThursdayOfIsoWeek(DateTime date)
+    {
+        const int daysFromMondayToThursday = 3;
+
+        // Example: Tuesday 30 December 2025 is 1 day after Monday, so its Thursday is 3 - 1 = 2 days later: 1 January 2026.
+        var daysSinceMonday = DaysSinceStartOfWeek(date.DayOfWeek, DayOfWeek.Monday);
+
+        return date.AddDays(daysFromMondayToThursday - daysSinceMonday);
+    }
+
+    /// <summary>
     /// Returns the ISO 8601 week number of a date: weeks start on Monday, and a week belongs to the
     /// Gregorian year that contains its Thursday.
     /// </summary>
@@ -36,12 +51,7 @@ internal static class CalendarMath
     /// </remarks>
     internal static int GetIsoWeekNumber(DateTime date)
     {
-        const int daysFromMondayToThursday = 3;
-
-        // Find the Thursday of the same week, because its year is the year the week belongs to.
-        // Example: Tuesday 30 December 2025 has Thursday 1 January 2026, so it is in a week of 2026.
-        var daysSinceMonday = DaysSinceStartOfWeek(date.DayOfWeek, DayOfWeek.Monday);
-        var thursday = date.AddDays(daysFromMondayToThursday - daysSinceMonday);
+        var thursday = GetThursdayOfIsoWeek(date);
 
         // DayOfYear starts at 1 (1 January), so subtract 1 to get the number of days before the Thursday.
         var daysBeforeThursday = thursday.DayOfYear - 1;
