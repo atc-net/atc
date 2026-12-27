@@ -34,6 +34,7 @@ public static class DateTimeExtensions
         /// <remarks>
         /// The result is the same for every culture. Weeks start on Monday, and a week belongs to the Gregorian year that contains its Thursday,
         /// so the last days of December can be in week 1, and the first days of January in week 52 or 53.
+        /// Use <c>GetWeekYear</c>, not <see cref="DateTime.Year"/>, for the year of the week.
         /// Some cultures, such as en-US, number weeks by other rules. For those, call <see cref="Calendar.GetWeekOfYear"/> on the calendar of the culture
         /// with its <see cref="DateTimeFormatInfo.CalendarWeekRule"/> and <see cref="DateTimeFormatInfo.FirstDayOfWeek"/>.
         /// Do not do that for cultures that use <see cref="CalendarWeekRule.FirstFourDayWeek"/> and Monday, such as da-DK:
@@ -50,6 +51,7 @@ public static class DateTimeExtensions
         /// <remarks>
         /// The result is the same for every culture. Weeks start on Monday, and a week belongs to the Gregorian year that contains its Thursday,
         /// so the last days of December can be in week 1, and the first days of January in week 52 or 53.
+        /// Use <c>GetWeekYear</c>, not <see cref="DateTime.Year"/>, for the year of the week.
         /// Some cultures, such as en-US, number weeks by other rules. For those, call <see cref="Calendar.GetWeekOfYear"/> on the calendar of the culture
         /// with its <see cref="DateTimeFormatInfo.CalendarWeekRule"/> and <see cref="DateTimeFormatInfo.FirstDayOfWeek"/>.
         /// Do not do that for cultures that use <see cref="CalendarWeekRule.FirstFourDayWeek"/> and Monday, such as da-DK:
@@ -57,6 +59,17 @@ public static class DateTimeExtensions
         /// </remarks>
         public int GetWeekNumberUi()
             => CalendarMath.GetIsoWeekNumber(date);
+
+        /// <summary>
+        /// Gets the ISO 8601 week-numbering year: the year that the week of a given date belongs to.
+        /// </summary>
+        /// <returns>The Gregorian year that contains the Thursday of the week.</returns>
+        /// <remarks>
+        /// This differs from <see cref="DateTime.Year"/> for some days around New Year: 30 December 2025 is in week 1 of 2026.
+        /// Use it together with <c>GetWeekNumber</c>, for example to group by week or to find the first day of the week.
+        /// </remarks>
+        public int GetWeekYear()
+            => CalendarMath.GetThursdayOfIsoWeek(date).Year;
     }
 
     /// <param name="startDate">The start date.</param>

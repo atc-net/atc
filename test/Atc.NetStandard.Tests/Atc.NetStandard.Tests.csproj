@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <Compile Include="..\Atc.Tests\Extensions\BaseTypes\WeekNumberTests.cs" Link="Extensions\BaseTypes\WeekNumberTests.cs" />
+    <Compile Include="..\Atc.Tests\Extensions\BaseTypes\WeekYearTests.cs" Link="Extensions\BaseTypes\WeekYearTests.cs" />
   </ItemGroup>
 
 </Project>

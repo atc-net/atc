@@ -957,6 +957,21 @@ DateTime end = DateTime.Now.AddHours(1);
 bool isBetween = now.IsBetween(start, end);  // true
 ```
 
+### Week numbers
+
+The week numbers follow ISO 8601 for every culture. A week belongs to the year that contains its Thursday, so use `GetWeekYear()` with the week number, not `date.Year`:
+
+```csharp
+var date = new DateTime(2025, 12, 30);
+
+int week = date.GetWeekNumber();                                       // 1
+int year = date.GetWeekYear();                                         // 2026
+DateTime monday = year.GetFirstDayOfWeekNumberByYear(week);            // Monday 2025-12-29
+int weeks = year.GetNumberOfWeeksByYear();                             // 53
+```
+
+The year is always a Gregorian year, also when the culture uses another calendar. With the Thai culture, pass 2025, not 2568.
+
 ### Calendar periods in a time zone
 
 `StartOfDay()` and `StartOfMonth()` keep the value's UTC offset, so across a daylight saving time change they can miss the real start. The overloads that take a `TimeZoneInfo` use the zone's own offset at that moment.
