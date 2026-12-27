@@ -842,22 +842,38 @@ Extensions for the `System.DateTime` class.
 >```csharp
 >int GetWeekNumber(this DateTime date)
 >```
-><b>Summary:</b> Gets the week number from a given date.
+><b>Summary:</b> Gets the ISO 8601 week number from a given date.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> The week number from the given date.
+>
+><b>Remarks:</b> The result is the same for every culture. Weeks start on Monday, and a week belongs to the Gregorian year that contains its Thursday, so the last days of December can be in week 1, and the first days of January in week 52 or 53. Use `GetWeekYear`, not `System.DateTime.Year`, for the year of the week. Some cultures, such as en-US, number weeks by other rules. For those, call `System.Globalization.Calendar.GetWeekOfYear(System.DateTime,System.Globalization.CalendarWeekRule,System.DayOfWeek)` on the calendar of the culture with its `System.Globalization.DateTimeFormatInfo.CalendarWeekRule` and `System.Globalization.DateTimeFormatInfo.FirstDayOfWeek`. Do not do that for cultures that use `System.Globalization.CalendarWeekRule.FirstFourDayWeek` and Monday, such as da-DK: it returns 53 instead of 1 for the last days of December that are in week 1 of the next year.
 #### GetWeekNumberUi
 >```csharp
 >int GetWeekNumberUi(this DateTime date)
 >```
-><b>Summary:</b> Gets the week number from a given date using the current UI culture's calendar. Use this variant when rendering the week number for display in a user interface.
+><b>Summary:</b> Gets the ISO 8601 week number from a given date. Use this variant when rendering the week number for display in a user interface.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
 >
 ><b>Returns:</b> The week number from the given date.
+>
+><b>Remarks:</b> The result is the same for every culture. Weeks start on Monday, and a week belongs to the Gregorian year that contains its Thursday, so the last days of December can be in week 1, and the first days of January in week 52 or 53. Use `GetWeekYear`, not `System.DateTime.Year`, for the year of the week. Some cultures, such as en-US, number weeks by other rules. For those, call `System.Globalization.Calendar.GetWeekOfYear(System.DateTime,System.Globalization.CalendarWeekRule,System.DayOfWeek)` on the calendar of the culture with its `System.Globalization.DateTimeFormatInfo.CalendarWeekRule` and `System.Globalization.DateTimeFormatInfo.FirstDayOfWeek`. Do not do that for cultures that use `System.Globalization.CalendarWeekRule.FirstFourDayWeek` and Monday, such as da-DK: it returns 53 instead of 1 for the last days of December that are in week 1 of the next year.
+#### GetWeekYear
+>```csharp
+>int GetWeekYear(this DateTime date)
+>```
+><b>Summary:</b> Gets the ISO 8601 week-numbering year: the year that the week of a given date belongs to.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;DateTime Base, from where the calculation will be preformed.<br />
+>
+><b>Returns:</b> The Gregorian year that contains the Thursday of the week.
+>
+><b>Remarks:</b> This differs from `System.DateTime.Year` for some days around New Year: 30 December 2025 is in week 1 of 2026. Use it together with `GetWeekNumber`, for example to group by week or to find the first day of the week.
 #### IsBetween
 >```csharp
 >bool IsBetween(this DateTime date, DateTime startDate, DateTime endDate)
@@ -1199,22 +1215,38 @@ Extensions for the `System.DateTimeOffset` class.
 >```csharp
 >int GetWeekNumber(this DateTimeOffset date)
 >```
-><b>Summary:</b> Gets the week number from a given date.
+><b>Summary:</b> Gets the ISO 8601 week number from a given date.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;The date.<br />
 >
 ><b>Returns:</b> The week number from the given date.
+>
+><b>Remarks:</b> The result is the same for every culture. Weeks start on Monday, and a week belongs to the Gregorian year that contains its Thursday, so the last days of December can be in week 1, and the first days of January in week 52 or 53. Use `GetWeekYear`, not `System.DateTimeOffset.Year`, for the year of the week. Some cultures, such as en-US, number weeks by other rules. For those, call `System.Globalization.Calendar.GetWeekOfYear(System.DateTime,System.Globalization.CalendarWeekRule,System.DayOfWeek)` on the calendar of the culture with its `System.Globalization.DateTimeFormatInfo.CalendarWeekRule` and `System.Globalization.DateTimeFormatInfo.FirstDayOfWeek`. Do not do that for cultures that use `System.Globalization.CalendarWeekRule.FirstFourDayWeek` and Monday, such as da-DK: it returns 53 instead of 1 for the last days of December that are in week 1 of the next year.
 #### GetWeekNumberUi
 >```csharp
 >int GetWeekNumberUi(this DateTimeOffset date)
 >```
-><b>Summary:</b> Gets the week number from a given date using the current UI culture's calendar. Use this variant when rendering the week number for display in a user interface.
+><b>Summary:</b> Gets the ISO 8601 week number from a given date. Use this variant when rendering the week number for display in a user interface.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;The date.<br />
 >
 ><b>Returns:</b> The week number from the given date.
+>
+><b>Remarks:</b> The result is the same for every culture. Weeks start on Monday, and a week belongs to the Gregorian year that contains its Thursday, so the last days of December can be in week 1, and the first days of January in week 52 or 53. Use `GetWeekYear`, not `System.DateTimeOffset.Year`, for the year of the week. Some cultures, such as en-US, number weeks by other rules. For those, call `System.Globalization.Calendar.GetWeekOfYear(System.DateTime,System.Globalization.CalendarWeekRule,System.DayOfWeek)` on the calendar of the culture with its `System.Globalization.DateTimeFormatInfo.CalendarWeekRule` and `System.Globalization.DateTimeFormatInfo.FirstDayOfWeek`. Do not do that for cultures that use `System.Globalization.CalendarWeekRule.FirstFourDayWeek` and Monday, such as da-DK: it returns 53 instead of 1 for the last days of December that are in week 1 of the next year.
+#### GetWeekYear
+>```csharp
+>int GetWeekYear(this DateTimeOffset date)
+>```
+><b>Summary:</b> Gets the ISO 8601 week-numbering year: the year that the week of a given date belongs to.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date`&nbsp;&nbsp;-&nbsp;&nbsp;The date.<br />
+>
+><b>Returns:</b> The Gregorian year that contains the Thursday of the week.
+>
+><b>Remarks:</b> This differs from `System.DateTimeOffset.Year` for some days around New Year: 30 December 2025 is in week 1 of 2026. Use it together with `GetWeekNumber`, for example to group by week or to find the first day of the week.
 #### IsBetween
 >```csharp
 >bool IsBetween(this DateTimeOffset dateTimeOffset, DateTimeOffset startDate, DateTimeOffset endDate)
@@ -2594,46 +2626,54 @@ Extensions for the `System.Int32` class.
 >```csharp
 >DateTime GetFirstDayOfWeekNumberByYear(this int year, int weekNumber)
 >```
-><b>Summary:</b> Get the date of the first day in the given year and week number.
->
-><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`year`&nbsp;&nbsp;-&nbsp;&nbsp;The year.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`weekNumber`&nbsp;&nbsp;-&nbsp;&nbsp;The week number.<br />
->
-><b>Returns:</b> The date of the first day in the given year and week number.
-#### GetFirstDayOfWeekNumberByYearUi
->```csharp
->DateTime GetFirstDayOfWeekNumberByYearUi(this int year, int weekNumber)
->```
-><b>Summary:</b> Gets the date of the first day of a given week in a given year using the current UI culture's calendar. Use this variant when rendering dates for display in a user interface.
+><b>Summary:</b> Gets the date of the first day of an ISO 8601 week in the given year.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`year`&nbsp;&nbsp;-&nbsp;&nbsp;The year.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`weekNumber`&nbsp;&nbsp;-&nbsp;&nbsp;The ISO week number (1–53).<br />
 >
 ><b>Returns:</b> The `System.DateTime` of the Monday that starts the requested week.
+>
+><b>Remarks:</b> The year is the ISO week-numbering year in the Gregorian calendar, for every culture. To get it from a date, use `GetWeekYear`: `System.DateTime.Year` is another year for some days around New Year.
+#### GetFirstDayOfWeekNumberByYearUi
+>```csharp
+>DateTime GetFirstDayOfWeekNumberByYearUi(this int year, int weekNumber)
+>```
+><b>Summary:</b> Gets the date of the first day of an ISO 8601 week in the given year. Use this variant when rendering dates for display in a user interface.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`year`&nbsp;&nbsp;-&nbsp;&nbsp;The year.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`weekNumber`&nbsp;&nbsp;-&nbsp;&nbsp;The ISO week number (1–53).<br />
+>
+><b>Returns:</b> The `System.DateTime` of the Monday that starts the requested week.
+>
+><b>Remarks:</b> The year is the ISO week-numbering year in the Gregorian calendar, for every culture. To get it from a date, use `GetWeekYear`: `System.DateTime.Year` is another year for some days around New Year.
 #### GetLastDayOfWeekNumberByYear
 >```csharp
 >DateTime GetLastDayOfWeekNumberByYear(this int year, int weekNumber)
 >```
-><b>Summary:</b> Get the date of the last day in the given year and week number.
->
-><b>Parameters:</b><br>
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`year`&nbsp;&nbsp;-&nbsp;&nbsp;The year.<br />
->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`weekNumber`&nbsp;&nbsp;-&nbsp;&nbsp;The week number.<br />
->
-><b>Returns:</b> The date of the last day in the given year and week number.
-#### GetLastDayOfWeekNumberByYearUi
->```csharp
->DateTime GetLastDayOfWeekNumberByYearUi(this int year, int weekNumber)
->```
-><b>Summary:</b> Gets the date of the last day of a given week in a given year using the current UI culture's calendar. Use this variant when rendering dates for display in a user interface.
+><b>Summary:</b> Gets the date of the last day of an ISO 8601 week in the given year.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`year`&nbsp;&nbsp;-&nbsp;&nbsp;The year.<br />
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`weekNumber`&nbsp;&nbsp;-&nbsp;&nbsp;The ISO week number (1–53).<br />
 >
 ><b>Returns:</b> The `System.DateTime` of the Sunday that ends the requested week.
+>
+><b>Remarks:</b> The year is the ISO week-numbering year in the Gregorian calendar, for every culture. To get it from a date, use `GetWeekYear`: `System.DateTime.Year` is another year for some days around New Year.
+#### GetLastDayOfWeekNumberByYearUi
+>```csharp
+>DateTime GetLastDayOfWeekNumberByYearUi(this int year, int weekNumber)
+>```
+><b>Summary:</b> Gets the date of the last day of an ISO 8601 week in the given year. Use this variant when rendering dates for display in a user interface.
+>
+><b>Parameters:</b><br>
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`year`&nbsp;&nbsp;-&nbsp;&nbsp;The year.<br />
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`weekNumber`&nbsp;&nbsp;-&nbsp;&nbsp;The ISO week number (1–53).<br />
+>
+><b>Returns:</b> The `System.DateTime` of the Sunday that ends the requested week.
+>
+><b>Remarks:</b> The year is the ISO week-numbering year in the Gregorian calendar, for every culture. To get it from a date, use `GetWeekYear`: `System.DateTime.Year` is another year for some days around New Year.
 #### GetMonthNameByMonthNumberUi
 >```csharp
 >string GetMonthNameByMonthNumberUi(this int month, bool pascalCased = False)
@@ -2649,22 +2689,26 @@ Extensions for the `System.Int32` class.
 >```csharp
 >int GetNumberOfWeeksByYear(this int year)
 >```
-><b>Summary:</b> Gets the number of weeks by year.
+><b>Summary:</b> Gets the number of ISO 8601 weeks in the given year.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`year`&nbsp;&nbsp;-&nbsp;&nbsp;The year.<br />
 >
-><b>Returns:</b> The get number of weeks.
+><b>Returns:</b> 52 or 53 depending on the year.
+>
+><b>Remarks:</b> The year is the ISO week-numbering year in the Gregorian calendar, for every culture. To get it from a date, use `GetWeekYear`: `System.DateTime.Year` is another year for some days around New Year.
 #### GetNumberOfWeeksByYearUi
 >```csharp
 >int GetNumberOfWeeksByYearUi(this int year)
 >```
-><b>Summary:</b> Returns the number of ISO weeks in the given year using the current UI culture's calendar. Use this variant when rendering the value for display in a user interface.
+><b>Summary:</b> Gets the number of ISO 8601 weeks in the given year. Use this variant when rendering the value for display in a user interface.
 >
 ><b>Parameters:</b><br>
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`year`&nbsp;&nbsp;-&nbsp;&nbsp;The year.<br />
 >
-><b>Returns:</b> 52 or 53 depending on the year and calendar.
+><b>Returns:</b> 52 or 53 depending on the year.
+>
+><b>Remarks:</b> The year is the ISO week-numbering year in the Gregorian calendar, for every culture. To get it from a date, use `GetWeekYear`: `System.DateTime.Year` is another year for some days around New Year.
 #### IsBinarySequence
 >```csharp
 >bool IsBinarySequence(this int number)
