@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.7.0](https://github.com/atc-net/atc/compare/Atc@v4.6.0...Atc@v4.7.0) (2026-12-27)
+
+
+### New features
+
+* **atc:** add GetWeekYear to get the ISO 8601 year of a week ([ee46b26](https://github.com/atc-net/atc/commit/ee46b26cb92c9dfec67b5a98b06fa306e3ae83a9))
+
+
+### Bug fixes
+
+* **atc:** return ISO 8601 week numbers for every culture ([cff63ae](https://github.com/atc-net/atc/commit/cff63aefd5751fc4df027a7af2fff8c3d6b84852)), closes [#386](https://github.com/atc-net/atc/issues/386)
+* **atc:** update System.Text.Json to 10.0.16 to fix known vulnerabilities ([955ac38](https://github.com/atc-net/atc/commit/955ac386eac29f1d107a34b74213418cbdaa7650))
+
 ## [4.6.0](https://github.com/atc-net/atc/compare/Atc@v4.5.0...Atc@v4.6.0) (2026-12-08)
 
 

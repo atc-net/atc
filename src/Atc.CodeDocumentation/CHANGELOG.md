@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.2](https://github.com/atc-net/atc/compare/Atc.CodeDocumentation@v4.1.1...Atc.CodeDocumentation@v4.1.2) (2026-12-27)
+
+
+### Bug fixes
+
+* release Atc.DotNet and Atc.CodeDocumentation with the patched System.Text.Json ([f38ae53](https://github.com/atc-net/atc/commit/f38ae53c7b9c7f051843d27be02122689e5636a9))
+
 ## [4.1.1](https://github.com/atc-net/atc/compare/Atc.CodeDocumentation@v4.1.0...Atc.CodeDocumentation@v4.1.1) (2026-12-03)
 
 
