@@ -5,6 +5,8 @@ namespace Atc.Helpers;
 /// </summary>
 internal static class CalendarMath
 {
+    private const int DaysPerWeek = 7;
+
     /// <summary>
     /// Returns how many days a day of the week lies after the start of its week.
     /// </summary>
@@ -14,7 +16,80 @@ internal static class CalendarMath
     internal static int DaysSinceStartOfWeek(
         DayOfWeek dayOfWeek,
         DayOfWeek firstDayOfWeek)
-        => ((int)dayOfWeek - (int)firstDayOfWeek + 7) % 7;
+    {
+        // Sunday is 0 in DayOfWeek, so the difference is negative when the day has a lower number than the first day of the week.
+        // Example: Sunday (0) - Monday (1) = -1. Adding 7 and taking the remainder gives 6, the last day of the week.
+        var difference = (int)dayOfWeek - (int)firstDayOfWeek;
+
+        return (difference + DaysPerWeek) % DaysPerWeek;
+    }
+
+    /// <summary>
+    /// Returns the ISO 8601 week number of a date: weeks start on Monday, and a week belongs to the
+    /// Gregorian year that contains its Thursday.
+    /// </summary>
+    /// <param name="date">The date to get the week number of.</param>
+    /// <returns>A number from 1 to 53.</returns>
+    /// <remarks>
+    /// This gives the same result as ISOWeek.GetWeekOfYear, which netstandard2.0 does not have.
+    /// <see cref="Calendar.GetWeekOfYear"/> does not count the last days of December to week 1 of the next year.
+    /// </remarks>
+    internal static int GetIsoWeekNumber(DateTime date)
+    {
+        const int daysFromMondayToThursday = 3;
+
+        // Find the Thursday of the same week, because its year is the year the week belongs to.
+        // Example: Tuesday 30 December 2025 has Thursday 1 January 2026, so it is in a week of 2026.
+        var daysSinceMonday = DaysSinceStartOfWeek(date.DayOfWeek, DayOfWeek.Monday);
+        var thursday = date.AddDays(daysFromMondayToThursday - daysSinceMonday);
+
+        // DayOfYear starts at 1 (1 January), so subtract 1 to get the number of days before the Thursday.
+        var daysBeforeThursday = thursday.DayOfYear - 1;
+
+        // Every 7 days before it hold one earlier Thursday, and so one earlier week of the year.
+        var weeksBefore = daysBeforeThursday / DaysPerWeek;
+
+        // Week numbers start at 1: with no earlier weeks, this is week 1.
+        return weeksBefore + 1;
+    }
+
+    /// <summary>
+    /// Returns the Monday that starts an ISO 8601 week.
+    /// </summary>
+    /// <param name="year">The ISO week-numbering year, counted as in the Gregorian calendar.</param>
+    /// <param name="weekNumber">The ISO week number.</param>
+    /// <returns>The Monday of the week.</returns>
+    internal static DateTime GetFirstDayOfIsoWeek(
+        int year,
+        int weekNumber)
+    {
+        // 4 January is always in week 1, because the first Thursday of a year is on 1 to 7 January
+        // and the week of that Thursday always includes 4 January.
+        var fourthOfJanuary = new DateTime(year, 1, 4);
+
+        // Go back to the Monday that starts week 1. It can be in December of the year before.
+        var daysSinceMonday = DaysSinceStartOfWeek(fourthOfJanuary.DayOfWeek, DayOfWeek.Monday);
+        var mondayOfWeek1 = fourthOfJanuary.AddDays(-daysSinceMonday);
+
+        // Week numbers start at 1, so week 1 is 0 weeks after week 1, week 2 is 1 week after it, and so on.
+        var weeksAfterWeek1 = weekNumber - 1;
+
+        return mondayOfWeek1.AddDays(weeksAfterWeek1 * DaysPerWeek);
+    }
+
+    /// <summary>
+    /// Returns the number of ISO 8601 weeks in a year.
+    /// </summary>
+    /// <param name="year">The ISO week-numbering year, counted as in the Gregorian calendar.</param>
+    /// <returns>52 or 53.</returns>
+    internal static int GetNumberOfIsoWeeks(int year)
+    {
+        // 28 December is always in the last week of its year, because 4 January, which is always
+        // in week 1 of the next year, is exactly 7 days later. The number of that week is the number of weeks.
+        var dateInLastWeek = new DateTime(year, 12, 28);
+
+        return GetIsoWeekNumber(dateInLastWeek);
+    }
 
     /// <summary>
     /// Returns the length of an interval in ticks, after checking that it is positive.

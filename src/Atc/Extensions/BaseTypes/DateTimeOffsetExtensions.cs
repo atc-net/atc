@@ -607,18 +607,34 @@ public static class DateTimeOffsetExtensions
     extension(DateTimeOffset date)
     {
         /// <summary>
-        /// Gets the week number from a given date.
+        /// Gets the ISO 8601 week number from a given date.
         /// </summary>
         /// <returns>The week number from the given date.</returns>
+        /// <remarks>
+        /// The result is the same for every culture. Weeks start on Monday, and a week belongs to the Gregorian year that contains its Thursday,
+        /// so the last days of December can be in week 1, and the first days of January in week 52 or 53.
+        /// Some cultures, such as en-US, number weeks by other rules. For those, call <see cref="Calendar.GetWeekOfYear"/> on the calendar of the culture
+        /// with its <see cref="DateTimeFormatInfo.CalendarWeekRule"/> and <see cref="DateTimeFormatInfo.FirstDayOfWeek"/>.
+        /// Do not do that for cultures that use <see cref="CalendarWeekRule.FirstFourDayWeek"/> and Monday, such as da-DK:
+        /// it returns 53 instead of 1 for the last days of December that are in week 1 of the next year.
+        /// </remarks>
         public int GetWeekNumber()
-            => CultureInfo.CurrentCulture.Calendar.GetWeekOfYear(date.DateTime, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+            => CalendarMath.GetIsoWeekNumber(date.DateTime);
 
         /// <summary>
-        /// Gets the week number from a given date using the current UI culture's calendar.
+        /// Gets the ISO 8601 week number from a given date.
         /// Use this variant when rendering the week number for display in a user interface.
         /// </summary>
         /// <returns>The week number from the given date.</returns>
+        /// <remarks>
+        /// The result is the same for every culture. Weeks start on Monday, and a week belongs to the Gregorian year that contains its Thursday,
+        /// so the last days of December can be in week 1, and the first days of January in week 52 or 53.
+        /// Some cultures, such as en-US, number weeks by other rules. For those, call <see cref="Calendar.GetWeekOfYear"/> on the calendar of the culture
+        /// with its <see cref="DateTimeFormatInfo.CalendarWeekRule"/> and <see cref="DateTimeFormatInfo.FirstDayOfWeek"/>.
+        /// Do not do that for cultures that use <see cref="CalendarWeekRule.FirstFourDayWeek"/> and Monday, such as da-DK:
+        /// it returns 53 instead of 1 for the last days of December that are in week 1 of the next year.
+        /// </remarks>
         public int GetWeekNumberUi()
-            => CultureInfo.CurrentUICulture.Calendar.GetWeekOfYear(date.DateTime, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+            => CalendarMath.GetIsoWeekNumber(date.DateTime);
     }
 }
